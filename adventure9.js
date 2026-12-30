@@ -244,7 +244,7 @@ const groups7={
  letter:Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',v=>[v,v.toLowerCase()]),
  digit:Array.from({length:10},(_,i)=>[String(i+1),String(i+1)])
 };
-const cast7=[48,49,50,51,5,8,12,79],nick7=['Tapi','Kenit','Rimba','Penyu','Belang','Manja','Lompat','Bulat'];
+const cast7=[48,49,50,51,5,8,12,79],nick7=['Tompok','Kenit','Rimba','Penyu','Belang','Manja','Lompat','Bulat'];
 const cheers7=['Syabas! Bijaknya kamu!|Well done!','Wah, hebatnya!|Fantastic work!','Tahniah! Teruskan usaha!|You did it!','Bagus! Kamu berjaya!|Great job! Keep going!'];
 let topic7=0,shelf7=0,classic7=false,cheerTimer7;
 function art7(n,half=''){
@@ -256,7 +256,7 @@ function next7(key,length){let bag=p().deck7||={},k=key+state.lang,idx=bag[k]||0
 function buddy7(){return p().buddy??active}
 function cheer7(){
  let i=(p().stars+active)%4;
- try{if(localStorage.getItem('silent5')!=='1'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
+ try{if(localStorage.getItem('silent5')!=='1'&&localStorage.getItem('voice9')!=='0'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
  if(!document.body||game?.mode==='studio')return;
  clearTimeout(cheerTimer7);document.getElementById('praise7')?.remove();
  let e=document.createElement('aside');e.id='praise7';e.setAttribute('role','status');e.innerHTML=art7(cast7[buddy7()])+'<b>'+ml7(cheers7[i])+'</b>';document.body.append(e);cheerTimer7=setTimeout(()=>e.remove(),1900)
@@ -342,18 +342,18 @@ function play7(id){
  moduleKey=missionKey='quiz';screen='activity';game={mode:'studio',a,index:0,total:rounds,score:0};round7()
 }
 const science7=[
- [34,'Lebah mencari madu pada apa?|Where do bees find nectar?',35,37,39],
- [38,'Magnet menarik objek yang mana?|What will a magnet attract?','📎',17,37],
+ [34,'Di manakah lebah mencari madu?|Where do bees find nectar?',35,37,39],
+ [38,'Objek manakah yang ditarik oleh magnet?|What will a magnet attract?','📎',17,37],
  [33,'Apakah yang diserap oleh akar?|What do roots absorb?','💧','🪙',21],
  [44,'Apakah yang membantu burung terbang?|What helps birds fly?','🪽','🦷','👂'],
- [104,'Apa yang mencair apabila panas?|What melts when warm?','🧊','🪨',37],
+ [104,'Apakah yang mencair apabila panas?|What melts when warm?','🧊','🪨',37],
  [0,'Di manakah ikan boleh hidup?|Where can a fish live?','🌊','🌋','🌵'],
- [42,'Apa yang diperlukan oleh angkasawan untuk bernafas?|What do astronauts need to breathe?','Oksigen|Oxygen','Pasir|Sand','Minyak|Oil'],
+ [42,'Apakah yang diperlukan oleh angkasawan untuk bernafas?|What do astronauts need to breathe?','Oksigen|Oxygen','Pasir|Sand','Minyak|Oil'],
  [98,'Apakah yang mengelilingi Bumi?|What orbits Earth?',105,104,100],
  [35,'Apakah sumber cahaya semula jadi?|Which gives natural light?',104,40,38],
- [74,'Yang manakah haiwan bertulang belakang?|Which animal has a backbone?',5,72,73],
- [14,'Apakah anak katak sebelum tumbuh kaki?|What is a young frog before it grows legs?','Berudu|Tadpole','Beluncas|Caterpillar','Larva lebah|Bee larva'],
- [46,'Apa berlaku kepada air di dalam penyejuk beku?|What happens to water in a freezer?','Membeku|It freezes','Mendidih|It boils','Menjadi pasir|It turns to sand']
+ [74,'Haiwan manakah yang bertulang belakang?|Which animal has a backbone?',5,72,73],
+ [14,'Apakah nama anak katak sebelum kakinya tumbuh?|What is a young frog before it grows legs?','Berudu|Tadpole','Beluncas|Caterpillar','Larva lebah|Bee larva'],
+ [46,'Apakah yang berlaku kepada air di dalam penyejuk beku?|What happens to water in a freezer?','Membeku|It freezes','Mendidih|It boils','Menjadi pasir|It turns to sand']
 ];
 const cases7=['Terdapat kebakaran. Siapa yang memadamkan api?|Who puts out a fire?','Siapakah yang merawat pesakit?|Who treats a patient?','Siapakah yang menjaga keselamatan awam?|Who protects the public?'];
 const clues7=['Saya menjaga keselamatan awam.|I protect the public.','Saya merawat pesakit.|I treat patients.','Saya memadamkan kebakaran.|I put out fires.','Saya mengajar murid.|I teach pupils.','Saya menanam padi.|I grow rice.','Saya memasak di restoran.|I cook at a restaurant.','Saya menerbangkan pesawat.|I fly a plane.','Saya membaiki enjin.|I repair engines.'];
@@ -373,10 +373,10 @@ function question7(a){
  let r=q.towers.reduce((x,y)=>x+y,0);options(null,'Berapa blok semuanya?|How many blocks in all?',String(r),[-2,-1,1,2,3].map(j=>r+j).filter(v=>v>0).map(String))
  }else if(m==='float'){
  let j=idx(8),items=['🪨','🪵','🪙','🧊','🔑','🍃','🧲',28];
- q.pic=items[j];q.prompt='Di dalam air, apa yang berlaku?|What happens in water?';q.opts=['Tenggelam|Sink','Terapung|Float'];q.ans=j%2
+ q.pic=items[j];q.prompt='Apakah yang berlaku di dalam air?|What happens in water?';q.opts=['Tenggelam|Sink','Terapung|Float'];q.ans=j%2
  }else if(m==='times'||m==='division'){
  let j=idx(100),x=1+j%10,y=1+Math.floor(j/10),r=m==='times'?x*y:y;
- options(m==='times'?x+' × '+y:x*y+' ÷ '+x,m==='times'?'Berapa semuanya?|How many altogether?':'Berapa dalam setiap kumpulan?|How many in each group?',String(r),[r+1,r+2,r+3,Math.max(0,r-1)].map(String));q.arr=[x,y]
+ options(m==='times'?x+' × '+y:x*y+' ÷ '+x,m==='times'?'Berapa semuanya?|How many altogether?':'Berapakah bilangan dalam setiap kumpulan?|How many in each group?',String(r),[r+1,r+2,r+3,Math.max(0,r-1)].map(String));q.arr=[x,y]
  }else if(m==='spell'){
  let words=bank7[state.lang],i=idx(words.length),w=words[i];q.word=w;q.prompt='Susun huruf mengikut contoh.|Build the word shown.';q.opts=shuffle2([...w]);q.progress='';q.pic=w;
  }else if(m==='calc'||m==='balance'||m==='sum'||m==='minus'){
@@ -388,7 +388,7 @@ function question7(a){
  }else if(m==='shop'){let j=idx(age()<8?10:1200);q.price=age()<8?(j+1)*100:5*(1+j);q.prompt='Bayar tepat.|Pay the exact price.';q.pic=cash7(q.price);q.sum=0;q.opts=age()<8?[100,500,1000]:[5,10,20,50,100,500,1000];q.goods=pick([92,93,94,95,17,20])}
  else if(m==='trace'||m==='paint'){q.asset=idx(m==='paint'?16:k==='shape'?4:age()<5?5:10);q.ink=0;q.strokes=0;q.prompt=m==='paint'?'Sentuh ruang untuk mewarna.|Tap a space to fill it.':'Ikut garisan dengan jari.|Follow the line with your finger.'}
  else if(m==='orbit'){q.planet=2;q.compare=false;q.pause=false}
- else if(m==='order'){let j=idx(7);options(96+j,'Planet selepas ini dari arah Matahari?|Which planet comes next from the Sun?',97+j,ls.map(x=>x[0]))}
+ else if(m==='order'){let j=idx(7);options(96+j,'Planet manakah yang seterusnya dari arah Matahari?|Which planet comes next from the Sun?',97+j,ls.map(x=>x[0]))}
  else if(m==='science'){let [pic,task,ans,...rest]=science7[idx(age()<7?6:science7.length)];options(pic,task,ans,rest)}
  else if(m==='sense'){let j=idx(4);options(['🎶','🌈',35,18][j],['Kita dengar dengan apa?|What do we hear with?','Kita lihat dengan apa?|What do we see with?','Kita hidu dengan apa?|What do we smell with?','Kita makan dengan apa?|What do we eat with?'][j],84+j,[84,85,86,87])}
  else if(m==='tool'){let j=idx(8);options([61,'🩺',62,110,'🌾',92,41,'🔧'][j],clues7[j],52+j,ls.map(x=>x[0]))}
@@ -396,8 +396,8 @@ function question7(a){
  else if(m==='solid'){let j=idx(4);options(['⚽','🎲','🍦','🥫'][j],'Pilih bentuk yang sepadan.|Match the solid shape.',80+j,[80,81,82,83])}
  else if(m==='feed'){q.goal=1+idx(age()<4?3:5);q.food=pick([16,17,18,19]);q.pic=11;q.prompt='Sentuh buah untuk monyet.|Tap fruit for the monkey.';q.opts=Array(q.goal+1).fill(q.food)}
  else if(m==='train'||m==='gap'){let j=idx(ls.length-3);q.opts=ls.slice(j,j+4).map(x=>x[0]);q.ans=1+rand(3);let ans=q.opts[q.ans];q.seq=q.opts.slice();q.seq[q.ans]='?';q.prompt='Isi tempat kosong.|Fill the gap.';q.opts=shuffle2(q.opts.filter(v=>v!==q.seq[0]));q.ans=q.opts.indexOf(ans)}
- else if(m==='pattern'){let [x,y,z]=shuffle2([8,11,12,17,18,33,34,35,43,70]);let r=age()<6?[x,y]:pick([[x,y,y],[x,x,y],[x,y,z]]);let n=r.length*2+rand(2);q.seq=Array.from({length:n},(_,i)=>r[i%r.length]).concat('?');options(null,'Sambung corak.|Continue the pattern.',r[n%r.length],[x,y,z,20])}
- else if(m==='odd'){let animals=shuffle2(groups7.fauna).slice(0,qty-1).map(x=>x[0]);options(null,'Yang mana bukan haiwan?|Which is not an animal?',pick([24,25,40,39,37,110]),animals)}
+ else if(m==='pattern'){let [x,y,z]=shuffle2([8,11,12,17,18,33,34,35,43,70]);let r=age()<6?[x,y]:pick([[x,y,y],[x,x,y],[x,y,z]]);let n=r.length*2+rand(2);q.seq=Array.from({length:n},(_,i)=>r[i%r.length]).concat('?');options(null,'Sambungkan corak ini.|Continue the pattern.',r[n%r.length],[x,y,z,20])}
+ else if(m==='odd'){let animals=shuffle2(groups7.fauna).slice(0,qty-1).map(x=>x[0]);options(null,'Yang manakah bukan haiwan?|Which is not an animal?',pick([24,25,40,39,37,110]),animals)}
  else if(m==='sort'){let j=idx(ls.length),v=ls[j][0];q.pic=v;q.prompt=k==='food'?'Buah atau sayur?|Fruit or vegetable?':'Bergerak di mana?|Where does it travel?';q.opts=k==='food'?['Buah|Fruit','Sayur|Vegetable']:['Darat|Land','Air|Water','Udara|Air'];q.ans=k==='food'?+(j>=7):j===7?2:j>=4&&j<=6?1:0}
  else if(m==='pair'||m==='paintswap'||m==='crayon'){
  let arr=sample(qty);q.parts=arr.map(x=>x[0]);q.labels=arr.map(x=>m==='pair'?x[1]:x[0]);q.opts=shuffle2(q.parts);if(q.opts.every((v,i)=>v===q.parts[i]))q.opts.push(q.opts.shift());q.prompt=m==='paintswap'?'Tukar tempat dua warna supaya sepadan.|Swap two colours to match the row.':'Padankan setiap gambar.|Match each picture.'

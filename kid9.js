@@ -2,17 +2,17 @@
 const U9={
  pick:'Pilih satu permainan.|Choose a game.',mod:'Pilih kotak yang kamu suka.|Pick the one you like.',who:'Siapa nak bermain?|Who wants to play?',go:'Jom main!|Let\'s play!',next:'Seterusnya|Next',prev:'Sebelumnya|Back',again:'Main lagi|Play again',other:'Permainan lain|Another game',cat:'Pilih kumpulan haiwan.|Choose an animal group.',
  card:'Tekan gambar untuk dengar.|Tap the picture to listen.',gather:'Tekan semua buah yang sama dan masukkan ke dalam bakul.|Tap every matching fruit to fill the basket.',
- line:'Tarik garisan ke pasangan yang betul.|Draw a line to the matching one.',train:'Seret kotak ke gerabak yang kosong.|Drag the boxes into the empty carriages.',bridge:'Lengkapkan titi supaya Belang sampai ke rumah.|Finish the bridge so Belang can get home.',
- trace:'Ikut anak panah dengan jari kamu.|Follow the arrow with your finger.',traceNext:'Bagus! Sambung garisan seterusnya.|Good! Now the next line.',spell:'Dengar, kemudian susun huruf.|Listen, then put the letters in order.',
+ line:'Lukis garisan ke pasangan yang betul.|Draw a line to the matching one.',train:'Seret kotak ke gerabak yang kosong.|Drag the boxes into the empty carriages.',bridge:'Lengkapkan titi supaya Belang sampai ke rumah.|Finish the bridge so Belang can get home.',
+ trace:'Ikut anak panah dengan jari kamu.|Follow the arrow with your finger.',traceNext:'Bagus! Sekarang garisan seterusnya.|Good! Now the next line.',spell:'Dengar, kemudian susun huruf.|Listen, then put the letters in order.',
  syl:'Seret suku kata untuk lengkapkan perkataan.|Drag the syllable to finish the word.',count:'Kira gambar, kemudian pilih nombor yang betul.|Count the pictures, then choose the number.',
  fplus:'Tekan buah untuk isi kedua-dua pinggan.|Tap the fruit to fill both plates.',fminus:'Tekan buah untuk masukkan ke dalam bakul.|Tap the fruit to put it in the basket.',howmany:'Berapa semuanya?|How many altogether?',left:'Berapa yang tinggal?|How many are left?',
  rows:'Kira buah dan seret jawapan ke kotak.|Count the fruit and drag in each answer.',ones:'Mula dengan rumah sa di sebelah kanan.|Start with the ones on the right.',tens:'Sekarang rumah puluh.|Now the tens.',carry:'Ingat, bawa satu ke rumah puluh.|Remember, carry one to the tens.',borrow:'Pinjam satu puluh dahulu.|Borrow one ten first.',
- half:'Seret separuh lagi untuk cantumkan haiwan.|Drag the other half to join the animal.',pairs:'Cari dua selipar yang sama.|Find two slippers that match.',jars:'Seret air ke balang yang sama warna.|Drag each drink to the jar of the same colour.',swap:'Tukar tempat wau supaya warnanya sama di bawah.|Swap the kites to match the colours below.',shadow:'Seret bentuk ke bayangnya.|Drag each shape to its shadow.',
+ half:'Seret separuh lagi untuk cantumkan haiwan.|Drag the other half to join the animal.',pairs:'Cari sepasang selipar yang sama.|Find two slippers that match.',jars:'Seret minuman ke balang yang sama warnanya.|Drag each drink to the jar of the same colour.',swap:'Tukar kedudukan wau supaya warnanya sama seperti di bawah.|Swap the kites to match the colours below.',shadow:'Seret bentuk ke bayangnya.|Drag each shape to its shadow.',
  label:'Seret nama ke anggota badan yang betul.|Drag each name to the right body part.',sortRide:'Darat, udara atau air? Seret ke tempat yang betul.|Land, air or water? Drag it to the right place.',sortFood:'Buah atau sayur? Seret ke bakul yang betul.|Fruit or vegetable? Drag it to the right basket.',word:'Lihat gambar dan pilih perkataannya.|Look at the picture and choose the word.',riddle:'Dengar teka-teki. Siapa saya?|Listen to the riddle. Who am I?',
  colour:'Pilih warna, kemudian tekan pada gambar.|Choose a colour, then tap the picture.',picColour:'Pilih gambar untuk diwarnakan.|Pick a picture to colour.',jig:'Seret kepingan ke tempat yang betul.|Drag each piece to its place.',
- planet:'Tekan planet untuk dengar ceritanya.|Tap a planet to hear about it.',scale:'Matahari sangat besar! Pilih planet untuk banding saiz.|The Sun is huge! Pick a planet to compare.',order:'Tekan planet mengikut turutan, mula dari yang paling dekat dengan Matahari.|Tap the planets in order, starting closest to the Sun.',
- sos:'Siapa yang boleh bantu?|Who can help?',call:'Ingat, telefon sembilan sembilan sembilan.|Remember, call nine nine nine.',pay:'Seret duit ke kaunter untuk bayar.|Drag the money to the counter to pay.',tooMuch:'Terlebih! Cuba duit yang lebih kecil.|Too much! Try smaller money.',clock:'Lihat jarum pendek. Pukul berapa?|Look at the short hand. What time is it?',
- book:'Pilih buku cerita.|Choose a storybook.',read:'Dengar cerita, dan tekan perkataan untuk ulang.|Listen to the story, and tap a word to hear it again.',brush:'Berus|Brush',fill:'Baldi warna|Paint bucket',erase:'Pemadam|Eraser',size:'Saiz berus|Brush size',undo:'Undur|Undo',clear:'Padam semua|Clear all',done:'Cantiknya! Pandai kamu mewarna!|Beautiful! What lovely colouring!',plus:'tambah|plus',minus:'tolak|minus',equals:'sama dengan|equals',musicOn:'Muzik dibuka|Music on',musicOff:'Muzik ditutup|Music off',score:'Ini skor kamu.|Here are your scores.',tapWord:'Cari yang betul.|Find the right one.',limit:'Masa berehat!|Time for a break!',land:'darat|land',air:'udara|air',water:'air|water',fruit:'buah|fruit',veg:'sayur|vegetable'
+ planet:'Tekan planet untuk dengar ceritanya.|Tap a planet to hear about it.',scale:'Matahari sangat besar! Pilih satu planet untuk membandingkan saiznya.|The Sun is huge! Pick a planet to compare.',order:'Tekan planet mengikut turutan, mula dari yang paling dekat dengan Matahari.|Tap the planets in order, starting closest to the Sun.',
+ sos:'Siapa yang boleh bantu?|Who can help?',call:'Ingat, telefon sembilan sembilan sembilan.|Remember, call nine nine nine.',pay:'Seret duit ke kaunter untuk bayar.|Drag the money to the counter to pay.',tooMuch:'Terlebih bayar! Cuba guna duit yang lebih kecil.|Too much! Try smaller money.',clock:'Lihat jarum pendek. Pukul berapa?|Look at the short hand. What time is it?',
+ book:'Pilih buku cerita.|Choose a storybook.',read:'Dengar cerita ini. Tekan perkataan untuk mendengarnya semula.|Listen to the story, and tap a word to hear it again.',brush:'Berus|Brush',fill:'Baldi warna|Paint bucket',erase:'Pemadam|Eraser',size:'Saiz berus|Brush size',undo:'Batalkan|Undo',clear:'Padam semua|Clear all',done:'Cantiknya! Pandainya kamu mewarna!|Beautiful! What lovely colouring!',plus:'tambah|plus',minus:'tolak|minus',equals:'sama dengan|equals',musicOn:'Muzik dipasang|Music on',musicOff:'Muzik dimatikan|Music off',voiceOn:'Suara dipasang|Voice on',voiceTest:'Hai! Jom belajar sambil bermain.|Hi! Let\'s learn and play.',score:'Ini markah kamu.|Here are your scores.',tapWord:'Cari yang betul.|Find the right one.',limit:'Masa berehat!|Time for a break!',land:'darat|land',air:'udara|air',water:'air|water',fruit:'buah|fruit',veg:'sayur|vegetable'
 };
 const tx9=s=>s.split('|')[state.lang==='ms'?0:1];
 const cap9=s=>s[0].toUpperCase()+s.slice(1);
@@ -25,10 +25,10 @@ const num9=n=>numMs9(n)+'|'+numEn9(n);
 const PL9=new Set(['grapes','mustard greens']);
 const LETTERS9=LET9.map((g,i)=>({g,ms:'huruf '+g,en:'letter '+g,i}));
 const NUMS9=Array.from({length:101},(_,n)=>({g:String(n),ms:numMs9(n),en:numEn9(n),n}));
-const askT9=(set,x)=>set==='abc'?`Cari huruf ${x.g}.|Find the letter ${x.g}.`:set==='num'?`Cari nombor ${x.ms}.|Find number ${x.en}.`:set==='warna'?`Cari warna ${x.ms}.|Find the colour ${x.en}.`:set==='bentuk'?`Cari bentuk ${x.ms}.|Find the ${x.en}.`:set==='badan'?`Sentuh ${x.ms}.|Touch the ${x.en}.`:`Mana satu ${x.ms}?|Where ${PL9.has(x.en)?'are':'is'} the ${x.en}?`;
+const askT9=(set,x)=>set==='abc'?`Cari huruf ${x.g}.|Find the letter ${x.g}.`:set==='num'?`Cari nombor ${x.ms}.|Find number ${x.en}.`:set==='warna'?`Cari warna ${x.ms}.|Find the colour ${x.en}.`:set==='bentuk'?`Cari bentuk ${x.ms}.|Find the ${x.en}.`:set==='badan'?`Sentuh ${x.ms}.|Touch the ${x.en}.`:`Yang mana satu ${x.ms}?|Where ${PL9.has(x.en)?'are':'is'} the ${x.en}?`;
 const forT9=i=>`${LET9[i]} untuk ${wordOf('ms',i).w}.|${LET9[i]} is for ${wordOf('en',i).w}.`;
 const popT9=x=>`Petik semua tanglung ${x.ms}.|Pop all the ${x.en} lanterns.`;
-const kebunT9=x=>`Cari semua durian huruf ${x.g}.|Find every durian with the letter ${x.g}.`;
+const kebunT9=x=>`Cari semua durian yang ada huruf ${x.g}.|Find every durian with the letter ${x.g}.`;
 const clockT9=h=>`Pukul ${numMs9(h)}.|${cap9(numEn9(h))} o'clock.`;
 const cashAsk9=c=>`Cari duit ${c[1].split('|')[0]}.|Find the ${c[1].split('|')[1]}.`;
 const buyAsk9=g=>`Saya mahu beli ${g[1].split('|')[0]}.|I would like to buy ${g[1].split('|')[1]}.`;
@@ -51,27 +51,50 @@ function texts9(){let out=new Set(Object.values(U9));let a=s=>out.add(s);
 // ---------- suara ----------
 let voiceTok9=0,audio9=null,packs9={},url9=null,idle9=0,missed9=new Set(),lastSaid9=[];
 function pack9(l){return packs9[l]||=fetch('./voice9-'+l+'.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete packs9[l];return null})}
-function hush9(){voiceTok9++;if(audio9){audio9.pause()}if('speechSynthesis' in window)speechSynthesis.cancel()}
+function hush9(){voiceTok9++;talk9=false;if(audio9){audio9.pause()}if('speechSynthesis' in window)speechSynthesis.cancel()}
 const SIL9='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlock9(){if(!audio9){audio9=new Audio();audio9.src=SIL9;audio9.play().catch(()=>{})}}
+// Suara BM: utamakan suara Melayu Malaysia pada telefon, rakaman sebagai simpanan
+const voiceOn9=()=>localStorage.getItem('voice9')!=='0';
+let talk9=false,utt9=null,badTts9=0;
+function msVoice9(){if(!('speechSynthesis' in window))return null;
+ let vs=speechSynthesis.getVoices().filter(v=>/^(ms|msa|zsm)([-_]|$)/i.test(v.lang)&&!/[-_]ID$/i.test(v.lang));
+ let pts=v=>(/premium|enhanced|natural|neural/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/female|amira|yasmin/i.test(v.name)?1:0);
+ return vs.sort((a,b)=>pts(b)-pts(a))[0]||null}
+const src9=()=>localStorage.getItem('vsrc9')==='rakam'?'rakam':'telefon';
+const usePhone9=(l,t)=>l==='ms'&&badTts9<2&&src9()==='telefon'&&!/^~[aeiou]$/.test(t)&&msVoice9();
+function clip9(l,t,buf,opt,tok){let c=typeof CLIPS9!=='undefined'&&CLIPS9[l][t];if(!c||!buf)return null;
+ return new Promise(done=>{let end=()=>{clearTimeout(tm);done(true)},tm=setTimeout(end,9000);
+  unlock9();if(url9)URL.revokeObjectURL(url9);url9=URL.createObjectURL(new Blob([buf.slice(c[0],c[0]+c[1])],{type:'audio/mpeg'}));
+  audio9.onended=end;audio9.onerror=end;audio9.onpause=()=>{if(tok!==voiceTok9)end()};audio9.src=url9;opt.start?.(c[2]);audio9.play().catch(end)})}
+function tts9(l,t,v,opt){return new Promise(done=>{t=t.replace('~','');let on=false,fin=false;
+  let end=ok=>{if(fin)return;fin=true;clearTimeout(t1);clearTimeout(t2);done(ok)};
+  let u=utt9=new SpeechSynthesisUtterance(t);u.lang=v?v.lang.replace('_','-'):l==='ms'?'ms-MY':'en-GB';if(v)u.voice=v;u.rate=.85;u.pitch=1.1;
+  u.onstart=()=>{on=true;clearTimeout(t1);opt.start?.(t.length*85+250)};u.onend=()=>end(true);u.onerror=()=>end(on);
+  let t1=setTimeout(()=>{if(!on){speechSynthesis.cancel();end(false)}},2500),t2=setTimeout(()=>end(true),4000+t.length*170);
+  speechSynthesis.speak(u)})}
 async function say9(list,opt={}){
  hush9();let tok=voiceTok9,l=state.lang;if(typeof list==='string')list=[list];lastSaid9=list;
- let buf=await pack9(l);
+ if(!voiceOn9()){await new Promise(r=>setTimeout(r,700));return tok===voiceTok9}
+ talk9=true;let buf=l==='ms'&&usePhone9(l,'')?null:await pack9(l);
  for(let s of list){
   if(tok!==voiceTok9)return false;
   let t=s[0]==='~'?s:(s.split('|')[l==='ms'?0:1]||'');if(!t)continue;
-  let c=typeof CLIPS9!=='undefined'&&CLIPS9[l][t];
-  await new Promise(done=>{
-   let end=()=>{clearTimeout(tm);done()},tm=setTimeout(end,9000);
-   if(c&&buf){
-    unlock9();if(url9)URL.revokeObjectURL(url9);url9=URL.createObjectURL(new Blob([buf.slice(c[0],c[0]+c[1])],{type:'audio/mpeg'}));
-    audio9.onended=end;audio9.onerror=end;audio9.onpause=()=>{if(tok!==voiceTok9)end()};audio9.src=url9;opt.start?.(c[2]);audio9.play().catch(end)
-   }else{
-    missed9.add(l+':'+t);if(!('speechSynthesis' in window)||!speechSynthesis.getVoices().length)return end();
-    let u=new SpeechSynthesisUtterance(t.replace('~',''));u.lang=l==='ms'?'ms-MY':'en-GB';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(l==='ms'?'ms':'en'));if(v)u.voice=v;u.onend=u.onerror=end;speechSynthesis.speak(u)
-   }})
+  let v=usePhone9(l,t);
+  if(v){let ok=await tts9(l,t,v,opt);if(tok!==voiceTok9)return false;if(ok){badTts9=0;continue}badTts9++}
+  buf||=await pack9(l);if(tok!==voiceTok9)return false;
+  let c=clip9(l,t,buf,opt,tok);if(c){await c;continue}
+  missed9.add(l+':'+t);
+  if('speechSynthesis' in window){let w=l==='ms'?msVoice9():speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('en'));if(w)await tts9(l,t,w,opt)}
  }
+ if(tok===voiceTok9)talk9=false;
  return tok===voiceTok9}
+const vIcon9=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38h18l24-20v64L30 62H12z" fill="currentColor"/>${voiceOn9()?'<path d="M66 36q12 14 0 28M78 24q24 26 0 52" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round"/>':'<path d="M66 38l24 24M90 38L66 62" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>'}</svg>`;
+const vBtn9=(c='rnd9')=>`<button class="${c} vo9 ${voiceOn9()?'':'off9'}" onclick="voice9Toggle()" aria-pressed="${voiceOn9()}" aria-label="${T('Suara','Voice')}">${vIcon9()}</button>`;
+function voice9Toggle(){let on=!voiceOn9();localStorage.setItem('voice9',on?'1':'0');hush9();stopAudio();
+ document.querySelectorAll('.vo9').forEach(b=>{b.classList.toggle('off9',!on);b.setAttribute('aria-pressed',on);b.innerHTML=vIcon9()});
+ toast(on?T('🔊 Suara dipasang','🔊 Voice on'):T('🔇 Suara dimatikan','🔇 Voice off'));if(on)say9(U9.voiceOn)}
+function vsrc9(k){localStorage.setItem('vsrc9',k);badTts9=0;localStorage.setItem('voice9','1');render();let l=state.lang;state.lang='ms';say9(U9.voiceTest);state.lang=l}
 let music9=null;const musicOn9=()=>localStorage.getItem('music9')!=='0';
 function tune9(){try{if(musicOn9()&&!document.hidden&&screen!=='profiles'&&screen!=='parents'){music9||=Object.assign(new Audio('./music9.mp3'),{loop:true});music9.volume=.5;music9.play().catch(()=>{})}else music9?.pause()}catch{}}
 function music9Toggle(){localStorage.setItem('music9',musicOn9()?'0':'1');tune9();document.querySelectorAll('.mus9').forEach(b=>b.classList.toggle('off9',!musicOn9()));say9(musicOn9()?U9.musicOn:U9.musicOff)}
@@ -105,7 +128,7 @@ let v9={mod:null,cat:null,old:false},busy9=false,ctx9=null,round9=0;
 const mod9=id=>MODS9.find(m=>m.id===id);
 const qn9=()=>p().q9||(age()<=3?3:5);
 const esc9=esc;
-const bar9=(back,title,right='')=>`<div class="bar9"><button class="rnd9" onclick="${back}" aria-label="${T('Kembali','Back')}">${svg9('<path d="M62 18L30 50l32 32" stroke="currentColor" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')}</button><b>${title}</b><span class="right9">${right}<button class="rnd9 mus9 ${musicOn9()?'':'off9'}" onclick="music9Toggle()" aria-label="${T('Muzik','Music')}">♫</button><button class="lang9" onclick="lang9()" aria-label="BM / EN">${state.lang==='ms'?'BM':'EN'}</button></span></div>`;
+const bar9=(back,title,right='')=>`<div class="bar9"><button class="rnd9" onclick="${back}" aria-label="${T('Kembali','Back')}">${svg9('<path d="M62 18L30 50l32 32" stroke="currentColor" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')}</button><b>${title}</b><span class="right9">${right}${vBtn9()}<button class="rnd9 mus9 ${musicOn9()?'':'off9'}" onclick="music9Toggle()" aria-label="${T('Muzik','Music')}">♫</button><button class="lang9" onclick="lang9()" aria-label="BM / EN">${state.lang==='ms'?'BM':'EN'}</button></span></div>`;
 function lang9(){setLanguage(state.lang==='ms'?'en':'ms')}
 function home9(){v9={mod:null,cat:null,old:false};hub()}
 const original9={hubPage,activityPage,render,setLanguage,cheer7,normalize,parentsPage,choose,home,hub};
@@ -113,7 +136,7 @@ hubPage=function(){
  if(limitHit()||v9.old)return (v9.old&&!limitHit()?`<button class="big9 alt9" onclick="home9()">🏡 ${T('Balik ke kampung','Back to the village')}</button>`:'')+original9.hubPage().replace(/<button class="secondary" onclick="classic7=true[^>]*>.*?<\/button>/,'');
  if(v9.mod)return modPage9();
  let h=5;
- return `<div class="k9"><div class="bar9"><button class="rnd9" onclick="home()" aria-label="${T('Tukar anak','Switch child')}">${p().avatar}</button><b>${T('Hai','Hi')}, ${esc(p().name)}!</b><span class="right9"><button class="star9" onclick="scores9()">⭐ ${p().stars}</button><button class="rnd9 mus9 ${musicOn9()?'':'off9'}" onclick="music9Toggle()" aria-label="${T('Muzik','Music')}">♫</button><button class="lang9" onclick="lang9()">${state.lang==='ms'?'BM':'EN'}</button></span></div>
+ return `<div class="k9"><div class="bar9"><button class="rnd9" onclick="home()" aria-label="${T('Tukar anak','Switch child')}">${p().avatar}</button><b>${T('Hai','Hi')}, ${esc(p().name)}!</b><span class="right9"><button class="star9" onclick="scores9()">⭐ ${p().stars}</button>${vBtn9()}<button class="rnd9 mus9 ${musicOn9()?'':'off9'}" onclick="music9Toggle()" aria-label="${T('Muzik','Music')}">♫</button><button class="lang9" onclick="lang9()">${state.lang==='ms'?'BM':'EN'}</button></span></div>
  <button class="guide9" onclick="say9(U9.mod)">${pic9(h,'bob9')}<span>${T('Nak main apa hari ini?','What shall we play today?')}</span></button>
  <div class="grid9">${MODS9.map((m,i)=>`<button class="mod9" style="--c:${m.c};--i:${i}" onclick="openMod9('${m.id}')">${pic9(px(m.pic))}<b>${T(m.ms,m.en)}</b></button>`).join('')}</div></div>`};
 function openMod9(id){let m=mod9(id);if(screen!=='hub'){flushTime();screen='hub';game=null}
@@ -161,7 +184,7 @@ render=function(){original9.render();if(!document.body)return;
  if(mine&&screen==='activity'){if(game.mode==='k9'&&!game.finished)mount9();else if(game.mode==='k9p')mountPaint9();else if(game.mode==='k9s')mountStory9()}
  oldVoice9();tune9()};
 function leave9(){hush9();busy9=false;hub();say9(U9.pick)}
-function repeat9(){say9(ctx9?.voice||lastSaid9);demo9()}
+function repeat9(){if(!voiceOn9())toast(T('🔇 Suara dimatikan. Tekan butang pembesar suara di atas untuk pasang.','🔇 Voice is off. Tap the speaker button above to turn it on.'));say9(ctx9?.voice||lastSaid9);demo9()}
 function mount9(){
  let b=$('board9');if(!b)return;busy9=false;round9++;let my=round9;b.className='board9 e-'+game.eng.replace('+','plus').replace('-','minus');b.innerHTML='';
  ctx9={b,miss:0,voice:[],demo:null,alive:()=>my===round9&&screen==='activity',
@@ -172,7 +195,7 @@ function mount9(){
 const pick9=a=>a[Math.floor(Math.random()*a.length)];
 const mix9=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ding9(ok,big){try{ding5(big)}catch{}}
-function wait9(){clearTimeout(idle9);idle9=setTimeout(function f(){if(!ctx9?.alive()||busy9)return;if(audio9&&!audio9.paused&&!audio9.ended){idle9=setTimeout(f,2500);return}demo9();if(!wait9.once){wait9.once=true}else say9(ctx9.voice);idle9=setTimeout(f,12000)},5500)}
+function wait9(){clearTimeout(idle9);idle9=setTimeout(function f(){if(!ctx9?.alive()||busy9)return;if(talk9){idle9=setTimeout(f,2500);return}demo9();if(!wait9.once){wait9.once=true}else say9(ctx9.voice);idle9=setTimeout(f,12000)},5500)}
 function demo9(){let d=ctx9?.demo?.();document.querySelectorAll('.hand9').forEach(e=>e.remove());if(!d||busy9)return;let [a,z]=d;if(!a?.isConnected)return;
  let h=document.createElement('div');h.className='hand9';h.innerHTML=svg9('<path d="M40 8c6 0 9 4 9 10v24l25 6c9 2 13 8 12 16l-3 18c-1 9-8 14-17 14H46c-6 0-11-2-15-7L12 65c-4-5-3-10 1-13s9-2 13 2l5 5V18c0-6 3-10 9-10z" fill="#ffd9b3" stroke="#7a4a2a" stroke-width="5" stroke-linejoin="round"/>');document.body.append(h);
  let r=a.getBoundingClientRect(),x=r.left+r.width/2-22,y=r.top+r.height/2-6;let fr=[{transform:`translate(${x}px,${y+30}px) scale(1.2)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,offset:.25}];
@@ -189,7 +212,9 @@ function boom9(){if(!document.body||matchMedia?.('(prefers-reduced-motion:reduce
 function finish9(){let s=Math.round(game.ok/game.n*3);return `<div class="k9 play9 fin9" style="--c:${game.c}">${bar9('leave9()',tx9(game.title))}<div class="podium9">${pic9(48)}${pic9(game.host===48?5:game.host,'mid9')}${pic9(50)}</div><div class="stars9">${[0,1,2].map(i=>`<i class="${i<Math.max(1,s)?'lit9':''}" style="--i:${i}">★</i>`).join('')}</div><h1>${T('Syabas!','Well done!')}</h1><div class="btns9"><button class="big9" onclick="start9('${game.id}')">↻ ${tx9(U9.again)}</button><button class="big9 alt9" onclick="leave9()">▦ ${tx9(U9.other)}</button></div></div>`}
 function scores9(){let q=p(),h=(q.hist||[]).slice().reverse();say9(U9.score);let d=document.createElement('div');d.className='modal9';d.innerHTML=`<div><button class="rnd9 x9" aria-label="${T('Tutup','Close')}">✕</button><h2>🏆 ${T('Skor','Scores')}: ${esc(q.name)}</h2><p>⭐ ${q.stars}</p>${histTable9(h)}</div>`;d.onclick=e=>{if(e.target===d||e.target.closest('.x9')){d.remove();hush9()}};document.body.append(d)}
 const histTable9=h=>h.length?`<div class="hist9"><table><tr><th>${T('Permainan','Game')}</th><th>%</th><th>${T('Tarikh','Date')}</th></tr>${h.map(x=>`<tr><td>${esc(tx9(x[0]))}</td><td><b>${x[1]}%</b></td><td>${new Date(x[2]).toLocaleString(state.lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</td></tr>`).join('')}</table></div>`:`<p>${T('Belum ada skor. Jom main!','No scores yet. Let\'s play!')}</p>`;
-parentsPage=function(){let h=original9.parentsPage();let mine=`<section class="panel"><h2>🏆 ${T('Sejarah skor','Score history')}</h2>${state.profiles.map(q=>`<details><summary>${q.avatar} ${esc(q.name)} (${(q.hist||[]).length})</summary>${histTable9((q.hist||[]).slice().reverse())}</details>`).join('')}</section><section class="panel"><h2>📘 ${T('Panduan silibus','Syllabus guide')}</h2>${SILIBUS9.map(s=>`<p><b>${T(s[0],s[1])}</b><br>${T(s[2],s[3])}</p>`).join('')}<p class="muted">${T('Rujukan ibu bapa sahaja. Laman ini bukan bahan rasmi KPM.','A guide for parents only. This is not official Ministry of Education material.')}</p></section>`;return h+mine};
+function voicePanel9(){let v=msVoice9(),k=src9();let o=(id,t,d)=>`<button class="vopt9 ${k===id?'on9':''}" onclick="vsrc9('${id}')"><b>${k===id?'✅':'⚪'} ${t}</b><span>${d}</span></button>`;
+ return `<section class="panel" id="vs9"><h2>🔊 ${T('Suara Bahasa Melayu','Malay voice')}</h2>${o('telefon',T('Suara Melayu Malaysia (telefon)','Malaysian Malay (phone voice)'),v?T('Sedia: ','Ready: ')+esc(v.name):T('Belum ada pada peranti ini. Rakaman digunakan buat sementara.','Not on this device yet. The recording is used for now.'))}${o('rakam',T('Suara rakaman','Recorded voice'),T('Suara komputer yang disertakan dalam aplikasi.','The computer voice that comes with the app.'))}<p class="muted">${T('Tekan pilihan untuk dengar contoh. Untuk memasang atau menukar suara: iPhone/iPad, Settings › Accessibility › Read & Speak (atau Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Kemudian buka semula aplikasi ini.','Tap an option to hear a sample. To add or change voices: iPhone/iPad, Settings › Accessibility › Read & Speak (or Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Then reopen this app.')}</p></section>`}
+parentsPage=function(){let h=original9.parentsPage();let mine=`<section class="panel"><h2>🏆 ${T('Sejarah skor','Score history')}</h2>${state.profiles.map(q=>`<details><summary>${q.avatar} ${esc(q.name)} (${(q.hist||[]).length})</summary>${histTable9((q.hist||[]).slice().reverse())}</details>`).join('')}</section><section class="panel"><h2>📘 ${T('Panduan silibus','Syllabus guide')}</h2>${SILIBUS9.map(s=>`<p><b>${T(s[0],s[1])}</b><br>${T(s[2],s[3])}</p>`).join('')}<p class="muted">${T('Rujukan ibu bapa sahaja. Laman ini bukan bahan rasmi KPM.','A guide for parents only. This is not official Ministry of Education material.')}</p></section>`;return h+voicePanel9()+mine};
 // ---------- alat seret ----------
 // seret atau tekan-tekan: item [data-v], sasaran [data-t]
 function dnd9(root,{can,drop,tap,name}){
@@ -357,8 +382,8 @@ function col9(b,c,a,z,op){let r=op==='+'?a+z:a-z,D=[r%10,Math.floor(r/10)],at=0,
  c.demo=()=>c.miss>1?[b.querySelector(`[data-n="${D[at]}"]`)]:null;let v=[num9(a),op==='+'?U9.plus:U9.minus,num9(z),U9.ones];if(carry&&op!=='+')v.push(U9.borrow);c.ask(U9.ones,v)}
 // ---------- permainan lama yang unik, kini bersuara ----------
 const KEEP9=['feed','odd','sense','solid','pattern','science','float','blocks','times','division','calc','balance','memory','maze','same'];
-const OLDSAY9={memory:'Cari dua kad yang sama.|Find two cards that match.',maze:'Bawa Belang ke rumah dan kutip semua bintang.|Take Belang home and collect every star.',jawi:'Tekan butang dengar, kemudian tekan seterusnya.|Tap listen, then tap next.',float:'Tenggelam atau terapung?|Will it sink or float?'};
-const PROMPT9=['Sentuh buah untuk monyet.|Tap fruit for the monkey.','Yang mana bukan haiwan?|Which is not an animal?','Kita dengar dengan apa?|What do we hear with?','Kita lihat dengan apa?|What do we see with?','Kita hidu dengan apa?|What do we smell with?','Kita makan dengan apa?|What do we eat with?','Pilih bentuk yang sepadan.|Match the solid shape.','Sambung corak.|Continue the pattern.','Berapa blok semuanya?|How many blocks in all?','Di dalam air, apa yang berlaku?|What happens in water?','Berapa semuanya?|How many altogether?','Berapa dalam setiap kumpulan?|How many in each group?','Berapakah jawapannya?|What is the answer?','Berapakah baki wang?|How much change?','Cari yang sama.|Find its twin.','Planet selepas ini dari arah Matahari?|Which planet comes next from the Sun?','Tekan planet untuk dengar ceritanya.|Tap a planet to hear about it.'];
+const OLDSAY9={memory:'Cari dua kad yang sama.|Find two cards that match.',maze:'Bawa Belang ke rumah dan kutip semua bintang.|Take Belang home and collect every star.',jawi:'Tekan butang Dengar, kemudian tekan Seterusnya.|Tap listen, then tap next.',float:'Tenggelam atau terapung?|Will it sink or float?'};
+const PROMPT9=['Sentuh buah untuk monyet.|Tap fruit for the monkey.','Yang manakah bukan haiwan?|Which is not an animal?','Kita dengar dengan apa?|What do we hear with?','Kita lihat dengan apa?|What do we see with?','Kita hidu dengan apa?|What do we smell with?','Kita makan dengan apa?|What do we eat with?','Pilih bentuk yang sepadan.|Match the solid shape.','Sambungkan corak ini.|Continue the pattern.','Berapa blok semuanya?|How many blocks in all?','Apakah yang berlaku di dalam air?|What happens in water?','Berapa semuanya?|How many altogether?','Berapakah bilangan dalam setiap kumpulan?|How many in each group?','Berapakah jawapannya?|What is the answer?','Berapakah baki wang?|How much change?','Cari yang sama.|Find its twin.','Planet manakah yang seterusnya dari arah Matahari?|Which planet comes next from the Sun?','Tekan planet untuk dengar ceritanya.|Tap a planet to hear about it.'];
 const baseChoices9=choices7;choices7=()=>baseChoices9().filter(k=>KEEP9.includes(k));
 const basePlay9=play7;play7=function(id){let a=games7[id];oldSaid9='';basePlay9(id);if(a&&game?.mode!=='studio')say9([a.title,OLDSAY9[id]].filter(Boolean))};
 let oldSaid9='';
@@ -367,6 +392,10 @@ const baseLearn9=learnPage;learnPage=function(){let h=baseLearn9();return module
 function oldVoice9(){if(screen!=='activity'||!game)return;
  if(game.mode==='studio'&&game.q&&!game.finished&&!game.answered){let k=game.a.id+game.index;if(k===oldSaid9)return;oldSaid9=k;say9([...(game.index?[]:[game.a.title]),game.a.mode==='orbit'?U9.planet:game.q.prompt])}
  else if(game.mode==='learn'&&!game.finished){let k=moduleKey+game.index+state.lang;if(k===oldSaid9)return;let first=!oldSaid9;oldSaid9=k;let g=game,i=game.index;(first?say9(OLDSAY9.jawi):Promise.resolve(true)).then(ok=>ok&&game===g&&game.index===i&&!g.finished&&screen==='activity'&&speakCurrent())}}
+const baseHeader9=header;header=function(){return baseHeader9().replace('<button class="small" onclick="installHelp()"',vBtn9('small')+'<button class="small" onclick="installHelp()"')};
+const baseSpeakT9=speak;speak=function(t){if(voiceOn9())baseSpeakT9(t)};
+const baseClip9=playClip;playClip=function(k,f){if(voiceOn9())baseClip9(k,f)};
+if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(screen==='parents'&&document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9()});
 const baseWorld9=world;world=function(k){if(!v9.old){classic7=false;return leave9()}baseWorld9(k)};
 const baseWrong9=wrong7;wrong7=function(){baseWrong9();say9(pick9(RETRY9))};
 const basePlanet9=planet7;planet7=function(i){basePlanet9(i);say9([nm9(PLANETS9[i]),PLANETS9[i].f])};

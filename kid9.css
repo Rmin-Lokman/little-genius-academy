@@ -207,3 +207,10 @@ body.luar9 .row h1{color:#fff;text-shadow:0 3px 0 #1c1c5c,2px 0 0 #1c1c5c,-2px 0
 .js9 em{opacity:.28}
 body.luar9 .welcome{background:radial-gradient(circle at 82% 45%,#fff27a 0,#ffb300 26%,#ff6a1a 58%,#ff2f7a 100%)!important;border:6px solid #fff!important;box-shadow:0 8px 0 #b3204a!important}
 body.luar9 .welcome h1,body.luar9 .welcome p{color:#fff!important;text-shadow:0 3px 0 #7a1040,1px 0 0 #7a1040,-1px 0 0 #7a1040!important}
+/* butang suara */
+.k9 .vo9{background:linear-gradient(#6df08a,#12b84a);color:#fff;box-shadow:0 5px 0 #0a7a30}
+.k9 .vo9.off9{background:linear-gradient(#ff8b8b,#e0343f);box-shadow:0 5px 0 #96141f}
+.toolbar .vo9 svg{width:22px;height:22px;display:block}.toolbar .vo9{text-decoration:none}.toolbar .vo9.off9{background:#e0343f!important;color:#fff}
+.right9 .rnd9{width:48px;height:48px}.right9 .rnd9 svg{width:28px}
+.vopt9{display:block;width:100%;text-align:left;background:#fff;border:3px solid #d5dcec;border-radius:18px;padding:12px 14px;margin:8px 0;color:#23304a}.vopt9 span{display:block;font-size:14px;margin-top:4px}.vopt9.on9{border-color:#12b84a;background:#eafff0}
+@media(max-width:430px){.bar9{gap:6px}.right9{gap:4px}.k9 .right9 .rnd9{width:44px;height:44px;font-size:20px;border-width:3px}.right9 .rnd9 svg{width:23px}.k9 .right9 .lang9,.k9 .right9 .star9{height:44px;padding:0 8px;font-size:15px;border-width:3px}.bar9>b{font-size:19px}}
