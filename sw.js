@@ -1,9 +1,9 @@
 // Hands-on release 4
-importScripts("./assets7a.js");
+importScripts("./assets8.js");
 const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);
-    for(let i=0;i<ASSETS.length;i+=20)await cache.addAll(ASSETS.slice(i,i+20));
+    for(let i=0;i<ASSETS.length;i+=20)await cache.addAll(ASSETS.slice(i,i+20).map(path=>typeof self.registration==="undefined"?path:new Request(new URL(path,self.registration.scope),{cache:"reload"})));
     const all=await Promise.all(ASSETS.map(a=>cache.match(a)));if(all.some(x=>!x))throw new Error("Incomplete offline cache");await self.skipWaiting();
   })());
 });
