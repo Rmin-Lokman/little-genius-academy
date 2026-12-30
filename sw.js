@@ -1,5 +1,5 @@
 // Hands-on release 4
-importScripts("./assets6e.js");
+importScripts("./assets7.js");
 const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);
