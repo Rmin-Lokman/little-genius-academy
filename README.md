@@ -1,3 +1,9 @@
 # Little Genius Academy
 
-A bilingual offline-first PWA for children ages 2–10. Open in Safari, add to Home Screen, and wait for Offline ready. Includes 15 learning modules, three local profiles, 117 English and 90 Malay MP3 recordings. Malay syllables and Jawi require an installed offline Malay device voice until recordings are available. No user details are uploaded; data remains local to the device.
+A bilingual (Malay and English) offline-first PWA for children ages 2-10, with original Malaysian animal friends: Belang, Tapi, Kenit, Rimba and Penyu.
+
+Release 9 (Kampung Bijak): `kid9.js` (games), `data9.js` (content), `kid9.css`, `clips9.js` + `voice9-*.bin` (recorded voice lines), `p*.webp` (pictures), `music9.mp3`. Every instruction is spoken. Open in Safari, add to Home Screen and wait for "Sedia offline".
+
+Only star totals sync between linked devices. Names and score history stay on the device.
+
+Credits: some pictures are Microsoft Fluent Emoji (MIT licence). English voice made with Kokoro (Apache 2.0). Malay voice made with a Piper voice. Music, games, stories and characters are original. Curriculum notes are a guide for parents and not official Ministry of Education material.
