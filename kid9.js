@@ -211,12 +211,14 @@ render=function(){original9.render();if(!document.body)return;
 function leave9(){hush9();busy9=false;hub();say9(U9.pick)}
 function repeat9(){if(!voiceOn9())toast(T('🔇 Suara dimatikan. Tekan butang pembesar suara di atas untuk pasang.','🔇 Voice is off. Tap the speaker button above to turn it on.'));say9(ctx9?.voice||lastSaid9);demo9()}
 function mount9(){
- let b=$('board9');if(!b)return;busy9=false;round9++;let my=round9;b.className='board9 e-'+game.eng.replace('+','plus').replace('-','minus');b.innerHTML='';
+ let b=$('board9');if(!b)return;busy9=false;round9++;let my=round9;b.className='board9 e-'+game.eng.replace('+','plus').replace('-','minus');b.innerHTML='';b.style.zoom='';
  ctx9={b,miss:0,voice:[],demo:null,alive:()=>my===round9&&screen==='activity',
   ask(txt,voice){$('ask9').textContent=tx9(txt);this.voice=[].concat(voice||txt);say9(this.voice);wait9()},
   good(say=[]){if(busy9||!this.alive())return;busy9=true;win9(this,[].concat(say))},
   bad(say=[],el){this.miss++;ding9(false);if(el){el.classList.remove('shake9');void el.offsetWidth;el.classList.add('shake9')}say9([].concat(say,pick9(RETRY9)));if(this.miss>=2)demo9();wait9()}};
- ENG9[game.eng](b,ctx9,game)}
+ ENG9[game.eng](b,ctx9,game);
+ // muatkan permainan dalam satu skrin supaya anak tidak perlu skrol semasa menyeret
+ if(!['line','bodylabel','trace','jig'].includes(game.eng)&&!b.querySelector('.cats9')){let d=document.documentElement.scrollHeight-innerHeight;if(d>4)b.style.zoom=Math.max(.78,1-(d+6)/b.scrollHeight)}}
 const pick9=a=>a[Math.floor(Math.random()*a.length)];
 const mix9=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ding9(ok,big){try{ding5(big)}catch{}}
