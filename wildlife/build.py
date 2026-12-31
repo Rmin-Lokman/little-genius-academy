@@ -1,11 +1,29 @@
 """Prepare classroom listening material. No token, accounts or unverified URLs."""
+import urllib.error, threading
 import json, pathlib, subprocess, urllib.request as ur, urllib.parse as up, time, re, html, sys, collections
 root=pathlib.Path('wildlife')
 dest=root/'pack'
 dest.mkdir(exist_ok=True)
 ua='LittleGeniusFamily/1.0 (https://github.com/Rmin-Lokman/little-genius-academy; educational animal sounds)'
+gates={}
+guard=threading.Lock()
 def read(url,maxsize=16000000):
- if up.urlsplit(url).hostname not in ['upload.wikimedia.org','commons.wikimedia.org','query.wikidata.org']:raise ValueError('host')
+ host=up.urlsplit(url).hostname
+ for attempt in range(3):
+  with guard:
+   wait=max(0,gates.get(host,0)-time.monotonic())
+   gates[host]=time.monotonic()+wait+1.75
+  if wait:time.sleep(wait)
+  try:return fetch_file(url,maxsize)
+  except urllib.error.HTTPError as err:
+   if err.code not in (429,503):raise
+   after=err.headers.get('Retry-After','')
+   delay=max(int(after) if after.isdigit() else 0,20*2**attempt)
+   print('Pause',host,delay,flush=True)
+   with guard:gates[host]=max(gates.get(host,0),time.monotonic()+delay)
+ raise ValueError('rate limit reached')
+def fetch_file(url,maxsize=16000000):
+ if up.urlsplit(url).hostname not in ['upload.wikimedia.org','thumb.wikimedia.org','commons.wikimedia.org','query.wikidata.org']:raise ValueError('host')
  req=ur.Request(url,headers={'User-Agent':ua})
  with ur.urlopen(req,timeout=25) as r:
   data=r.read(maxsize+1)
@@ -21,7 +39,7 @@ def credit(info):
  fields=info['extmetadata']
  vals=[plain(fields.get(k,{}).get('value','')) for k in ('Artist','LicenseShortName','LicenseUrl')]
  author,license,url=vals
- if not re.fullmatch(r'(CC BY(-SA)? [1-4]\.0|CC0|Public domain)',license):raise ValueError('licence '+license)
+ if not re.fullmatch(r'(CC BY(-SA)? (?:[1-4]\.0|2\.5)|CC0|Public domain)',license):raise ValueError('licence '+license)
  if not author and license not in ['CC0','Public domain']:raise ValueError('no author')
  if not url.startswith('https://creativecommons.org/'):url=''
  return [info['descriptionurl'],author,license,url]

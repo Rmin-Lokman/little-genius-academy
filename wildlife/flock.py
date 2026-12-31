@@ -11,7 +11,7 @@ def paced():
  global timer
  with lock:
   time.sleep(max(0,timer-time.time()))
-  timer=time.time()+.44
+  timer=time.time()+.76
 def prepare(d):
  try:
   a,p=d['recording'],d['picture']
@@ -37,12 +37,12 @@ def prepare(d):
  except Exception as e:
   return str(e)[:52]
 def run():
- records=catalog()
+ records=catalog();start=time.time()
  print(len(records),'candidates',flush=True)
  result=[];errors=collections.Counter();seen=set()
- with ThreadPoolExecutor(max_workers=3) as pool:
+ with ThreadPoolExecutor(max_workers=2) as pool:
   for pos in range(0,len(records),20):
-   if len(result)>=524:break
+   if time.time()-start>2600 or len(result)>=505:break
    batch=records[pos:pos+20]
    try:info=meta([r[i] for r in batch for i in ('call','photo')])
    except Exception as e:
