@@ -438,10 +438,12 @@ retry11=async function(){
    await Promise.all(gaps.slice(i,i+3).map(async path=>{
     const r=await fetch(path,{cache:'reload'});
     if(r.status!==200)throw Error('Missing file');
-    try{await cache.put(path,r)}catch(e){if(e.name==='QuotaExceededError')space22=true;throw e}
+    try{await cache.put(path,r)}catch(e){if(e.name==='QuotaExceededError'){space22=true;return}throw e}
    }))
   }
+  await new Promise(r=>setTimeout(r,400));
   offlineReady=!(await unavailable21()).length;
+  if(offlineReady)space22=false;
   if(!offlineReady)throw Error('Offline media incomplete');
   remaining22='';yatiGagal9=0;await checkSound11()
  }catch{offlineReady=false;check11='failed'}

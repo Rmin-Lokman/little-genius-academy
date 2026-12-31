@@ -23,6 +23,7 @@ jobs:
           npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: node qa/score36.mjs
+      - run: node qa/quota37.cjs
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
           TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }}

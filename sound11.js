@@ -85,6 +85,11 @@ function sample11(n){
 function retry11(){if(!offlineReady){location.reload();return}yatiGagal9=0;checkSound11()}
 const previousNotice11=notice;
 notice=()=>previousNotice11().replace(/<div class="notice">.*?<\/div>/,panel11());
+async function localAsset37(path){
+ if(await caches.match(path))return true;
+ if(!navigator.serviceWorker?.controller)return false;
+ try{let r=await fetch(path,{headers:{'X-Local-Pack':'1'}});let ok=r.ok;await r.body?.cancel().catch(()=>{});return ok}catch{return false}
+}
 async function prepare11(){
  check11='loading';show11();
  try{
@@ -97,9 +102,9 @@ async function prepare11(){
   for(let v of texts9()){let t=v.split('|')[1];if(t&&!(typeof bundle23!=="undefined"&&bundle23[t])&&!(typeof voiceMap22!=="undefined"&&voiceMap22[t])&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])throw Error('clip')}
   const test=await model.speak('Selamat pagi.');
   if(test.blob.size<2000)throw Error('voice');
-  if(!await caches.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
+  if(!await localAsset37(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
   if(!model)throw Error('model');
-  if(!offlineReady||!navigator.serviceWorker.controller||!await caches.match('./daily.bin'))throw Error('cache');
+  if(!offlineReady||!navigator.serviceWorker.controller||!await localAsset37('./daily.bin'))throw Error('cache');
   verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
  }catch(err){console.warn('Pack check',err.message);check11='failed'}finally{show11()}
 }

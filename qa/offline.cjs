@@ -16,6 +16,12 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   const reported=await t.evaluate(()=>window.seen31);
   console.log('Offline progress',reported);assert.ok(reported>0);
   const gaps=await t.evaluate(()=>unavailable21());console.log('Missing:',gaps.length,gaps.slice(0,3));assert.equal(gaps.length,0);
+  const fallback=await t.evaluate(async()=>Promise.all(['./deria30.webp','./sahabat36.webp','./daily.bin'].map(async name=>{
+   const hit=await caches.match(name),res=await fetch(name,{headers:{'X-Local-Pack':'1'}});
+   return !hit&&res.ok&&(await res.arrayBuffer()).byteLength>0
+  })));
+  assert.deepEqual(fallback,[true,true,true]);
+  console.log('Forced CacheStorage quota: three assets recovered from IndexedDB');
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}
   await assert.rejects(fetch(url));console.log('Offline server disconnected');

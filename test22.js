@@ -138,7 +138,7 @@ $('testaudio').onclick=async()=>{
  out.textContent='';let A=new AudioContext();await A.resume();
  try{
  release27();let worker=await yatiKerja9(true);let count=0;let cache=await caches.open(OFFLINE_CACHE);
- const cached=async file=>{let r=await cache.match(file)||await caches.match(file);if(!r)throw Error("not cached "+file);return r.arrayBuffer()};
+ const cached=async file=>{let r=await cache.match(file)||await caches.match(file)||await fetch(file,{headers:{'X-Local-Pack':'1'}});if(!r?.ok)throw Error("not cached "+file);return r.arrayBuffer()};
  const missing=await unavailable21();
  log('Cache '+OFFLINE_ASSETS.length+' · missing '+JSON.stringify(missing.slice(0,4)));
  

@@ -24,7 +24,7 @@
 | Model matematik tepat | 164,414 kemunculan dalam 16 permainan |
 | Simulasi skor client + worker | Lulus |
 
-Ujian pelayar GitHub Actions versi 36 dikonfigurasi untuk memasang 585 aset, memutuskan pelayan, menguji permainan dan audio serta membuka laman semula daripada cache. Keputusan CI direkodkan selepas run selesai.
+Ujian pelayar GitHub Actions versi 36 dikonfigurasi untuk memasang 585 aset, memutuskan pelayan, menguji permainan dan audio serta membuka laman semula daripada cache. [Ujian CI versi 36 lulus kedua-dua Chromium dan WebKit](https://github.com/Rmin-Lokman/little-genius-academy/actions/runs/52970752895). Laman turut [diterbitkan dengan jayanya](https://github.com/Rmin-Lokman/little-genius-academy/actions/runs/52970751578). Pemeriksaan pelayar awam kemudiannya mengesan had CacheStorage; lihat pembetulan [versi 37](audit37.md).
 
 ## Rujukan dan aras kurikulum
 
