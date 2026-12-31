@@ -67,6 +67,16 @@ $('run').onclick=async()=>{
    let el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);
    wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted');
   }
+  if(game.current17?.type==='draw23'){
+   const before=game.at16,svg=ctx9.b.querySelector('.cue16 svg.design21');
+   if(!svg||!svg.querySelector('circle'))throw Error('dots');
+   svg.setPointerCapture=()=>{};
+   for(const dot of svg.querySelectorAll('circle')){
+    const e={...point(svg,+dot.getAttribute('cx'),+dot.getAttribute('cy')),pointerId:5,stopPropagation(){}};
+    svg.onpointerdown(e);svg.onpointermove(e);if(game.testPass)break
+   }
+   if(!game.testPass&&game.at16===before)throw Error('trace');
+  }
   if(game.current17?.path21&&m.id!=='maze')throw Error('trail');
   let q=game.current17;
   if(!q||!ctx9.voice.length)throw Error('voice');

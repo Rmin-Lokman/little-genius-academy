@@ -83,7 +83,7 @@ function silhouettes23(){
 function outlineCards23(m){
  const forms=shuffled17(silhouettes23(),hash16(m.id));
  return forms.map((code,i)=>{
-  const type=m.id==='bentukLukis'?'edge23':'contour23';
+  const type=m.id==='bentukLukis'?'draw23':'contour23';
   let q=shapeCard21(m,code,i,forms,null);q.type=type;q.audio21=()=>[prompts16[type]];
   q.sample21=()=>cube21(code,true);return q
  })
@@ -206,3 +206,42 @@ ENG9.quest16=function(b,c,g){
  baseRender23(b,c,g);
  if(g.current17?.vehicle23)for(const node of b.querySelectorAll('[data-ride]'))showPhoto23(node)
 };
+// Children can trace a silhouette with a finger, or use the large matching tiles.
+const label23=showCount17;
+showCount17=function(g,q,t){return q.type==='tone23'?show21(g,q,t):label23(g,q,t)};
+function traceShape23(svg,code,win){
+ const cells=[...code].map(c=>parseInt(c,36)),width=Math.max(...cells.map(i=>i%5))+1,height=Math.max(...cells.map(i=>Math.floor(i/5)))+1;
+ const r=85/Math.max(width,height),edges=[];
+ for(let i of cells){
+  let a=i%5,b=Math.floor(i/5),x=(100-width*r)/2+a*r,y=(94-height*r)/2+b*r+2;
+  for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){
+   if(a+dx>=0&&a+dx<5&&cells.includes(i+dx+5*dy))continue;
+   const dot=document.createElementNS(svg.namespaceURI,'circle');
+   const cx=x+r*(1+dx)/2,cy=y+r*(1+dy)/2;
+   dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);dot.setAttribute('r',3.6);
+   dot.setAttribute('fill','#ffdb68');svg.append(dot);edges.push({dot,cx,cy})
+  }
+ }
+ svg.style.cssText='touch-action:none;pointer-events:auto;user-select:none';
+ let pen=null,done=false;
+ function mark(e){
+  if(done||e.pointerId!==pen||!svg.isConnected)return;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  for(const d of edges)if(!d.hit&&Math.hypot(p.x-d.cx,p.y-d.cy)<10){
+   d.hit=true;d.dot.setAttribute('fill','#54ffbb');d.dot.setAttribute('r',5)
+  }
+  if(edges.every(d=>d.hit)){done=true;win()}
+ }
+ svg.onpointerdown=e=>{if(pen!==null)return;e.stopPropagation();pen=e.pointerId;svg.setPointerCapture(pen);mark(e)};
+ svg.onpointermove=mark;
+ svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=e=>{if(pen===e.pointerId)pen=null};
+ svg.onclick=e=>e.stopPropagation()
+}
+const traceBase23=ENG9.quest16;
+ENG9.quest16=function(b,c,g){
+ traceBase23(b,c,g);
+ const q=g.current17;
+ if(q?.type!=='draw23')return;
+ const svg=b.querySelector('.cue16 svg.design21');
+ if(svg)traceShape23(svg,q.fact20.slice(5),()=>{if(c.alive()&&g.current17===q)c.demo()[0]?.click()})
+}
