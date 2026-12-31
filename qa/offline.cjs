@@ -47,6 +47,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   });
   assert.equal(missingCheck,true);assert.equal((await t.evaluate(()=>unavailable21())).length,0);
   console.log('Rejected stale worker; detected and restored missing offline asset');
+  await require('./repair48.cjs')(t);
   const fallback=await t.evaluate(async()=>Promise.all(['./deria30.webp','./sahabat36.webp','./daily.bin'].map(async name=>{
    const hit=await caches.match(name),res=await fetch(name,{headers:{'X-Local-Pack':'1'}});
    return !hit&&res.ok&&(await res.arrayBuffer()).byteLength>0

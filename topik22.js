@@ -421,7 +421,7 @@ const statusBefore22=panel11;
 let saving22=false,remaining22='',space22=false;
 panel11=function(){
  let text=statusBefore22();
- const status=remaining22||(space22?T('Storan tidak mencukupi. Kosongkan ruang dan cuba lagi.','Storage is full. Free some space and try again.'):'');
+ const status=remaining22||(space22?T('Storan tidak mencukupi. Kosongkan ruang peranti dan cuba lagi. Jangan padam data laman ini.','Not enough storage. Free device space and retry. Do not clear this site’s data.'):'');
  return status?text.replace(msg11(),status):text
 };
 retry11=async function(){
@@ -436,22 +436,32 @@ retry11=async function(){
   offlineProblem45='update';
   await waitForPack31(registration8);
   offlineProblem45='files';
-  const gaps=await unavailable21(),cache=await caches.open(OFFLINE_CACHE);
+  const worker=sw.controller;
+  if(!worker)throw Error('offline worker not controlling');
+  let gaps=await unavailable21();
   missingCount45=gaps.length;
-  for(let i=0;i<gaps.length;i+=3){
-   remaining22=T('Menyimpan fail ','Saving files ')+(i+1)+' / '+gaps.length;show11();
-   await Promise.all(gaps.slice(i,i+3).map(async path=>{
-    const r=await fetch(path,{cache:'reload'});
-    if(r.status!==200)throw Error('Missing file '+path);
-    try{await cache.put(path,r)}catch(e){if(e.name==='QuotaExceededError'){space22=true;return}throw e}
-   }))
+  if(gaps.length){
+   remaining22=T('Menyemak salinan fail offline…','Checking offline file copies…');show11();
+   // Worker compacts only byte-identical shipped assets; never children's data.
+   // A separate request allows extra time for a large existing offline store.
+   await probeWorker45(worker,{repairOffline48:[],compact:true},120000);
+   gaps=await unavailable21();
+   let fullBatches=0;
+   for(let i=0;i<gaps.length;i+=3){
+    if(worker!==sw.controller)throw Error('Version changed');
+    remaining22=T('Menyimpan fail ','Saving files ')+Math.min(i+3,gaps.length)+' / '+gaps.length;show11();
+    const result=await probeWorker45(worker,{repairOffline48:gaps.slice(i,i+3)},50000);
+    if(result?.release!==OFFLINE_CACHE)throw Error('Repair is not available for this release');
+    const statuses=(result.results||[]).map(row=>row[1]);
+    if(statuses.length!==Math.min(3,gaps.length-i))throw Error('Repair response incomplete');
+    if(statuses.includes('full'))space22=true;
+    fullBatches=statuses.every(s=>s==='full'||s==='storage')?fullBatches+1:0;
+    // Continue despite individual network or invalid-file errors. Stop when
+    // repeated storage failures indicate that further writes will not fit.
+    if(fullBatches>=2)break;
+   }
   }
-  // The worker may be putting a large fallback file into IndexedDB.
-  for(let attempt=0;attempt<4;attempt++){
-   missingCount45=(await unavailable21()).length;
-   if(!missingCount45)break;
-   await new Promise(r=>setTimeout(r,450*(attempt+1)))
-  }
+  missingCount45=(await unavailable21()).length;
   offlineReady=!missingCount45;
   if(offlineReady)space22=false;
   if(!offlineReady)throw Error('Offline media incomplete');

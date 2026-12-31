@@ -128,7 +128,15 @@ $('run').onclick=async()=>{
     if(expected<bank.length){
      game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(m.id);
      if(!game||game.total17!==expected||!appropriate34(m,game.current17,a))throw Error('age play');
-     let key=identity17(m,game.current17);ctx9.demo()[0].click();
+     let key=identity17(m,game.current17);
+     if(game.current17.share47){
+      // A share47 answer needs multiple transfers. A source tap is not a
+      // completed question and must not add a history record.
+      for(let move=0;move<12&&!game.testPass;move++){
+       const [source,dest]=ctx9.demo();if(!source||!dest)throw Error('age share move');source.click();dest.click()
+      }
+      if(!game.testPass)throw Error('age share incomplete');
+     }else ctx9.demo()[0].click();
      if(book19(m).bank16.some(q=>identity17(m,q)===key))throw Error('age repeat');
      store17('mathEnrich34.'+active,true);if(book19(m).total17!==bank.length)throw Error('enrichment');
      store17('mathEnrich34.'+active,false);

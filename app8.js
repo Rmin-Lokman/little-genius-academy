@@ -139,7 +139,7 @@ await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;i
 async function unavailable21(){
  const worker=navigator.serviceWorker?.controller;
  if(!worker)return OFFLINE_ASSETS.slice();
- const result=await probeWorker45(worker,{verifyOffline45:true},20000);
+ const result=await probeWorker45(worker,{verifyOffline45:true},60000);
  if(worker!==navigator.serviceWorker.controller||result?.release!==OFFLINE_CACHE||!Array.isArray(result.missing))return OFFLINE_ASSETS.slice();
  return result.missing.filter(f=>OFFLINE_ASSETS.includes(f))
 }
