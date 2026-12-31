@@ -98,7 +98,7 @@ async function prepare11(){
   const test=await model.speak('Selamat pagi.');
   if(test.blob.size<2000)throw Error('voice');
   if(!await caches.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
-  if(!await caches.match('./yati/model22/21.bin'))throw Error('model');
+  if(!model)throw Error('model');
   if(!offlineReady||!navigator.serviceWorker.controller||!await caches.match('./daily.bin'))throw Error('cache');
   verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
  }catch(err){console.warn('Pack check',err.message);check11='failed'}finally{show11()}

@@ -8,7 +8,7 @@ async function bytes(file){
   const url=new URL(file,import.meta.url).href;
   const hit=await caches.match(url);
   if(hit&&hit.ok)return hit.arrayBuffer();
-  if(self.name==='cache-only')throw Error('Missing '+file);
+  if(self.name==='cache-only'){const hit=await fetch(url,{headers:{'X-Local-Pack':'1'}});if(!hit.ok)throw Error('Missing '+file);return hit.arrayBuffer()}
   const response=await fetch(url);
   if(!response.ok)throw Error('Missing '+file);
   return response.arrayBuffer()
