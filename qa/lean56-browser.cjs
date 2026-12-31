@@ -5,7 +5,7 @@ const engine=process.argv[2];
  try{
   const ctx=await b.newContext({isMobile:true,hasTouch:true,viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080}});
   await ctx.route('https://**/*',r=>r.abort('internetdisconnected'));
-  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>errors.push(e.message));
+  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>errors.push(e.message));t.on('requestfailed',r=>{if(r.url().includes('/english56/'))console.log('Voice request failed',r.url(),r.failure()?.errorText)});t.on('console',m=>{if(['error','warning'].includes(m.type())&&/english|worker|module/i.test(m.text()))console.log('Voice console',m.text().slice(0,250))});
   await t.goto('http://127.0.0.1:8256/test22.html');
   await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:240000});
@@ -13,7 +13,10 @@ const engine=process.argv[2];
   const status=await t.evaluate(()=>offlineReport50);assert.equal(status.missingFiles,0);assert.ok(status.totalBytes<84*1024*1024);console.log('Lean package',JSON.stringify(status));
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch('http://127.0.0.1:8256/');await new Promise(r=>setTimeout(r,100))}catch{break}}
-  await assert.rejects(fetch('http://127.0.0.1:8256/'));await ctx.setOffline(true);
+  await assert.rejects(fetch('http://127.0.0.1:8256/'));
+  // Real server severed and all external HTTPS routes blocked. WebKit's
+  // context-offline flag can block worker requests before SW interception.
+  if(engine==='chromium')await ctx.setOffline(true);
   // The speech engine has not been launched until after disconnecting.
   const result=await t.evaluate(async()=>{
    let elapsed=performance.now();const m=await englishModel56(),init=Math.round(performance.now()-elapsed);
