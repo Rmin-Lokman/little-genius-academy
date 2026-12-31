@@ -10,7 +10,7 @@ git -C "$src" remote add origin https://github.com/festvox/flite.git
 git -C "$src" fetch --depth=1 origin e9e2e37c329dbe98bfeb27a1828ef9a71fa84f88
 git -C "$src" checkout -q --detach FETCH_HEAD
 # The old upstream config.sub may lack the WebAssembly target.
-if [ -f /usr/share/misc/config.sub ]; then cp /usr/share/misc/config.sub "$src/config/config.sub" 2>/dev/null || true; fi
+if [ -f /usr/share/misc/config.sub ]; then cp /usr/share/misc/config.sub "$src/config.sub" 2>/dev/null || true; fi
 cd "$src"
 printf '%s\n' 'LEXES = cmulex' 'LANGS = usenglish' 'VOXES = cmu_us_slt' > config/lga54.lv
 emconfigure ./configure --host=wasm32-unknown-emscripten --disable-shared --disable-sockets --with-audio=none --with-lang=usenglish --with-lex=cmulex --with-vox=cmu_us_slt --with-langvox=lga54 CC=emcc AR=emar RANLIB=emranlib CFLAGS="-O3 -DCST_AUDIO_NONE"
