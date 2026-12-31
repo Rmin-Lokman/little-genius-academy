@@ -30,3 +30,5 @@
 /* Keep the real touch targets at least 44 CSS px even when the game scales to a compact display. */
 .draw63dot{width:54px;height:54px;min-width:54px;min-height:54px;box-sizing:border-box}
 .k9.quest18 .draw63board.choices16{overflow:hidden}
+
+@media(orientation:landscape) and (max-height:620px){.draw63dot{width:64px;height:64px;min-width:64px;min-height:64px}}

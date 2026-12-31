@@ -30,6 +30,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/draw63"; cd "$RUNNER_TEMP/draw63"
           npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
           npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Focused tracing test before the full offline suite
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 > /tmp/draw63-fast-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/draw63/node_modules" node qa/draw63-fast.cjs ${{ matrix.engine }}
       - name: Full offline checks
         run: |
           cp sw.js "$RUNNER_TEMP/draw63-pristine-sw.js"
