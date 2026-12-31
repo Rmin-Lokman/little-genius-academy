@@ -18,6 +18,8 @@ if(engine==='chromium')require('./numbers25.cjs');
   await assert.rejects(fetch(url));console.log('Offline server disconnected');
   if(engine==='chromium')await ctx.setOffline(true);
   else await ctx.addInitScript(()=>Object.defineProperty(navigator,"onLine",{get:()=>false}));
+  const traits=await t.evaluate(()=>['sea','egg','wing'].map(k=>sources26(k,'').filter(i=>i.bin).length));
+  assert.deepEqual(traits,[8,13,15]);
   await t.click('#run');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();

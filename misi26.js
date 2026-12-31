@@ -35,7 +35,7 @@ function sources26(kind,id){
  }
  if(['sea','wing','egg','herd'].includes(kind)){
   const land=[13,66,67,128,5,4,48,69,71,76,78,11,10,7,6,79,145,146,147,8,9,12,144,322,323];
-  const yes={sea:[1,2,3,72,73,74,75,51],wing:[65,142,43,49,64,77,70,140,139,141,138,34,15,137,320],egg:[65,142,43,49,64,77,70,140,139,141,138,34,15,36,51,68],herd:[]}[kind];
+  const yes={sea:[1,2,3,72,73,74,75,51],wing:[65,142,43,49,64,77,70,140,139,141,138,34,15,137,320],egg:[142,43,49,64,70,140,139,141,138,15,36,51,68],herd:[]}[kind];
   return ANIMALS9.filter(x=>land.includes(x.p)||yes.includes(x.p)).map(x=>item26(x,pic9(x.p),+yes.includes(x.p)))
  }
  if(kind==='kit')return bags24.filter((x,i)=>![14,17,20,34].includes(i));
@@ -45,14 +45,14 @@ function sources26(kind,id){
 }
 const row26=xs=>'<span class="rail26">'+xs.map(x=>'<i class="cell26">'+x.pic+'</i>').join('')+'</span>';
 function sets26(m){
- const id=m.id,[kind,task,tag]=modes26[id].split(' '),type=tag+'26',items=sources26(kind,id),out=[],young=age()<5;
+ const id=m.id,[kind,mode,tag]=modes26[id].split(' '),items=sources26(kind,id),out=[],young=age()<5;
  const name=i=>items[i].label.split('|')[0],N=items.length;
  const draw=i=>items[i];
  const pick=i=>[named26.has(id)?'<span class="word26">'+esc(tx9(items[i].label))+'</span>':'<span class="choice26">'+items[i].pic+'</span>',[items[i].label]];
  const display=xs=>row26(xs.map(draw));
  const mix=(xs,n)=>shuffled17(xs,hash16(n+' '+id));
- function add(answer,others){
-  const key='relation:'+kind+':'+task+':'+name(answer)+'/'+others.map(name).sort().join('/');
+ function add(answer,others,task=mode,type=tag+'26'){
+  const key=task==='lone'?'trait:'+kind+':'+name(answer):'relation:'+kind+':'+task+':'+name(answer)+'/'+others.map(name).sort().join('/');
   const all=[answer,...others],seed=hash16(key);
   let a,b,level=others.length===1?0:1;
   if(task==='common'){
@@ -68,18 +68,27 @@ function sets26(m){
   const q=card24(type,key,cue,[],all.map(pick),level*2+Number(difficult));
   q.logic26={a,b,task,answer,all,kind};out.push(q)
  }
+ // The animal trait is a single fact, irrespective of distractors.
+ const task=mode!=='lone'?mode:id==='faunaCari'?'remove':'common';
+ if(mode==='lone'){
+   const land=items.map((_,i)=>i).filter(i=>!items[i].bin);
+   items.forEach((x,i)=>{if(x.bin)add(i,mix(land,i).slice(0,2))})
+ }
  const small=[],big=[];
  for(let x=0;x<N;x++){
   if(task==='remove'||task==='add')for(let y=0;y<N;y++)if(x!==y)small.push([x,[y]]);
   for(let y=0;y<N;y++)if(x!==y)for(let z=y+1;z<N;z++)if(x!==z){
-   if(task==='lone'&&(!items[x].bin||items[y].bin||items[z].bin))continue;
+   if(mode==='lone'&&id==='animal14'&&!(items[x].bin||items[y].bin||items[z].bin))continue;
    if(task==='odd'&&(items[y].bin!==items[z].bin||items[y].bin===items[x].bin))continue;
    big.push([x,[y,z]])
   }
  }
  const choose=(list,size)=>mix(list,kind+task).slice(0,size);
  const simple=choose(small,140);
- for(const [x,ys] of simple.concat(choose(big,650-simple.length)))add(x,ys);
+ for(const [x,ys] of simple.concat(choose(big,650-simple.length-out.length))){
+  if(mode==='lone')add(x,ys,task,task==='remove'?'lost26':'group26');
+  else add(x,ys)
+ }
  return out
 }
 function prepare26(m){

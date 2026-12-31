@@ -120,7 +120,7 @@ Semakan contoh mengikut permainan meliputi arahan, contoh dan jenis tugas. Ujian
 
 ## Semakan contoh mengikut permainan
 
-Jadual ini menerangkan perkara yang diuji. Dalam tugas kumpulan, ahli kumpulan berubah tetapi fakta sasaran boleh berulang. Misalnya burung yang sama masih bersayap walaupun dua haiwan lain berubah. Ini masih belum memenuhi syarat 500 maksud bagi setiap permainan.
+Jadual ini menerangkan perkara yang diuji. Dalam tugas kumpulan, ahli kumpulan berubah tetapi fakta sasaran boleh berulang. Misalnya latihan pola AB boleh menukar buah kepada haiwan tanpa mengubah pola asas. Ini masih belum memenuhi syarat 500 maksud bagi setiap permainan.
 
 | Permainan | Umur minimum | Tugas atau batasan |
 |---|---|---|
@@ -144,11 +144,11 @@ Jadual ini menerangkan perkara yang diuji. Dalam tugas kumpulan, ahli kumpulan b
 | Padan perkataan | 5 | Padan bahagian perkataan. Suku kata boleh berulang. |
 | LRT nombor | 4 | Sambung pola nombor. |
 | Kenal haiwan | 2 | Pengecaman spesies. Tahap lanjutan merangkumi banyak burung. |
-| Cari haiwan | 2 | Cari haiwan bersayap. |
+| Cari haiwan | 2 | 15 contoh bersayap, satu bagi setiap haiwan. Selebihnya termasuk mencari haiwan yang hilang. |
 | Teka bunyi haiwan | 2 | Padankan rakaman dengan haiwan. Spesies berbeza boleh berbunyi hampir sama. |
-| Padan haiwan | 4 | Cari haiwan bertelur. |
+| Padan haiwan | 4 | 13 contoh bertelur. Ayam jantan dikeluarkan. Turut meliputi padanan dua kumpulan. |
 | Cantum haiwan | 3 | Padan potongan dengan ruang kosong berdasarkan bentuk sempadan. |
-| Penjaga haiwan | 3 | Cari haiwan laut. |
+| Penjaga haiwan | 3 | 8 contoh haiwan laut. Turut meliputi perbandingan dua kumpulan. |
 | Kenal warna | 2 | Cari ahli yang ada dalam kedua-dua kumpulan. |
 | Cari warna | 2 | Cari ahli yang hilang daripada kumpulan kedua. |
 | Petik tanglung | 2 | Cari ahli yang ada dalam kedua-dua kumpulan. |
