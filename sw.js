@@ -19,6 +19,15 @@ self.addEventListener("install",event=>{
     const sizes={'./app8.js': 30908, './daily.css': 9942, './sound11.js': 6291, './yati/yati.js': 2887, './': 1355, './index.html': 1355, './kid9.js': 108540, './assets9.js': 4772, './daily.js': 8789, './daily.bin': 342300, './market12.css': 5041, './market12.js': 6085, './reader13.js': 65667, './reader13.css': 2914, './shelf0.webp': 280652, './shelf1.webp': 279792, './read0.bin': 285000, './read1.bin': 285000, './read2.bin': 285000, './read3.bin': 285000, './read4.bin': 285000, './read5.bin': 285000, './read6.bin': 285000, './read7.bin': 285000, './read8.bin': 285000, './read9.bin': 285000, './read10.bin': 285000, './read11.bin': 285000, './read12.bin': 285000, './read13.bin': 285000, './read14.bin': 285000, './read15.bin': 285000, './read16.bin': 285000, './read17.bin': 2446, './game14.js': 17835, './game14.css': 4650, './items14.webp': 90432, './scenes14.webp': 261164, './people14.webp': 131676, './play0.bin': 285000, './play1.bin': 285000, './play2.bin': 204581};
     async function load(path){
       const key=new URL(path,self.registration.scope);
+      if(/^\.\/(read[0-9]+\.bin|shelf[01]\.webp)$/.test(path)){
+        for(const other of previous){
+         const prior=await other.match(key);
+         if(prior?.status===200&&(await prior.arrayBuffer()).byteLength===sizes[path]){
+           if(await cache.match(key))await cache.delete(key);
+           return
+         }
+        }
+      }
       if(await cache.match(key))return;
       if(!sizes[path])for(let source of previous){
         const hit=await source.match(key);
