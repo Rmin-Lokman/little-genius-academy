@@ -1,0 +1,19 @@
+.k9.quest18 .stage16.pack45stage .pack45goal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:stretch;margin:0 0 17px}
+.k9.quest18 .stage16.pack45stage .pack45cue{min-height:0;min-width:0;margin:0;padding:5px;display:grid;place-items:center}
+.pack45art{display:inline-block;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;border-radius:16px;flex:none}
+.pack45-scene{width:min(43vw,24dvh,240px);max-width:100%}
+.pack45-item{width:min(25vw,14dvh,145px);max-width:100%}
+.pack45target{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;background:linear-gradient(#effffc,#dcf9e8);border:4px dashed #158b7d;border-radius:20px;box-shadow:0 5px 0 #79bda9;color:#164d55;font:850 clamp(16px,4vw,24px)/1.1 system-ui;padding:8px;touch-action:manipulation}
+.pack45target .pic9{width:min(32vw,17dvh,160px);height:min(32vw,17dvh,160px)}
+.pack45slot{display:none;position:absolute;inset:7% 12% 20%;align-items:center;justify-content:center;flex-direction:column;gap:3px;pointer-events:none}
+.pack45slot .pack45-item{width:min(21vw,10dvh,100px);box-shadow:0 3px 12px #0a534f40}
+.pack45slot span{background:#12844a;color:white;font-size:23px;padding:3px 11px;border-radius:999px}
+.pack45target.aim9{background:#c7fff2;border-color:#08665a}
+.pack45target.packed45{border-color:#16874a;border-style:solid;background:#dcfbe9}
+.pack45target.packed45 .pic9{opacity:.2}
+.pack45target.packed45 .pack45slot{display:flex;animation:pack45in .32s ease-out both}
+.pack45choice{display:flex;flex-direction:column;align-items:center;gap:5px;color:#183a55;font-size:clamp(16px,4vw,24px);line-height:1.12;text-align:center}
+.k9.quest18 .stage16 .pack45choices .answer16{min-height:66px;min-width:0;padding:7px 6px 10px}
+@keyframes pack45in{from{transform:translateY(18px) scale(.8);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:600px){.k9.quest18 .stage16.pack45stage .pack45goal{gap:7px;margin-bottom:10px}.pack45target{padding:5px}}
+@media(prefers-reduced-motion:reduce){.pack45target.packed45 .pack45slot{animation:none}}

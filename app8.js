@@ -57,46 +57,55 @@ function saveSettings(){let pin=$("pin").value;if(pin&&!/^\d{4}$/.test(pin)){toa
 function exportData(){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=url;a.download="little-genius-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 async function importData(e){let f=e.target.files[0];if(!f)return;try{let next=normalize(JSON.parse(await f.text()));if(!confirm(T("Gantikan semua data dengan salinan ini?","Replace all data with this backup?")))return;state=next;if(sync8){sync8.mine=sync8.mine.map((n,i)=>Math.max(n,state.profiles[i].stars-sync8.others[i]));persist8();schedule8()}save();render();toast(T("Data dipulihkan!","Backup restored!"))}catch{toast(T("Fail sandaran tidak sah.","Invalid backup file."))}}
 function installHelp(){if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});flushTime();screen="install";render()}function installPage(){return '<div class="panel install"><h1 style="font-size:34px">'+T("Pasang pada iPad & iPhone","Install on iPad & iPhone")+'</h1><ol><li>'+T("Buka pautan aplikasi ini dalam Safari.","Open this app link in Safari.")+'</li><li>'+T("Tekan butang Share, kemudian Add to Home Screen.","Tap Share, then Add to Home Screen.")+'</li><li>'+T("Buka aplikasi daripada Home Screen semasa online. Tunggu status Sedia offline.","Open the Home Screen app while online and wait for Offline ready.")+'</li><li>'+T("Hidupkan Airplane Mode dan buka semula untuk menguji.","Turn on Airplane Mode and reopen to test.")+'</li></ol><p>'+T("Data dan fail sementara boleh terpadam jika data Safari dibersihkan atau iOS mengosongkan storan. Simpan salinan sandaran berkala. Rakaman BM bagi ABC, nombor, haiwan, warna, doa dan buku cerita disertakan. Suara BM untuk suku kata dan Jawi dijana pada peranti menggunakan bahan dalam aplikasi. Tunggu sehingga permainan dan suara sedia di luar talian.","Data/cache may be cleared by Safari or iOS storage management. Export backups regularly. Bundled Malay recordings cover ABC, numbers, animals, colors, manners and stories. The app includes an on-device Malay voice for syllables and Jawi. Wait until games and voices are ready offline.")+'</p>'+notice()+'<div class="actions"><button class="primary" onclick="home()">'+T("Kembali","Back")+'</button></div></div>'}
-// Keep waiting while the worker is making real progress, including on slow connections.
-function waitForPack31(reg){
- const sw=navigator.serviceWorker;
- const worker=reg?.installing;
- return new Promise((resolve,reject)=>{
+// Confirm the actual controlling release, not merely an old worker in sw.ready.
+// A release installation can take time on a child's device with limited bandwidth.
+function probeWorker45(worker,message,ms=4000){
+ if(!worker)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  const channel=new MessageChannel();
   let timer,closed=false;
-  const done=err=>{
-   if(closed)return;closed=true;clearTimeout(timer);
-   sw.removeEventListener('message',advance);worker?.removeEventListener('statechange',transition);
-   remaining22='';err?reject(err):resolve()
-  };
-  const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>done(Error('offline install stalled')),180000)};
-  function advance(e){
-   if(e.data?.pack31!==OFFLINE_CACHE)return;
-   const n=Number(e.data.complete),total=Number(e.data.total);
-   if(!(n>0&&n<=total))return;
-   arm();remaining22=T('Menyimpan permainan dan suara ','Saving games and voices ')+n+' / '+total;
-   show11()
-  }
-  function transition(){if(worker.state==='redundant'&&!sw.controller)done(Error('offline installation interrupted'))}
-  sw.addEventListener('message',advance);worker?.addEventListener('statechange',transition);
-  arm();sw.ready.then(()=>done(),done)
+  function done(value){if(closed)return;closed=true;clearTimeout(timer);channel.port1.close();resolve(value)}
+  channel.port1.onmessage=e=>done(e.data);
+  timer=setTimeout(()=>done(null),ms);
+  try{worker.postMessage(message,[channel.port2])}catch{done(null)}
  })
+}
+let offlineProblem45='',missingCount45=0;
+async function waitForPack31(reg){
+ const sw=navigator.serviceWorker;
+ let deadline=Date.now()+180000;
+ function advance(e){
+  if(e.data?.pack31!==OFFLINE_CACHE)return;
+  const n=Number(e.data.complete),total=Number(e.data.total);
+  if(!(n>0&&n<=total))return;
+  deadline=Date.now()+180000;
+  remaining22=T('Menyimpan permainan dan suara ','Saving games and voices ')+n+' / '+total;
+  show11()
+ }
+ sw.addEventListener('message',advance);
+ try{
+  for(;;){
+   const worker=sw.controller;
+   const status=await probeWorker45(worker,{verifyEmbedded21:[]},2500);
+   if(worker&&worker===sw.controller&&status?.release===OFFLINE_CACHE)return;
+   if(navigator.onLine===false&&!reg?.installing&&!reg?.waiting)throw Error('offline update needs internet');
+   if(Date.now()>=deadline)throw Error('offline install stalled');
+   await new Promise(resolve=>setTimeout(resolve,650))
+  }
+ }finally{sw.removeEventListener('message',advance);remaining22=''}
 }
 async function init(){try{db=await openDB();let s=await readDB();if(!s){let raw=localStorage.getItem("lga-state");if(raw)s=JSON.parse(raw)}if(s)state=normalize(s)}catch{}boot8();render();if("serviceWorker" in navigator){try{registration8=await navigator.serviceWorker.getRegistration();
 if(!registration8?.active)registration8=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
-else if(navigator.onLine)registration8.update().catch(()=>{});
-await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;if(!ctrl){await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});setTimeout(resolve,8000)})}let cache=await caches.open(OFFLINE_CACHE);const absent=await unavailable21();offlineReady=!!navigator.serviceWorker.controller&&!absent.length;document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}catch(e){console.warn('Offline setup',e.message);offlineReady=false;offlineFailed=true;document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}}timer=setInterval(()=>{flushTime();if((screen==="hub"||screen==="activity")&&limitHit())hub()},15000);document.addEventListener("visibilitychange",()=>{if(document.hidden){if(screen==="hub"||screen==="activity"){p().minutes+=Math.min(60,Math.max(0,(Date.now()-lastTick)/1000))/60}save()}lastTick=Date.now()});window.addEventListener("pagehide",()=>{flushTime();save()})}
+else if(navigator.onLine)await registration8.update().catch(()=>{});
+await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;if(!ctrl){await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});setTimeout(resolve,8000)})}let cache=await caches.open(OFFLINE_CACHE);const absent=await unavailable21();missingCount45=absent.length;offlineReady=!!navigator.serviceWorker.controller&&!absent.length;offlineProblem45=offlineReady?'':'files';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}catch(e){console.warn('Offline setup',e.message);offlineReady=false;offlineFailed=true;offlineProblem45='update';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}}timer=setInterval(()=>{flushTime();if((screen==="hub"||screen==="activity")&&limitHit())hub()},15000);document.addEventListener("visibilitychange",()=>{if(document.hidden){if(screen==="hub"||screen==="activity"){p().minutes+=Math.min(60,Math.max(0,(Date.now()-lastTick)/1000))/60}save()}lastTick=Date.now()});window.addEventListener("pagehide",()=>{flushTime();save()})}
 // v3 bootstrap in adventure.js
 
-// Verify the copy in the actual controlling worker when CacheStorage had no room for a duplicate.
+// Probe through the controlling worker, including embedded and IndexedDB assets.
+// Do not accept a stale cache or an older worker as proof of current readiness.
 async function unavailable21(){
- const missing=(await Promise.all(OFFLINE_ASSETS.map(async f=>await caches.match(f)?null:f))).filter(Boolean);
- const controller=navigator.serviceWorker.controller;
- if(!missing.length||!controller)return missing;
- return new Promise(resolve=>{
-  const channel=new MessageChannel();
-  function finish(result){clearTimeout(timer);channel.port1.close();resolve(result)}
-  const timer=setTimeout(()=>finish(missing),3000);
-  channel.port1.onmessage=({data})=>finish(data?.release===OFFLINE_CACHE&&Array.isArray(data.covered)?missing.filter(f=>!data.covered.includes(f)):missing);
-  controller.postMessage({verifyEmbedded21:missing},[channel.port2])
- })
+ const worker=navigator.serviceWorker?.controller;
+ if(!worker)return OFFLINE_ASSETS.slice();
+ const result=await probeWorker45(worker,{verifyOffline45:true},20000);
+ if(worker!==navigator.serviceWorker.controller||result?.release!==OFFLINE_CACHE||!Array.isArray(result.missing))return OFFLINE_ASSETS.slice();
+ return result.missing.filter(f=>OFFLINE_ASSETS.includes(f))
 }

@@ -426,26 +426,36 @@ panel11=function(){
 };
 retry11=async function(){
  if(saving22)return;
- if(!navigator.serviceWorker?.controller){location.reload();return}
- saving22=true;space22=false;check11='loading';show11();
+ saving22=true;space22=false;check11='loading';offlineProblem45='';show11();
  try{
+  const sw=navigator.serviceWorker;
+  if(!sw)throw Error('offline unsupported');
+  registration8=await sw.getRegistration();
+  if(!registration8?.active)registration8=await sw.register('./sw.js',{updateViaCache:'none'});
+  else if(navigator.onLine)await registration8.update().catch(()=>{});
+  offlineProblem45='update';
+  await waitForPack31(registration8);
+  offlineProblem45='files';
   const gaps=await unavailable21(),cache=await caches.open(OFFLINE_CACHE);
-  if(gaps.some(f=>!/^\.\/(nature22|bekal23|yati\/model22)\//.test(f))){
-   await navigator.serviceWorker.getRegistration().then(r=>r?.update());
-  }
+  missingCount45=gaps.length;
   for(let i=0;i<gaps.length;i+=3){
    remaining22=T('Menyimpan fail ','Saving files ')+(i+1)+' / '+gaps.length;show11();
    await Promise.all(gaps.slice(i,i+3).map(async path=>{
     const r=await fetch(path,{cache:'reload'});
-    if(r.status!==200)throw Error('Missing file');
+    if(r.status!==200)throw Error('Missing file '+path);
     try{await cache.put(path,r)}catch(e){if(e.name==='QuotaExceededError'){space22=true;return}throw e}
    }))
   }
-  await new Promise(r=>setTimeout(r,400));
-  offlineReady=!(await unavailable21()).length;
+  // The worker may be putting a large fallback file into IndexedDB.
+  for(let attempt=0;attempt<4;attempt++){
+   missingCount45=(await unavailable21()).length;
+   if(!missingCount45)break;
+   await new Promise(r=>setTimeout(r,450*(attempt+1)))
+  }
+  offlineReady=!missingCount45;
   if(offlineReady)space22=false;
   if(!offlineReady)throw Error('Offline media incomplete');
   remaining22='';yatiGagal9=0;await checkSound11()
- }catch{offlineReady=false;check11='failed'}
+ }catch(e){console.warn('Offline retry',e.message);offlineReady=false;check11='failed'}
  finally{saving22=false;remaining22='';show11()}
 };

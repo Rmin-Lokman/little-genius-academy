@@ -16,6 +16,25 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   const reported=await t.evaluate(()=>window.seen31);
   console.log('Offline progress',reported);assert.ok(reported>0);
   const gaps=await t.evaluate(()=>unavailable21());console.log('Missing:',gaps.length,gaps.slice(0,3));assert.equal(gaps.length,0);
+  const releaseCheck=await t.evaluate(async()=>{
+   const saved=probeWorker45;try{
+    probeWorker45=async()=>({release:'lga-v11-play044c',missing:[]});
+    const stale=(await unavailable21()).length;
+    let attempts=0;
+    probeWorker45=async()=>({release:++attempts<3?'lga-v11-play044c':OFFLINE_CACHE});
+    await waitForPack31(await navigator.serviceWorker.getRegistration());
+    return [stale,OFFLINE_ASSETS.length,attempts]
+   }finally{probeWorker45=saved}
+  });
+  assert.equal(releaseCheck[0],releaseCheck[1]);assert.ok(releaseCheck[2]>=3);
+  const missingCheck=await t.evaluate(async()=>{
+    const cache=await caches.open(OFFLINE_CACHE),f='./pack45-item.webp',saved=await cache.match(f);
+    if(!saved)return false;
+    try{await cache.delete(f);return (await unavailable21()).includes(f)}
+    finally{await cache.put(f,saved)}
+  });
+  assert.equal(missingCheck,true);assert.equal((await t.evaluate(()=>unavailable21())).length,0);
+  console.log('Rejected stale worker; detected and restored missing offline asset');
   const fallback=await t.evaluate(async()=>Promise.all(['./deria30.webp','./sahabat36.webp','./daily.bin'].map(async name=>{
    const hit=await caches.match(name),res=await fetch(name,{headers:{'X-Local-Pack':'1'}});
    return !hit&&res.ok&&(await res.arrayBuffer()).byteLength>0
@@ -162,6 +181,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.deepEqual(careAtlas,[1250,1250]);
   console.log('Offline 66 animal-care layouts, 42 bird call layouts, photo packs and non-scoring audio controls verified');
   await require('./layout44.cjs')(t);
+  await require('./pack45-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
@@ -195,7 +215,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   console.log(result.slice(0,280),result.slice(-90));
   await t.goto(url,{timeout:60000});
   console.log('Offline state',await t.evaluate(async()=>[!!navigator.serviceWorker.controller,(await unavailable21()).length]));
-  await t.waitForFunction(()=>document.body.innerText.includes('sedia di luar talian')||document.body.innerText.includes('Audio belum lengkap'),null,{timeout:180000});
+  await t.waitForFunction(()=>!!document.querySelector('.status11.ok,.status11.failed'),null,{timeout:180000});
   console.log('Offline launch',await t.locator('.status11').innerText());
   assert.ok((await t.locator('.status11').innerText()).includes('sedia di luar talian'));
   await t.getByRole('button',{name:/Anak 2/}).click();

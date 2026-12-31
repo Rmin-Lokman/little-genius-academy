@@ -73,7 +73,7 @@ async function optionalAnimals11(){
  }
 }
 let check11='loading',verified11=false,checking11=null;
-const msg11=()=>check11==='ok'?T('Permainan dan suara BM + EN sedia di luar talian','Games and BM + EN voices ready offline'):check11==='failed'?T('Audio belum lengkap. Sambung ke Internet dan cuba lagi.','Audio incomplete. Connect and retry.'):T('Menyediakan permainan dan suara BM + EN…','Preparing games and BM + EN voices…');
+const msg11=()=>check11==='ok'?T('Permainan dan suara BM + EN sedia di luar talian','Games and BM + EN voices ready offline'):check11==='failed'?(offlineProblem45==='update'?T('Kemas kini belum selesai. Sambung ke Internet dan cuba lagi.','Update incomplete. Connect and retry.'):offlineProblem45==='files'&&missingCount45?T(missingCount45+' fail offline belum tersedia. Sambung ke Internet dan cuba lagi.',missingCount45+' offline files unavailable. Connect and retry.'):T('Suara belum sedia. Tekan Cuba lagi.','Voice not ready. Tap Retry.')):T('Menyediakan permainan dan suara BM + EN…','Preparing games and BM + EN voices…');
 function panel11(){
  return '<section class="status11 '+check11+'"><div role="status"><b>'+msg11()+'</b></div><div class="samples11">'+(check11==='failed'?'<button onclick="retry11()">'+T('Cuba lagi','Retry')+'</button>':'')+'<button onclick="sample11(0)">🔊 BM</button><button onclick="sample11(1)">🔊 EN</button></div></section>'
 }
@@ -93,6 +93,8 @@ async function localAsset37(path){
 async function prepare11(){
  check11='loading';show11();
  try{
+  if(!offlineReady){if(!offlineProblem45)offlineProblem45='files';throw Error('offline files incomplete')}
+  offlineProblem45='voice';
   let c=await caches.open(OFFLINE_CACHE),sc=await caches.open(voiceCache11);
   let [en,daily,model,books]=await Promise.all([pack9('en'),dailyBytes11(),loadYati9(),booksAudio13()]);
   if(!model||!en||!daily)throw Error('audio');
@@ -105,7 +107,7 @@ async function prepare11(){
   if(!await localAsset37(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
   if(!model)throw Error('model');
   if(!offlineReady||!navigator.serviceWorker.controller||!await localAsset37('./daily.bin'))throw Error('cache');
-  verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
+  offlineProblem45='';missingCount45=0;verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
  }catch(err){console.warn('Pack check',err.message);check11='failed'}finally{show11()}
 }
 function checkSound11(){return checking11||=prepare11().finally(()=>checking11=null)}
