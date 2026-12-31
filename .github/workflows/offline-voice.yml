@@ -1,0 +1,32 @@
+name: Verify offline Malay model
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/offline-voice.yml']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve published Suarify model and verify file
+        run: |
+          set -eu
+          curl -fsSL --retry 3 'https://huggingface.co/api/models/Suarify/kecil-tts-yati-v0.5.0?blobs=true' -o model.json
+          python3 - <<'PY'
+          import json,subprocess,hashlib
+          m=json.load(open('model.json'))
+          print(m.get('cardData',{}).get('license'))
+          f=next(f for f in m['siblings'] if f['rfilename']=='onnx/model_quantized.onnx')
+          print(f)
+          subprocess.run(['curl','-fsSL','--retry','3','https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/'+m['sha']+'/'+f['rfilename'],'-o','voice.onnx'],check=True)
+          assert hashlib.sha256(open('voice.onnx','rb').read()).hexdigest()==f['lfs']['sha256']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-model
+          path: |
+            voice.onnx
+            model.json
+          retention-days: 2
