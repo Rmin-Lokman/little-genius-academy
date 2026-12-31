@@ -1,5 +1,5 @@
 const engine=process.argv[2],pw=require('playwright'),assert=require('node:assert/strict');
-if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');require('./visual33.cjs');require('./visual34.cjs')}
+if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');require('./visual33.cjs');require('./visual34.cjs');require('./answers35.cjs')}
 (async()=>{
  const browser=await pw[engine].launch({headless:true});
  try{
@@ -37,6 +37,27 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0])].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
   assert.deepEqual(newArts,[true,true,true]);
   console.log('Offline art color, real-life and mathematical 3D scenes loaded');
+  // Explicitly exercise the corrected planting card in both engines without
+  // altering actual user profiles. The test page uses isolated state.
+  const corrected=await t.evaluate(()=>{
+   state=defaults();p().age=6;state.lang='ms';let m=catalog16.find(x=>x.id==='plant14');
+   const source=pool20(m).find(potQuestion35);
+   game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+   begin17('plant14',true);game.bank16[game.at16-game.base17]=source;game.part16=null;render();
+   const el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(v=>v!==el);
+   const label=el.querySelector('.caption17')?.textContent;
+   wrong.click();
+   return [option17(source,source.right)[0],source.opts.length,label,ctx9.miss,!!game.testPass];
+  });
+  assert.deepEqual(corrected,['pasu tanaman|pot',3,'pasu tanaman',1,false]);
+  const clockAudio=await t.evaluate(()=>{
+   state=defaults();p().age=10;state.lang='en';
+   const m=catalog16.find(x=>x.id==='jam'),q=pool20(m).find(q=>q.type==='time'&&q.right==='2:05');
+   return option17(q,q.right);
+  });
+  assert.deepEqual(clockAudio,['dua|two','|oh','lima|five']);
+  console.log('Corrected planting and clock prompts work offline');
+
   await t.evaluate(()=>ridesAlbum26());
   await t.waitForFunction(()=>document.querySelector('.photos26 .photo26')?.style.backgroundImage.includes('blob:'));
   await t.click('.photos26 [data-right]');

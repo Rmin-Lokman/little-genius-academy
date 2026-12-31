@@ -1,0 +1,155 @@
+// Independent oracle for displayed facts, selected answer and spoken labels.
+// Run from the application root with Node. Every offered game, age and language.
+const fs=require('fs'),vm=require('vm');
+const names=[...fs.readFileSync('index.html','utf8').matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map(v=>v[1]);
+const code=names.map(f=>fs.readFileSync(f,'utf8').replace(/if.*currentScript.*init\(\);\s*$/,'')).join('\n;');
+const ctx=vm.createContext({console,localStorage:{getItem(){},setItem(){}},document:{createElement(){return {querySelector(){}}},getElementById(){return {innerHTML:"",style:{}}},documentElement:{},addEventListener(){}},setTimeout(){},clearTimeout(){},navigator:{onLine:false},window:{addEventListener(){}},Audio:class{play(){return Promise.resolve()}pause(){}}});
+vm.runInContext(code+`
+state=defaults();
+const counts={}, errors={}, examples={};
+const allEn35=new Set(Object.keys({...CLIPS9.en,...bundle23,...voiceMap22,...dailyClips,...readingMap13}));
+const legs35=new Map([
+ ['ular',0],['ikan',0],['jerung',0],['lumba-lumba',0],['paus',0],
+ ['itik',2],['burung enggang',2],['burung hantu',2],['merak',2],['flamingo',2],['burung helang',2],['burung merpati',2],['penguin',2],['ayam betina',2],
+ ['kucing',4],['anjing',4],['arnab',4],['lembu',4],['kambing',4],['kuda',4],['gajah',4],['harimau',4],['tapir',4],['kuda belang',4],['zirafah',4],['buaya',4],['biri-biri',4],['singa',4],
+ ['lebah',6],['rama-rama',6],['semut',6],['kumbang',6],['cengkerik',6],['nyamuk',6]
+]);
+const living35=new Set(['rama-rama','kucing','gajah','tapir','lembu','harimau','arnab','lebah','anjing','pokok','mawar','rumput']);
+const sky35=new Map([
+ ['Hujan lebat. Apa perlu dipakai di luar?','baju hujan'],['Hujan. Apa yang boleh dibuka untuk berlindung?','payung'],
+ ['Panasnya! Apa yang melindungi kepala?','topi'],['Selepas bersukan, saya dahaga.','air'],
+ ['Lihat langit selepas hujan. Cari jalur berwarna-warni.','pelangi'],['Baju basah. Jemur ketika cuaca bagaimana?','matahari'],
+ ['Tanah kering. Siram dengan apa?','air'],['Apa yang memberi cahaya kepada pokok pada waktu siang?','matahari'],
+ ['Pilih alat untuk menggali tanah.','penyodok'],['Di mana kita boleh menanam benih?','pasu tanaman'],
+ ['Apa yang boleh tumbuh daripada biji mangga?','pokok'],['Cari bahagian pokok yang biasanya hijau.','daun'],
+ ['Apa yang mencair menjadi air?','ais'],['Apa yang kita lihat di langit pada waktu siang dan memberi haba?','matahari'],
+ ['Apa yang menarik paku besi?','magnet'],['Pilih benda hidup.','pokok'],
+ ['Cari sumber cahaya di rumah.','lampu'],['Apa yang boleh digunakan untuk melihat objek kecil dengan lebih jelas?','kanta pembesar']
+]);
+const solar35=new Map([
+ ['Planet manakah yang paling besar?','Musytari'],['Planet manakah yang dipanggil planet merah?','Marikh'],
+ ['Planet manakah rumah kita?','Bumi'],['Planet manakah yang paling dekat dengan Matahari?','Utarid'],
+ ['Planet manakah yang paling jauh daripada Matahari?','Neptun'],['Planet manakah yang paling panas?','Zuhrah']
+]);
+const help35=new Map([
+ ['Ada rumah terbakar!','Bomba'],['Gas memasak bocor di dapur!','Bomba'],['Ada ular masuk ke dalam rumah!','Bomba'],
+ ['Banjir! Ada orang terperangkap di dalam rumah!','Bomba'],['Kucing tersangkut di atas pokok yang tinggi!','Bomba'],
+ ['Nenek pengsan!','Ambulans'],['Ada orang cedera dalam kemalangan!','Ambulans'],['Adik sakit teruk dan sukar bernafas!','Ambulans'],
+ ['Ada orang mencuri beg!','Polis'],['Seorang kanak-kanak sesat di pasar!','Polis'],['Orang tidak dikenali cuba membuka pintu rumah!','Polis'],
+ ['Penunggang basikal cedera parah selepas terjatuh.','Ambulans'],['Asap tebal keluar dari rumah jiran.','Bomba'],['Seseorang sedang mencuri kereta.','Polis']
+]);
+const safe35=new Map(selamat23.map(x=>[x.slice(1).split('|')[0],x[0]==='+']));
+const manners35=new Map([...adab23,...courtesy30].map(x=>[x.slice(1).split('|')[0],x[0]==='+']));
+const bm35=s=>s?.split('|')[0];
+let n=0,banks=0;
+const strip=v=>String(v).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+const lang=v=>tx9(v)||v.split('|')[0]||v.split('|')[1];
+const num=v=>/^RM/.test(v)?Number(v.slice(2)):Number(v.replace(' sen',''));
+const nums=v=>strip(v).match(/-?\\d+(?:\\.\\d+)?/g)?.map(Number)||[];
+const eq=(x,y)=>String(x)===String(y);
+function fail(m,q,reason,wanted){
+ const k=m.id+':'+q.type+':'+reason;
+ errors[k]=(errors[k]||0)+1;
+ if(!examples[k])examples[k]={age:age(),lang:state.lang,f:q.fact20,c:strip(q.cue).slice(0,160),v:q.voice,got:strip(q.right),spoken:option17(q,q.right),exp:wanted};
+}
+function check(m,q,reason,ok,wanted){
+ counts[reason]=(counts[reason]||0)+1;if(!ok)fail(m,q,reason,wanted)
+}
+for(const l of ['ms','en'])for(let a=2;a<=10;a++){
+ state.lang=l;p().age=a;
+ for(const m of catalog16.filter(x=>x.min<=a)){
+  banks++;
+  for(const q of pool20(m)){
+   n++;
+   const t=q.type,k=q.fact20,c=strip(q.cue),sp=option17(q,q.right);
+   const question=bm35(q.voice[0]),spoken=bm35(sp[0]);
+   const arr=k.includes(':')?k.slice(k.indexOf(':')+1).split(/[./]/).map(Number):[];
+   check(m,q,'valid-choice',q.opts.includes(q.right)&&new Set(q.opts).size===q.opts.length&&q.opts.length>=2,q.right);
+   check(m,q,'valid-audio',sp.length&&sp.every(x=>typeof x==='string'&&x&&!/undefined|NaN/.test(x)),sp);
+   check(m,q,'nonblank',q.opts.every(s=>typeof s==='string'&&s.trim()&&!/undefined|NaN/.test(s)),q.opts.map(strip));
+   // All choices, not only the one marked correct. English is stored locally;
+   // Malay-only entries deliberately use the offline Malay voice.
+   for(const v of [...q.voice,...q.opts.flatMap(v=>option17(q,v))]){
+    const english=v?.split('|')[1];
+    check(m,q,'all-spoken-tokens',typeof v==='string'&&v.length>0&&!/undefined|NaN/.test(v)&&(!english||allEn35.has(english)),v)
+   }
+   if(t==='sky')check(m,q,'science-context',sky35.has(question)&&sky35.get(question)===spoken,sky35.get(question));
+   if(t==='task17'&&m.cat==='angkasa')check(m,q,'solar-system',solar35.has(question)&&solar35.get(question)===spoken,solar35.get(question));
+   if(t==='who')check(m,q,'emergency-service',help35.has(question)&&help35.get(question)===spoken,help35.get(question));
+   if(t==='q18n0'){
+    const x=bm35(q.voice[0]),y=bm35(q.voice[2]),expected=legs35.get(x)>legs35.get(y)?x:y;
+    check(m,q,'animal-legs',legs35.has(x)&&legs35.has(y)&&legs35.get(x)!==legs35.get(y)&&spoken===expected,expected)
+   }
+   if(t==='q18n1'){
+    const x=bm35(q.voice[0]),y=bm35(q.voice[2]),expected=living35.has(x)?x:y;
+    check(m,q,'living-thing',living35.has(x)!==living35.has(y)&&spoken===expected,expected)
+   }
+   if(q.job23!==undefined)check(m,q,'occupation-label',sp[0]===nm9(JOBS9[q.job23]),nm9(JOBS9[q.job23]));
+   if(q.positive23!==undefined){
+    const map=t==='safe23'?safe35:manners35,source=map.get(question);
+    // New/revised source items may be supplied by edit26. The runtime label
+    // must always agree with the selected action's explicit classification.
+    check(m,q,'action-label',(t==='safe23'?spoken==='Selamat':spoken==='Adab baik')===q.positive23,q.positive23);
+    if(source!==undefined)check(m,q,'action-source',source===q.positive23,source)
+   }
+   if(['word','listen','match','pack','shop','feed17','travel','half17','care17','cook17','letter','shade','colour17','sort','solid17','flockName22'].includes(t)&&q.voice.length===1&&!q.voice[0].startsWith('♪'))
+    check(m,q,'literal-name',q.voice[0]===sp[0],q.voice[0]);
+   if(t.startsWith('syllable'))check(m,q,'syllable-sound',sp[0]===q.right.toLowerCase()+'|',q.right.toLowerCase()+'|');
+   if(/^[+*/-]:\\d+\\.\\d+$/.test(k)&&['add','sub','product17','share','price','change','save17'].includes(t)){
+    const [x,y]=arr,op=k[0],wanted=op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:x/y;
+    check(m,q,'arithmetic',num(q.right)===wanted,wanted);
+    const vals=nums(c);
+    if(vals.length===2)check(m,q,'arithmetic-cue',op==='+'||op==='*'?eq(vals.sort((x,y)=>x-y),[x,y].sort((x,y)=>x-y)):eq(vals,[x,y]),[x,y])
+   }
+   if(t==='before'&&k.startsWith('?:'))check(m,q,'missing-addend',num(q.right)===arr[1]-arr[0],arr[1]-arr[0]);
+   if(t==='q18n16'&&k.startsWith('bus:'))check(m,q,'bus',num(q.right)===arr[0]-arr[1]+arr[2],arr[0]-arr[1]+arr[2]);
+   if(t==='q18n7')check(m,q,'money-change',num(q.right)===arr[0]-arr[1]-arr[2],arr[0]-arr[1]-arr[2]);
+   if(t==='q18n9')check(m,q,'money-sen',num(q.right)===arr[0]+arr[1],arr[0]+arr[1]);
+   if(t==='q18n35')check(m,q,'money-savings',num(q.right)===arr[0]*arr[1],arr[0]*arr[1]);
+   if(t==='q18n28')check(m,q,'money-difference',num(q.right)===Math.abs(arr[1]-arr[0]),Math.abs(arr[1]-arr[0]));
+   if(t==='sen21')check(m,q,'money-total',num(q.right)===arr.reduce((x,y)=>x+y,0)/100,arr.reduce((x,y)=>x+y,0)/100);
+   if(t==='rm17')check(m,q,'money-value',strip(q.right)===strip(q.cue),strip(q.cue));
+   if(t==='q18n6'){
+    let ps=nums(c),j=ps.indexOf(Math.min(...ps));
+    check(m,q,'money-cheapest',ps.length===2&&ps[0]!==ps[1]&&sp[0]===q.voice[j*3],q.voice[j*3])
+   }
+   if(['before17','after17','middle17'].includes(t)){
+    let ns=nums(c),target=t==='before17'?ns[0]-1:ns[0]+1;
+    check(m,q,'consecutive',num(q.right)===target&&(t!=='middle17'||ns[1]===ns[0]+2),target)
+   }
+   if(t==='q18n10'){
+    const ns=nums(c),target=2*ns[2]-ns[1];
+    check(m,q,'sequence',ns[1]-ns[0]===ns[2]-ns[1]&&num(q.right)===target,target)
+   }
+   if(t==='time'){
+    let [h,min]=q.right.split(':').map(Number),minute=Number(q.cue.match(/M50 50V20" transform="rotate\\(([^ ]+)/)?.[1]||0),hour=Number(q.cue.match(/M50 50V31".*?rotate\\(([^ ]+)/)?.[1]);
+    check(m,q,'time-face',Math.abs((h+min/60)*30-hour)<.001&&min*6===minute,q.right)
+   }
+   if(t==='tank22')check(m,q,'density',(arr[0]<arr[1])===sp[0].startsWith('Terapung'),arr[0]<arr[1]?'float':'sink');
+   if(['growing22','rain22','weather22'].includes(t))check(m,q,'measurement',nums(q.right)[0]===Math.max(...arr),Math.max(...arr));
+   if(q.pair22){
+    const j=q.opts.indexOf(q.right),v=q.pair22.map(x=>x[q.kind22]);
+    check(m,q,'planet-answer',t==='spot22'?c.includes(q.pair22[j][0]):v[j]===(t==='big22'?Math.max(...v):Math.min(...v)),v);
+    if(t!=='spot22')check(m,q,'planet-visible-distinction',Number(v[0].toPrecision(3))!==Number(v[1].toPrecision(3)),v)
+   }
+   if(q.stack22)check(m,q,'stack',num(q.right)===q.stack22.reduce((x,y)=>x+y,0),q.stack22);
+   if(q.jawi22)check(m,q,'jawi-initial',q.right===q.jawi22[0],q.jawi22[0]);
+   if(q.word20||q.whole21){
+    const w=q.word20||q.whole21;
+    if(['spell','first17','q18n31'].includes(t)){
+      const at=t==='first17'?0:t==='q18n31'?w.length-1:q.at21??q.slot20??c.indexOf('_');
+      let target=w.toUpperCase()[Math.max(0,at)];
+      check(m,q,'letter-position',q.right===target,[w,at,target])
+    }
+    if(['case21','hear21'].includes(t))check(m,q,'word-match',q.right.toLowerCase()===w,w);
+    if(t.startsWith('syllable')){
+      const row=dict20.syl.find(x=>x.replace(/-/g,'')===w),syllables=row?.split('-');
+      check(m,q,'syllable-match',syllables&&q.right===(t==='syllableStart17'?syllables[0]:syllables.at(-1)),row)
+    }
+   }
+  }
+ }
+}
+console.log(JSON.stringify({n,banks,counts,errors,examples},null,2));
+if(Object.keys(errors).length)throw Error('Answer audit failed');
+`,ctx);
