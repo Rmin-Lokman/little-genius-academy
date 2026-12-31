@@ -71,7 +71,7 @@ $('run').onclick=async()=>{
    const before=game.at16,svg=ctx9.b.querySelector('.cue16 svg.design21,.cue16 svg.digit24');
    if(!svg||!svg.querySelector('circle'))throw Error('dots');
    svg.setPointerCapture=()=>{};
-   for(const dot of svg.querySelectorAll('circle')){
+   for(const dot of Array.from(svg.querySelectorAll("circle"))){
     const e={...point(svg,+dot.getAttribute('cx'),+dot.getAttribute('cy')),pointerId:5,stopPropagation(){}};
     svg.onpointerdown(e);svg.onpointermove(e);if(game.testPass)break
    }

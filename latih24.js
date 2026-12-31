@@ -243,7 +243,7 @@ ENG9.quest16=function(b,c,g){
  for(const line of svg.querySelectorAll('path.ink24')){
   const n=Math.ceil(line.getTotalLength()/12);
   for(let i=0;i<=n;i++){
-   const p=line.getPointAtLength(i*line.getTotalLength()/n).matrixTransform(line.transform.baseVal.consolidate()?.matrix||new DOMMatrix());
+   const base=line.getPointAtLength(i*line.getTotalLength()/n),tr=line.transform.baseVal.consolidate(); const p=tr?base.matrixTransform(tr.matrix):base;
    let d=document.createElementNS(svg.namespaceURI,'circle');d.setAttribute('cx',p.x);d.setAttribute('cy',p.y);d.setAttribute('r',4);d.setAttribute('fill','#ffdc65');svg.append(d);dots.push({p,d})
   }
  }

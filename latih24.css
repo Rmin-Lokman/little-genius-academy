@@ -39,3 +39,11 @@
 @media(prefers-reduced-motion:no-preference){
 .k9.quest18 .stage16 :is(.kit24,.tray24,.bar24 b,.ticket24,.clock24,.wallet24){animation:showcase23 .26s ease-out}
 }
+@media(max-width:560px) and (orientation:portrait){
+ .k9.quest18 [data-kind=share24] .serve24{gap:2px}
+ .k9.quest18 [data-kind=share24] .serve24 .kit24>.pic9{width:min(14vw,6dvh);height:min(14vw,6dvh)}
+ .k9.quest18 [data-kind=share24] .stage16 .answer16 .tray24{--tile:min(9vw,5dvh)}
+ .k9.quest18 [data-kind=share24] .stage16 .cue16{min-height:0}
+ .k9.quest18 [data-kind=share24] .serve24 .tray24{--tile:min(10vw,6dvh)}
+ .k9.quest18 .stage16 .choices16.keys20 .answer16{flex-basis:min(18vw,10dvh)}
+}
