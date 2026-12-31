@@ -1,0 +1,59 @@
+body.kampung9,body.luar9{background:linear-gradient(160deg,#dcf5ff,#f5fbef 58%,#ffefcf) fixed!important}
+body.kampung9:before,body.luar9:before{opacity:.065}
+body.luar9 .welcome,body.luar9 .hero{background:linear-gradient(108deg,#fffbea 40%,#ffe4ac)!important;box-shadow:0 6px 0 #cbdcdb!important}
+body.luar9 :is(.hero,.welcome) :is(h1,p,.welcome-kicker),body.luar9 .section-head h2,body.luar9 .row h1,body.luar9 footer,.k9 .bar9>b,.k9 .theme9,.k9 .soon9,.k9 .mod9>b,.k9 .bin9 b,.k9 .say9,.k9 .guide9 span,.k9 .words9,.luar9 .player-card :is(strong,.meta),.luar9 .score8{color:#172f49!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:normal;line-height:1.24;font-weight:750}
+body.luar9 .welcome-kicker,.luar9 .player-card .meta,.luar9 .player-card strong,.k9 .mod9>b{background:#fffef7!important;border-radius:16px;padding:6px 9px}
+.k9 .mod9>b{font-size:clamp(18px,4.9vw,26px);overflow-wrap:anywhere;min-height:2.8em}
+.k9 .mod9{animation:none;opacity:1}
+.k9 .bar9>b{overflow:visible;overflow-wrap:anywhere;font-size:clamp(20px,5vw,32px)}
+.k9 .guide9 span,.k9 .say9{font-size:clamp(19px,4.9vw,29px)}
+.k9 .qn9 button.on9,.k9 .lang9{background:#214981!important;color:white!important;text-shadow:none}
+.k9 .off9{opacity:1;background:#57677c!important;color:#fff}
+.k9 .bob9,.luar9 .hero-mascot,.luar9 .float-star{animation:none}
+.how10,.tip10{text-align:center;font-size:clamp(17px,3.9vw,22px);line-height:1.3;color:#243b57;margin:6px 0}
+.k9 .dailyArt{background-color:white;border-radius:20%;mix-blend-mode:multiply}
+.k9 .mod9>.dailyArt,.k9 .host9>.dailyArt,.guide9>.dailyArt{mix-blend-mode:normal}
+.k9 .guide9>.dailyArt{width:clamp(78px,20vw,140px);flex:none}
+.k9 .scene10{display:grid;gap:clamp(9px,1.8vh,20px);width:100%;max-width:800px;align-self:center}
+.list10,.list10 span,.goal10 span,.targets10,.items10{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,14px)}
+.list10,.k9 .goal10,.k9 .take10{color:#183554;font-size:clamp(21px,5vw,32px);background:#fff;border:3px solid #b6d9ea;border-radius:23px;padding:6px;box-shadow:0 5px #17364d21;line-height:1.2}
+.list10 .dailyArt,.goal10 span .dailyArt{width:min(14vw,9dvh,88px)}
+.list10 span{white-space:nowrap;gap:3px}
+.done10{color:#086041;background:#dffbe8;border-radius:12px}
+.k9 .goal10{flex:1;border:4px dashed #238f83;display:flex;align-items:center;justify-content:center;gap:8px;background:#f6fffb}
+.goal10>.dailyArt{width:min(34vw,21dvh,188px)}
+.goal10 span{font-size:clamp(18px,4.5vw,26px);flex-wrap:wrap;max-width:55%}
+.k9 .goal10:not(:only-child){flex-direction:column}
+.goal10:not(:only-child)>.dailyArt{width:min(22vw,13dvh,142px)}
+.goal10:not(:only-child) span{max-width:100%}
+.items10{align-items:stretch}
+.k9 .take10{position:relative;touch-action:none;flex:1;max-width:min(43vw,26dvh,228px);min-width:0;border-color:#f8c465;font-size:clamp(16px,4.2vw,23px);padding:4px;overflow-wrap:anywhere}
+.take10:disabled{opacity:.48}
+.k9 .take10.drag9{z-index:99;transition:none}
+.k9 .scene10 .aim9,.k9 .scene10 .sel9{outline:5px solid #075cb1}
+.k9 .bins9 .bin9{background:#fffef5;border-color:#397486}
+.k9 .bins9 .bin9.aim9{background:#d4ffdc}
+.k9 .bin9 .in9{width:clamp(40px,10vw,72px)}
+.k9 .dots9 i{border-color:#487393}
+.k9 .dots9 .now9{background:#f49b00}
+@media(max-width:555px){
+.k9 .bar9{display:grid;grid-template-columns:auto 1fr;row-gap:6px}
+.k9 .bar9>b{grid-row:2;grid-column:1/-1;text-align:center}
+.k9 .bar9 .right9{justify-self:end}
+.k9 .bar9 .rnd9{width:46px;height:46px}
+.k9 .bar9 .lang9,.k9 .bar9 .star9{height:46px;padding:0 9px}
+.k9 .ask9 .host9{width:68px}
+.k9 .items10[style="--cols:4"]{display:grid;grid-template-columns:1fr 1fr}
+.k9 .items10[style="--cols:4"] .take10{display:flex;align-items:center;max-width:none;gap:3px}
+.k9 .items10[style="--cols:4"] .dailyArt{width:46%;flex:none}
+.k9 .scene10{gap:10px}
+}
+@media(max-height:510px) and (orientation:landscape){
+.k9 .scene10{grid-template-columns:1fr 1fr;gap:8px}
+.k9 .items10{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,1fr);justify-items:center}
+.k9 .take10{max-width:145px;width:100%;display:flex;align-items:center;font-size:16px}
+.take10 .dailyArt{width:52%;flex:none}
+.k9 .scene10 .tip10{grid-column:1/-1;margin:0}
+.k9 .ask9 .host9{width:54px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
