@@ -20,7 +20,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   await t.click('#run');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();
-  console.log('Game result',games.slice(0,1400));
+  console.log('Game result',games.slice(0,1800));
   await t.click('#testaudio');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const result=await t.locator('#result').innerText();
@@ -41,4 +41,3 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   assert.match(games,/\b0 errors /);assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
-// Storage estimates are optional on mobile WebKit.

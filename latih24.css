@@ -1,0 +1,41 @@
+.k9.quest18 .stage16 :is(.kit24,.tray24,.serve24,.seq24,.wallet24,.clock24,.raft24,.float24,.day24,.ticket24){display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;line-height:1.13;color:#143858;min-width:0;font-size:clamp(20px,5.5vw,32px)}
+.k9.quest18 .stage16 :is(.serve24,.seq24,.clock24,.float24,.raft24){flex-direction:column}
+.k9.quest18 .stage16 :is(.tray24,.wallet24,.answer16 .kit24){flex-wrap:wrap}
+.k9.quest18 .stage16 .kit24>.pic9{width:min(29vw,21dvh,180px);height:min(29vw,21dvh,180px)}
+.k9.quest18 .stage16 .answer16 .kit24>.pic9{width:min(16vw,11dvh,124px);height:min(16vw,11dvh,124px)}
+.k9.quest18 .stage16 .serve24>.pic9,.k9.quest18 .stage16 .serve24 .kit24>.pic9{width:min(17vw,8.5dvh,88px);height:min(17vw,8.5dvh,88px)}
+.k9.quest18 .stage16 .serve24>.pic9{background-color:white;box-shadow:0 0 0 4px #057b80;border-radius:20%;margin:4px 0 8px}
+.k9.quest18 .stage16 .tray24{--tile:min(12vw,7.8dvh,84px);gap:4px}
+.k9.quest18 .stage16 .tray24.big{--tile:min(21vw,11dvh,125px)}
+.k9.quest18 .stage16 .tray24.mid{--tile:min(16vw,9dvh,94px)}
+.k9.quest18 .stage16 .tray24 .pic9{width:var(--tile);height:var(--tile);flex:none}
+.k9.quest18 .stage16 .answer16 .tray24{--tile:min(10vw,7dvh,78px)}
+.k9.quest18 .stage16 .tray24 s{display:contents}
+.k9.quest18 .stage16 .tray24 s .pic9{position:relative}
+.k9.quest18 .stage16 .tray24 s .pic9:after{content:"";position:absolute;inset:45% -5%;background:#ba2341;transform:rotate(-48deg);box-shadow:0 0 0 2px white;border-radius:8px}
+.k9.quest18 .stage16 svg.digit24{height:min(15dvh,165px);width:min(36vw,165px);touch-action:none;pointer-events:auto}
+.k9.quest18 .stage16 .digit24:has(circle){width:min(43vw,202px);height:min(22dvh,202px)}
+.k9.quest18 .stage16 .seq24>span{display:flex;gap:6px}
+.k9.quest18 .stage16 .seq24 b{display:grid;place-items:center;color:#16436a;width:min(15vw,11dvh,108px);aspect-ratio:1;background:#d2f6ef;border-radius:24%;border:2px solid #388d92;box-shadow:inset 0 -5px #9bdcd2;font-size:clamp(26px,8vw,49px)}
+.k9.quest18 .stage16 .train24>span{border-bottom:4px solid #395577;margin-bottom:7px;padding-bottom:9px}
+.k9.quest18 .stage16 .train24 b{position:relative;background:#ffdf9e;box-shadow:inset 0 -6px #f2b45a;border-color:#ac620f}
+.k9.quest18 .stage16 .train24 b:after{content:"";position:absolute;bottom:-10px;width:23%;aspect-ratio:1;border-radius:50%;background:#394b70;left:10%;box-shadow:min(8vw,5.5dvh,54px) 0 #394b70}
+.k9.quest18 .stage16 .wallet24 i{display:grid;place-items:center;font:800 clamp(15px,4vw,23px)/1.1 system-ui;color:#16395b;box-shadow:0 3px #48637d;padding:3px;background:var(--bg);border:2px solid #466583;border-radius:9px;width:min(21vw,116px);height:min(12vw,68px)}
+.k9.quest18 .stage16 .wallet24 i.coin24{border-radius:50%;width:min(15vw,85px);height:min(15vw,85px)}
+.k9.quest18 .stage16 .bill24{font-size:clamp(24px,6vw,43px)}
+.k9.quest18 .stage16 .pay24{font-size:clamp(17px,4.8vw,32px)}
+.k9.quest18 .stage16 .ticket24{padding:5px;width:100%;border:3px dashed #1c6984;border-radius:15px;background:white}
+.k9.quest18 .stage16 .clock24 svg,.k9.quest18 .stage16 .float24 svg{width:min(32vw,18dvh,208px);height:min(32vw,18dvh,208px)}
+.k9.quest18 .stage16 .clock24 small{font-size:clamp(16px,4vw,24px)}
+.k9.quest18 .stage16 .day24 .pic9{width:min(20vw,13dvh,128px);height:min(20vw,13dvh,128px)}
+.k9.quest18 .stage16 .raft24{width:min(70vw,515px);gap:13px}
+.k9.quest18 .stage16 .bar24{width:100%;font-size:clamp(18px,4.7vw,29px)}
+.k9.quest18 .stage16 .bar24 i{display:block;background:#d7e9f1;border-radius:10px;margin-top:5px}
+.k9.quest18 .stage16 .bar24 b{display:block;height:clamp(18px,4dvh,34px);border-radius:10px;box-shadow:inset 0 -4px #0002}
+.k9.quest18 .stage16 .answer16:has(.wallet24,.clock24,.float24,.kit24,.ticket24){padding:6px 3px 10px}
+.k9.quest18 :is([data-kind=moreRain24],[data-kind=stalk24]) .answer16 svg.design21{width:min(37vw,24dvh,270px);height:min(37vw,24dvh,270px)}
+.k9.quest18 :is([data-kind=moreRain24],[data-kind=stalk24],[data-kind=clock24]) .stage16 .cue16{min-height:12dvh}
+.k9.quest18 :is([data-kind=moreRain24],[data-kind=stalk24]) .stage16 .cue16 strong>.pic9:only-child{height:11dvh;width:11dvh}
+@media(prefers-reduced-motion:no-preference){
+.k9.quest18 .stage16 :is(.kit24,.tray24,.bar24 b,.ticket24,.clock24,.wallet24){animation:showcase23 .26s ease-out}
+}

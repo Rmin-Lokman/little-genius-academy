@@ -57,7 +57,7 @@ $('run').onclick=async()=>{
  });
  for(let m of catalog16)if(m.min===a||a===10)check('fresh-'+m.id,()=>{
   five19=true;begin17(m.id,true);
-  if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<1)throw Error('length');
+  if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<500)throw Error('length');
   const at=game.bank16.findIndex(q=>q.extra21);
   if(at>=0){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
@@ -67,8 +67,8 @@ $('run').onclick=async()=>{
    let el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);
    wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted');
   }
-  if(game.current17?.type==='draw23'){
-   const before=game.at16,svg=ctx9.b.querySelector('.cue16 svg.design21');
+  if(game.current17?.type==='draw23'||game.current17?.trace24){
+   const before=game.at16,svg=ctx9.b.querySelector('.cue16 svg.design21,.cue16 svg.digit24');
    if(!svg||!svg.querySelector('circle'))throw Error('dots');
    svg.setPointerCapture=()=>{};
    for(const dot of svg.querySelectorAll('circle')){
