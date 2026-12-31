@@ -446,7 +446,7 @@ retry11=async function(){
    // A separate request allows extra time for a large existing offline store.
    await probeWorker45(worker,{repairOffline48:[],compact:true},120000);
    gaps=await unavailable21();
-   let fullBatches=0;
+   let fullBatches=0,recovered58=false;
    for(let i=0;i<gaps.length;i+=3){
     if(worker!==sw.controller)throw Error('Version changed');
     remaining22=T('Menyimpan fail ','Saving files ')+Math.min(i+3,gaps.length)+' / '+gaps.length;show11();
@@ -458,7 +458,18 @@ retry11=async function(){
     fullBatches=statuses.every(s=>s==='full'||s==='storage')?fullBatches+1:0;
     // Continue despite individual network or invalid-file errors. Stop when
     // repeated storage failures indicate that further writes will not fit.
-    if(fullBatches>=2)break;
+    
+    if(fullBatches>=2){
+     // The complete replacement check can deadlock at a hard quota. Reclaim
+     // only shipped EN assets retired from this release, with network proof.
+     if(recovered58||!statuses.includes('full')||!navigator.onLine)break;
+     recovered58=true;
+     remaining22=T('Mengosongkan salinan suara lama…','Reclaiming old voice downloads…');show11();
+     const rescued=await probeWorker45(worker,{rescueLegacy58:OFFLINE_CACHE},120000);
+     if(rescued?.release!==OFFLINE_CACHE||!rescued.freed)break;
+     gaps=await unavailable21();missingCount45=gaps.length;
+     i=-3;fullBatches=0;
+    }
    }
   }
   missingCount45=(await unavailable21()).length;

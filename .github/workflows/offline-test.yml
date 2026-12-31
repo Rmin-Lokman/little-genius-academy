@@ -46,6 +46,8 @@ jobs:
           node qa/lean56-speech.mjs
       - run: node qa/ride55.cjs
       - run: node qa/spatial57.cjs
+      - run: node qa/colour58.cjs
+      - run: node qa/rescue58.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs
