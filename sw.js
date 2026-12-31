@@ -17,6 +17,26 @@ self.addEventListener("install",event=>{
     const names=(await caches.keys()).filter(n=>/^lga-v(10|11)-/.test(n)&&n!==CACHE);
     const previous=await Promise.all(names.map(n=>caches.open(n)));
     const sizes={'./app8.js': 30908, './daily.css': 9942, './sound11.js': 6294, './yati/yati.js': 2887, './': 1689, './index.html': 1689, './kid9.js': 108267, './assets9.js': 5188, './daily.js': 8783, './daily.bin': 342300, './market12.css': 5041, './market12.js': 5821, './reader13.js': 77660, './reader13.css': 2914, './shelf0.webp': 280652, './shelf1.webp': 279792, './read0.bin': 285000, './read1.bin': 285000, './read2.bin': 285000, './read3.bin': 285000, './read4.bin': 285000, './read5.bin': 285000, './read6.bin': 285000, './read7.bin': 285000, './read8.bin': 285000, './read9.bin': 285000, './read10.bin': 285000, './read11.bin': 285000, './read12.bin': 285000, './read13.bin': 285000, './read14.bin': 285000, './read15.bin': 285000, './read16.bin': 285000, './read17.bin': 2446, './game14.js': 18025, './game14.css': 4650, './items14.webp': 90432, './scenes14.webp': 261164, './people14.webp': 131676, './play0.bin': 285000, './play1.bin': 285000, './play2.bin': 204581, './words15.js': 1504, './variety15.js': 9153, './style15.css': 2407, './voice15-0.bin': 249569, './voice15-1.bin': 51613, './word0v15.webp': 96158, './word1v15.webp': 87294, './word2v15.webp': 155204, './word3v15.webp': 102712, './mission16.js': 17818, './style16.css': 4548, './ms16.webp': 273096, './voice16-0.bin': 285000, './voice16-1.bin': 138290, './club17.js': 90944, './style17.css': 8643, './friends17.webp': 185294, './items17.webp': 99992, './voice17-0.bin': 235000, './voice17-1.bin': 235000, './voice17-2.bin': 235000, './voice17-3.bin': 235000, './voice17-4.bin': 68531};
+    const hashes={"./app8.js": "605667d2846970e0b8d75929c2860ff5848e463a28d99fc653566e22fd23abde", "./daily.css": "0f5e8346397480b501253def045156760fbd86c9ed5810b7bb2ba387de33f72a", "./sound11.js": "c8475d93bf4c1ad5b529f3d2e3ac68fe199819e54dd8b0b5256e70a9017c0496", "./yati/yati.js": "23772d18d427f3d72ed92b06067127daf507b70f6870dd8623ad1a19c7e2c25f", "./": "1e9e40139d87047c9013a3351bacec0d942a41857a99ed3f5b4c9f3a690b19ee", "./index.html": "1e9e40139d87047c9013a3351bacec0d942a41857a99ed3f5b4c9f3a690b19ee", "./kid9.js": "98bc43c6bbdcb0ec9cbca1eccba2ac34794e709b8fbcfd1a84a266c0f55090e5", "./assets9.js": "d43720b5204fc6a8c8a6cb3a94f4976918726207c148013cdeb6ec7378242107", "./daily.js": "a01b49be5dc8293d96bfa97188fc3a7a359e1c03deed586b9212ee990627731c", "./market12.css": "18390842245dbac67626d7425be8606de43492a903194d0c3fdd532f86a7acd4", "./market12.js": "a88998f8f96c28b3b97da5641d419b75b22994386d55e60bf8c89fcaa1bbf5b1", "./reader13.js": "a63480ab13bee346616484864511e27513686403221170832bcef73415ee5665", "./reader13.css": "c0b323a976c9936cf069921a99b9f761e35bc58e22865a5a436d254126ce1333", "./game14.js": "ad4a2bfbdb787c65dd43f094865728c4e44ebebb4c1db5185ece736d0ec4a3a0", "./game14.css": "f5302a9fcd4f25d4666ff7359d43aa71408e78b8c2eb510dbe347bbd9b5d7a33", "./words15.js": "25acad35ec8ce510a5062bcf4ca269236528b42c86a02dc945d4f4510a18412e", "./variety15.js": "37495eb62f6c3be2ce1a9107744fca3d1ab69ae4cf6a6efc98b14db5fd63fc51", "./style15.css": "1d9c75aba9f4788bed6f474f1480e688892637b1e0a55f0d3db39ab4a27ce322", "./mission16.js": "851db7272831798c1a7876f283cb5ac564e5cc0ed786ee6e1760e71bbb31dc6c", "./style16.css": "069a940f7ac8fa07a4c4b27176a0249b3808d674fc061496c82b97ce5e2958f4", "./club17.js": "cc8db594bd6824b42a789ed5ede84e6c4f2a12442f30f842d233610b4b82886f", "./style17.css": "b7b04fe3d6f278108ea3e593527da730d5eef230c9125c58a510278666749eee"};
+    // Verify before reusing scripts from earlier local releases. Only the first cache hit
+    // may be reused, as that is also the one the offline fetch handler will serve.
+    async function reusable(path,key){
+     if(!hashes[path]||typeof crypto==='undefined'||!crypto.subtle)return false;
+     for(const old of previous){
+      const hit=await old.match(key);
+      if(!hit)continue;
+      if(hit.status!==200)return false;
+      const bytes=await hit.arrayBuffer();
+      if(bytes.byteLength!==sizes[path])return false;
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')===hashes[path]
+     }
+     return false
+    }
+    if(previous.length)for(const p of Object.keys(hashes)){
+     let k=new URL(p,self.registration.scope);
+     if(await cache.match(k)&&await reusable(p,k))await cache.delete(k)
+    }
     async function load(path){
       const key=new URL(path,self.registration.scope);
       if(sizes[path] && /\.(bin|webp)$/.test(path)){
@@ -28,7 +48,7 @@ self.addEventListener("install",event=>{
          }
         }
       }
-      if(await cache.match(key))return;
+      if(await cache.match(key)||await reusable(path,key))return;
       if(!sizes[path])for(let source of previous){
         const hit=await source.match(key);
         if(hit&&hit.status===200)return
@@ -86,6 +106,6 @@ self.addEventListener("fetch",event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE),cached=await cache.match(req,{ignoreSearch:false})||await caches.match(req);
     if(cached){const range=req.headers.get("range");return range?rangeResponse(cached,range):cached}
-    try{return await fetch(req)}catch(err){if(req.mode==="navigate")return await cache.match("./index.html")||Response.error();return Response.error()}
+    try{return await fetch(req)}catch(err){if(req.mode==="navigate")return await cache.match("./index.html")||await caches.match("./index.html")||Response.error();return Response.error()}
   })());
 });
