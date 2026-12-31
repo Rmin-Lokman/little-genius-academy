@@ -37,6 +37,9 @@ $('run').onclick=async()=>{
  for(let m of MODS9)for(let g of m.games||[])if(g[4]<=a)check(g[0],()=>solve(g[0]));
  check('jig',()=>solve('jig'));
  for(let m of catalog16)if(m.min<=a)check('mission-'+m.id,()=>{
+  // Each age/language regression starts independently for the deliberately small reviewed banks.
+  // The separate young60 layout test explicitly verifies consumed history and exhaustion.
+  if(young60limited(m.id,a))keep20(m.id,[]);
   let now=performance.now();begin16(m.id);timings.push(performance.now()-now);
   if(m.id==='eja'||m.id==='post14'){
    const template=document.createElement('template');
@@ -56,6 +59,7 @@ $('run').onclick=async()=>{
   if(!game.testPass)throw Error('unfinished')
  });
  for(let m of catalog16)if(m.min<=a)check('fresh-'+m.id,()=>{
+  if(young60limited(m.id,a))keep20(m.id,[]);
   five19=true;begin17(m.id,true);
   if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<(m.id==='pack10'?pack59rows.filter(r=>r[0]<=a).length:young60limited(m.id,a)?1:500))throw Error('length');
   if(m.id==='pack10'&&game.bank16.some(q=>q.type==='pack1028'))throw Error('old list permutations');

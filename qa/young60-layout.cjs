@@ -52,6 +52,7 @@ module.exports=async function(t){
   await t.mouse.move(...points[0]);await t.mouse.down();await t.mouse.move(...points[1],{steps:12});await t.mouse.up();
   assert.ok(await t.evaluate(()=>game.testPass&&!!ctx9.b.querySelector('.spatial57done')));
   }
+  const exhausted=await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=2;const id='pop14',m=catalog16.find(x=>x.id===id);keep20(id,[]);const bank=book19(m).bank16;keep20(id,bank.map(q=>identity17(m,q)));game=null;screen='hub';begin17(id,true);const result=[game===null,book19(m).bank16.length];keep20(id,[]);return result});assert.deepEqual(exhausted,[true,0]);
   console.log('Young60: age-language render, exact atlas, non-scoring listening, wrong/correct action, persistent history and pointer drag PASS')
  }finally{await t.setViewportSize(original);await t.evaluate(()=>{for(const [e,d] of young60Hidden||[])e.style.display=d;delete window.young60Hidden})}
 };
