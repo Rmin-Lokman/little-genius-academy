@@ -1,28 +1,38 @@
 // Kampung Bijak release 11.2
-importScripts("./assets9.js?build=family2");
+importScripts("./assets9.js?build=family3");
 const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);
-    const old=(await caches.keys()).find(n=>['lga-v11-audio1','lga-v10-daily2'].includes(n));
-    const previous=old?await caches.open(old):null;
-    const fresh=new Set(['./','./index.html','./daily.css','./daily.js','./daily.bin','./assets9.js','./kid9.js','./sound11.js','./yati/yati.js']);
+    const names=(await caches.keys()).filter(n=>/^lga-v(10|11)-/.test(n)&&n!==CACHE);
+    const previous=await Promise.all(names.map(n=>caches.open(n)));
+    const sizes={'./':1113,'./index.html':1113,'./daily.css':9942,'./daily.js':8428,'./daily.bin':258284,'./assets9.js':4245,'./kid9.js':107069,'./sound11.js':6231,'./yati/yati.js':2887};
     async function load(path){
       const key=new URL(path,self.registration.scope);
-      if(previous&&!fresh.has(path)){
-        const hit=await previous.match(key);
-        if(hit&&hit.ok&&hit.status===200){await cache.put(key,hit);return}
+      if(await cache.match(key))return;
+      if(!sizes[path])for(let source of previous){
+        const hit=await source.match(key);
+        if(hit&&hit.status===200){await cache.put(key,hit);return}
+      }
+      if(path.endsWith('.wasm')){
+        const old=await(await caches.open('kb-suara')).match(key);
+        if(old&&old.ok){await cache.put(key,old);return}
       }
       const target=new URL(path==='./'?'./index.html':path,self.registration.scope);
-      if(fresh.has(path))target.searchParams.set('build','family2');
-      for(let n=0;n<3;n++){
+      for(let n=0;n<4;n++){
         try{
-          const res=await fetch(target,{cache:'reload'});
-          if(!res.ok||res.status!==200)throw Error(path+' '+res.status);
+          if(n%2===0)target.search='';else target.search='?build=family3';
+          const res=await fetch(target,{cache:'no-store'});
+          if(res.status!==200)throw Error(path+' '+res.status);
+          if(sizes[path]&&(await res.clone().arrayBuffer()).byteLength!==sizes[path])throw Error('old content '+path);
           await cache.put(key,res);return
-        }catch(e){if(n===2)throw e;await new Promise(r=>setTimeout(r,1200*(n+1)))}
+        }catch(e){
+         if(n===3){await cache.put(new URL('./last-install-error',self.registration.scope),new Response(path+' '+String(e).slice(0,150)));throw e}
+         await new Promise(r=>setTimeout(r,1000*(n+1)))
+        }
       }
     }
-    for(let i=0;i<ASSETS.length;i+=8)await Promise.all(ASSETS.slice(i,i+8).map(load));
+    for(let i=0;i<ASSETS.length;i+=6)await Promise.all(ASSETS.slice(i,i+6).map(load));
+    await cache.delete('./last-install-error');
     const all=await Promise.all(ASSETS.map(a=>cache.match(a)));if(all.some(x=>!x))throw new Error("Incomplete offline cache");await self.skipWaiting();
   })());
 });
