@@ -1,0 +1,61 @@
+name: Compact media experiment (not public)
+on:
+  push:
+    branches: [prototype-compact61]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build atlas and offline pack
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          python3 -m pip install --disable-pip-version-check pillow==11.3.0 numpy scipy --break-system-packages
+          node qa/compact61-build.cjs
+          node qa/pack59.cjs
+          node qa/pack45.cjs
+          node qa/colour58.cjs
+          node qa/rescue58.cjs
+          node qa/spatial57.cjs
+          node qa/storage50.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/semantic57-report.cjs
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/spatial57"
+          cd "$RUNNER_TEMP/spatial57"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Integrated offline game, layout, audio and gesture checks
+        run: |
+          cp sw.js "$RUNNER_TEMP/sw-pristine.js"
+          trap 'cp "$RUNNER_TEMP/sw-pristine.js" sw.js' EXIT
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/spatial57-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/spatial57/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact61-${{ matrix.engine }}
+          path: |
+            compact61-build-report.json
+            .compact61/out/compact61-report.json
+            index.html
+            test22.html
+            sw.js
+            assets9.js
+            lean56-speech-report.json
+            semantic57-report.json
+          include-hidden-files: true
+          retention-days: 5
