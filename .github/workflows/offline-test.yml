@@ -24,6 +24,7 @@ jobs:
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: node qa/score36.mjs
       - run: node qa/history38.mjs
+      - run: node qa/space39.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

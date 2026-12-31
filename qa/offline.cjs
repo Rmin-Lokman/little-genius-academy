@@ -40,8 +40,8 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
   const lifeArts=await t.evaluate(async()=>Promise.all(atlas33.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
   assert.equal(lifeArts.length,4);assert.ok(lifeArts.every(Boolean));assert.equal(await t.evaluate(()=>scenes33.size),98);
-  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36','adab38'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
-  assert.deepEqual(newArts,[true,true,true,true,true]);
+  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36','adab38','angkasa39'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
+  assert.deepEqual(newArts,[true,true,true,true,true,true]);
   assert.equal(await t.evaluate(()=>scenes38.size),23);
   const manners=await t.evaluate(()=>{
    state=defaults();p().age=6;state.lang='ms';
@@ -53,6 +53,27 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   });
   assert.deepEqual(manners,['action:Kongsi pensel warna',true,'Adab baik|Good manners',true]);
   console.log('Offline art colour, real-life and mathematical 3D scenes loaded; school manners question verified');
+  // Verify all curated space questions in both languages after severing the server.
+  const spaceRender=await t.evaluate(()=>{
+   let n=0,invalid=[];
+   for(const lang of ['ms','en']){
+    state=defaults();state.lang=lang;p().age=10;
+    for(const m of catalog16.filter(x=>skyGames22.has(x.id))){
+     const questions=pool20(m).filter(q=>q.space39);
+     game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+     begin17(m.id,true);
+     for(const q of questions){
+      game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+      const c=ctx9.demo()[0],pic=ctx9.b.querySelector('.space39scene .space39art');
+      if(!c||!pic||pic.getBoundingClientRect().width<70||!c.textContent.includes(tx9(option17(q,q.right)[0]))||ctx9.b.scrollWidth>ctx9.b.clientWidth+6)invalid.push(m.id+':'+q.space39.key);
+      n++;
+     }
+    }
+   }
+   return [n,invalid];
+  });
+  assert.deepEqual(spaceRender,[240,[]]);
+  console.log('Offline 240 space question layouts and correct answer buttons verified');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
