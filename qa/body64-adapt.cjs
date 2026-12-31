@@ -6,4 +6,4 @@ add('qa/answers35.cjs','   if(q.young60)',"   if(q.body64){const row=body64rows.
 add('qa/offline.cjs',"  await require('./young60-layout.cjs')(t);","  await require('./young60-layout.cjs')(t);\n  await require('./body64-layout.cjs')(t);");
 add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const sh=result.match(/Body English (\\d+) \\/ (\\d+)/);assert.ok(sh&&+sh[1]===+sh[2]&&+sh[1]===await t.evaluate(()=>body64English.size));assert.match(result,/vehicles 500/);');
 
-add('qa/visual33.cjs',"assert.equal(rows.length,m.id==='sos'?23:25,m.id+' '+a);","const expected=body64games.has(m.id)?body64prior(m).filter(q=>q.art33&&scenes33.has(q.art33)&&body64allowed(m,q,a)).length:m.id==='sos'?23:25;assert.equal(rows.length,expected,m.id+' '+a);");
+add('qa/visual33.cjs',"const expected=typeof young60limited", "const expected=body64games.has(m.id)?body64prior(m).filter(q=>q.art33&&scenes33.has(q.art33)&&body64allowed(m,q,a)).length:typeof young60limited");
