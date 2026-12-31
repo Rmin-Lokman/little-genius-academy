@@ -13,7 +13,7 @@ module.exports=async function(t){
     const root=ctx9.b.querySelector('.spatial57stage'),answers=[...root.querySelectorAll('.answer16')],hear=[...root.querySelectorAll('.spatial57hear')],art=root.querySelector('.spatial57art'),target=root.querySelector('.spatial57target'),right=ctx9.demo()[0],before=game.at16,fail=[];
     if(answers.length!==2||hear.length!==2||!art||!right)fail.push('choices');
     if(!right?.hear17?.length||right.hear17[0]!==option17(q,q.right)[0]||!ctx9.voice.includes(q.voice[0]))fail.push('speech');
-    if(art?.getBoundingClientRect().width<110||[...root.querySelectorAll('.spatial57choice .spatial57mini')].some(e=>e.getBoundingClientRect().width<70))fail.push('picture too small');
+    const artWidth=art?.getBoundingClientRect().width||0,miniWidths=[...root.querySelectorAll('.spatial57choice .spatial57mini')].map(e=>e.getBoundingClientRect().width);if(artWidth<110||miniWidths.some(w=>w<70))fail.push(['picture too small',Math.round(artWidth),miniWidths.map(Math.round)]);
     for(const el of [...answers,...hear,target]){const r=el.getBoundingClientRect();if(r.width<44||r.height<44||r.top<0||r.bottom>innerHeight+5)fail.push([el.className,Math.round(r.width),Math.round(r.height),Math.round(r.top),Math.round(r.bottom),innerHeight])}
     if(ctx9.b.scrollWidth>ctx9.b.clientWidth+6)fail.push('wide');
     hear[0]?.click();if(ctx9.miss||game.testPass||game.at16!==before)fail.push('speaker scored');
