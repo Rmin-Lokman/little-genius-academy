@@ -317,7 +317,17 @@ const ENG9={
   b.onclick=e=>{let el=e.target.closest('.dur9');if(!el||busy9||el.disabled)return;let y=LETTERS9.find(z=>z.g===el.dataset.g);if(y===x){el.disabled=true;let r=el.getBoundingClientRect(),q=$('bsk9').getBoundingClientRect();el.style.setProperty('--dx',q.left+q.width/2-r.left-r.width/2+'px');el.style.setProperty('--dy',q.top-r.top+'px');el.classList.add('fall9');ding9(true);left--;$('cnt9').textContent=(k-left)+' / '+k;if(!left)c.good(nm9(x));else{say9(nm9(x));wait9()}}else c.bad(nm9(y),el)};
   c.demo=()=>[[...b.querySelectorAll('.dur9')].find(e=>e.dataset.g===x.g&&!e.disabled),$('bsk9')];c.ask(kebunT9(x))},
  line(b,c,g){let L=lv9(),n=[3,3,4,5,5][L],id=g.id,items,left,right,voice=nm9;
-  if(id==='abcPadan'){items=mix9(LETTERS9).slice(0,n);left=x=>`<b class="gl9">${x.g}</b>`;right=x=>`<b class="gl9">${x.g.toLowerCase()}</b>`}
+  if(id==='numPair12'){
+    n=L<=1?3:4;items=mix9(NUMS9.slice(1,L<=1?6:10)).slice(0,n);
+    left=x=>'<b class="gl9">'+x.g+'</b>';right=x=>'<span class="dots12" aria-label="'+x.g+'">'+pic9(17).repeat(x.n)+'</span>'
+  }else if(id==='bodyPair12'){
+    n=L<=1?3:4;items=mix9(BODY9.filter(x=>['mata','hidung','mulut','tangan','perut','kaki','kepala','lutut'].includes(x.ms))).slice(0,n);
+    left=x=>'<b class="wd9">'+tx9(nm9(x))+'</b>';
+    right=x=>body9(ring9(x))
+  }else if(id==='crayon12'){
+    n=L<=1?3:4;items=mix9(COLOURS9.slice(0,L<=1?5:9)).slice(0,n);
+    left=x=>crayon12(x.c);right=x=>blob9(x.c)
+  }else if(id==='abcPadan'){items=mix9(LETTERS9).slice(0,n);left=x=>`<b class="gl9">${x.g}</b>`;right=x=>`<b class="gl9">${x.g.toLowerCase()}</b>`}
   else if(id==='sukuPadan'){items=mix9(SUKU9).slice(0,n);left=x=>`<b class="wd9">${x.a}<em>${x.b}</em></b>`;right=x=>pic9(x.p);voice=x=>x.w+'|'}
   else{let s=set9(id);items=mix9(s[1]).slice(0,n);left=x=>`<b class="wd9">${tx9(nm9(x))}</b>`;right=x=>face9(x);if(L<2&&s[0]==='x')left=x=>`<span class="hv9 l9">${foto9(x)}</span>`,right=x=>`<span class="hv9 r9">${foto9(x)}</span>`}
   let rs=mix9(items);if(rs.every((x,i)=>x===items[i]))rs.push(rs.shift());let done=0,cur=null;
