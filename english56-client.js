@@ -101,6 +101,47 @@ prepare11=async function(){
   }
   englishAudio56.clear();
   if(!offlineReady||!navigator.serviceWorker.controller||!await localAsset37('./daily.bin'))throw Error('cache');
-  offlineProblem45='';missingCount45=0;verified11=true;check11='ok';setTimeout(()=>warm15(malay).catch(()=>{}),200)
+  offlineProblem45='';missingCount45=0;verified11=true;check11='ok';retireAudio56(true);setTimeout(()=>warm15(malay).catch(()=>{}),200)
  }catch(err){console.warn('Lean pack check',err.message);check11='failed'}finally{show11()}
+};
+
+
+// Migrate only after the same-version offline worker has local replacements,
+// both voices have been verified, and no other app window can use old audio.
+let retiring56=null;
+function retireAudio56(proven=false){
+ if(retiring56)return retiring56;
+ if(navigator.onLine===false||screen!=='profiles'&&screen!=='install')return Promise.resolve(null);
+ let marker='lga-retired:'+OFFLINE_CACHE;
+ if(localStorage.getItem(marker)==='1')return Promise.resolve(null);
+ return retiring56=(async()=>{
+  const sw=navigator.serviceWorker?.controller;if(!sw)return;
+  const state=await probeWorker45(sw,{retireLegacy56:'check'},30000);
+  if(state?.release!==OFFLINE_CACHE||!state.ready)return;
+  if(!state.old){localStorage.setItem(marker,'1');return state}
+  if(!proven){
+   let bm;
+   try{
+    const en=await englishModel56();
+    bm=await yatiKerja9(true);
+    const [e,m]=await Promise.all([en.speak('Well done!'),bm.speak('Tahniah, anda bijak.')]);
+    if(e.data.byteLength<2000||m.blob.size<2000)return;
+    let total=0;
+    for(const [part,o,n] of Object.values(retained56)){
+     const b=await retainedBytes56(part);if(o<0||n<=0||o+n>b.byteLength)return;total++
+    }
+    if(total!==384)return
+   }finally{bm?.close();englishAudio56.clear()}
+  }
+  if(sw!==navigator.serviceWorker.controller)return;
+  const result=await probeWorker45(sw,{retireLegacy56:'retire'},60000);
+  if(result?.release===OFFLINE_CACHE&&result.ready&&result.removed===result.old)localStorage.setItem(marker,'1');
+  return result
+ })().catch(e=>{console.warn('Offline migration',e.message);return null}).finally(()=>retiring56=null)
+}
+const retryPrior56=retry11;
+retry11=async function(){
+ if(saving22)return;
+ await retireAudio56(false);
+ return retryPrior56()
 };
