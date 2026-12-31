@@ -1,14 +1,17 @@
-# Little Genius Academy · Versi 27
+# Little Genius Academy · Versi 27b
 
 Setiap lajur menunjukkan jumlah kad yang tersedia dalam sesuatu permainan pada umur itu. Angka berasingan menunjukkan BM / bahasa Inggeris. Tanda — menunjukkan permainan belum dibuka pada umur itu. Kad pada umur berlainan boleh berkongsi isi.
 
 ## Semakan kandungan
 
-* **Warna** — 501 petunjuk keadaan sebenar dan 11 warna pengenalan. Contohnya isi tembikai, lampu berhenti dan bulatan pada bendera Jepun boleh mempunyai warna yang sama. Untuk soalan yang subjektif, gunakan sampel warna dalam soalan sebagai rujukan. Murid kecil menerima lebih banyak contoh visual. Soalan berkaitan bendera dan sains muncul kemudian.
+* **Warna** — 501 petunjuk keadaan sebenar dan 11 warna pengenalan. Contohnya isi tembikai, lampu berhenti dan bulatan pada bendera Jepun boleh mempunyai warna yang sama. Untuk soalan yang subjektif, gunakan sampel warna dalam soalan sebagai rujukan. Murid kecil menerima lebih banyak contoh visual. Pada umur 2–6 tahun, 142 petunjuk lanjutan digantikan dengan contoh harian. Hanya satu set digunakan pada setiap umur.
 * **Anggota badan** — 88 tindakan atau petunjuk anggota, 500 situasi deria dan 14 padanan asas. Contohnya tempat subang, mengikat tali kasut dan menyepak bulu ayam. Pilih bahagian paling sesuai antara pilihan yang ditawarkan.
 * **Geometri** — 3,600 bentuk bersambung dibahagi antara tujuh permainan. Ujian menggabungkan bentuk yang boleh disamakan melalui putaran, anjakan atau pantulan. Kedudukan gambar latar tiada nilai dalam pengiraan.
 * **Rentak rimba dan Mana berbeza** — 520 corak setiap satu. Menukar identiti semua haiwan tanpa mengubah struktur, atau membaca corak dari belakang tidak dikira sebagai corak tambahan. Dalam latihan mencari satu gambar tunggal, susunan berbeza masih boleh memerlukan cara penyelesaian yang sama.
 * **Pekerjaan** — 506 situasi tugas. Beberapa profesion boleh berkongsi tanggungjawab. Ujian automatik tidak menilai semua tafsiran yang munasabah.
+
+* **Jejak si Belang** — dua latihan arah dan 550 laluan. Pertukaran objek di hujung anak panah tidak dikira laluan baharu.
+* **Fikir sains** — satu latihan pengelasan bagi setiap hidupan yang disasarkan. Situasi deria kini turut tersedia bagi umur 7–10.
 
 ## Had semakan
 
@@ -112,7 +115,7 @@ Ujian mengesan kunci soalan berulang, pilihan sama, data audio yang hilang dan m
 | Deria saya | sense | — | — | 523 | 523 | 523 | 523 | 523 | 523 | 523 |
 | Bentuk sepadan | solid | — | — | 554 | 554 | 554 | 554 | 554 | 554 | 554 |
 | Rentak rimba | pattern | — | — | 520 | 520 | 520 | 520 | 520 | 520 | 520 |
-| Fikir sains | science | — | — | — | 906 | 906 | 574 | 574 | 574 | 574 |
+| Fikir sains | science | — | — | — | 774 | 774 | 942 | 942 | 942 | 942 |
 | Terapung atau tenggelam? | float | — | — | — | 1070 | 1070 | 1070 | 1070 | 772 | 772 |
 | Menara 3D | blocks | — | — | — | — | 792 | 789 | 791 | 791 | 791 |
 | Kumpulan sama | times | — | — | — | — | — | — | 774 | 774 | 774 |
@@ -120,6 +123,6 @@ Ujian mengesan kunci soalan berulang, pilihan sama, data audio yang hilang dan m
 | Cabaran kira | calc | — | — | — | — | — | 950 | 950 | 1121 | 1121 |
 | Kira baki | balance | — | — | — | — | — | — | 661 | 1291 | 1291 |
 | Ingat kad | memory | — | — | 763 | 763 | 763 | 763 | 763 | 763 | 763 |
-| Jejak si Belang | maze | — | — | 930 | 930 | 930 | 930 | 930 | 930 | 930 |
+| Jejak si Belang | maze | — | — | 552 | 552 | 552 | 552 | 552 | 552 | 552 |
 | Kawan kembar | same | 693 | 693 | 693 | 693 | 693 | 693 | 693 | 693 | 693 |
 | Cantum gambar | jig | 573 | 573 | 573 | 573 | 573 | 573 | 573 | 573 | 573 |

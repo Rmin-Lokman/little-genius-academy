@@ -1,6 +1,6 @@
 // Keep a fact stable across languages, hints and difficulty levels.
 Object.assign(prompts16,words27);
-Object.assign(bundle23,voice27,talk27);
+Object.assign(bundle23,voice27,talk27,sound27);
 const previous27=pool20,cache27=new Map(),formIds27=['bentukKenal','bentukCari','bentukPadan','blocks14','bayang','jig','faunaCantum'];
 const clean27=s=>s.split('|')[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const itemView27=(x,label=false)=>'<span class="part23 token27">'+x.pic+(label?'<b>'+esc(tx9(x.label))+'</b>':'')+'</span>';
@@ -11,8 +11,10 @@ const familiar27={1:'🍉',2:'🍓',3:'🍅',8:'🍒',14:'🌺',18:'🛑',21:'�
 function colours27(m){
  const items=sources26('colour',m.id),young=age()<=5;
  const result=previous27(m).filter(q=>!q.logic26);
- for(const [k,t,id] of real27){
-  let flag=flagIcon27(id),pic=flag||familiar27[id]||'',line=tx9(t);
+ const advanced=t=>/bendera|litmus|sulfat|kalium|sulfur|natrium|klorofil|planet|olimpik/i.test(t);
+ const subjects=age()<7?real27.filter(r=>!advanced(r[1])).concat(little27):real27;
+ for(const [k,t,id,icon] of subjects){
+  let flag=flagIcon27(id),pic=icon||flag||familiar27[id]||'',line=tx9(t);
   const hard=/bendera|litmus|sulfat|kalium|sulfur|natrium|klorofil|planet|olimpik/i.test(t);
   const lvl=hard?5:pic?0:Math.min(4,1+Math.floor(line.length/12));
   const sample=age()<=6||(!flag&&!/campuran|lampu isyarat|jalur gemilang|kitar semula/i.test(t));
@@ -71,9 +73,24 @@ function patterns27(m){
   q.rule27={code,at,order};return q
  })
 }
+const trim27=new WeakMap();
 const meaningBefore27=meaning25;
 meaning25=function(m,q){return q.rule27?q.fact20:meaningBefore27(m,q)};
 pool20=function(m){
+ if(m.id==='maze'||m.id==='science'){
+   const raw=previous27(m);
+   if(trim27.has(raw))return trim27.get(raw);
+   const used=new Set(),out=raw.filter(q=>{
+     let k;
+     if(q.type==='route17')k=q.cue.includes('➜')?'right':'left';
+     else if(q.type==='q18n1')k=q.right;
+     else return true;
+     if(used.has(k))return false;
+     used.add(k);return true
+   });
+   if(m.id==='science'&&!out.some(q=>q.type==='sense23'))out.push(...sensesSet23({id:'sense'}));
+   trim27.set(raw,out);return out
+ }
  const id=m.id,kind=modes26[id]?.split(' ')[0];
  if(!['colour','body','job'].includes(kind)&&!formIds27.includes(id)&&!['pattern','odd'].includes(id))return previous27(m);
  const key=[id,age(),state.lang].join('|');
@@ -116,4 +133,20 @@ ENG9.quest16=function(b,c,g){
  };
  cue.onclick=e=>{e.stopPropagation();guide()};
  if(age()<=3&&(q.job23!==undefined||q.motor27!==undefined||q.sense23!==undefined))c.demo()?.[0]?.classList.add('clue27')
+};
+// WebKit can fail to allocate the speech session after a long run of image and sound decoding.
+// Release rebuildable collections, retaining profile history and all offline files.
+const launchVoice27=yatiKerja9;
+function release27(){
+ for(const index of [cache27,store26,bankCache17,bank23,media22,banks25])index.clear()
+}
+yatiKerja9=async function(cacheOnly=false){
+ for(let pass=0;pass<3;pass++){
+  try{return await launchVoice27(cacheOnly)}
+  catch(error){
+   if(pass===2||!/memory|bounds|allocate|wasm|OrtCreateSession/i.test(String(error)))throw error;
+   release27();
+   await new Promise(done=>setTimeout(done,pass?1400:450))
+  }
+ }
 };
