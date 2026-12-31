@@ -22,6 +22,7 @@ if(engine==='chromium')require('./numbers25.cjs');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();
   console.log('Game result',games.slice(0,2200));
+  assert.match(games,/Wide  · Tall *($|\n)/m,'Check the last row of answers');
   assert.ok(!/Wide [^·\n]*ride/.test(games),'Route board overflows horizontally');
   assert.deepEqual(await t.evaluate(()=>[real27.length,little27.length,places28.length,shapes27.length,cycles27.length,odd27.length]),[501,142,40,3600,520,520]);
   await t.evaluate(()=>ridesAlbum26());

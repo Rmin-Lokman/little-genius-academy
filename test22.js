@@ -36,7 +36,7 @@ $('run').onclick=async()=>{
  function check(id,f){ids.add(id);all++;game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};try{f()}catch(e){errors.push(id+' '+lang+a+' '+e.message.slice(0,85))}}
  for(let m of MODS9)for(let g of m.games||[])if(g[4]<=a)check(g[0],()=>solve(g[0]));
  check('jig',()=>solve('jig'));
- for(let m of catalog16)if(m.min===a||a===10)check('mission-'+m.id,()=>{
+ for(let m of catalog16)if(m.min<=a)check('mission-'+m.id,()=>{
   let now=performance.now();begin16(m.id);timings.push(performance.now()-now);
   if(m.id==='eja'||m.id==='post14'){
    const template=document.createElement('template');
@@ -55,10 +55,10 @@ $('run').onclick=async()=>{
   }
   if(!game.testPass)throw Error('unfinished')
  });
- for(let m of catalog16)if(m.min===a||a===10)check('fresh-'+m.id,()=>{
+ for(let m of catalog16)if(m.min<=a)check('fresh-'+m.id,()=>{
   five19=true;begin17(m.id,true);
   if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<500)throw Error('length');
-  const at=game.bank16.findIndex(q=>m.id==='numTulis'&&a===10?q.trace24===358:q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
+  const at=game.bank16.findIndex(q=>m.id==='numTulis'&&a===10?q.trace24===358:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
   if(at>=0){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');

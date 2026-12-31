@@ -1,0 +1,12 @@
+.k9.quest18.compact29 .board9{justify-content:flex-start;padding-block:0;min-height:0}
+.k9.quest18.compact29 .stage16{flex:none;margin-block:0;padding-block:0}
+.k9.quest18.compact29 .stage16 .meter16{margin:6px auto 9px;padding-block:3px}
+.k9.quest18.compact29 .stage16 .cue16{min-height:12dvh;margin-block:0 13px;padding-block:5px;gap:4px}
+.k9.quest18.compact29 .stage16 .choices16{margin-block:0;gap:10px}
+.k9.quest18.compact29 .stage16 .choices16 .answer16{min-height:48px;padding-block:5px 8px}
+.k9.quest18.compact29 .stage16 .choices16 .answer16>.pic9{height:min(24vw,13dvh,154px);width:min(24vw,13dvh,154px)}
+.k9.quest18.compact29 .stage16 .letters20{margin-block:2px 10px}
+.k9.quest18.fit29 .board9{flex:0 0 var(--height29);height:var(--height29);overflow:clip;overflow-clip-margin:7px}
+.k9.quest18.fit29 .board9 .stage16{transform-origin:top center;transform:scale(var(--scale29))}
+.k9.quest18 .stage16 .nest29 .photo22{border-radius:16%}
+.k9.quest18 .stage16 .nest29 .cell26.focus26{outline:3px solid white}
