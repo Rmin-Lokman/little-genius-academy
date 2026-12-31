@@ -1,0 +1,21 @@
+.k9.quest18 .stage16 .cue16:has(.scene27,.plan27,.board27,.say23){padding:10px 6px;min-height:12dvh;margin:3px auto 12px}
+.k9.quest18 .stage16 .cue16:has(.scene27,.plan27,.board27,.say23) strong{width:100%;min-width:0}
+.k9.quest18 .stage16 .scene27,.k9.quest18 .stage16 .board27{display:flex;justify-content:center;align-items:center;gap:12px}
+.k9.quest18 .stage16 .scene27{margin:0 auto 10px}
+.k9.quest18 .stage16 .illustration27{font-size:min(18vw,11dvh,104px);line-height:1.1}
+.k9.quest18 .stage16 .swatch27{display:block;width:min(25vw,13dvh,125px);aspect-ratio:1.1;border-radius:56% 44% 62% 38%/45% 48% 52% 55%;background:radial-gradient(ellipse at 30% 17%,#ffffff68 5%,transparent 27%),var(--ink);box-shadow:inset 0 -6px #152d5126,0 3px 3px #11274928;border:2px solid #23457088}
+.k9.quest18 .stage16 .answer16 .token27 svg,.k9.quest18 .stage16 .answer16 .piece27 svg{width:min(22vw,14dvh,158px);height:min(22vw,14dvh,158px);max-width:100%;filter:drop-shadow(0 3px 1px #12345530);margin:0}
+.k9.quest18 .stage16 .answer16:has(.token27,.piece27){padding:5px 2px 8px;min-height:13dvh}
+.k9.quest18 .stage16 .board27>svg{width:min(50vw,23dvh,270px);height:min(50vw,23dvh,270px);filter:drop-shadow(0 4px #15385829)}
+.k9.quest18 .stage16 .board27>.pic9{height:min(22vw,13dvh);width:min(22vw,13dvh)}
+.k9.quest18 .stage16 .plan27{display:grid;gap:8px;place-items:center;width:100%}
+.k9.quest18 .stage16 .line27{width:min(100%,71dvh,640px);display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px}
+.k9.quest18 .stage16 .line27 i:not(.pic9){display:grid;place-items:center;min-width:0;background:#d9f1ff;border-radius:20%;font:900 min(6vw,38px)/1 system-ui;color:#00487e}
+.k9.quest18 .stage16 .line27 i.guide27{background:#ffe894;outline:2px solid #bf7900}
+.k9.quest18 .stage16 .line27 i.pic9{width:100%;height:auto;aspect-ratio:1;max-height:10dvh;max-width:10dvh;margin:0}
+.k9.quest18 .stage16 .choices16 .answer16.clue27{animation:hint27 2.6s ease-out}
+@keyframes hint27{0%,75%{outline:5px solid #007852;outline-offset:2px}100%{outline:0 solid transparent}}
+@media(max-height:890px){
+.k9.quest18 .stage16:has(.letters20,.keys20,.raft24,.ring9) .cue16{margin:0 auto 8px;padding:5px;min-height:10dvh}
+.k9.quest18 .stage16 .answer16 svg.kid9{max-height:16dvh}
+}
