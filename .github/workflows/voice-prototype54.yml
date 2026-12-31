@@ -21,6 +21,18 @@ jobs:
         run: bash prototype54/build.sh
       - name: Measure generated PCM speech
         run: node prototype54/smoke.mjs
+      - name: Test offline browser PCM generation
+        run: |
+          mkdir -p "$RUNNER_TEMP/voice-test"
+          cd "$RUNNER_TEMP/voice-test"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps webkit chromium
+          cd "$GITHUB_WORKSPACE"
+          (cd prototype54 && python3 -m http.server 8254 --bind 127.0.0.1) >/tmp/voice54-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for try in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8254/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/voice-test/node_modules" node prototype54/browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
