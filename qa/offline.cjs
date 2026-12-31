@@ -205,6 +205,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await require('./ride55-layout.cjs')(t);
   await require('./spatial57-layout.cjs')(t);
   await require('./colour58-layout.cjs')(t);
+  await require('./pack59-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
@@ -249,6 +250,6 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await t.getByRole('button',{name:'Jom teka'}).click();
   await t.waitForSelector('.answer16');
   console.log('Offline touch album and quiz ok',errors.length,'page errors');assert.equal(errors.length,0);
-  assert.match(games,/\b0 errors /);assert.match(result,/English 384 preserved \/ 100 generated/);const bm=result.match(/\bBM (\d+) \/ (\d+)/),spatial=result.match(/Spatial English (\d+) \/ (\d+)/);assert.ok(bm&&+bm[1]===+bm[2]&&+bm[1]>=900);assert.ok(spatial&&+spatial[1]===+spatial[2]&&+spatial[1]===await t.evaluate(()=>spatial57English.size));const colour=result.match(/Colour English (\d+) \/ (\d+)/);assert.ok(colour&&+colour[1]===+colour[2]&&+colour[1]===await t.evaluate(()=>colour58English.size));assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
+  assert.match(games,/\b0 errors /);assert.match(result,/English 384 preserved \/ 100 generated/);const bm=result.match(/\bBM (\d+) \/ (\d+)/),spatial=result.match(/Spatial English (\d+) \/ (\d+)/);assert.ok(bm&&+bm[1]===+bm[2]&&+bm[1]>=900);assert.ok(spatial&&+spatial[1]===+spatial[2]&&+spatial[1]===await t.evaluate(()=>spatial57English.size));const colour=result.match(/Colour English (\d+) \/ (\d+)/);assert.ok(colour&&+colour[1]===+colour[2]&&+colour[1]===await t.evaluate(()=>colour58English.size));const pack=result.match(/Pack English (\d+) \/ (\d+)/);assert.ok(pack&&+pack[1]===+pack[2]&&+pack[1]===await t.evaluate(()=>pack59English.size));assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

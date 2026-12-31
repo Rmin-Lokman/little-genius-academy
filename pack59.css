@@ -1,0 +1,4 @@
+.k9.quest18 .pack59scene{background-image:url(./pack59-scenes.webp);background-size:500% 400%;aspect-ratio:24/17}
+.k9.quest18 .pack59item{background-image:url(./pack59-items.webp);background-size:1000% 400%;background-repeat:no-repeat;aspect-ratio:3/2}
+.pack59stage .spatial57result{width:40%}
+@media(orientation:landscape) and (max-height:620px){.pack59stage .spatial57choice{grid-template-columns:minmax(80px,1fr) minmax(0,1.15fr);gap:4px}.pack59stage .spatial57choice .spatial57mini{min-width:80px;width:100%;max-width:110px;justify-self:center}.pack59stage .spatial57choice b{font-size:15px;overflow-wrap:anywhere}}
