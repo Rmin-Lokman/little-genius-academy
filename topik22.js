@@ -416,3 +416,34 @@ function cook22(){
  }
  return out
 }
+// Retry only missing assets. A full device should never show a false ready status.
+const statusBefore22=panel11;
+let saving22=false,remaining22='',space22=false;
+panel11=function(){
+ let text=statusBefore22();
+ const status=remaining22||(space22?T('Storan tidak mencukupi. Kosongkan ruang dan cuba lagi.','Storage is full. Free some space and try again.'):'');
+ return status?text.replace(msg11(),status):text
+};
+retry11=async function(){
+ if(saving22)return;
+ if(!navigator.serviceWorker?.controller){location.reload();return}
+ saving22=true;space22=false;check11='loading';show11();
+ try{
+  const gaps=await unavailable21(),cache=await caches.open(OFFLINE_CACHE);
+  if(gaps.some(f=>!/^\.\/(nature22|yati\/model22)\//.test(f))){
+   await navigator.serviceWorker.getRegistration().then(r=>r?.update());
+  }
+  for(let i=0;i<gaps.length;i+=3){
+   remaining22=T('Menyimpan fail ','Saving files ')+(i+1)+' / '+gaps.length;show11();
+   await Promise.all(gaps.slice(i,i+3).map(async path=>{
+    const r=await fetch(path,{cache:'reload'});
+    if(r.status!==200)throw Error('Missing file');
+    try{await cache.put(path,r)}catch(e){if(e.name==='QuotaExceededError')space22=true;throw e}
+   }))
+  }
+  offlineReady=!(await unavailable21()).length;
+  if(!offlineReady)throw Error('Offline media incomplete');
+  remaining22='';yatiGagal9=0;await checkSound11()
+ }catch{offlineReady=false;check11='failed'}
+ finally{saving22=false;remaining22='';show11()}
+};
