@@ -7,7 +7,8 @@ const initMs=Math.round(performance.now()-start);
 const phrases=['Well done! You found the right answer.','Which fruit has a crown of green leaves?','What is seven plus three?','Choose one and put it into the basket.','Ibu wants pandan leaves to add fragrance to rice.','Look at the picture and choose the best answer.'];
 const timings=[];
 for(const phrase of phrases){
- const t=performance.now(),p=mod.stringToNewUTF8(phrase);
+ const t=performance.now(),bytes=new TextEncoder().encode(phrase),p=mod._malloc(bytes.length+1);
+ mod.HEAPU8.set(bytes,p);mod.HEAPU8[p+bytes.length]=0;
  const samples=mod._lga_speak(p);mod._free(p);
  const rate=mod._lga_rate(),nch=mod._lga_channels(),offset=mod._lga_samples()>>1;
  assert.ok(samples>rate/4&&samples<rate*30,phrase);

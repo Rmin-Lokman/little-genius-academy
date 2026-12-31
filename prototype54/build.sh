@@ -22,7 +22,7 @@ ls -lh "$lib"
 emcc "$root/bridge.c" -I"$src/include" -O3 -L"$lib" -lflite_cmu_us_slt -lflite_usenglish -lflite_cmulex -lflite -lm \
   -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createVoice54 -sENVIRONMENT=web,worker -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0 \
   -sEXPORTED_FUNCTIONS='["_malloc","_free","_lga_voice_init","_lga_speak","_lga_samples","_lga_rate","_lga_channels","_lga_release","_lga_close"]' \
-  -sEXPORTED_RUNTIME_METHODS='["stringToNewUTF8","HEAP16"]' -o "$out/voice54.mjs"
+  -sEXPORTED_RUNTIME_METHODS='[]' -o "$out/voice54.mjs"
 for f in COPYING LICENSE README; do if [ -f "$src/$f" ]; then cp "$src/$f" "$out/FLITE-$f"; fi; done
 # Include voice source notice headers, even when the voice uses the engine's license.
 find "$src/lang/cmu_us_slt" -maxdepth 1 -iname 'COPYING*' -o -iname 'LICENSE*' | while read -r f; do cp "$f" "$out/SLT-$(basename "$f")"; done
