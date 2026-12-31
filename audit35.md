@@ -41,7 +41,7 @@
 | Label pekerjaan | 36,432 |
 | Jawapan aksi selamat/adab dan sumber klasifikasi | 14,952 setiap kategori |
 
-Ujian jawapan baharu ditambah kepada CI Chromium, bersama ujian numerik, geometri, gambar, sejarah tanpa ulang dan pelayar terdahulu. Ujian WebKit dan Chromium versi 35 juga dijadualkan selepas penerbitan.
+Ujian jawapan baharu ditambah kepada CI Chromium, bersama ujian numerik, geometri, gambar, sejarah tanpa ulang dan pelayar terdahulu. Ujian GitHub Actions versi 35 [lulus kedua-dua Chromium dan WebKit](https://github.com/Rmin-Lokman/little-genius-academy/actions/runs/52963928343). Setiap pelayar memasang 583 fail, 0 fail hilang, pelayan ujian diputuskan, 4,782 pemeriksaan permainan asal dilaksanakan bersama semakan aras asas/pengayaan dan pembetulan pasu/jam, 0 ralat dan tiada limpahan mendatar/menegak yang dikesan oleh ujian. Sebanyak 8,084 segmen audio, 500 foto alam, 500 foto kenderaan dan BM 775/775 diuji. Laman dibuka semula daripada cache tanpa pelayan dan memaparkan status “Permainan dan suara BM + EN sedia di luar talian”; album serta kuiz sentuhan berfungsi tanpa ralat pelayar. GitHub Pages [berjaya menerbitkan versi ini](https://github.com/Rmin-Lokman/little-genius-academy/actions/runs/52963926068). Halaman awam juga disahkan memuatkan skrip pembetulan versi 35.
 
 ## Had pengesahan
 
