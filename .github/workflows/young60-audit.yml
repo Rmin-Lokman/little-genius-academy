@@ -1,0 +1,22 @@
+name: Early learner content audit (no deployment)
+on:
+  push:
+    branches: [audit-young60]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node qa/young60.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: young60-review
+          path: |
+            young60-full.json
+            young60-summary.json
+          retention-days: 10
