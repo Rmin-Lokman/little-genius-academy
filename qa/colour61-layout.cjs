@@ -31,10 +31,10 @@ module.exports=async function(t){
   const q=pool20(catalog16.find(m=>m.id===id)).find(q=>q.colour61?.source===i);game.bank16[0]=q;game.part16=null;render()
  },{lang,a,i});
  try{
-  const main=await run(true);console.log('Daily colour layouts',JSON.stringify(main));assert.deepEqual(main,{n:356,errors:[]});
+  const main=await run(true);console.log('Daily colour layouts',JSON.stringify(main));assert.deepEqual(main,{n:360,errors:[]});
   const other=[];
   for(const v of [{width:375,height:667},{width:844,height:390}]){
-   await t.setViewportSize(v);const result=await run(false);other.push([v,result]);console.log('Daily colour viewport',JSON.stringify({v,result}));assert.deepEqual(result,{n:68,errors:[]});
+   await t.setViewportSize(v);const result=await run(false);other.push([v,result]);console.log('Daily colour viewport',JSON.stringify({v,result}));assert.deepEqual(result,{n:72,errors:[]});
   }
   console.log('Daily colour compact and landscape layouts',JSON.stringify(other));
   await t.setViewportSize(original);
@@ -53,6 +53,6 @@ module.exports=async function(t){
   assert.ok(await t.evaluate(()=>game.testPass&&!!ctx9.b.querySelector('.spatial57done')));
   }
   const exhausted=await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=3;const id='selipar',m=catalog16.find(x=>x.id===id);keep20(id,[]);const bank=book19(m).bank16;keep20(id,bank.map(q=>identity17(m,q)));game=null;screen='hub';begin17(id,true);const result=[game===null,book19(m).bank16.length];keep20(id,[]);return result});assert.deepEqual(exhausted,[true,0]);
-  console.log('Daily colour60: age-language render, exact atlas, non-scoring listening, wrong/correct action, persistent history and pointer drag PASS')
+  console.log('Daily colour61: age-language render, exact atlas, non-scoring listening, wrong/correct action, persistent history and pointer drag PASS')
  }finally{await t.setViewportSize(original);await t.evaluate(()=>{for(const [e,d] of colour61Hidden||[])e.style.display=d;delete window.colour61Hidden})}
 };

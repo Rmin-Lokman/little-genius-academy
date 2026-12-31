@@ -30,7 +30,9 @@ for(const l of ['ms','en'])for(let a=2;a<=10;a++){
     keep20(target.id,first);keep20(m.id,[]);
     const deck=book19(m).bank16;
     const firstUsed=deck.findIndex(q=>first.includes(identity17(m,q)));
-    assert.ok(firstUsed>0);
+    const sharedCount=deck.filter(q=>first.includes(identity17(m,q))).length;
+    assert.equal(firstUsed,deck.length-sharedCount,m.id+' '+a+' '+l+' sister history order');
+    assert.equal(sharedCount,first.length,m.id+' '+a+' '+l+' sister history retained');
     assert.ok(deck.slice(firstUsed).every(q=>first.includes(identity17(m,q))));
     keep20(target.id,[]);
    }
