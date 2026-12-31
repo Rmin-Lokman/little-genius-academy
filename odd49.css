@@ -5,9 +5,9 @@
 .odd49choice{display:grid;grid-template-rows:auto 1fr;gap:5px;align-items:center;justify-items:center;width:100%;max-width:100%;pointer-events:none}
 .odd49art{display:block;flex:none;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;border-radius:12px;max-width:100%;width:min(28vw,27dvh,210px);animation:odd49arrive .25s ease-out}
 .odd49choice b{font:800 clamp(14px,3.5vw,20px)/1.08 system-ui;color:#204457;white-space:normal;overflow-wrap:anywhere;text-align:center}
-.odd49hear{display:grid;place-items:center;min-width:48px;min-height:48px;border-radius:14px;border:2px solid #76bdd5;background:#ecfbff;color:#12516f;box-shadow:0 3px 0 #5793ae;touch-action:manipulation}
+.k9.quest18 .odd49hear{display:grid;place-items:center;min-width:48px;min-height:48px;border-radius:14px;border:2px solid #76bdd5;background:#ecfbff;color:#12516f;box-shadow:0 3px 0 #5793ae;touch-action:manipulation}
 .odd49hear svg{width:24px;height:24px}
-.odd49hear.speaking42{outline:3px solid #07839c;background:#b9edfa}
+.k9.quest18 .odd49hear.speaking42{outline:3px solid #07839c;background:#b9edfa}
 .k9.quest18 .stage16.odd49stage .odd49tray{display:flex;align-items:center;justify-content:center;gap:14px;width:min(92%,340px);padding:6px 12px;margin:0 auto;min-height:90px;border-radius:25px;background:linear-gradient(145deg,#fff5bb,#ffd679);border:4px dashed #ba8b36;box-shadow:0 5px 0 #be8e35;color:#543919;touch-action:manipulation;font:900 clamp(20px,5vw,27px)/1.1 system-ui}
 .odd49slot{position:relative;display:grid;place-items:center;flex:none;width:65px;height:65px;border-radius:18px;background:#fffdf5;color:#b88424;font:900 42px/1 system-ui;box-shadow:inset 0 4px 5px #ab82232a}
 .odd49slot .odd49art{width:100%;border-radius:14px}
@@ -19,9 +19,16 @@
 @keyframes odd49win{50%{transform:scale(1.045)}}
 @media(max-width:420px){.k9.quest18 .stage16.odd49stage .choices16.odd49choices{gap:6px;margin-block:6px 12px}.k9.quest18 .stage16.odd49stage .answer16{min-height:100px;padding:3px;border-radius:14px}.odd49choice b{font-size:14px}.odd49tile{gap:3px}}
 @media(min-width:700px){.odd49art{width:min(23vw,26dvh,220px)}}
-@media(orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.odd49stage .choices16.odd49choices{max-width:560px;gap:7px;margin-block:4px 7px}.odd49art{width:min(15vw,25dvh,105px)}.odd49choice b{font-size:15px}.k9.quest18 .stage16.odd49stage .answer16{min-height:75px}.odd49hear{min-height:44px}.k9.quest18 .stage16.odd49stage .odd49tray{min-height:58px;padding:3px 9px;border-radius:17px}.odd49slot{width:44px;height:44px;font-size:31px}}
+@media(orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.odd49stage .choices16.odd49choices{max-width:560px;gap:7px;margin-block:4px 7px}.odd49art{width:min(15vw,25dvh,105px)}.odd49choice b{font-size:15px}.k9.quest18 .stage16.odd49stage .answer16{min-height:75px}.k9.quest18 .odd49hear{min-height:44px}.k9.quest18 .stage16.odd49stage .odd49tray{min-height:58px;padding:3px 9px;border-radius:17px}.odd49slot{width:44px;height:44px;font-size:31px}}
 @media(prefers-reduced-motion:reduce){.odd49art,.odd49tray{animation:none!important}}
-.odd49hear{min-width:58px;min-height:58px}
+.k9.quest18 .odd49hear{min-width:58px;min-height:58px}
 .odd49choice b{font-size:clamp(16px,3.6vw,21px)}
 @media(max-width:420px){.odd49choice b{font-size:16px}}
-@media(orientation:landscape) and (max-height:540px){.odd49hear{min-height:56px}.odd49choice b{font-size:16px}}
+@media(orientation:landscape) and (max-height:540px){.k9.quest18 .odd49hear{min-height:56px}.odd49choice b{font-size:16px}}
+
+/* The global .k9 button reset has greater specificity than a lone class. */
+.k9.quest18 .stage16.odd49stage .odd49tile{grid-template-rows:auto auto;min-height:0}
+.k9.quest18 .stage16.odd49stage .choices16.odd49choices .answer16{height:auto;align-self:stretch;min-height:110px}
+.k9.quest18 .stage16.odd49stage .odd49hear{width:100%;min-width:44px;height:58px;min-height:58px;box-sizing:border-box;flex-shrink:0}
+@media (max-width:420px){.k9.quest18 .stage16.odd49stage .choices16.odd49choices .answer16{min-height:100px}}
+@media (orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.odd49stage .choices16.odd49choices .answer16{min-height:75px}.k9.quest18 .stage16.odd49stage .odd49hear{height:48px;min-height:48px}}

@@ -15,7 +15,7 @@ module.exports=async function(t){
      if(answers.length!==3||hear.length!==3||pics.length!==3||!right||!right.innerHTML.includes('odd49-a.webp'))fail.push('three choices and correct image');
      if(!right?.hear17?.length||right.hear17[0]!==option17(q,q.right)[0]||!ctx9.voice.includes(q.voice[0]))fail.push('speech');
      if(pics.some(p=>p.getBoundingClientRect().width<70)||answers.some(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44}))fail.push('image/answer size');
-     if([...hear,tray].some(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44||r.bottom>innerHeight+5||r.top<0}))fail.push('audio/tray geometry');
+     if([...hear,tray].some(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44||r.bottom>innerHeight+5||r.top<0}))fail.push(['audio/tray geometry',innerHeight,...[...hear,tray].map(e=>{const r=e.getBoundingClientRect();return [e.className,Math.round(r.width),Math.round(r.height),Math.round(r.top),Math.round(r.bottom)]})]);
      if(ctx9.b.scrollWidth>ctx9.b.clientWidth+6)fail.push('wide');
      hear[0]?.click();if(ctx9.miss||game.testPass||game.at16!==before)fail.push('speaker scored');
      const wrong=answers.find(e=>e!==right);wrong?.click();

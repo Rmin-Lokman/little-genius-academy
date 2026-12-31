@@ -35,6 +35,7 @@ jobs:
       - run: node qa/share47.cjs
       - run: node qa/worker48.cjs
       - run: node qa/odd49.cjs
+      - run: node qa/storage50.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

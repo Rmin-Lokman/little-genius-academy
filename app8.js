@@ -70,7 +70,7 @@ function probeWorker45(worker,message,ms=4000){
   try{worker.postMessage(message,[channel.port2])}catch{done(null)}
  })
 }
-let offlineProblem45='',missingCount45=0,updateRelease46='';
+let offlineProblem45='',missingCount45=0,updateRelease46='',offlineReport50=null;
 function releaseOrder46(x){
  const m=/^lga-v11-play(\d+)([a-z]*)$/.exec(x||'');
  return m?[Number(m[1]),m[2]]:null
@@ -138,8 +138,9 @@ await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;i
 // Do not accept a stale cache or an older worker as proof of current readiness.
 async function unavailable21(){
  const worker=navigator.serviceWorker?.controller;
- if(!worker)return OFFLINE_ASSETS.slice();
+ if(!worker){offlineReport50=null;return OFFLINE_ASSETS.slice()}
  const result=await probeWorker45(worker,{verifyOffline45:true},60000);
- if(worker!==navigator.serviceWorker.controller||result?.release!==OFFLINE_CACHE||!Array.isArray(result.missing))return OFFLINE_ASSETS.slice();
+ if(worker!==navigator.serviceWorker.controller||result?.release!==OFFLINE_CACHE||!Array.isArray(result.missing)){offlineReport50=null;return OFFLINE_ASSETS.slice()}
+ offlineReport50=result.stats||null;
  return result.missing.filter(f=>OFFLINE_ASSETS.includes(f))
 }
