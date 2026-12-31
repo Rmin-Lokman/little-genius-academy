@@ -5,6 +5,7 @@ on:
     paths:
       - 'wildlife/build.py'
       - 'wildlife/sources.json'
+      - 'wildlife/flock.py'
 permissions:
   contents: read
 jobs:
@@ -15,8 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil
-      - run: /usr/bin/python3 wildlife/build.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil python3-numpy
+      - run: /usr/bin/python3 wildlife/flock.py
       - uses: actions/upload-artifact@v4
         with:
           name: animal-recordings
