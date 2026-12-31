@@ -1,4 +1,6 @@
 // Kampung Bijak: permainan asli Little Genius Academy, keluaran 9
+// selamat walaupun foto9.js belum sempat dimuat
+var FOTO9=FOTO9||{},BUNYI9=BUNYI9||{},BUNYIWM9=BUNYIWM9||{},FPOS9=FPOS9||{},fotoUrl9=fotoUrl9||(()=>''),bunyiUrl9=bunyiUrl9||(()=>'');
 const U9={
  bunyi:'Dengar bunyinya. Haiwan apakah ini?|Listen to the sound. Which animal is it?',pick:'Pilih satu permainan.|Choose a game.',mod:'Pilih kotak yang kamu suka.|Pick the one you like.',who:'Siapa nak bermain?|Who wants to play?',go:'Jom main!|Let\'s play!',next:'Seterusnya|Next',prev:'Sebelumnya|Back',again:'Main lagi|Play again',other:'Permainan lain|Another game',cat:'Pilih kumpulan haiwan.|Choose an animal group.',
  card:'Tekan gambar untuk dengar.|Tap the picture to listen.',gather:'Tekan semua buah yang sama dan masukkan ke dalam bakul.|Tap every matching fruit to fill the basket.',
@@ -64,7 +66,16 @@ function msVoice9(){if(!('speechSynthesis' in window))return null;
 const src9=()=>localStorage.getItem('vsrc9')==='yati'?'yati':'telefon';
 const usePhone9=l=>l==='ms'&&badTts9<2&&src9()==='telefon'&&msVoice9();
 let yati9=null,yatiOk9=0,yatiMem9=new Map();
-function loadYati9(){return yati9||=(yatiOk9=1,toast(T('⏬ Suara Melayu sedang dimuat turun (sekali sahaja, kira-kira 20 MB)…','⏬ Downloading the Malay voice (once only, about 20 MB)…')),import('./yati/yati.js').then(async m=>{await m.load();yatiOk9=2;if(document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9();return m}).catch(e=>{console.warn(e);yati9=null;yatiOk9=3;return null}))}
+function yatiKerja9(){return new Promise((ok,no)=>{let w=new Worker('./yati/kerja.js',{type:'module'}),n=0,m=new Map();
+ let ask=t=>new Promise((y,x)=>{let id=++n;m.set(id,[y,x]);w.postMessage({id,t})});
+ w.onmessage=e=>{let p=m.get(e.data.id);if(!p)return;m.delete(e.data.id);e.data.err?p[1](new Error(e.data.err)):p[0](e.data)};
+ w.onerror=e=>{let x=new Error(e.message||'worker');for(let p of m.values())p[1](x);m.clear();no(x)};
+ ask().then(()=>ok({speak:ask}),x=>{w.terminate();no(x)})})}
+let yatiGagal9=0;
+function loadYati9(){if(yati9)return yati9;if(Date.now()-yatiGagal9<60000)return Promise.resolve(null);
+ yatiOk9=1;let lambat=setTimeout(()=>toast(T('⏬ Suara Melayu sedang dimuat turun (sekali sahaja, kira-kira 20 MB)…','⏬ Downloading the Malay voice (once only, about 20 MB)…')),1500);
+ let siap=()=>{clearTimeout(lambat);let e=document.getElementById('vs9');if(e)e.outerHTML=voicePanel9()};
+ return yati9=yatiKerja9().then(m=>{yatiOk9=2;siap();if(localStorage.getItem('yati9')!=='1'){localStorage.setItem('yati9','1');toast(T('✅ Suara Melayu sudah sedia','✅ Malay voice is ready'))}return m}).catch(e=>{console.warn(e);yati9=null;yatiGagal9=Date.now();yatiOk9=3;siap();toast(T('Suara Melayu gagal dimuat turun. Semak internet.','The Malay voice could not be downloaded. Check the internet.'));return null})}
 async function sayYati9(t,opt,tok){t=t.replace('~','');let m=await loadYati9();if(tok!==voiceTok9||!m)return !!m;let c=yatiMem9.get(t);
  if(!c){try{let q=await m.speak(t);c=[URL.createObjectURL(q.blob),q.ms];if(yatiMem9.size>250){let [k,v]=yatiMem9.entries().next().value;URL.revokeObjectURL(v[0]);yatiMem9.delete(k)}yatiMem9.set(t,c)}catch(e){console.warn(e);return false}}
  if(tok!==voiceTok9)return true;await play9(c[0],c[1],opt,tok);return true}
@@ -105,7 +116,7 @@ const vBtn9=(c='rnd9')=>`<button class="${c} vo9 ${voiceOn9()?'':'off9'}" onclic
 function voice9Toggle(){let on=!voiceOn9();localStorage.setItem('voice9',on?'1':'0');hush9();stopAudio();
  document.querySelectorAll('.vo9').forEach(b=>{b.classList.toggle('off9',!on);b.setAttribute('aria-pressed',on);b.innerHTML=vIcon9()});
  toast(on?T('🔊 Suara dipasang','🔊 Voice on'):T('🔇 Suara dimatikan','🔇 Voice off'));if(on)say9(U9.voiceOn)}
-function vsrc9(k){localStorage.setItem('vsrc9',k);badTts9=0;localStorage.setItem('voice9','1');render();let l=state.lang;state.lang='ms';say9(U9.voiceTest);state.lang=l}
+function vsrc9(k){localStorage.setItem('vsrc9',k);badTts9=0;yatiGagal9=0;localStorage.setItem('voice9','1');render();let l=state.lang;state.lang='ms';say9(U9.voiceTest);state.lang=l}
 let music9=null;const musicOn9=()=>localStorage.getItem('music9')!=='0';
 function tune9(){try{if(musicOn9()&&!document.hidden&&screen!=='profiles'&&screen!=='parents'){music9||=Object.assign(new Audio('./music9.mp3'),{loop:true});music9.volume=.5;music9.play().catch(()=>{})}else music9?.pause()}catch{}}
 function music9Toggle(){localStorage.setItem('music9',musicOn9()?'0':'1');tune9();document.querySelectorAll('.mus9').forEach(b=>b.classList.toggle('off9',!musicOn9()));say9(musicOn9()?U9.musicOn:U9.musicOff)}
