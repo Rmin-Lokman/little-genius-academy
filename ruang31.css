@@ -1,0 +1,14 @@
+.k9.quest18 .stage16 .steps31{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;width:100%;margin:0 auto 14px}
+.k9.quest18 .stage16 .steps31 button{border:2px solid #fff;background:linear-gradient(#fff,#d4eeff);box-shadow:0 4px #639bbd;border-radius:16px;min-height:46px;color:#123659;font:800 clamp(16px,4.3vw,22px)/1.2 system-ui;display:flex;align-items:center;justify-content:center;gap:.36em;padding:5px 9px;touch-action:manipulation}
+.k9.quest18 .stage16 .steps31 button span{font-size:1.3em;color:#036f74}
+.k9.quest18 .stage16 .steps31 button.active31{background:#ffed94;box-shadow:0 4px #d99923}
+.k9.quest18 .stage16 .steps31 button:active{transform:translateY(2px)}
+.k9.quest18 .stage16 .cube31{fill:#fff;fill-opacity:.11;stroke:white;stroke-opacity:.56;stroke-width:.85;pointer-events:none}
+.k9.quest18 .stage16 .board27 svg:has(rect[fill="#0e7e96"]) .cube31{fill:#bce5ec;fill-opacity:.4;stroke:#5797aa}
+.k9.quest18 .stage16 .board27 svg{filter:drop-shadow(0 4px 0 #074259) drop-shadow(0 7px 4px #0e354836)}
+@media(prefers-reduced-motion:no-preference){
+.k9.quest18 .stage16 .cube31.pulse31,.k9.quest18 .stage16 .board27 .cube31.pulse31{animation:light31 .7s ease-in-out both;animation-delay:calc(var(--j)*.32s)}
+.k9.quest18 .stage16 .active31 b{animation:mark31 .6s ease-in-out;animation-delay:calc(var(--j)*.32s)}
+}
+@keyframes mark31{50%{color:#8f310c;transform:translateY(-3px)}}
+@keyframes light31{50%{fill:#ffcd2d;fill-opacity:1}}

@@ -64,6 +64,11 @@ $('run').onclick=async()=>{
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');
    if(ctx9.b.querySelector('.choices16').getBoundingClientRect().bottom-document.querySelector('.play9').getBoundingClientRect().top>innerHeight+10)high.add(m.id+'-new');
    if(!game.current17.extra21)throw Error('wrong set');
+   if(spatial31(game.current17)||animals31(game.current17).length){
+    const controls=ctx9.b.querySelectorAll('.steps31 button');
+    if(controls.length!==(spatial31(game.current17)?2:1))throw Error('clue count');
+    for(const button of controls){button.click();if(!button.classList.contains('active31')||game.testPass)throw Error('clue action')}
+   }
    let el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);
    wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted');
   }
@@ -128,7 +133,7 @@ $('testaudio').onclick=async()=>{
  for(const [label,[part,o,n]] of Object.entries(bundle23)){let raw=await raw23(part);let a=await A.decodeAudioData(raw.slice(o,o+n));if(!a.duration||!a.getChannelData(0).some(x=>Math.abs(x)>.001))throw Error('silent '+label); count++}
  let cars23=0;for(const [id,,,p,o,n] of angkut23){let d=await raw23(p);let im=new Image(),url=URL.createObjectURL(new Blob([d.slice(o,o+n)],{type:'image/webp'}));im.src=url;await im.decode();URL.revokeObjectURL(url);cars23++}
  log('Decoded '+count+' / photos '+photoCount+' / vehicles '+cars23);
- let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);let samples=0;
+ let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);let samples=0;
  for(let word of words){let x=await worker.speak(normalizeMalay18(word));let a=await A.decodeAudioData(await x.blob.arrayBuffer());if(a.duration<.17||!a.getChannelData(0).some(n=>Math.abs(n)>.001))throw Error('silent '+word);samples++;if(samples%10===0)log(samples+' BM');if(samples===words.size)log('BM '+samples+' / '+words.size)}
  }catch(e){log('Error '+e.message)}finally{await A.close();log('END')}
 };
