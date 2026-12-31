@@ -92,7 +92,7 @@ prepare11=async function(){
   if(!english||!malay||!daily)throw Error('audio');
   const [en,bm]=await Promise.all([english.speak('Good morning!'),malay.speak('Selamat pagi.')]);
   if(en.data.byteLength<2000||bm.blob.size<2000)throw Error('voice');
-  if(!await localAsset37(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('BM model');
+  if(!await localAsset37(new URL('./yati/ort-pack56.mjs',location.href).href))throw Error('BM model');
   // Check retained recording ranges one file at a time and release buffers.
   const parts=new Set(Object.values(retained56).map(r=>r[0]));
   for(const part of parts){

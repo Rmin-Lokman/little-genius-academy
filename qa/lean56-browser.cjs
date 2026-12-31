@@ -10,7 +10,7 @@ const engine=process.argv[2];
   await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:240000});
   const gaps=await t.evaluate(()=>unavailable21());console.log('Lean manifest gaps',gaps.length,gaps.slice(0,5));assert.equal(gaps.length,0);
-  const status=await t.evaluate(()=>offlineReport50);assert.equal(status.missingFiles,0);assert.ok(status.totalBytes<84*1024*1024);console.log('Lean package',JSON.stringify(status));
+  const status=await t.evaluate(()=>offlineReport50);assert.equal(status.missingFiles,0);assert.ok(status.totalBytes<79*1024*1024);console.log('Lean package',JSON.stringify(status));
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch('http://127.0.0.1:8256/');await new Promise(r=>setTimeout(r,100))}catch{break}}
   await assert.rejects(fetch('http://127.0.0.1:8256/'));if(engine==='chromium')await ctx.setOffline(true); // WebKit: server killed and external routes blocked; no live source.
@@ -46,6 +46,7 @@ const engine=process.argv[2];
   console.log('Playback',JSON.stringify(playback));assert.equal(playback.returned,true);assert.equal(playback.started.length,2);assert.deepEqual(playback.fail,[]);assert.deepEqual(playback.missed,[]);
   const fresh=await t.evaluate(async()=>{const m=await englishModel56();m.close();const next=await englishModel56();const r=await next.speak('Welcome back.');next.close();return r.ms});
   assert.ok(fresh>100);
+  const bm=await t.evaluate(async()=>{const v=await yatiKerja9(true);try{const x=await v.speak('Selamat pagi.');const a=new AudioContext();try{let b=await a.decodeAudioData(await x.blob.arrayBuffer());return b.duration>0.17&&b.getChannelData(0).some(x=>Math.abs(x)>.001)}finally{await a.close()}}finally{v.close()}});assert.equal(bm,true);console.log('Compressed BM runtime actual offline synthesis PASS');
   console.log('Lean direct audio, actual playback, session restart: PASS; page errors',errors.slice(0,3));assert.equal(errors.length,0)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -7,7 +7,7 @@ permissions:
 jobs:
   voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 23
     strategy:
       fail-fast: false
       matrix:
@@ -17,7 +17,16 @@ jobs:
         with:
           persist-credentials: false
       - run: node qa/voice56-inventory.cjs
-      - run: node qa/lean56-build.cjs
+      - name: Build smaller Malay runtime without changing model bytes
+        run: |
+          mkdir -p "$RUNNER_TEMP/fflate56"
+          cd "$RUNNER_TEMP/fflate56"
+          npm pack --ignore-scripts --silent fflate@0.8.2
+          tar xzf fflate-0.8.2.tgz
+          cd "$GITHUB_WORKSPACE"
+          FFLATE_PACKAGE="$RUNNER_TEMP/fflate56/package" node qa/lean56-build.cjs
+          node --input-type=module -e "import {localOrt56} from './yati/ort-pack56.mjs';import fs from 'node:fs';import assert from 'node:assert/strict';const read=async p=>fs.readFileSync('yati/'+p);const original=fs.readFileSync('yati/ort-wasm-simd-threaded.wasm');for(const fallback of [false,true])assert.deepEqual(Buffer.from(await localOrt56(read,fallback)),original);console.log('ORT native and bundled gzip decode: identical bytes')"
+          node qa/storage50.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/lean56-speech.mjs
       - run: |
@@ -28,6 +37,14 @@ jobs:
       - run: |
           python3 -m http.server 8256 --bind 127.0.0.1 >/tmp/lean56-http.log 2>&1 &
           TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/lean56/node_modules" node qa/lean56-browser.cjs ${{ matrix.engine }}
+      - name: Full integrated offline game and audio QA
+        run: |
+          cp sw.js "$RUNNER_TEMP/sw-pristine.js"
+          trap 'cp "$RUNNER_TEMP/sw-pristine.js" sw.js' EXIT
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/lean56-full-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/lean56/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+          cp "$RUNNER_TEMP/sw-pristine.js" sw.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,4 +59,10 @@ jobs:
             sw.js
             index.html
             test22.html
+            test22.js
+            yati/ort56/
+            yati/ort-pack56.mjs
+            yati/fflate56.mjs
+            yati/fflate56-LICENSE.txt
+            yati/yati.js
           retention-days: 5

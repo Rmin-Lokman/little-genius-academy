@@ -156,11 +156,27 @@ $('testaudio').onclick=async()=>{
  const missing=await unavailable21();
  log('Cache '+OFFLINE_ASSETS.length+' · missing '+JSON.stringify(missing.slice(0,4)));
  
- for(let [file,map] of [['voice9-en.bin',CLIPS9.en],['daily.bin',dailyClips],['books',readingMap13],['guru18.bin',guru18]]){
- let buf=file==='books'?await new Blob(await Promise.all(Array.from({length:32},(_,i)=>cached(i>=30?'voice18-'+(i-30)+'.bin':i>=25?'voice17-'+(i-25)+'.bin':i>=23?'voice16-'+(i-23)+'.bin':i>=21?'voice15-'+(i-21)+'.bin':i<18?'read'+i+'.bin':'play'+(i-18)+'.bin')))).arrayBuffer():await cached(file);let bad=[];
- for(let [name,[o,l]] of Object.entries(map)){try{let clip=await A.decodeAudioData(buf.slice(o,o+l));if(!clip.duration)throw Error();count++}catch{bad.push(name)}}
- log(file+' '+count+' · errors '+JSON.stringify(bad.slice(0,8)))
+ for(let [file,map] of [['daily.bin',dailyClips],['guru18.bin',guru18]]){
+  const buf=await cached(file);
+  for(const [name,[o,l]] of Object.entries(map)){const clip=await A.decodeAudioData(buf.slice(o,o+l));if(!clip.duration)throw Error('silent '+name);count++}
  }
+ let kept=0;
+ for(const [name,[part,o,n]] of Object.entries(retained56)){
+  const raw=await retainedBytes56(part),a=await A.decodeAudioData(raw.slice(o,o+n));
+  if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent '+name);
+  kept++;count++
+ }
+ englishAudio56.clear();
+ const engine=await englishModel56();
+ const dynamic=[...new Set([...Object.keys(CLIPS9.en),...Object.keys(readingMap13),...Object.keys(bundle23)])].filter(x=>!retained56[x]&&!dailyClips[x]&&!voiceMap22[x]);
+ let generated=0;
+ for(let i=0;i<100;i++){
+  const phrase=dynamic[Math.floor(i*dynamic.length/100)],r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);
+  if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent English '+phrase);
+  generated++;count++
+ }
+ engine.close();
+ log('English '+kept+' preserved / '+generated+' generated');
  for(let file of OFFLINE_ASSETS.filter(f=>/\.mp3$/.test(f)&&!f.includes('music'))){try{await A.decodeAudioData(await cached(file));count++}catch{log('error '+file)}}
 
  let photoCount=0;
@@ -170,7 +186,6 @@ $('testaudio').onclick=async()=>{
   count++;
   if(pic){let im=new Image(),url=URL.createObjectURL(new Blob([raw.slice(o+n,o+n+pic)],{type:'image/webp'}));im.src=url;await im.decode();URL.revokeObjectURL(url);photoCount++}
  }
- for(const [label,[part,o,n]] of Object.entries(bundle23)){let raw=await raw23(part);let a=await A.decodeAudioData(raw.slice(o,o+n));if(!a.duration||!a.getChannelData(0).some(x=>Math.abs(x)>.001))throw Error('silent '+label); count++}
  let cars23=0;for(const [id,,,p,o,n] of angkut23){let d=await raw23(p);let im=new Image(),url=URL.createObjectURL(new Blob([d.slice(o,o+n)],{type:'image/webp'}));im.src=url;await im.decode();URL.revokeObjectURL(url);cars23++}
  log('Decoded '+count+' / photos '+photoCount+' / vehicles '+cars23);
  let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);for (const line of [...ride55rows.flatMap(row=>row.slice(3)),prompts16.ride55,'Hantar kenderaan|Send the vehicle','Bagus, jom jalan!|Great, off it goes!'])words.add(line.split('|')[0]);let samples=0;
