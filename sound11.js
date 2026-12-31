@@ -97,11 +97,11 @@ async function prepare11(){
   for(let v of texts9()){let t=v.split('|')[1];if(t&&!(typeof voiceMap22!=="undefined"&&voiceMap22[t])&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])throw Error('clip')}
   const test=await model.speak('Selamat pagi.');
   if(test.blob.size<2000)throw Error('voice');
-  if(!await sc.match('https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx'))throw Error('model');
-  if(!await sc.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
+  if(!await caches.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
+  if(!await caches.match('./yati/model22/21.bin'))throw Error('model');
   if(!offlineReady||!navigator.serviceWorker.controller||!await caches.match('./daily.bin'))throw Error('cache');
   verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
- }catch{check11='failed'}finally{show11()}
+ }catch(err){console.warn('Pack check',err.message);check11='failed'}finally{show11()}
 }
 function checkSound11(){return checking11||=prepare11().finally(()=>checking11=null)}
 window.addEventListener('online',()=>{if(check11==='failed'&&offlineReady)checkSound11()});

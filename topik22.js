@@ -68,7 +68,7 @@ Object.assign(prompts16,{
 });
 function animalSet22(m,core){
  let sound=m.id==='faunaBunyi',match=['same','faunaPadan','memory'].includes(m.id),cut=['faunaCantum','jig'].includes(m.id);
- const items=[...wild22.values()].filter(x=>sound||x.img!==-1);
+ const items=[...wild22.values()].filter(x=>sound||x.img!==-1&&x.key!=='lebah');
  let out=[];
  for(let i=0;i<items.length;i++){
   let x=items[i],t=sound?'sound':cut?'cinema22':match?(m.id==='memory'?'remember22':'matchBird22'):'flockName22';
@@ -77,7 +77,7 @@ function animalSet22(m,core){
    let other=items[(i+j*(items.length%23?23:1))%items.length];if(!(x.key==='lalat'&&other.key==='lebah'||x.key==='lebah'&&other.key==='lalat')&&other!==x&&other.ms!==x.ms&&other.en!==x.en&&!opts.includes(other.pic))opts.push(other.pic)
   }
   if(opts.length<3)for(let z of ANIMALS9.slice(0,8))if(!opts.includes(pic9(z.p)))opts.push(pic9(z.p));
-  let beginner=age()<6;
+  let beginner=age()<6||x.img===-2;
   let cue=sound?'♫':cut?'<span class="cut22">'+x.pic+'</span>':match?x.pic:'<span class="name22">'+(beginner?x.pic:'')+'<b>'+esc(tx9(x.label))+'</b></span>';
   let id='species:'+x.key;
   let q=one21(t,id,cue,[sound?'♪'+x.key:x.label],x.pic,opts,{species22:x.key,level22:x.img===-1||x.img>=0?0:x.ms.startsWith('Burung ·')?2:1});
@@ -175,6 +175,9 @@ const wildlife22=ids21('faunaKenal faunaCari faunaPadan faunaBunyi faunaCantum a
 const numGames22=ids21('numKenal numCari numPair12 numTulis');
 function add22(m,core){
  let id=m.id,a=age();
+ if(id==='trip14'&&a>=8)return travel22();
+ if(id==='recipe14'&&a>=9)return cook22();
+ if(id==='pack10'&&a>=8)return bags22();
  if(tintGames22.has(id))return tones22(m);
  if(id==='solid')return models22();
  if(id==='float'&&a>=9)return float22();
@@ -344,3 +347,72 @@ function models22(){
 }
 const meterOld22=showCount17;
 showCount17=function(g,q,t){return q.type==='tint22'?show21(g,q,t):meterOld22(g,q,t)};
+// A child can listen before attempting the quiz. This album never awards points.
+const album22=()=>{
+ const entries=[...Object.keys(BUNYI9).map(key=>{let x=ANIMALS9.find(a=>a.ms===key);return x&&{key,pic:pic9(x.p),label:nm9(x)}}).filter(Boolean),...wild22.values()];
+ let index=0,origin=0;
+ const sheet=document.createElement('dialog');sheet.className='album22 k9';document.body.appendChild(sheet);
+ function show(){
+  let x=entries[index],name=tx9(x.label);
+  sheet.innerHTML='<div class="top22"><button data-exit aria-label="'+T('Tutup','Close')+'">×</button><b>'+(index+1)+' / '+entries.length+'</b><button data-random aria-label="'+T('Pilih secara rawak','Shuffle')+'">⤨</button></div><button class="listen22" data-play>'+x.pic+'<strong>'+esc(name)+'</strong><em>▶ '+T('Dengar bunyi','Play sound')+'</em></button><div class="step22"><button data-back aria-label="'+T('Sebelum','Previous')+'">‹</button><button data-quiz>'+T('Jom teka','Play quiz')+'</button><button data-next aria-label="'+T('Seterusnya','Next')+'">›</button></div>';
+  for(let el of sheet.querySelectorAll('[data-bird]'))photo22(el);
+  sheet.querySelector('[data-exit]').onclick=()=>sheet.close();
+  sheet.querySelector('[data-play]').onclick=listen;
+  sheet.querySelector('[data-random]').onclick=()=>go(1+Math.floor(Math.random()*(entries.length-1)));
+  sheet.querySelector('[data-back]').onclick=()=>go(-1);
+  sheet.querySelector('[data-next]').onclick=()=>go(1);
+  sheet.querySelector('[data-quiz]').onclick=()=>{sheet.close();begin17('faunaBunyi')}
+ }
+ function listen(){
+  if(!voiceOn9()){toast(T('Hidupkan suara untuk mendengar.','Turn on sound to listen.'));return}
+  let x=entries[index];say9([x.label,'♪'+x.key])
+ }
+ function go(step){index=(index+step+entries.length)%entries.length;show();listen()}
+ sheet.onclose=()=>{if(screen==='hub')hush9();sheet.remove()};
+ sheet.onpointerdown=e=>{origin=e.clientX};
+ sheet.onpointerup=e=>{let dx=e.clientX-origin;if(Math.abs(dx)>65){e.preventDefault();go(dx>0?-1:1)}};
+ sheet.showModal();show();listen()
+};
+hubPage=function(){
+ let html=menu21();
+ if(v9.old||selecting17||menu16!==catalog16.find(m=>m.id==='faunaBunyi').cat)return html;
+ return html.replace('<div class="grid9">','<button class="albumOpen22" onclick="album22()">'+pic9(ANIMALS9[0].p)+'<span>'+T('Album bunyi haiwan','Animal sounds')+'</span> ▶</button><div class="grid9">')
+};
+Object.assign(prompts16,{
+ trip22:'Tiket mana yang betul? Kira masa tiba.|Which ticket shows the correct arrival time?',
+ pack22:'Beg dan buku mesti cukup satu kilogram. Pilih buku terakhir.|Choose the last book to make exactly one kilogram.',
+ recipe22:'Pilih sukatan susu untuk semua hidangan.|Choose enough milk for all the servings.'
+});
+const timeLabel22=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function clockAudio22(n){
+ const h=Math.floor(n/60),minutes=n%60;
+ return ['pukul|at',num9(h),...(minutes?[num9(minutes),'minit|minutes']:[])];
+}
+function travel22(){
+ let out=[];
+ for(let start=360;start<=660;start+=5)for(let length=10;length<=55;length+=5){
+  const end=start+length;if(end>=720)continue;
+  let cue='<span class="ticket22">'+pic9(27)+'<span>'+timeLabel22(start)+'<br>+ '+length+' '+T('minit','min')+'</span></span>';
+  const opts=[end,end-5,end+5,end-10];
+  out.push(one21('trip22','departure:'+start+'+'+length,cue,[...clockAudio22(start),'tambah|plus',num9(length),'minit|minutes'],timeLabel22(end),opts.map(timeLabel22),{audio21:v=>clockAudio22(opts.find(n=>timeLabel22(n)===v)),level22:Math.floor(start/60)!==Math.floor(end/60)?1:0}))
+ }
+ return out
+}
+function bags22(){
+ const out=[];
+ for(let mass=100;mass<=460;mass+=10)for(let weight=mass+10;weight<=900-mass;weight+=10){
+  let cue='<span class="ticket22">'+pic9(407)+'<span>'+mass+' g<br>+ '+weight+' g<br><small>→ 1 kg</small></span></span>';
+  const limit=1000-mass-weight,options=[limit,limit+50,limit-50],opts=options.map(n=>'<span class="book22">'+pic9(425)+'<b>'+n+' g</b></span>');
+  out.push(one21('pack22','bag:'+mass+'+'+weight,cue,[...digits22(mass),'gram|grams','tambah|plus',...digits22(weight),'gram|grams'],opts[0],opts,{audio21:v=>[...digits22(options[opts.indexOf(v)]),'gram|grams']}))
+ }
+ return out
+}
+function cook22(){
+ let out=[];
+ for(let count=2;count<=10;count++)for(let ml=15;ml<=80;ml++){
+  const total=ml*count,arr=[total,total+ml,total-ml,total+5];
+  let cue='<span class="ticket22">'+pic9(403)+'<span>'+ml+' mL<br>× '+count+'</span></span>';
+  out.push(one21('recipe22','milk:'+ml+'x'+count,cue,[num9(ml),'mililiter|millilitres','darab|times',num9(count)],total+' mL',arr.map(n=>n+' mL'),{audio21:v=>[...digits22(parseInt(v)),'mililiter|millilitres'],level22:count}))
+ }
+ return out
+}
