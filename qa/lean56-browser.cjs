@@ -5,7 +5,7 @@ const engine=process.argv[2];
  try{
   const ctx=await b.newContext({isMobile:true,hasTouch:true,viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080}});
   await ctx.route('https://**/*',r=>r.abort('internetdisconnected'));
-  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>errors.push(e.message));t.on('requestfailed',r=>{if(r.url().includes('/english56/'))console.log('Voice request failed',r.url(),r.failure()?.errorText)});t.on('console',m=>{if(['error','warning'].includes(m.type())&&/english|worker|module/i.test(m.text()))console.log('Voice console',m.text().slice(0,250))});
+  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>errors.push(e.message)); t.on('requestfailed',r=>{if(r.url().includes('/english56/'))console.log('Voice fetch failure',r.url(),r.failure())}); t.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('browser',m.text().slice(0,240))});
   await t.goto('http://127.0.0.1:8256/test22.html');
   await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:240000});
@@ -13,10 +13,7 @@ const engine=process.argv[2];
   const status=await t.evaluate(()=>offlineReport50);assert.equal(status.missingFiles,0);assert.ok(status.totalBytes<84*1024*1024);console.log('Lean package',JSON.stringify(status));
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch('http://127.0.0.1:8256/');await new Promise(r=>setTimeout(r,100))}catch{break}}
-  await assert.rejects(fetch('http://127.0.0.1:8256/'));
-  // Real server severed and all external HTTPS routes blocked. WebKit's
-  // context-offline flag can block worker requests before SW interception.
-  if(engine==='chromium')await ctx.setOffline(true);
+  await assert.rejects(fetch('http://127.0.0.1:8256/'));if(engine==='chromium')await ctx.setOffline(true); // WebKit: server killed and external routes blocked; no live source.
   // The speech engine has not been launched until after disconnecting.
   const result=await t.evaluate(async()=>{
    let elapsed=performance.now();const m=await englishModel56(),init=Math.round(performance.now()-elapsed);
@@ -41,12 +38,12 @@ const engine=process.argv[2];
    button.onclick=async()=>{
     openSound11();const t=window.lean56Play;
     const list=['|'+Object.keys(retained56).find(x=>x.startsWith('Good')||x.startsWith('Well done')),'|Choose a small blue toy and put it in the basket.'];
-    try{t.returned=await say9(list,{start:ms=>t.started.push(ms)})}catch(e){t.fail.push(e.message)}finally{t.done=true}
+    try{t.returned=await window.realSay56(list,{start:ms=>t.started.push(ms)})}catch(e){t.fail.push(e.message)}finally{t.missed=list.filter(x=>missed9.has('en:'+x.slice(1)));t.done=true}
    }
   });
   await t.click('#play56');await t.waitForFunction(()=>window.lean56Play.done,null,{timeout:30000});
   const playback=await t.evaluate(()=>window.lean56Play);
-  console.log('Playback',JSON.stringify(playback));assert.equal(playback.returned,true);assert.equal(playback.started.length,2);assert.deepEqual(playback.fail,[]);
+  console.log('Playback',JSON.stringify(playback));assert.equal(playback.returned,true);assert.equal(playback.started.length,2);assert.deepEqual(playback.fail,[]);assert.deepEqual(playback.missed,[]);
   const fresh=await t.evaluate(async()=>{const m=await englishModel56();m.close();const next=await englishModel56();const r=await next.speak('Welcome back.');next.close();return r.ms});
   assert.ok(fresh>100);
   console.log('Lean direct audio, actual playback, session restart: PASS; page errors',errors.slice(0,3));assert.equal(errors.length,0)

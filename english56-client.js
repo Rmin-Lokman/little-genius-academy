@@ -2,18 +2,34 @@
 // Select recordings where exact local pronunciation/praise matters, otherwise
 // synthesize on a worker with cancellation handled by the existing audio channel.
 let english56=null;
-function englishSession56(){
+async function englishSession56(){
+ const sizes=[380000,380000,380000,380000,380000,380000,380000,380000,195965],model=new Uint8Array(sizes.reduce((a,b)=>a+b,0));
+ // Control all offline fetches in the document. Older WebKit can fail to
+ // start a new module worker from the local cache.
+ async function get(path){
+  const r=await fetch('./english56/'+path,{headers:{'X-Local-Pack':'1'}});
+  if(!r.ok)throw Error('English offline file '+path);return r
+ }
+ const code=await (await get('packed-worker.js')).text();
+ let offset=0;
+ for(let i=0;i<sizes.length;i++){
+  const part=new Uint8Array(await (await get('model/'+String(i).padStart(2,'0')+'.bin')).arrayBuffer());
+  if(part.length!==sizes[i])throw Error('English model part '+i);
+  model.set(part,offset);offset+=part.length
+ }
  return new Promise((resolve,reject)=>{
-  const w=new Worker('./english56/worker.mjs',{type:'module'}),pending=new Map();let seq=0,closed=false;
+  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+  let w;try{w=new Worker(url,{name:'english-offline'})}catch(e){URL.revokeObjectURL(url);reject(e);return}
+  const pending=new Map();let seq=0,closed=false;
   const close=(reason=new Error('English voice closed'))=>{
-   if(closed)return;closed=true;w.onmessage=w.onerror=null;w.terminate();
+   if(closed)return;closed=true;w.onmessage=w.onerror=null;w.terminate();URL.revokeObjectURL(url);
    for(const [,q] of pending){clearTimeout(q[2]);q[1](reason)}pending.clear()
   };
-  const ask=text=>new Promise((yes,no)=>{
+  const ask=(text,model)=>new Promise((yes,no)=>{
    if(closed){no(new Error('English voice closed'));return}
    const id=++seq,timer=setTimeout(()=>close(new Error('English synthesis timeout')),60000);
    pending.set(id,[yes,no,timer]);
-   try{w.postMessage({id,text})}catch(e){close(e)}
+   try{w.postMessage({id,text,model},model?[model]:[])}catch(e){close(e)}
   });
   w.onmessage=e=>{
    const p=pending.get(e.data.id);if(!p)return;
@@ -21,7 +37,7 @@ function englishSession56(){
    e.data.error?p[1](new Error(e.data.error)):p[0](e.data)
   };
   w.onerror=e=>{const error=new Error(e.message||'English worker');close(error);reject(error)};
-  ask().then(()=>resolve({speak:ask,close,get closed(){return closed}}),e=>{close(e);reject(e)})
+  ask(undefined,model.buffer).then(()=>{URL.revokeObjectURL(url);resolve({speak:ask,close,get closed(){return closed}})},e=>{close(e);reject(e)})
  })
 }
 async function englishModel56(){

@@ -25,18 +25,18 @@ for(const p of retired)assert.ok(old.includes(p),p);
 const remaining=old.filter(p=>!retired.has(p));
 const vehicle=remaining.filter(p=>/^\.\/bekal23\/\d+\.bin$/.test(p));
 assert.equal(vehicle.length,19);assert.ok(remaining.some(x=>x.startsWith('./nature22/')));assert.ok(remaining.includes('./guru18.bin'));
-const engine=['voice54.mjs','adapter.mjs','worker.mjs','model-info.mjs','FLITE-COPYING.txt','PROVENANCE.txt',...fs.readdirSync('english56/model').map(f=>'model/'+f)].map(x=>'./english56/'+x);
+const engine=['packed-worker.js','voice54.mjs','adapter.mjs','worker.mjs','model-info.mjs','FLITE-COPYING.txt','PROVENANCE.txt',...fs.readdirSync('english56/model').map(f=>'model/'+f)].map(x=>'./english56/'+x);
 const add=['./english56-client.js','./audioRetained56.js',...engine,...parts];
 const assets=[...add,...remaining];const release='lga-v11-play056test';
 fs.writeFileSync('assets9.js',assetFile.replace(match[0],'const OFFLINE_ASSETS='+JSON.stringify(assets)+';').replace(/lga-v11-play055/g,release));
 for(const f of ['index.html','test22.html']){
- let s=fs.readFileSync(f,'utf8');const needle='<script src="./kenderaan55.js"></script>';assert.ok(s.includes(needle));s=s.replace(needle,needle+'<script src="./audioRetained56.js"></script><script src="./english56-client.js"></script>');fs.writeFileSync(f,s)
+ let s=fs.readFileSync(f,'utf8');const needle='<script src="./kenderaan55.js"></script>';assert.ok(s.includes(needle));s=s.replace(needle,needle+'<script src="./audioRetained56.js"></script><script src="./english56-client.js"></script>'+(f==='test22.html'?'<script>window.realSay56=say9;</script>':''));fs.writeFileSync(f,s)
 }
 let sw=fs.readFileSync('sw.js','utf8').replace(/lga-v11-play055/g,release).replace(/play055/g,'play056test').replace(/\/\/ Kampung Bijak release 55/,'// Kampung Bijak release 56 staging');
 sw=sw.replace(/^const OFFLINE_ASSETS=\[[^\n]+?\];/m,'const OFFLINE_ASSETS='+JSON.stringify(assets)+';');
 const embedded=sw.match(/^const bundled20=(\{[^\n]+\});$/m),saved=JSON.parse(embedded[1]);
 for(const f of ['assets9.js','index.html','test22.html','english56-client.js','audioRetained56.js','kenderaan55.js','kenderaan55.css'])saved[f]=fs.readFileSync(f,'utf8');
-for(const f of engine.filter(p=>p.endsWith('.mjs')))saved[f.slice(2)]=get(f).toString();
+for(const f of engine.filter(p=>p.endsWith('.mjs')||p.endsWith('packed-worker.js')))saved[f.slice(2)]=get(f).toString();
 sw=sw.replace(embedded[0],'const bundled20='+JSON.stringify(saved)+';');
 const sizes={},hashes={};for(const p of assets){const b=get(p);sizes[p]=b.length;hashes[p]=crypto.createHash('sha256').update(b).digest('hex')}
 sw=sw.replace(/^    const sizes=\{[^\n]+\};$/m,'    const sizes='+JSON.stringify(sizes)+';').replace(/^    const hashes=\{[^\n]+\};$/m,'    const hashes='+JSON.stringify(hashes)+';');
