@@ -60,13 +60,13 @@ function unlock9(){if(!audio9){audio9=new Audio();audio9.src=SIL9;audio9.play().
 const voiceOn9=()=>localStorage.getItem('voice9')!=='0';
 let talk9=false,utt9=null,badTts9=0;
 function msVoice9(){if(!('speechSynthesis' in window))return null;
- let vs=speechSynthesis.getVoices().filter(v=>/^(ms|msa|zsm)([-_]|$)/i.test(v.lang)&&!/[-_]ID$/i.test(v.lang));
+ let vs=speechSynthesis.getVoices().filter(v=>v.localService&&/^(ms|msa|zsm)([-_]|$)/i.test(v.lang)&&!/[-_]ID$/i.test(v.lang));
  let pts=v=>(/premium|enhanced|natural|neural/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/female|amira|yasmin/i.test(v.name)?1:0);
  return vs.sort((a,b)=>pts(b)-pts(a))[0]||null}
 const src9=()=>localStorage.getItem('vsrc9')==='yati'?'yati':'telefon';
 const usePhone9=l=>l==='ms'&&badTts9<2&&src9()==='telefon'&&msVoice9();
 let yati9=null,yatiOk9=0,yatiMem9=new Map();
-function yatiKerja9(){return new Promise((ok,no)=>{let w=new Worker('./yati/kerja.js',{type:'module'}),n=0,m=new Map();
+function yatiKerja9(cacheOnly=false){return new Promise((ok,no)=>{let w=new Worker('./yati/kerja.js',{type:'module',name:cacheOnly?'cache-only':'yati'}),n=0,m=new Map();
  let ask=t=>new Promise((y,x)=>{let id=++n;m.set(id,[y,x]);w.postMessage({id,t})});
  w.onmessage=e=>{let p=m.get(e.data.id);if(!p)return;m.delete(e.data.id);e.data.err?p[1](new Error(e.data.err)):p[0](e.data)};
  w.onerror=e=>{let x=new Error(e.message||'worker');for(let p of m.values())p[1](x);m.clear();no(x)};
@@ -78,7 +78,7 @@ function loadYati9(){if(yati9)return yati9;if(Date.now()-yatiGagal9<60000)return
  return yati9=yatiKerja9().then(m=>{yatiOk9=2;siap();if(localStorage.getItem('yati9')!=='1'){localStorage.setItem('yati9','1');toast(T('✅ Suara Melayu sudah sedia','✅ Malay voice is ready'))}return m}).catch(e=>{console.warn(e);yati9=null;yatiGagal9=Date.now();yatiOk9=3;siap();toast(T('Suara Melayu gagal dimuat turun. Semak internet.','The Malay voice could not be downloaded. Check the internet.'));return null})}
 async function sayYati9(t,opt,tok){t=t.replace('~','');let m=await loadYati9();if(tok!==voiceTok9||!m)return !!m;let c=yatiMem9.get(t);
  if(!c){try{let q=await m.speak(t);c=[URL.createObjectURL(q.blob),q.ms];if(yatiMem9.size>250){let [k,v]=yatiMem9.entries().next().value;URL.revokeObjectURL(v[0]);yatiMem9.delete(k)}yatiMem9.set(t,c)}catch(e){console.warn(e);return false}}
- if(tok!==voiceTok9)return true;await play9(c[0],c[1],opt,tok);return true}
+ if(tok!==voiceTok9)return true;return play9(c[0],c[1],opt,tok)}
 function play9(src,ms,opt,tok,max=9000){return new Promise(done=>{let end=()=>{clearTimeout(tm);if(max<9000&&audio9.src===src)audio9.pause();done(true)},tm=setTimeout(end,max);unlock9();audio9.onended=end;audio9.onerror=end;audio9.onpause=()=>{if(tok!==voiceTok9)end()};audio9.src=src;opt.start?.(ms);audio9.play().catch(end)})}
 // bunyi haiwan sebenar
 let bunyiMem9={};
@@ -101,13 +101,13 @@ async function say9(list,opt={}){
  for(let s of list){
   if(tok!==voiceTok9)return false;
   if(s[0]==='♪'){await bunyi9(s.slice(1),tok);continue}
-  let t=s[0]==='~'?s:(s.split('|')[l==='ms'?0:1]||'');if(!t)continue;
-  if(l==='ms'){
-   let v=usePhone9(l);if(v){let ok=await tts9(l,t,v,opt);if(tok!==voiceTok9)return false;if(ok){badTts9=0;continue}badTts9++}
-   if(!await sayYati9(t,opt,tok))missed9.add('ms:'+t);continue}
-  let c=clip9(l,t,buf,opt,tok);if(c){await c;continue}
+  let bm=l==='ms'||s[0]==='~'||s.endsWith('|');let t=s[0]==='~'?s:(s.split('|')[bm?0:1]||'');if(!t)continue;
+  if(bm){
+   let v=usePhone9('ms');if(v){let ok=await tts9('ms',t,v,opt);if(tok!==voiceTok9)return false;if(ok){badTts9=0;continue}badTts9++}
+   if(!await sayYati9(t,opt,tok)&&tok===voiceTok9){missed9.add('ms:'+t);toast(T('Suara BM belum sedia. Cuba lagi.','Malay voice not ready. Please retry.'))}continue}
+  let c=clip9(l,t,buf,opt,tok);if(c&&await c)continue;if(tok!==voiceTok9)return false
   missed9.add(l+':'+t);
-  if('speechSynthesis' in window){let w=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('en'));if(w)await tts9(l,t,w,opt)}
+  if('speechSynthesis' in window){let w=speechSynthesis.getVoices().find(x=>x.localService&&x.lang.toLowerCase().startsWith('en'));if(w)await tts9(l,t,w,opt)}
  }
  if(tok===voiceTok9)talk9=false;
  return tok===voiceTok9}
@@ -434,16 +434,16 @@ const KEEP9=['feed','odd','sense','solid','pattern','science','float','blocks','
 const OLDSAY9={memory:'Cari dua kad yang sama.|Find two cards that match.',maze:'Bawa Belang ke rumah dan kutip semua bintang.|Take Belang home and collect every star.',jawi:'Tekan butang Dengar, kemudian tekan Seterusnya.|Tap listen, then tap next.',float:'Tenggelam atau terapung?|Will it sink or float?'};
 const PROMPT9=['Sentuh buah untuk monyet.|Tap fruit for the monkey.','Yang manakah bukan haiwan?|Which is not an animal?','Kita dengar dengan apa?|What do we hear with?','Kita lihat dengan apa?|What do we see with?','Kita hidu dengan apa?|What do we smell with?','Kita makan dengan apa?|What do we eat with?','Pilih bentuk yang sepadan.|Match the solid shape.','Sambungkan corak ini.|Continue the pattern.','Berapa blok semuanya?|How many blocks in all?','Apakah yang berlaku di dalam air?|What happens in water?','Berapa semuanya?|How many altogether?','Berapakah bilangan dalam setiap kumpulan?|How many in each group?','Berapakah jawapannya?|What is the answer?','Berapakah baki wang?|How much change?','Cari yang sama.|Find its twin.','Planet manakah yang seterusnya dari arah Matahari?|Which planet comes next from the Sun?','Tekan planet untuk dengar ceritanya.|Tap a planet to hear about it.'];
 const baseChoices9=choices7;choices7=()=>baseChoices9().filter(k=>KEEP9.includes(k));
-const basePlay9=play7;play7=function(id){let a=games7[id];oldSaid9='';basePlay9(id);if(a&&game?.mode!=='studio')say9([a.title,OLDSAY9[id]].filter(Boolean))};
+const basePlay9=play7;play7=function(id){let a=games7[id];oldSaid9='';basePlay9(id);if(a&&game?.mode!=='studio'&&game?.mode!=='learn')say9([a.title,OLDSAY9[id]].filter(Boolean))};
 let oldSaid9='';
 const baseSpeak9=speakCurrent;speakCurrent=function(){if(moduleKey==='jawi'&&game?.items)say9(game.items[game.index][1]+'|'+game.items[game.index][2]);else baseSpeak9()};
 const baseLearn9=learnPage;learnPage=function(){let h=baseLearn9();return h.replace(/<p class="muted">.*?<\/p>/,'')};
 function oldVoice9(){if(screen!=='activity'||!game)return;
- if(game.mode==='studio'&&game.q&&!game.finished&&!game.answered){let k=game.a.id+game.index;if(k===oldSaid9)return;oldSaid9=k;say9([...(game.index?[]:[game.a.title]),game.a.mode==='orbit'?U9.planet:game.q.prompt])}
- else if(game.mode==='learn'&&!game.finished){let k=moduleKey+game.index+state.lang;if(k===oldSaid9)return;let first=!oldSaid9;oldSaid9=k;let g=game,i=game.index;(first?say9(OLDSAY9.jawi):Promise.resolve(true)).then(ok=>ok&&game===g&&game.index===i&&!g.finished&&screen==='activity'&&speakCurrent())}}
+ if(game.mode==='studio'&&game.q&&!game.finished&&!game.answered){let k=game.a.id+game.index+state.lang;if(k===oldSaid9)return;oldSaid9=k;say9([...(game.index?[]:[game.a.title]),game.a.mode==='orbit'?U9.planet:game.q.prompt])}
+ else if(game.mode==='learn'&&!game.finished){let k=moduleKey+game.index+state.lang;if(k===oldSaid9)return;let first=!oldSaid9;oldSaid9=k;let g=game,i=game.index;(first&&moduleKey==='jawi'?say9(OLDSAY9.jawi):Promise.resolve(true)).then(ok=>ok&&game===g&&game.index===i&&!g.finished&&screen==='activity'&&speakCurrent())}}
 const baseHeader9=header;header=function(){return baseHeader9().replace('<button class="small" onclick="installHelp()"',vBtn9('small')+'<button class="small" onclick="installHelp()"')};
 const baseSpeakT9=speak;speak=function(t){if(state.lang==='ms')return say9(t+'|');if(voiceOn9())baseSpeakT9(t)};
-const baseClip9=playClip;playClip=function(k,f){if(state.lang==='ms')return say9(f+'|');if(voiceOn9())baseClip9(k,f)};
+const baseClip9=playClip;playClip=function(k,f){if(state.lang==='ms')return say9(f+'|');if(voiceOn9()){hush9();baseClip9(k,f)}};
 if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(screen==='parents'&&document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9()});
 const baseWorld9=world;world=function(k){if(!v9.old){classic7=false;return leave9()}baseWorld9(k)};
 const baseWrong9=wrong7;wrong7=function(){baseWrong9();say9(pick9(RETRY9))};
@@ -499,4 +499,4 @@ document.addEventListener?.('visibilitychange',()=>{if(document.hidden){hush9();
 let pre9=false;function preFoto9(){if(pre9||typeof Image==='undefined'||navigator.onLine===false||navigator.connection?.saveData)return;pre9=true;let ks=Object.keys(FOTO9),i=0;(function f(){if(i>=ks.length)return;let m=new Image();m.onload=m.onerror=()=>setTimeout(f,250);m.src=fotoUrl9(ks[i++],500)})()}
 const basePre9=openMod9;openMod9=function(id){if(id==='fauna')setTimeout(preFoto9,1500);return basePre9(id)};
 window.addEventListener?.('resize',()=>{if(game?.mode==='k9'&&['line','bodylabel'].includes(game.eng)&&!busy9)render()});
-if(!document.currentScript?.hasAttribute("data-test"))init();
+

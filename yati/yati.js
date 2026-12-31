@@ -5,6 +5,7 @@ import { createG2P } from './index.js';
 const MODEL='https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx';
 async function bytes(url){
   let c=null;try{c=await caches.open('kb-suara');let r=await c.match(url);if(r)return await r.arrayBuffer()}catch{}
+  if(self.name==="cache-only")throw Error("Audio is not cached");
   let r=await fetch(url);if(!r.ok)throw new Error('muat turun '+r.status);let b=await r.arrayBuffer();
   try{await c?.put(url,new Response(b.slice(0)))}catch{}
   return b}

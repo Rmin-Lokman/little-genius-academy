@@ -2,7 +2,7 @@
 (()=>{
 const out=$('result'),log=s=>out.textContent+=s+'\n',wait=ms=>new Promise(r=>setTimeout(r,ms));
 save=flushTime=award=ding9=ding5=wait9=boom9=tune9=preFoto9=()=>{};
-let missed=new Set,spoken=new Set;
+let wide=new Set,high=new Set,missed=new Set,spoken=new Set;
 say9=async list=>{for(let v of [].concat(list||[])){
  if(typeof v!=='string')continue;
  let t=v.split('|')[1];if(state.lang==='en'&&t){spoken.add(t);if(!CLIPS9.en[t]&&!dailyClips[t])missed.add(t)}
@@ -11,6 +11,11 @@ win9=(c,v)=>{say9(v);game.testPass=true};
 function point(el,x,y){let v=new DOMPoint(x,y).matrixTransform(el.getScreenCTM());return {clientX:v.x,clientY:v.y}}
 function solve(id){
  start9(id);let g=game;
+ if(g.mode==='k9'&&ctx9){
+ let r=ctx9.b.getBoundingClientRect();
+ if(ctx9.b.scrollWidth>ctx9.b.clientWidth+6)wide.add(id);
+ if(ctx9.b.querySelector('[data-v]')&&r.height>innerHeight)high.add(id)
+ }
  if(g.mode==='learn'){for(let i=0;i<g.items.length;i++){g.index=i;render();if(!$('app').textContent.trim())throw Error('card')}return}
  if(g.mode==='studio'){planet7(1);return}
  if(id==='faunaKenal'){for(let key of Object.keys(FAUNA9)){v9.cat=key;g.testPass=false;render();for(let i=0;!g.testPass&&i<110;i++)$('nx9').click();if(!g.testPass)throw Error(key)}return}
@@ -46,20 +51,31 @@ $('run').onclick=async()=>{
  }
  out.textContent=lang+' '+a+' · '+all+' / '+errors.length;await wait(15)
  }
- log(' · '+ids.size+' activities');log(errors.length+' errors '+[...new Set(errors.map(e=>e.replace(/ (en|ms)\d+ /,' ')))].slice(0,22).join('; '));log(spoken.size+' speech · missing '+JSON.stringify([...missed].slice(0,30)));log('END');$('app').replaceChildren();$('run').disabled=false
+ log(' · '+ids.size+' activities');log(errors.length+' errors '+[...new Set(errors.map(e=>e.replace(/ (en|ms)\d+ /,' ')))].slice(0,22).join('; '));log(spoken.size+' speech · missing '+JSON.stringify([...missed].slice(0,30)));log('Wide '+[...wide]+' · Tall '+[...high]);log('END');$('app').replaceChildren();$('run').disabled=false
 };
 $('testaudio').onclick=async()=>{
  out.textContent='';let A=new AudioContext();await A.resume();
  try{
- let count=0;
+ let count=0;let cache=await caches.open(OFFLINE_CACHE);
+ const cached=async file=>{let r=await cache.match(file);if(!r)throw Error("not cached "+file);return r.arrayBuffer()};
+ const missing=(await Promise.all(OFFLINE_ASSETS.map(async f=>(await cache.match(f))?null:f))).filter(Boolean);
+ log('Cache '+OFFLINE_ASSETS.length+' · missing '+JSON.stringify(missing.slice(0,4)));
+ 
  for(let [file,map] of [['voice9-en.bin',CLIPS9.en],['daily.bin',dailyClips]]){
- let buf=await(await fetch(file)).arrayBuffer();let bad=[];
+ let buf=await cached(file);let bad=[];
  for(let [name,[o,l]] of Object.entries(map)){try{let clip=await A.decodeAudioData(buf.slice(o,o+l));if(!clip.duration)throw Error();count++}catch{bad.push(name)}}
  log(file+' '+count+' · errors '+JSON.stringify(bad.slice(0,8)))
  }
- for(let file of OFFLINE_ASSETS.filter(f=>/\.mp3$/.test(f)&&!f.includes('music'))){try{await A.decodeAudioData(await(await fetch(file)).arrayBuffer());count++}catch{log('error '+file)}}
+ for(let file of OFFLINE_ASSETS.filter(f=>/\.mp3$/.test(f)&&!f.includes('music'))){try{await A.decodeAudioData(await cached(file));count++}catch{log('error '+file)}}
  log('Decoded '+count);
- let worker=await yatiKerja9();for(let word of ['Selamat pagi.','Alif','ba','Kemas beg ikut gambar.']){let x=await worker.speak(word);let a=await A.decodeAudioData(await x.blob.arrayBuffer());log(word+' '+a.duration.toFixed(2))}
+ let worker=await yatiKerja9(true);let words=new Set(['Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);let samples=0;
+ for(let word of words){let x=await worker.speak(word);let a=await A.decodeAudioData(await x.blob.arrayBuffer());if(a.duration<.17||!a.getChannelData(0).some(n=>Math.abs(n)>.001))throw Error('silent '+word);samples++;if(samples%10===0)log(samples+' BM');if(samples===words.size)log('BM '+samples+' / '+words.size)}
  }catch(e){log('Error '+e.message)}finally{await A.close();log('END')}
 };
 })();
+if(window.self===window.top){
+ let screens=document.createElement('aside');
+ screens.innerHTML='<button id="phone11">375 × 667</button> <button id="pad11">820 × 1080</button><div id="slot11"></div>';
+ document.body.insertBefore(screens,document.body.firstChild);
+ for(let [k,w,h] of [['phone',375,667],['pad',820,1080]])$(k+'11').onclick=()=>{$('slot11').innerHTML='<iframe title="Test" width="'+w+'" height="'+h+'" src="./semak.html"></iframe>'};
+}

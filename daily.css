@@ -74,3 +74,13 @@ body.luar9 .welcome-kicker,.luar9 .player-card .meta,.luar9 .player-card strong,
 @media (orientation:landscape) and (max-height:510px){.k9 .e-sort .tray9.pics9{display:flex;flex-wrap:nowrap}.k9 .e-sort .tray9.pics9 .tile9{width:min(14vw,23dvh)}}
 body[data-t9=daily] .grid9{grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px;margin-inline:auto}
 body[data-t9=daily] .grid9 .dailyArt{max-width:min(23dvh,210px)}
+.status11{margin:22px auto 10px;border-radius:24px;background:#fff;border:2px solid #c6dbe9;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 18px;font-size:17px;text-align:left;color:#214368;line-height:1.4;box-shadow:0 5px 0 #193f640d}
+.status11.ok{background:#effff7;border-color:#88d5b3;color:#10503a}
+.status11.failed{color:#7f3510;background:#fff6df;border-color:#dfb66e}
+.status11 .samples11{display:flex;gap:8px;flex-wrap:wrap}
+.status11 button{font-size:18px;font-weight:700;min-height:48px;color:white;background:#215283;border:none;border-radius:18px;padding:9px 16px;box-shadow:0 4px #123555}
+.k9 .space9 h2,.k9 .space9 p,.k9 .dark9 small{background:#fffef6;color:#172f49;text-shadow:none;border-radius:15px;padding:5px 9px;line-height:1.3}
+.k9 .say9{min-height:62px}
+.k9 .words9 button{font-size:clamp(21px,5.3vw,30px);line-height:1.45;min-height:44px}
+.k9 .words9 button.lit9{background:#ffe080;color:#142d4d}
+@media(max-width:480px){.status11{justify-content:center;text-align:center}.k9 .scene10 .goal10 span{gap:3px}.k9 .scene10 .take10{hyphens:auto}}
