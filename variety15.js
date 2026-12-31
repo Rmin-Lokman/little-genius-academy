@@ -1,4 +1,4 @@
-const history15=new Map(),quality15=typeof document!=='undefined'&&!!document.getElementById?.('run')&&typeof location!=='undefined'&&/test(?:1[6789]|20)\.html$/.test(location.pathname);
+const history15=new Map(),quality15=typeof document!=='undefined'&&!!document.getElementById?.('run')&&typeof location!=='undefined'&&/test(?:1[6789]|2[01])\.html$/.test(location.pathname);
 const stable15=x=>typeof x==='object'?x.ms??x.p??x.g??JSON.stringify(x):x;
 function historyList15(key){
  let name='lga15.'+active+'.'+state.lang+'.'+key;
