@@ -1,4 +1,4 @@
-// Kampung Bijak release 10
+// Kampung Bijak release 10.1
 importScripts("./assets9.js");
 const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
 self.addEventListener("install",event=>{

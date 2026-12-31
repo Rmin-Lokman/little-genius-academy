@@ -57,3 +57,29 @@ ENG9.daily=(b,c,g)=>{
  c.ask(prompt,pack||shop?[prompt,...want.flatMap((x,i)=>shop?[num9(totals[i]),names[x]]:[names[x]])]:prompt);
 };
 })();
+// Keep modules without a suitable activity out of a younger child's menu.
+const dailyHub10=hubPage;
+hubPage=function(){
+ let html=dailyHub10();
+ if(!v9.mod&&!v9.old&&!limitHit()){
+ let box=document.createElement('div');box.innerHTML=html;
+ for(let m of MODS9)if(!m.direct&&m.games&&!m.games.some(a=>a[4]<=age()))box.querySelector('button[onclick="openMod9(\''+m.id+'\')"]')?.remove();
+ return box.innerHTML
+ }return html
+};
+const dailySort10=ENG9.sort;
+ENG9.sort=(b,c,g)=>{
+ dailySort10(b,c,g);
+ const pool=g.id==='makanAsing'?[...FRUIT9,...VEG9]:RIDES9;
+ b.querySelectorAll('[data-v]').forEach(el=>{
+ const x=pool.find(k=>k.p===+el.dataset.v);if(!x)return;
+ el.setAttribute('aria-label',x[state.lang]);el.title=x[state.lang];
+ if(g.id==='makanAsing'&&x.p>=160&&x.p<=169)el.classList.add('veg10');
+ });
+ b.querySelectorAll('[data-t]').forEach(el=>{
+ el.setAttribute('role','button');el.tabIndex=0;
+ el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
+ });
+};
+const dailyNotice10=notice;
+notice=function(){return dailyNotice10().replace('Semua fail kandungan yang disertakan telah disimpan pada peranti.','Permainan sudah disimpan. Uji suara BM sebelum mematikan Internet.').replace('All bundled content files are saved on this device.','Games saved. Test the Malay voice before going offline.')};
