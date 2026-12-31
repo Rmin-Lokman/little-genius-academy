@@ -1,0 +1,25 @@
+.k9.quest18 .stage16.market53stage{max-width:780px;margin-inline:auto}
+.market53board{display:grid;gap:10px;align-items:center}
+.market53stall{background:linear-gradient(#fff2d0,#c89356);border:3px solid #fff1db;padding:0 7px 8px;border-radius:20px;box-shadow:0 6px 0 #996233;overflow:visible}
+.market53awning{height:19px;margin:0 -7px 6px;border-radius:17px 17px 4px 4px;background:repeating-linear-gradient(90deg,#e96c60 0px,#d85a52 38px,#fff5d8 38px,#fff9ec 76px);box-shadow:0 4px 0 #a14b42}
+.k9.quest18 .stage16.market53stage .choices16.market53choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:0 auto;max-width:680px}
+.market53tile{display:grid;grid-template-rows:1fr auto;gap:5px;min-width:0}
+.k9.quest18 .stage16.market53stage .answer16{display:grid;place-items:center;align-self:stretch;width:100%;min-width:0;height:auto;min-height:110px;padding:5px;border:3px solid white;border-radius:20px;background:#fffbea;box-shadow:0 4px 0 #a36939;touch-action:none}
+.market53choice{display:grid;grid-template-rows:auto 1fr;gap:5px;justify-items:center;align-items:center;width:100%;min-width:0;pointer-events:none}
+.market53art{display:block;flex:none;aspect-ratio:1;width:min(36vw,22dvh,230px);max-width:100%;background-size:500% 500%;background-repeat:no-repeat;border-radius:13px;animation:market53pop .25s ease-out}
+.market53choice b{font:800 clamp(16px,4vw,23px)/1.12 system-ui;white-space:normal;overflow-wrap:anywhere;text-align:center;color:#523b26}
+.k9.quest18 .stage16.market53stage .market53hear{width:100%;min-height:52px;height:52px;min-width:48px;border:2px solid #7dbbd1;background:#f1fcff;color:#225e79;display:grid;place-items:center;border-radius:14px;box-shadow:0 3px #527d92}
+.market53hear svg{width:26px;height:26px}.market53hear.speaking42{outline:3px solid #078caa;background:#ddf7fa}
+.k9.quest18 .stage16.market53stage .market53cart{border:0;background:transparent;display:grid;gap:0;min-height:98px;width:min(92%,382px);justify-self:center;color:#14485b;box-shadow:none;padding:0}
+.market53basket{background:repeating-linear-gradient(90deg,#cbedff 0,#cbedff 14px,#9ac6db 16px,#d4f6fb 20px);border:4px solid #4583a4;border-radius:12px 12px 26px 26px;box-shadow:0 4px #2d617e;display:flex;align-items:center;justify-content:center;gap:9px;padding:5px 10px;min-height:74px}
+.market53basket b{background:#fffefa;font:900 clamp(18px,4.7vw,24px)/1.13 system-ui;border-radius:12px;padding:7px 10px;text-align:center}
+.market53slot{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:#fffefe;color:#286786;font:900 38px/1 system-ui}
+.market53slot .market53art{width:100%}.market53slot>span{display:grid;place-items:center;position:absolute;right:-4px;bottom:-4px;border-radius:50%;background:#21835d;color:white;width:28px;height:28px;font-size:20px}
+.market53wheels{display:flex;justify-content:space-around;padding-inline:20%;height:20px}.market53wheels i{display:block;width:20px;height:20px;border:5px solid #425867;border-radius:50%;background:#cedfe8;box-shadow:0 2px 2px #1238}
+.market53cart.aim9 .market53basket{outline:4px solid #348b6d}.market53cart.market53found .market53basket{background:#d3f9d5;border-color:#309b60}.market53cart.market53found{animation:market53roll .45s ease-out}
+.market53stage .answer16.drag9{z-index:15;outline:4px solid #d28c36}
+@keyframes market53pop{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:none}}
+@keyframes market53roll{50%{transform:translateX(9px)}}
+@media(max-width:420px){.market53board{gap:8px}.market53awning{height:15px}.market53art{width:min(34vw,20dvh,170px)}.k9.quest18 .stage16.market53stage .answer16{padding:3px;border-radius:15px}.market53choice b{font-size:16px}}
+@media(orientation:landscape) and (max-height:540px){.market53board{grid-template-columns:minmax(0,1.8fr) minmax(0,.9fr);gap:10px}.market53art{width:min(17vw,23dvh,105px)}.market53awning{height:13px}.market53choice b{font-size:16px}.k9.quest18 .stage16.market53stage .answer16{min-height:75px}.k9.quest18 .stage16.market53stage .market53hear{height:48px;min-height:48px}.market53basket{flex-direction:column;min-height:90px}}
+@media(prefers-reduced-motion:reduce){.market53art,.market53cart{animation:none!important}}
