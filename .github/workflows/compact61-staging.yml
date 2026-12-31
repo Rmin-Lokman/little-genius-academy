@@ -1,7 +1,7 @@
 name: Compact media experiment (not public)
 on:
   push:
-    branches: [prototype-compact61]
+    branches: [prototype-compact61, prototype-migrate61]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           python3 -m pip install --disable-pip-version-check pillow==11.3.0 numpy scipy --break-system-packages
+          node qa/compact61-migration.cjs
           node qa/compact61-build.cjs
+          node qa/worker48.cjs
           node qa/pack59.cjs
           node qa/pack45.cjs
           node qa/colour58.cjs
