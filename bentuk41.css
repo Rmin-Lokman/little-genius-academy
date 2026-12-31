@@ -1,0 +1,21 @@
+.k9.quest18 .stage16:has(.shape41art) .space39scene .space39art{width:min(48vw,24dvh,235px)}
+.shape41glyph{width:min(21vw,12dvh,107px);height:min(21vw,12dvh,107px);display:grid;place-items:center;flex:none;filter:drop-shadow(0 4px 1px #22465c45)}
+.shape41glyph span{display:block;width:90%;height:90%;background:linear-gradient(155deg,#75e5ed 0%,#27a7cb 55%,#1177a4 100%);box-shadow:inset 0 0 0 3px #318dac, inset 0 5px 5px #fff7;border-radius:4px}
+.glyph41-circle span{border-radius:50%}
+.glyph41-square span{border-radius:0}
+.glyph41-triangle span{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.glyph41-rectangle span{width:96%;height:57%;border-radius:0}
+.glyph41-oval span{width:96%;height:60%;border-radius:50%}
+.glyph41-star span{clip-path:polygon(50% 0,63% 34%,100% 37%,72% 61%,81% 100%,50% 77%,19% 100%,28% 61%,0 37%,37% 34%);border-radius:0}
+.glyph41-heart span{clip-path:polygon(50% 93%,10% 56%,3% 38%,5% 19%,17% 6%,34% 6%,50% 21%,66% 6%,83% 6%,95% 19%,97% 38%,90% 56%);border-radius:0}
+.glyph41-rhombus span{width:80%;height:96%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
+.glyph41-semi span{width:96%;height:48%;border-radius:100% 100% 0 0 / 200% 200% 0 0}
+.glyph41-hexagon span{clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);border-radius:0}
+.glyph41-pentagon span{clip-path:polygon(50% 0,97.6% 34.5%,79.4% 90.5%,20.6% 90.5%,2.4% 34.5%);border-radius:0}
+.glyph41-octagon span{clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);border-radius:0}
+.glyph41-parallel span{width:98%;height:70%;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%);border-radius:0}
+.glyph41-trapezium span{width:98%;height:70%;clip-path:polygon(23% 0,77% 0,100% 100%,0 100%);border-radius:0}
+.shape41digit{display:grid;place-items:center;font-style:normal;font-size:clamp(32px,8vw,66px);font-weight:900;color:#173f5c;line-height:1}
+.k9.quest18 .stage16 .shape41choice .space39art{width:min(21vw,12dvh,110px)}
+.k9.quest18 .stage16:has(.shape41art):has(.wide39) .space39scene .space39art{width:min(37vw,17dvh,170px)}
+@media (orientation:landscape) and (max-height:540px){.k9.quest18 .stage16:has(.shape41art) .space39scene .space39art{width:min(25vw,24dvh,135px)}}

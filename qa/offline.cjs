@@ -40,8 +40,8 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
   const lifeArts=await t.evaluate(async()=>Promise.all(atlas33.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
   assert.equal(lifeArts.length,4);assert.ok(lifeArts.every(Boolean));assert.equal(await t.evaluate(()=>scenes33.size),98);
-  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36','adab38','angkasa39','cuaca40-0','cuaca40-1'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
-  assert.deepEqual(newArts,[true,true,true,true,true,true,true,true]);
+  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36','adab38','angkasa39','cuaca40-0','cuaca40-1','bentuk41-0','bentuk41-1','bentuk41-2'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
+  assert.deepEqual(newArts,[true,true,true,true,true,true,true,true,true,true,true]);
   assert.equal(await t.evaluate(()=>scenes38.size),23);
   const manners=await t.evaluate(()=>{
    state=defaults();p().age=6;state.lang='ms';
@@ -95,6 +95,30 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   });
   assert.deepEqual(weatherRender,[120,[]]);
   console.log('Offline 120 weather question layouts and non-scoring audio choice controls verified');
+  const shapesRendered=await t.evaluate(()=>{
+   let n=0,invalid=[];
+   for(const lang of ['ms','en'])for(const a of [2,10]){
+    state=defaults();state.lang=lang;p().age=a;
+    for(const m of catalog16.filter(x=>shape41games.has(x.id)&&x.min<=a)){
+     const questions=pool20(m).filter(q=>q.shape41);
+     game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+     begin17(m.id,true);
+     for(const q of questions){
+      game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+      const correct=ctx9.demo()[0],pic=ctx9.b.querySelector('.space39scene .shape41art'),speakers=[...ctx9.b.querySelectorAll('.hear40')];
+      const choices=[...ctx9.b.querySelectorAll('.answer16')],prior=game.at16;
+      if(!correct||!pic||pic.getBoundingClientRect().width<80||!correct.textContent.includes(tx9(option17(q,q.right)[0]))||speakers.length!==choices.length||speakers.length!==(a<5?2:3)||ctx9.b.scrollWidth>ctx9.b.clientWidth+6||choices.some(el=>el.getBoundingClientRect().width<44||el.getBoundingClientRect().height<44))invalid.push(lang+':'+a+':'+q.shape41.tag);
+      if(a===2&&choices.some(el=>!el.querySelector('.shape41glyph,.shape41art')))invalid.push('missing toddler visual '+q.shape41.tag);
+      speakers[0]?.click();
+      if(game.at16!==prior||ctx9.miss||game.testPass)invalid.push('speaker counted as answer');
+      n++;
+     }
+    }
+   }
+   return [n,invalid];
+  });
+  assert.deepEqual(shapesRendered,[190,[]]);
+  console.log('Offline 190 new shape question layouts, large targets and audio controls verified');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
