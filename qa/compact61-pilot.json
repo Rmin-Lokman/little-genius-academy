@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "animalAudio": 516,
+    "photo": 1000
+  },
+  "bytes": {
+    "animalAudioOriginal": 16665424,
+    "animalAudioNew": 9164032,
+    "photoOriginal": 12684332,
+    "photoNew": 9983064
+  },
+  "rateCounts": {
+    "32": 403,
+    "40": 88,
+    "48": 13,
+    "original": 12
+  },
+  "minCorrelation": 0.9025,
+  "minBandDb": -2.471,
+  "maxBandDb": 0.697,
+  "minPhotoPsnr": 31.047
+}

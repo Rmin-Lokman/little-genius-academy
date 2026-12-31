@@ -438,19 +438,20 @@ retry11=async function(){
   offlineProblem45='files';
   const worker=sw.controller;
   if(!worker)throw Error('offline worker not controlling');
-  let gaps=await unavailable21();
+  const priority61=new Set(COMPACT_PRIORITY61),order61=xs=>xs.sort((a,b)=>Number(priority61.has(b))-Number(priority61.has(a)));
+  let gaps=order61(await unavailable21());
   missingCount45=gaps.length;
   if(gaps.length){
    remaining22=T('Menyemak salinan fail offline…','Checking offline file copies…');show11();
    // Worker compacts only byte-identical shipped assets; never children's data.
    // A separate request allows extra time for a large existing offline store.
-   await probeWorker45(worker,{repairOffline48:[],compact:true},120000);
-   gaps=await unavailable21();
+   await probeWorker45(worker,{repairOffline48:[],compact:true,replaceCompact61:true},120000);
+   gaps=order61(await unavailable21());
    let fullBatches=0,recovered58=false;
    for(let i=0;i<gaps.length;i+=3){
     if(worker!==sw.controller)throw Error('Version changed');
     remaining22=T('Menyimpan fail ','Saving files ')+Math.min(i+3,gaps.length)+' / '+gaps.length;show11();
-    const result=await probeWorker45(worker,{repairOffline48:gaps.slice(i,i+3)},50000);
+    const result=await probeWorker45(worker,{repairOffline48:gaps.slice(i,i+3),replaceCompact61:true},50000);
     if(result?.release!==OFFLINE_CACHE)throw Error('Repair is not available for this release');
     const statuses=(result.results||[]).map(row=>row[1]);
     if(statuses.length!==Math.min(3,gaps.length-i))throw Error('Repair response incomplete');
@@ -467,7 +468,7 @@ retry11=async function(){
      remaining22=T('Mengosongkan salinan suara lama…','Reclaiming old voice downloads…');show11();
      const rescued=await probeWorker45(worker,{rescueLegacy58:OFFLINE_CACHE},120000);
      if(rescued?.release!==OFFLINE_CACHE||!rescued.freed)break;
-     gaps=await unavailable21();missingCount45=gaps.length;
+     gaps=order61(await unavailable21());missingCount45=gaps.length;
      i=-3;fullBatches=0;
     }
    }
