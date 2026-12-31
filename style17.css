@@ -58,3 +58,16 @@ body .k9,body .welcome,body .profile,body .star15,body .task7{font-family:ui-rou
 .sound17 i:nth-child(3){height:92%;background:#7053bd}
 @media(prefers-reduced-motion:no-preference){.sound17 i{animation:wave17 .58s ease-in-out 3 alternate}.sound17 i:nth-child(even){animation-delay:.24s}}
 @keyframes wave17{to{transform:scaleY(.48)}}
+.k9 .stage16 .cue16 strong{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.k9 .stage16 .cue16 .spell16 .pic9{margin-inline:auto}
+.k9 .stage16 .cue16 strong>.pile16{flex:0 1 auto;min-width:0;width:min(90%,460px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.k9 .stage16 .cue16 strong>.pile16:has(>:only-child){grid-template-columns:1fr}
+.k9 .stage16 .cue16 strong>.pile16:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.k9 .stage16 .cue16 strong>.pile16[style*="flex"]{flex-basis:90%;margin:0!important}
+.k9 .stage16 .cue16 strong>.pile16[style*="flex"] .pic9{width:min(15vw,9vh,90px);height:min(15vw,9vh,90px)}
+.k9 .stage16 .cue16 strong.sentence16{max-width:32em;padding:2px 6px}
+.k9 .stage16 .cue16 strong>.pile16:has(>i:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.k9 .stage16 .cue16 strong>.pile16:has(>i:nth-child(2):last-child){display:flex;justify-content:space-evenly}
+.k9 .stage16 .cue16 .pic9:only-child{margin:auto}
+.k9 [data-kind=pattern] .stage16 .cue16 strong>.pile16,.k9 [data-kind=route17] .stage16 .cue16 strong>.pile16{display:flex;justify-content:space-evenly;align-items:center;gap:4px;max-width:100%}
+.k9 .stage16 .cue16 .spell16{max-width:100%;word-break:normal;overflow-wrap:anywhere}

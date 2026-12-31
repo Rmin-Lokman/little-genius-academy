@@ -634,8 +634,16 @@ function barTabs17(){
  return '<button aria-pressed="'+(i===n)+'" data-speak17="'+esc(tx9([lines17.single,lines17.quest,lines17.free][j]))+'" onclick="tab17('+n+')">'+x+'</button>'
  }).join('')+'</div>'
 }
+function warmMenu17(cat){
+ if(quality15||cat===true||typeof window==='undefined')return;
+ let list=catalog16.filter(m=>m.cat===cat&&m.min<=age()&&['listen15','eja','post14','save14','calc','balance','lazim-','lazim+','tolak','bus14','duitBayar','cashier12'].includes(m.id)).slice(0,3);
+ let next=()=>{if(screen!=='hub'||menu16!==cat||!list.length||document.hidden)return;
+ let m=list.shift();deck17(m);
+ if(list.length)setTimeout(next,300)};
+ setTimeout(next,350)
+}
 function nav17(cat){
- switch16(cat);say9(cat===true?U9.mod:[nm9(mod9(cat)),U9.pick])
+ switch16(cat);warmMenu17(cat);say9(cat===true?U9.mod:[nm9(mod9(cat)),U9.pick])
 }
 function extra17(cat){menu16=false;openMod9(cat)}
 const sceneMap17={daily:0,abc:4,suku:15,num:1,fauna:5,warna:6,bentuk:7,badan:8,ride:9,makan:2,kerja:10,angkasa:11,sos:12,duit:13,jawi:15,puzzle:7,lagi:3,warnai:14,cerita:15};
@@ -669,6 +677,12 @@ function signature17(m,q){
  if(m.id==='planetKenal'&&age()<5)return q.voice.join('');
  return (q.semanticKey||q.key)
 }
+const ids17=new WeakMap();
+function identity17(m,q){
+ let v=ids17.get(q);
+ if(!v){v=code17(signature17(m,q));ids17.set(q,v)}
+ return v
+}
 function code17(s){
  // Compact the (occasionally SVG-length) labels for localStorage. Check collisions in audit.
  return hash16(s).toString(36)+'.'+s.length.toString(36)
@@ -676,9 +690,14 @@ function code17(s){
 function singleDeck17(m,bank,seed){
  const used=new Set(get17(record17(m.id),[])),unique=new Set(),todo=[];
  for(let q of shuffled17(bank,seed)){
-  let key=code17(signature17(m,q));
+  let key=identity17(m,q);
   if(unique.has(key))continue;
   unique.add(key);if(!used.has(key))todo.push(q)
+ }
+ // Stable choices even after leaving and returning to an unfinished round.
+ for(let i=1;i<todo.length;i++){
+  if(todo[i].right!==todo[i-1].right)continue;
+  for(let j=i+1;j<Math.min(todo.length,i+16);j++)if(todo[j].right!==todo[i-1].right){[todo[i],todo[j]]=[todo[j],todo[i]];break}
  }
  return {todo,total:unique.size,done:unique.size-todo.length}
 }
@@ -711,7 +730,7 @@ function initDeck17(m,single){
 }
 function saveCard17(g,q){
  if(!g.single17){pos16(g.id,g.at16+1);return}
- let key=record17(g.id),seen=get17(key,[]),v=code17(signature17(g.meta16,q));
+ let key=record17(g.id),seen=get17(key,[]),v=identity17(g.meta16,q);
  if(!seen.includes(v))store17(key,[...seen,v])
 }
 function begin17(id,single=freshMode17){
@@ -868,6 +887,25 @@ voice9Toggle=function(){
   if(voiceOn9())say9(ctx9.voice)
  }
 };
+// Only include a context image when it supports the actual instruction.
+function context17(q){
+ if(q.cue.includes('<')||q.cue==='♫')return '';
+ let scene=({pack:1,shop:0,cook17:2,travel:9,feed17:0,road17:9,save17:13,price:13,change:13,rm17:13,clock17:4,letter:4,missing17:4,large:11,care17:5})[q.type];
+ if(q.type==='sky'&&q.cue.match(/jemur|drying/i))scene=6;
+ if(q.type==='task17'&&q.scene===11)scene=11;
+ if(q.type==='word'&&[5,8,15].includes(q.scene))scene=q.scene;
+ if(q.type==='word'&&q.scene===0)scene=0;
+ return scene==null?'':tile16(scene)
+}
+function choices17(q,g){
+ const wrong=mix9([...new Set(q.opts)].filter(z=>z!==q.right));
+ const count=age()<5?1:2;
+ let v=wrong.slice(0,count);
+ if(wrong.length>count&&g.lastChoices17?.includes(q.right)&&v.every(x=>g.lastChoices17.includes(x))){
+  let alternative=wrong.find(x=>!g.lastChoices17.includes(x));if(alternative)v[0]=alternative
+ }
+ return g.lastChoices17=mix9([q.right,...v])
+}
 
 ;
 ENG9.quest16=function(b,c,g){
@@ -876,10 +914,10 @@ ENG9.quest16=function(b,c,g){
  let part=g.part16,correct,locked=false;
  function show(){
   document.querySelectorAll(".hand9").forEach(el=>el.remove());
-  let q=bank[part.ids[part.k]],opts=mix9([q.right,...mix9([...new Set(q.opts)].filter(z=>z!==q.right)).slice(0,age()<5?1:2)]);
+  let q=bank[part.ids[part.k]],opts=choices17(q,g);
   correct=opts.indexOf(q.right);
-  let label=prompts16[q.type],long=opts.some(t=>!t.startsWith('<')&&t.length>9);
-  b.innerHTML='<div class="stage16"><div class="meter16">'+showCount17(g,q,part)+'</div><button data-t="cue" class="cue16" onclick="repeat9()">'+tile16(q.scene)+'<strong class="'+(!q.cue.includes('<')&&q.cue.length>14?'sentence16':!q.cue.includes('<')&&q.cue.length>7?'mid16':'')+'">'+clue17(q)+'</strong></button><div class="choices16 '+(long?'long16':'')+'">'+opts.map((s,i)=>'<button data-v="'+i+'" class="answer16 '+(!s.includes('<')&&s.length>4?'word16':s.startsWith('RM')||s.includes(':')?'money16':'')+'">'+picture17(s)+'</button>').join('')+'</div></div>';
+  b.dataset.kind=q.type;let label=prompts16[q.type],long=opts.some(t=>!t.startsWith('<')&&t.length>9);
+  b.innerHTML='<div class="stage16"><div class="meter16">'+showCount17(g,q,part)+'</div><button data-t="cue" class="cue16" aria-label="'+tx9(lines17.learn)+'" onclick="repeat9()">'+context17(q)+'<strong class="'+(!q.cue.includes('<')&&q.cue.length>14?'sentence16':!q.cue.includes('<')&&q.cue.length>7?'mid16':'')+'">'+clue17(q)+'</strong></button><div class="choices16 '+(long?'long16':'')+'">'+opts.map((s,i)=>'<button data-v="'+i+'" class="answer16 '+(!s.includes('<')&&s.length>4?'word16':s.startsWith('RM')||s.includes(':')?'money16':'')+'">'+picture17(s)+'</button>').join('')+'</div></div>';
   g.current17=q;
   b.querySelectorAll('.answer16').forEach((el,i)=>{prepareAudio17(el,option17(q,opts[i]));showHelp17(q,opts[i],el)});
   let spoken=[label,...q.voice];
@@ -889,7 +927,7 @@ ENG9.quest16=function(b,c,g){
  function check(el){
   if(locked||busy9||!c.alive()||game!==g)return true;
   if(+el.dataset.v!==correct){c.bad([],el);return true}
-  locked=true;el.classList.add('hit16');b.querySelector('.scene16').classList.add('yay16');
+  locked=true;el.classList.add('hit16');b.querySelector('.cue16').classList.add('yay16');
   if(part.k+1===part.ids.length){saveCard17(g,g.current17);g.at16=at+1;c.good();return true}
   let next=()=>{if(c.alive()&&game===g&&g.part16===part){part.k++;locked=false;show()}};
   if(quality15)next();else{let t=praise15();ding9(true);reward15(t);clearTimeout(idle9);Promise.race([Promise.all([say9(t),new Promise(r=>setTimeout(r,480))]),new Promise(r=>setTimeout(r,2800))]).then(next,next)}
