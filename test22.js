@@ -32,7 +32,7 @@ function solve(id){
 $('run').onclick=async()=>{
  $('run').disabled=true;out.textContent='';let errors=[],all=0,ids=new Set;
  for(let lang of ['ms','en'])for(let a of [2,3,4,5,6,7,8,9,10]){
- state=defaults();state.lang=lang;p().age=a;
+ state=defaults();state.lang=lang;p().age=a;store17('mathEnrich34.'+active,true);
  function check(id,f){ids.add(id);all++;game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};try{f()}catch(e){errors.push(id+' '+lang+a+' '+e.message.slice(0,85))}}
  for(let m of MODS9)for(let g of m.games||[])if(g[4]<=a)check(g[0],()=>solve(g[0]));
  check('jig',()=>solve('jig'));
@@ -111,6 +111,27 @@ $('run').onclick=async()=>{
  }
  out.textContent=lang+' '+a+' · '+all+' / '+errors.length;await wait(15)
  }
+ // Check the default age-limited deck and the parental enrichment toggle without
+ // touching any real profile. Every numeric card in the basic deck must fit the cap.
+ for(const lang of ['ms','en'])for(let a=2;a<=7;a++){
+  state=defaults();state.lang=lang;p().age=a;store17('mathEnrich34.'+active,false);
+  for(const m of catalog16.filter(m=>m.min<=a&&mathGames34.has(m.id))){
+   try{
+    keep20(m.id,[]);const bank=pool20(m),deck=book19(m),expected=bank.filter(q=>appropriate34(m,q,a)).length;
+    if(deck.bank16.length!==expected||deck.total17!==expected||!expected)throw Error('age deck');
+    if(expected<bank.length){
+     game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(m.id);
+     if(!game||game.total17!==expected||!appropriate34(m,game.current17,a))throw Error('age play');
+     let key=identity17(m,game.current17);ctx9.demo()[0].click();
+     if(book19(m).bank16.some(q=>identity17(m,q)===key))throw Error('age repeat');
+     store17('mathEnrich34.'+active,true);if(book19(m).total17!==bank.length)throw Error('enrichment');
+     store17('mathEnrich34.'+active,false);
+    }
+   }catch(e){errors.push(m.id+' '+lang+a+' '+e.message)}
+   all++;
+  }
+ }
+ log('Age-appropriate and enrichment checks complete');
  log(' · '+ids.size+' activities');log(errors.length+' errors '+[...new Set(errors.map(e=>e.replace(/ (en|ms)\d+ /,' ')))].slice(0,22).join('; '));log(spoken.size+' speech · missing '+JSON.stringify([...missed].slice(0,30)));log('Wide '+[...wide]+' · Tall '+[...high]);timings.sort((x,y)=>x-y);log('Board ms p50/p95/max '+[.5,.95,1].map(p=>timings[Math.floor((timings.length-1)*p)].toFixed(1)).join('/'));log('END');$('app').replaceChildren();$('run').disabled=false
 };
 $('testaudio').onclick=async()=>{
