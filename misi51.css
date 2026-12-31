@@ -1,0 +1,35 @@
+.k9.quest18 .stage16.mission51stage{max-width:620px;margin-inline:auto}
+.mission51art{display:block;flex:none;aspect-ratio:1;background-image:url("./misi51.webp");background-size:500% 500%;background-repeat:no-repeat;border-radius:20px;box-shadow:0 5px 12px #14265640}
+.k9.quest18 .stage16.mission51stage .mission51board{display:grid;gap:10px;align-items:center}
+.k9.quest18 .stage16.mission51stage .mission51observe{position:relative;display:grid;place-items:center;justify-self:center;min-height:0;padding:5px;border-radius:24px;background:linear-gradient(#c3eafb,#eef4ff);border:3px solid #fff;box-shadow:0 6px 0 #4979a2;margin:0}
+.mission51observe .mission51art{width:min(43vw,23dvh,240px);animation:mission51arrive .32s ease-out both}
+.mission51observe>span:not(.mission51scene){position:absolute;bottom:5px;right:5px;width:38px;height:38px;display:grid;place-items:center;background:#fff;border:2px solid #88bdd7;border-radius:50%;font-size:22px}
+.mission51rows{display:grid;gap:8px;width:100%;max-width:520px;margin:auto}
+.mission51row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:7px;align-items:stretch}
+.k9.quest18 .stage16.mission51stage .answer16{width:100%;min-width:0;min-height:57px;padding:8px 12px;white-space:normal;text-align:center;display:grid;place-items:center}
+.mission51label{font:800 clamp(17px,4vw,23px)/1.16 system-ui;overflow-wrap:anywhere;color:#143751}
+.mission51hear{background:#edfaff;color:#164c6b;min-height:48px;min-width:48px;display:grid;place-items:center;border:2px solid #7bb4d1;border-radius:16px;box-shadow:0 3px 0 #57829d;touch-action:manipulation}
+.mission51hear svg{width:25px;height:25px}
+.mission51hear.speaking42{background:#bceafc;outline:3px solid #156c93}
+.mission51observe.mission51found{background:#bcf7d3;border-color:#2daf69;animation:mission51win .45s ease-out}
+.mission51zoom{position:fixed;inset:0;z-index:1000;background:#102c4fdf;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.mission51zoom[hidden]{display:none}
+.mission51zoom section{display:grid;gap:14px;justify-items:center}
+.mission51zoom .mission51art{width:min(85vw,68dvh,590px);border:4px solid #eaf9ff}
+.mission51close{min-width:130px;min-height:52px;border-radius:18px;border:2px solid #c9e7ff;background:#fff;color:#153b68;font-size:22px;font-weight:800}
+@keyframes mission51arrive{from{opacity:.5;transform:scale(.93)}to{opacity:1;transform:none}}
+@keyframes mission51win{50%{transform:scale(1.04)}}
+@media(min-width:660px){.k9.quest18 .stage16.mission51stage .mission51board{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.mission51observe .mission51art{width:min(26vw,26dvh,240px)}}
+@media(orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.mission51stage .mission51board{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.mission51observe .mission51art{width:min(30vw,29dvh,180px)}.mission51row{gap:6px}.mission51rows{gap:6px}.k9.quest18 .stage16.mission51stage .answer16{min-height:45px;padding:4px 7px}.mission51label{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.mission51art,.mission51observe{animation:none!important}}
+.k9.quest18 .stage16.mission51stage .choices16.mission51rows{grid-template-columns:minmax(0,1fr);display:grid;width:100%;gap:8px;max-width:520px;margin-inline:auto}
+.k9.quest18 .stage16.mission51stage .mission51hear{background:#e9fbff;border:2px solid #66b0cd;border-radius:14px;min-width:48px;min-height:54px;box-shadow:0 3px #4a839f;color:#184365}
+.k9.quest18 .stage16.mission51stage .mission51observe{background:linear-gradient(#b7e4ff,#e4eaff);border:3px solid white}
+.k9.quest18 .stage16.mission51stage .mission51observe .mission51lens{font-size:30px}
+.k9.quest18 .stage16.mission51stage .mission51observe .mission51done{position:absolute;bottom:5px;left:6px;right:6px;width:auto;height:auto;padding:5px;border:2px solid #197341;border-radius:12px;background:#dcffe4;color:#155a36;font:800 16px/1.2 system-ui}
+.k9.quest18 .stage16.mission51stage .mission51done[hidden]{display:none}
+.k9.quest18 .stage16.mission51stage .mission51observe.mission51found{background:#c7ffda;outline:3px solid #258b60}
+.k9.quest18 .stage16.mission51stage .mission51observe.aim9{outline:4px solid #088d84}
+.k9.quest18 .stage16.mission51stage .mission51row .answer16{min-height:56px;touch-action:none}
+@media(max-width:420px){.mission51label{font-size:16px}.mission51observe .mission51art{width:min(45vw,21dvh,175px)}}
+@media(orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.mission51stage .mission51row .answer16{min-height:45px}.k9.quest18 .stage16.mission51stage .mission51hear{min-height:45px}}

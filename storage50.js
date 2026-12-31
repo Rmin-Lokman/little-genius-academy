@@ -13,7 +13,7 @@ async function updateStorage50(){
 const installBefore50=installPage;
 installPage=function(){
  setTimeout(updateStorage50,0);
- return installBefore50()+'<section class="panel install" id="storage50" aria-labelledby="storage50title"><h2 id="storage50title">'+T('Semakan storan offline','Offline storage check')+'</h2><p class="report50" role="status">'+T('Sedang menyemak…','Checking…')+'</p><p class="quota50"></p><p>'+T('Jika fail belum lengkap, cuba lagi apabila online. Pembaikan membuang salinan media lama yang tidak digunakan, bukan profil, sejarah atau markah anak.','If files are incomplete, retry while online. Repair removes unused old media copies, not profiles, history or scores.')+'</p><button type="button" class="btn" onclick="updateStorage50()">'+T('Semak storan','Check storage')+'</button></section>'
+ return installBefore50()+'<section class="panel install" id="storage50" aria-labelledby="storage50title"><h2 id="storage50title">'+T('Semakan storan offline','Offline storage check')+'</h2><p class="report50" role="status">'+T('Sedang menyemak…','Checking…')+'</p><p class="quota50"></p><p>'+T('Jika fail belum lengkap, cuba lagi apabila online. Pembaikan membuang salinan fail yang betul-betul sama, bukan profil, sejarah atau markah anak.','If files are incomplete, retry while online. Repair removes byte-identical duplicate files, not profiles, history or scores.')+'</p><button type="button" class="btn" onclick="updateStorage50()">'+T('Semak storan','Check storage')+'</button></section>'
 };
 const showBefore50=show11;
 show11=function(){showBefore50();if(screen==='install')updateStorage50()};

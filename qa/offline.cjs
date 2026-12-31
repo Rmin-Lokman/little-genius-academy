@@ -198,6 +198,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await require('./quiz46-layout.cjs')(t);
   await require('./share47-layout.cjs')(t);
   await require('./odd49-layout.cjs')(t);
+  await require('./mission51-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
