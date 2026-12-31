@@ -31,3 +31,30 @@
 @media(prefers-reduced-motion:no-preference){.task28 .active28 .pic9,.task28 .filled28:after{animation:pop28 .36s ease-out}@keyframes pop28{50%{transform:scale(1.09) translateY(-4px)}}}
 .task28 .lane28 .read28{font-size:clamp(14px,3.7vw,21px);line-height:1.05;overflow-wrap:anywhere}
 .task28 .lane28:has(.read28){grid-template-columns:minmax(0,1fr) 5% 30% 5% minmax(0,1fr)}
+@media(max-width:520px) and (orientation:portrait){
+ .k9.quest18 .stage16 .meter16{margin:9px auto;padding:4px 10px}
+ .k9.quest18 .ask9 .host9{width:56px}
+ .k9.quest18 .say9{min-height:56px;padding:6px 8px;font-size:clamp(18px,4.9vw,21px);line-height:1.16}
+ .k9.quest18 .stage16 .cue16:has(.sound17,.spell16,.raft24){min-height:14dvh;margin-bottom:12px;padding:6px}
+ .k9.quest18 .stage16 .cue16 .spell16 .pic9{width:min(28vw,12dvh);height:min(28vw,12dvh)}
+ .k9.quest18 .stage16 .float24 svg{width:min(27vw,12dvh);height:min(27vw,12dvh)}
+ .k9.quest18 .stage16 .bar24 b{height:22px}
+ .k9.quest18 .stage16 .choices16.walk21{width:min(89vw,42dvh)}
+ .k9.quest18 .stage16 .destination21{margin-bottom:7px;padding-block:2px}
+ .k9.quest18 .stage16 button.sayWord20{width:min(31vw,14dvh);margin-bottom:5px}
+ .k9.quest18 .stage16 .letters20{margin:6px auto 14px}
+ .k9.quest18 .stage16 .letters20>span{max-height:8dvh}
+ .k9.quest18 .stage16 .choices16.keys20{gap:9px}
+ .k9.quest18 .stage16 .choices16.keys20 .answer16{flex-basis:min(16vw,9.8dvh);font-size:clamp(21px,7vw,35px)}
+ .task28 .taskCard28{padding:4px;margin-bottom:12px}
+ .task28 .lane28{padding:2px;min-height:46px}
+ .task28 .lane28 .stop28{display:flex;align-items:center;gap:3px;justify-content:center}
+ .task28 .lane28 .stop28>span{font-size:min(6.5vw,3.4dvh)}
+ .task28 .lane28 .stop28>b{font-size:14px;text-align:left;line-height:1.05}
+ .k9.quest18 .stage16.task28 .lane28 .bus28 .pic9{width:min(14vw,6dvh);height:min(14vw,6dvh)}
+ .k9.quest18 .stage16.task28:has(.routes28) .choices16 .answer16{min-height:11dvh;padding:6px 2px 9px}
+ .k9.quest18 .stage16.task28:has(.routes28) .choices16 .answer16 .pic9{width:min(21vw,10dvh);height:min(21vw,10dvh)}
+ .task28 .routes28{gap:4px}
+ .task28 .lane28:has(.read28) .stop28{display:grid;gap:1px}
+ .task28 .lane28:has(.read28) .stop28 b{text-align:center}
+}

@@ -1,4 +1,4 @@
-# Little Genius Academy · Versi 28
+# Little Genius Academy · Versi 28b
 
 Setiap lajur menunjukkan jumlah kad yang tersedia dalam sesuatu permainan pada umur itu. Angka berasingan menunjukkan BM / bahasa Inggeris. Tanda — menunjukkan permainan belum dibuka pada umur itu. Kad pada umur berlainan boleh berkongsi isi.
 
