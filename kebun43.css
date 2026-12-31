@@ -1,0 +1,6 @@
+.k9.quest18 .stage16 .plant43choice{font-size:clamp(17px,4.3vw,27px);line-height:1.14;overflow-wrap:anywhere;color:#17435b}
+.k9.quest18 .stage16 .plant43choice .plant43art{width:min(22vw,10dvh,105px);border-radius:12px}
+.k9.quest18 .stage16 .space39scene .plant43art{width:min(48vw,25dvh,240px);border:3px solid #f0fff1;box-shadow:0 4px 0 #8ac298,0 8px 14px #173e3d30}
+.k9.quest18 .stage16 .cue16.yay16 .plant43art{animation:garden43 .55s ease-in-out}
+@keyframes garden43{50%{transform:scale(1.04);filter:saturate(1.14)}}
+@media(prefers-reduced-motion:reduce){.k9.quest18 .stage16 .cue16.yay16 .plant43art{animation:none}}

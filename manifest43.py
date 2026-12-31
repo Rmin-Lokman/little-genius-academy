@@ -1,0 +1,23 @@
+from pathlib import Path
+import json,re,hashlib
+a=Path('assets9.js').read_text()
+arr=re.search(r'(?m)^const OFFLINE_ASSETS=(\[[^\n]+?\]);',a).group(1)
+assets=json.loads(arr);assert len(set(assets))==len(assets)
+p=Path('sw.js');s=p.read_text()
+assert 'const nativePut37=' not in s, 'CI-only quota hook in production worker; abort'
+# With a literal anchor, do not rewrite embedded source strings by accident.
+s=re.sub(r'(?m)^const OFFLINE_CACHE="[^"]+";', 'const OFFLINE_CACHE="lga-v11-play043";',s)
+s=re.sub(r'(?m)^// Kampung Bijak release \d+', '// Kampung Bijak release 43', s)
+s=re.sub(r'(?m)^const OFFLINE_ASSETS=\[[^\n]+?\];','const OFFLINE_ASSETS='+arr+';',s)
+m=re.search(r'(?m)^const bundled20=(\{[^\n]+\});$',s)
+b=json.loads(m.group(1))
+for f in ['assets9.js','index.html','test22.html','test22.js','topik22.js','sound11.js','adab38.js','history38.js','hidup33.css','main27.js','angkasa39-data.js','audioSpace39.js','angkasa39.js','angkasa39.css','cuaca40-data.js','audioWeather40.js','cuaca40.js','cuaca40.css','bentuk41-data.js','audioShape41.js','bentuk41.js','bentuk41.css','haiwan42-data.js','audioCare42.js','haiwan42.js','haiwan42.css','kebun43-data.js','audioPlant43.js','kebun43.js','kebun43.css']:
+ b[f]=Path(f).read_text()
+s=s[:m.start(1)]+json.dumps(b,ensure_ascii=False,separators=(',',':'))+s[m.end(1):]
+paths=['./assets9.js','./index.html','./','./test22.html','./test22.js','./tumbuh36.js','./sahabat36.webp','./topik22.js','./sound11.js','./adab38.js','./history38.js','./adab38.webp','./hidup33.css','./main27.js','./angkasa39-data.js','./audioSpace39.js','./angkasa39.js','./angkasa39.css','./angkasa39.webp','./cuaca40-data.js','./audioWeather40.js','./cuaca40.js','./cuaca40.css','./cuaca40-0.webp','./cuaca40-1.webp','./bentuk41-data.js','./audioShape41.js','./bentuk41.js','./bentuk41.css','./bentuk41-0.webp','./bentuk41-1.webp','./bentuk41-2.webp','./haiwan42-data.js','./audioCare42.js','./haiwan42.js','./haiwan42.css','./haiwan42.webp','./kebun43-data.js','./audioPlant43.js','./kebun43.js','./kebun43.css','./kebun43-0.webp','./kebun43-1.webp']+['./'+str(x) for x in sorted(Path('bekal23').glob('43*.bin'))]
+for name,func in [('sizes',lambda v:len(v)),('hashes',lambda v:hashlib.sha256(v).hexdigest())]:
+ m=re.search(r'(?m)^    const '+name+r'=(\{[^\n]+\});$',s);d=json.loads(m.group(1))
+ for path in paths:d[path]=func(Path('index.html' if path=='./' else path).read_bytes())
+ s=s[:m.start(1)]+json.dumps(d,ensure_ascii=False,separators=(',',':'))+s[m.end(1):]
+p.write_text(s.replace("play042b","play043"))
+print('asset count',len(assets),'manifest',len(s.encode()))

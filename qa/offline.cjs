@@ -143,7 +143,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   const soundRendered=await t.evaluate(async()=>{
    const n=[],invalid=[];
    for(const lang of ['ms','en'])for(const a of [3,7]){
-    state=defaults();state.lang=lang;p().age=a;const m=catalog16.find(x=>x.id==='faunaBunyi'),questions=book19(m).bank16.filter(q=>bird42.has(q.species22));
+    state=defaults();state.lang=lang;p().age=a;store17('enrich36.'+active,false);store17('mathEnrich34.'+active,false);const m=catalog16.find(x=>x.id==='faunaBunyi');keep20(m.id,[]);const questions=book19(m).bank16.filter(q=>bird42.has(q.species22));if(questions.length!==bird42rows.filter(r=>r[1]<=a).length)invalid.push('age gate '+a);
     game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(m.id,true);
     for(const q of questions){
      game.bank16[game.at16-game.base17]=q;game.part16=null;render();
@@ -161,6 +161,27 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   const careAtlas=await t.evaluate(async()=>{const im=new Image();im.src='./haiwan42.webp';await im.decode();return [im.naturalWidth,im.naturalHeight]});
   assert.deepEqual(careAtlas,[1250,1250]);
   console.log('Offline 66 animal-care layouts, 42 bird call layouts, photo packs and non-scoring audio controls verified');
+  const plantRendered=await t.evaluate(()=>{
+   let n=0,invalid=[];
+   for(const lang of ['ms','en'])for(const a of [4,10]){
+    state=defaults();state.lang=lang;p().age=a;store17('enrich36.'+active,false);store17('mathEnrich34.'+active,false);
+    const m=catalog16.find(x=>x.id==='plant14'),questions=pool20(m).filter(q=>q.plant43);
+    game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+    begin17(m.id,true);
+    for(const q of questions){
+     game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+     const right=ctx9.demo()[0],pic=ctx9.b.querySelector('.space39scene .plant43art'),speakers=[...ctx9.b.querySelectorAll('.hear43')],choices=[...ctx9.b.querySelectorAll('.answer16')],prior=game.at16;
+     if(!right||!pic||pic.getBoundingClientRect().width<70||right.getAttribute('aria-label')!==tx9(option17(q,q.right)[0])||speakers.length!==choices.length||speakers.length!==(a<5?2:3)||ctx9.b.scrollWidth>ctx9.b.clientWidth+6||choices.some(el=>el.getBoundingClientRect().width<44||el.getBoundingClientRect().height<44||el.getBoundingClientRect().bottom>innerHeight+5))invalid.push(lang+':'+a+':'+q.plant43.tag);
+     speakers[0]?.click();if(game.at16!==prior||ctx9.miss||game.testPass)invalid.push('speaker scored');
+     n++;
+    }
+   }
+   return [n,invalid]
+  });
+  assert.deepEqual(plantRendered,[120,[]]);
+  const plantArt=await t.evaluate(async()=>Promise.all([0,1].map(async i=>{const im=new Image();im.src='./kebun43-'+i+'.webp';await im.decode();return [im.naturalWidth,im.naturalHeight]})));
+  assert.deepEqual(plantArt,[[1230,1230],[1230,1230]]);
+  console.log('Offline 120 plant question layouts, art, large touch targets, no overflow and non-scoring audio controls verified');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
