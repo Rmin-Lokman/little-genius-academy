@@ -99,7 +99,7 @@ async function prepare11(){
   if(test.blob.size<2000)throw Error('voice');
   if(!await sc.match('https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx'))throw Error('model');
   if(!await sc.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
-  if(!offlineReady||!navigator.serviceWorker.controller||!await c.match('./daily.bin'))throw Error('cache');
+  if(!offlineReady||!navigator.serviceWorker.controller||!await caches.match('./daily.bin'))throw Error('cache');
   verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
  }catch{check11='failed'}finally{show11()}
 }
