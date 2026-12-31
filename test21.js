@@ -97,7 +97,7 @@ $('testaudio').onclick=async()=>{
  try{
  let count=0;let cache=await caches.open(OFFLINE_CACHE);
  const cached=async file=>{let r=await cache.match(file)||await caches.match(file);if(!r)throw Error("not cached "+file);return r.arrayBuffer()};
- const missing=(await Promise.all(OFFLINE_ASSETS.map(async f=>(await caches.match(f))?null:f))).filter(Boolean);
+ const missing=await unavailable21();
  log('Cache '+OFFLINE_ASSETS.length+' · missing '+JSON.stringify(missing.slice(0,4)));
  
  for(let [file,map] of [['voice9-en.bin',CLIPS9.en],['daily.bin',dailyClips],['books',readingMap13],['guru18.bin',guru18]]){

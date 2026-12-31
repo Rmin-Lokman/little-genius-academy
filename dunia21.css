@@ -28,3 +28,5 @@
  .walk21 .on21 strong{animation:beat19 .55s ease-out 2 alternate}
  .walk21 .past21 b{animation:stamp18 .28s ease-out}
 }
+.k9.quest18 :is([data-kind="case21"],[data-kind="hear21"]) .stage16 .choices16{grid-template-columns:1fr;display:grid;width:100%;max-width:510px;margin:auto}
+.k9.quest18 :is([data-kind="case21"],[data-kind="hear21"]) .stage16 .choices16 .answer16{width:100%;min-height:clamp(52px,9dvh,95px);padding:6px 4px 10px;font-size:clamp(20px,5.8vw,33px);white-space:nowrap}

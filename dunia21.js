@@ -5,9 +5,9 @@ const letters21=ids21('abcKenal abcCari abcKebun abcPadan abcTren abcJambatan ab
 const head21=ids21('abcKenal abcKebun abcTulis');
 const board21=ids21('numKenal numCari numTulis numTren number15');
 const maths21=ids21('times division');
-const shapes21=ids21('blocks solid same jig memory faunaCantum faunaPadan bodyPair12 ridePadan badanLabel planetSaiz selipar2');
+const shapes21=ids21('blocks solid same jig memory faunaCantum faunaPadan bodyPair12 ridePadan badanLabel planetSaiz ');
 const motifs21=ids21('odd pattern');
-const base21={};
+// New spoken prompts reuse locally available recordings.
 Object.assign(prompts16,{
  map21:'Ikut anak panah.|Follow the arrow. Where do we go?',
  cloth21:'Cari corak yang sama.|Find the match.',
@@ -119,7 +119,7 @@ function stripes21(id){
  }
  walk('');return out
 }
-const visual21=ids21('cloth21 fit21 piece21 look21');
+
 function mosaic21(id,code){
  let colors=[...code].map(Number);
  const other=step=>colors.map((n,i)=>(n+(age()<5||i%2===0?step:0))%(age()<4?4:age()<7?5:6)).join('');
@@ -390,3 +390,10 @@ function relate21(m,q,set,i){
  return {...q,voice:[family.name],object21:{image:items[0].image,label:[family.name]},correct21:items,
   targets21:shuffled17(pool,seed),audio21:()=>[family.name]}
 }
+// Early readers start with shorter words. Ongoing checks remain keyed by the full spoken word.
+const sessions21=book19;
+book19=function(m){
+ let d=sessions21(m);
+ if(letters21.has(m.id)&&age()<7)d.bank16.sort((x,y)=>(x.whole21?.length||0)-(y.whole21?.length||0));
+ return d
+};
