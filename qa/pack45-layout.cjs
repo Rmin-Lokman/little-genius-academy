@@ -25,7 +25,7 @@ module.exports=async function(t){
   console.log('Packing layouts',JSON.stringify(out));assert.deepEqual(out,{n:102,invalid:[]});
   const art=await t.evaluate(async()=>Promise.all(['scene','item'].map(async kind=>{const im=new Image();im.src='./pack45-'+kind+'.webp';await im.decode();return [im.naturalWidth,im.naturalHeight]})));
   assert.deepEqual(art,[[1230,1230],[1230,1230]]);
-  await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=3;keep20('pack10',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('pack10',true)});
+  await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=3;keep20('pack10',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('pack10',true);const n=game.bank16.findIndex(q=>q.pack45);const q=game.bank16.splice(n,1)[0];game.bank16.unshift(q);game.part16=null;render()});
   const points=await t.evaluate(()=>ctx9.demo().map(el=>{let r=el.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}));
   await t.mouse.move(...points[0]);await t.mouse.down();await t.mouse.move(...points[1],{steps:12});await t.mouse.up();
   assert.ok(await t.evaluate(()=>game.testPass&&!!ctx9.b.querySelector('.packed45')));
