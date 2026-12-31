@@ -1,0 +1,21 @@
+# Release 44 — Kenal Anggota Badan and Sentuh Anggota Badan
+
+## Added
+- 25 separately authored bilingual anatomical recognition questions, age 2–10 (8 available to age 2, increasing to 25 at age 5). 24 separately authored contextual body-touch questions, age 3–10 (10 at age 3; 24 at age 5). Each new task has its own original 3D-style scene, stored in two WebP atlases. Examples: measuring forehead temperature by an adult, helmet chin strap, wiping a cheek, dental care, palm print, piano keys, mittens, adult nail trimming, watch strap, posture and protective equipment. The unused scarf scene was deliberately not counted because the previous bank already had that concept.
+- Replaced the generic separate-option UI for the 99 existing direct body-word and motor tasks in Sentuh Anggota Badan with touch targets on seven original 3D educational boards (front, back, face, palm, back of hand, ankle/foot and mouth). Existing fact keys and old illustrated subject cues retained. Correctness and history reuse the existing engine. Wider spaced alternatives; accessible labels; wrong attempts and success retain existing response/praise mechanisms. Animation respects reduced-motion setting. Boards deliberately reused for interaction, not represented as distinct question illustrations.
+- 91 packaged English utterances, including new question sentences/labels. Malay uses existing installed Yati offline model. No new external runtime requests. Cache release 44 contains 659 assets. No production test hook.
+- Repaired test-page geometry isolation: release 43's independent browser tests (Chromium and WebKit) both installed, recovered quota-fallback assets, passed 411 activity cases, 66 animal-care layouts and 42 bird-sound layouts, but failed strict plant choice screen-bottom assertions. The test-only report panel was above the app. In this release, only the QA report/installation controls are temporarily hidden for screen geometry checks; the actual plant and body game boards remain subject to strict 44px target, width and viewport-bottom assertions. Additional diagnostics identify the failing measurement. This hypothesis needs CI confirmation.
+- Added explicit tests for old and new body hotspots, labels, no overlapping targets, wrong/correct scoring, distinct IDs and offline illustration decoding.
+
+## Curriculum/topic references
+- DSKP KSSR Sains Tahun 1 (Semakan 2017), 4.1 body parts and senses: https://asiemodel.net/wp-content/uploads/2022/08/08-DSKP-KSSR-Tahun-1-Sains-06122016.pdf
+- DSKP KSPK Semakan 2017, FK 5.1.1 and FK 5.1.3, knowledge of body and personal care: https://fliphtml5.com/lijqd/dijm/01_DSKP_KSPK_SEMAKAN_2017/107/
+- Curriculum topic alignment only; not certification by KPM or review by a Malaysian teacher. Some anatomy vocabulary is enrichment for older children. Recognise that early-age conceptual limits cannot honestly be satisfied by cosmetic variants.
+
+## Verification before publication
+- body44 isolated data audit: 736 new age/language card appearances; 1,584 legacy body hotspot appearances; checked expected labels, stable IDs across language, age gates, unique question text within added set, image mapping, separated hotspots and post-answer exclusion. English pack offsets valid (91 clips).
+- visual33 previously existing art audit passed (162 banks, 4,022 appearances); plant43 passed 490 age-language checks.
+- answers35: 993,272 instances in 1,534 age-language banks; no errors in implemented checks. This is automated verification, not a guarantee of all semantic accuracy.
+- Inventory: 708,058 basic age-language appearances. 622 age-language banks (311 paired age/game combinations) still contain fewer than 500 identifiers. See progress44.md for all 107 games. Counts do not establish semantic distinctness.
+- Local Playwright browser executable unavailable in the current environment. Independent GitHub browser tests will run after publication; until passed, the release is not fully verified. Physical iPhone/iPad offline audio, Malay accent quality and responsiveness still need a device test.
+- No claim that every game has 500 meaningfully different questions, every question uses unique 3D artwork, all gameplay is fully interactive, or all KPM curriculum/answers are human validated. Continue content, UI, and device checks.

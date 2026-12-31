@@ -29,6 +29,7 @@ jobs:
       - run: node qa/shape41.cjs
       - run: node qa/animal42.cjs
       - run: node qa/plant43.cjs
+      - run: node qa/body44.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs
