@@ -11,7 +11,7 @@ for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;
  for(const m of catalog16.filter(x=>ids.includes(x.id)&&x.min<=a)){
   const rows=pool20(m).filter(q=>q.art33&&scenes33.has(q.art33));
-  assert.equal(rows.length,m.id==='sos'?23:25,m.id+' '+a);
+  const expected=typeof young60limited==='function'&&young60limited(m.id,a)?young60prior(m).filter(q=>q.art33&&scenes33.has(q.art33)&&young60allowed(m,q,a)).length:m.id==='sos'?23:25;assert.equal(rows.length,expected,m.id+' '+a);
   assert.equal(new Set(rows.map(q=>q.art33)).size,rows.length);
   assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);
   for(const q of rows){
