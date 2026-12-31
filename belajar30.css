@@ -1,0 +1,25 @@
+.k9.quest18 #ask9{white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere}
+.k9.quest18 .stage16 .art30{flex:none;display:inline-block;width:min(29vw,15dvh,160px);aspect-ratio:1;background-color:white;background-repeat:no-repeat;border-radius:22%;vertical-align:middle}
+.k9.quest18 .stage16 :is(.example30,.garden30,.raft30,.senseTile30,.measure30,.sceneObj30){display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;max-width:100%;line-height:1.15;min-width:0}
+.k9.quest18 .stage16 .example30 .say23{font-size:clamp(19px,5.1vw,30px);line-height:1.24;text-wrap:balance}
+.k9.quest18 .stage16 .example30 .pic9,.k9.quest18 .stage16 .sceneObj30 .pic9{width:min(28vw,14dvh);height:min(28vw,14dvh)}
+.k9.quest18 .stage16 .garden30 .art30,.k9.quest18 .stage16 .raft30 .art30{width:min(25vw,11dvh,130px)}
+.k9.quest18 .stage16 .senseTile30 .art30{width:min(22vw,13dvh,140px)}
+.k9.quest18 .stage16 .choices16:has(.senseTile30){display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.k9.quest18 .stage16 .choices16 .answer16:has(.senseTile30){flex:1 1 26%;min-width:0;max-width:48%;padding:7px 3px 10px}
+.k9.quest18 .stage16 .senseTile30 b{font-size:clamp(16px,4.5vw,25px);overflow-wrap:anywhere}
+.k9.quest18 .stage16 .measure30 b,.k9.quest18 .stage16 .garden30 b{font-size:clamp(20px,5vw,32px);color:#143858}
+.k9.quest18 .stage16 .answer16 .measure30 svg.design21{width:min(33vw,22dvh,240px);height:min(33vw,22dvh,240px);filter:drop-shadow(0 4px 3px #20416b26)}
+.k9.quest18 .stage16 .cue16:has(.example30,.garden30,.raft30,.day24){min-height:12dvh}
+.k9.quest18 .stage16 .raft30 .bar24{font-size:clamp(17px,4.5vw,27px);text-wrap:balance}
+.k9.quest18 .stage16 .code25>b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+.k9.quest18 .stage16 .example30 .art30,.k9.quest18 .stage16 .garden30 .art30,.k9.quest18 .stage16 .sceneObj30 .pic9{animation:pop30 .42s ease-out both}
+.k9.quest18 .stage16 .raft30 .art30{animation:rock30 2.1s ease-in-out 2}
+.k9.quest18 .stage16 .bar24 b{transform-origin:left;animation:fill30 .44s ease-out}
+.k9.quest18 .stage16 .code25 b{animation:pop30 .37s ease-out both;animation-delay:calc(var(--step30,0)*.18s)}
+.k9.quest18 .stage16 .hit16 .senseTile30 .art30{animation:pop30 .4s ease-out}
+}
+@keyframes pop30{0%{transform:translateY(4px) scale(.89)}65%{transform:translateY(-2px) scale(1.04)}100%{transform:none}}
+@keyframes rock30{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes fill30{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
