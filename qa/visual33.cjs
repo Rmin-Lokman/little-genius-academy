@@ -10,7 +10,7 @@ const seen=new Set();let total=0,banks=0;
 for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;
  for(const m of catalog16.filter(x=>ids.includes(x.id)&&x.min<=a)){
-  const rows=pool20(m).filter(q=>q.art33);
+  const rows=pool20(m).filter(q=>q.art33&&scenes33.has(q.art33));
   assert.equal(rows.length,m.id==='sos'?23:25,m.id+' '+a);
   assert.equal(new Set(rows.map(q=>q.art33)).size,rows.length);
   assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);

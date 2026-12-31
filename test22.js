@@ -32,7 +32,7 @@ function solve(id){
 $('run').onclick=async()=>{
  $('run').disabled=true;out.textContent='';let errors=[],all=0,ids=new Set;
  for(let lang of ['ms','en'])for(let a of [2,3,4,5,6,7,8,9,10]){
- state=defaults();state.lang=lang;p().age=a;store17('mathEnrich34.'+active,true);
+ state=defaults();state.lang=lang;p().age=a;store17('mathEnrich34.'+active,true);store17('enrich36.'+active,true);
  function check(id,f){ids.add(id);all++;game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};try{f()}catch(e){errors.push(id+' '+lang+a+' '+e.message.slice(0,85))}}
  for(let m of MODS9)for(let g of m.games||[])if(g[4]<=a)check(g[0],()=>solve(g[0]));
  check('jig',()=>solve('jig'));
@@ -58,8 +58,8 @@ $('run').onclick=async()=>{
  for(let m of catalog16)if(m.min<=a)check('fresh-'+m.id,()=>{
   five19=true;begin17(m.id,true);
   if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<500)throw Error('length');
-  const artwork33=game.bank16.some(q=>q.art33);
-  const at=game.bank16.findIndex(q=>artwork33?q.art33:modes26[m.id]?.startsWith('colour')?q.art32!==undefined:m.id==='numTulis'&&a===10?q.trace24===358:organGames30.has(m.id)?q.observation30>=500&&q.observation30<600:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
+  const artwork33=game.bank16.some(q=>q.art33&&q.extra21);
+  const at=game.bank16.findIndex(q=>artwork33?q.art33&&q.extra21:modes26[m.id]?.startsWith('colour')?q.art32!==undefined:m.id==='numTulis'&&a===10?q.trace24===358:organGames30.has(m.id)?q.observation30>=500&&q.observation30<600:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
   if(at>=0){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');

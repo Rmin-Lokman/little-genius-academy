@@ -1,5 +1,5 @@
 const engine=process.argv[2],pw=require('playwright'),assert=require('node:assert/strict');
-if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');require('./visual33.cjs');require('./visual34.cjs');require('./answers35.cjs')}
+if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');require('./visual33.cjs');require('./visual34.cjs');require('./answers35.cjs');require('./tumbuh36.cjs')}
 (async()=>{
  const browser=await pw[engine].launch({headless:true});
  try{
@@ -34,8 +34,8 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
   const lifeArts=await t.evaluate(async()=>Promise.all(atlas33.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
   assert.equal(lifeArts.length,4);assert.ok(lifeArts.every(Boolean));assert.equal(await t.evaluate(()=>scenes33.size),98);
-  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0])].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
-  assert.deepEqual(newArts,[true,true,true]);
+  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
+  assert.deepEqual(newArts,[true,true,true,true]);
   console.log('Offline art color, real-life and mathematical 3D scenes loaded');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
