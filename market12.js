@@ -17,12 +17,9 @@
  let last;
  ENG9.counter=(b,c,g)=>{
  const change=g.id==='change12',sen=age()>=8;
- const foods=[17,18,19,16,21,47],fruit=pick9(foods.filter(v=>v!==last));last=fruit;
+ const {fruit,price,options,pay,due}=marketRound15(g,sen,change);
  const name=x=>nm9(FRUIT9.find(f=>f.p===x));
- let options=mix9([fruit,...mix9(foods.filter(v=>v!==fruit)).slice(0,2)]);
- const pay=sen?1000:500;
- let prices=PRICES9.filter(v=>(sen||v%100===0)&&v<pay&&(!change||PRICES9.includes(pay-v)));
- let price=draw9(g,prices,x=>x),due=change?pay-price:price,sum=0,packed=false;
+ let sum=0,packed=false;
  const ask=change?'Pelanggan sudah bayar. Pulangkan baki.|The customer has paid. Give the change.':'Bayar harga buah.|Pay for the fruit.';
  let title=change?'Baki|Change':'Bayaran|Payment';
  let cash=CASH9.filter(x=>x[0]!==5&&(sen||x[0]>=100)&&x[0]<=pay);

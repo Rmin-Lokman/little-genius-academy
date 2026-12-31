@@ -15,7 +15,7 @@ hush9=function(){hushBefore11();stop11?.()};
 async function playBuffer11(data,type,ms,opt,tok,max=0){
  if(tok!==voiceTok9)return false;
  let a=audioContext11,buffer;
- if(a?.state==='running')try{buffer=await a.decodeAudioData(data.slice(0))}catch{}
+ if(a?.state==='running')try{buffer=await decode15(a,data)}catch{}
  if(tok!==voiceTok9)return false;
  return new Promise(resolve=>{
   let done=false,node,url,timer;
@@ -100,7 +100,7 @@ async function prepare11(){
   if(!await sc.match('https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx'))throw Error('model');
   if(!await sc.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
   if(!offlineReady||!navigator.serviceWorker.controller||!await c.match('./daily.bin'))throw Error('cache');
-  verified11=true;check11='ok';optionalAnimals11().catch(()=>{})
+  verified11=true;check11='ok';setTimeout(()=>warm15(model).catch(()=>{}),200)
  }catch{check11='failed'}finally{show11()}
 }
 function checkSound11(){return checking11||=prepare11().finally(()=>checking11=null)}

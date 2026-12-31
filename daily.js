@@ -20,10 +20,10 @@ clip9=(l,t,buf,opt,tok)=>{
 const last={};
 ENG9.daily=(b,c,g)=>{
  const small=age()<=3, level=lv9(),pack=g.id==='pack10',shop=g.id==='shop10',share=g.id==='share10',weather=g.id==='weather10';
- const next=arr=>{let a=pick9(arr.filter(x=>x!==last[g.id]));last[g.id]=a;return a};
+ const next=arr=>{return take15('daily.'+g.id,arr)};
  const rain=weather&&next([8,10])===8, item=nextItem(), n=share?(age()>=8?3:2):1;
  function nextItem(){return shop||share?next([13,14,15]):pack?next([5,6,7]):0}
- const each=share?1+Math.floor(Math.random()*(level+1)):1;
+ const each=share?take15(g.id+'.portion',Array.from({length:level+1},(_,i)=>i+1)):1;
  let want=pack?[item,...mix9([5,6,7].filter(x=>x!==item)).slice(0,Math.min(level,2))]:weather?(rain?[8,9]:[10,11]):shop?[item,...mix9([13,14,15].filter(x=>x!==item)).slice(0,Math.min(level,2))]:[item];
  if(weather&&small)want=[pick9(want)];
  let choices=share?[item]:mix9(want.concat(mix9((weather?(rain?[10,11]:[8,9]):pack?[8,10,11]:[13,14,15].filter(x=>!want.includes(x)))).slice(0,small?1:4-want.length)));

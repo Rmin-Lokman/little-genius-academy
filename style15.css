@@ -1,0 +1,25 @@
+.star15{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));background:#fff8df;border:4px solid white;color:#16395a;box-shadow:0 6px #f4b65c,0 12px 32px #18284642;z-index:190;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:94vw;line-height:1.15;font-size:clamp(21px,4.6vw,32px);padding:8px 22px 8px 10px;border-radius:32px;pointer-events:none}
+.star15 .pic9{width:clamp(62px,17vw,106px);flex:none;filter:drop-shadow(0 4px 3px #68340233)}
+.star15:after{content:'★';color:#e98c00;font-size:1.6em}
+.medal12{display:none!important}
+.k9 .render15{border-radius:18%;mix-blend-mode:multiply}
+.k9 .e-spell .show9p{width:min(70vw,32dvh,360px);background:#fff;padding:5px;border-radius:28px}
+.k9 .e-spell .word9{gap:clamp(3px,1vw,9px);max-width:100%}
+.k9 .e-spell .word9 i{color:#506887;min-width:0;font-size:clamp(23px,6.5vw,42px);height:clamp(44px,12vw,74px)}
+.k9 .e-spell .word9 i.in9k{color:#126939}
+.k9 .e-spell .tray9 .tile9{width:clamp(55px,16vw,89px);height:clamp(58px,16vw,87px);font-size:clamp(28px,8vw,42px)}
+.steps15{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 7px;background:#215674;border:5px solid #fff;border-radius:28px;box-shadow:0 7px #123f58}
+.steps15>div{background:white;border-radius:17px;display:grid;place-items:center;width:clamp(55px,19vw,126px);aspect-ratio:1;color:#153b57;font-size:clamp(24px,7vw,48px);font-weight:900}
+.steps15 .slot9{background:#fff0a1;border:4px dashed #c67419}
+.k9 .num15 .tile9{width:min(23vw,123px);height:min(23vw,123px);font-size:clamp(30px,8vw,50px)}
+@media(prefers-reduced-motion:no-preference){
+.star15{animation:hello15 .35s ease-out both}
+.star15 i{animation:hop15 .55s ease-in-out 2}
+.star15:after{animation:gleam15 .82s ease-out}
+.k9 .e-listen15 .opt9:active .pic9,.k9 .e-pick .opt9:active .pic9{transform:scale(.88)}
+.k9 .e-listen15 .yes9 .pic9,.k9 .e-spell .won9 .pic9,.k9 .won9 .yes9 .pic9{animation:hop15 .55s ease-in-out}
+.k9 .game9 .place14,.k9 .mod9 .render15,.k9 .opt9 .render15{transition:transform .14s}
+@keyframes hop15{0%,100%{transform:translateY(0)}24%{transform:translateY(-16%) rotate(-7deg)}67%{transform:translateY(-4%) rotate(5deg)}}
+@keyframes hello15{from{opacity:0;transform:translate(-50%,60%) scale(.84)}}
+@keyframes gleam15{from{transform:rotate(-80deg) scale(.3)}55%{transform:rotate(16deg) scale(1.18)}}
+}
