@@ -1,5 +1,5 @@
 const engine=process.argv[2],pw=require('playwright'),assert=require('node:assert/strict');
-if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs')}
+if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');require('./visual33.cjs')}
 (async()=>{
  const browser=await pw[engine].launch({headless:true});
  try{
@@ -32,7 +32,9 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs')}
   assert.equal(await t.evaluate(()=>Object.keys(cue31).length),6);
   const colourArts=await t.evaluate(async()=>Promise.all(atlas32.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
   assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
-  console.log('Offline art 11 sheets, 150 new colour scenes, clue controls loaded');
+  const lifeArts=await t.evaluate(async()=>Promise.all(atlas33.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
+  assert.equal(lifeArts.length,4);assert.ok(lifeArts.every(Boolean));assert.equal(await t.evaluate(()=>scenes33.size),98);
+  console.log('Offline art 15 sheets, colour and real-life scenes loaded');
   await t.evaluate(()=>ridesAlbum26());
   await t.waitForFunction(()=>document.querySelector('.photos26 .photo26')?.style.backgroundImage.includes('blob:'));
   await t.click('.photos26 [data-right]');

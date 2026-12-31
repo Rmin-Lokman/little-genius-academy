@@ -1,0 +1,9 @@
+.k9.quest18 .stage16 .art33{width:min(48vw,28dvh,238px);border-radius:14px;box-shadow:0 5px 0 #baa68440,0 8px 15px #223d5528}
+.k9.quest18 .stage16 .lifeCue33{padding-block:8px}
+.k9.quest18 .stage16 .lifeCue33.aim9 .art33,.k9.quest18 .stage16 .lifeCue33.yay16 .art33{animation:cheer32 .36s ease-out both}
+@media (orientation:landscape) and (max-height:540px){.k9.quest18 .stage16 .art33{width:min(32vw,26dvh,155px)}}
+@media(prefers-reduced-motion:reduce){.k9.quest18 .stage16 .art33{animation:none!important}}
+.k9 .modes33 button{flex-direction:column;gap:2px;min-height:58px}
+.k9 .modes33 button b{font-size:clamp(15px,3.8vw,20px)}
+.k9 .modes33 button small{font-size:clamp(11px,3vw,15px);font-weight:700}
+.k9 .modes33 button[aria-pressed=true] small{color:#fff}

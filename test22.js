@@ -58,13 +58,14 @@ $('run').onclick=async()=>{
  for(let m of catalog16)if(m.min<=a)check('fresh-'+m.id,()=>{
   five19=true;begin17(m.id,true);
   if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<500)throw Error('length');
-  const at=game.bank16.findIndex(q=>modes26[m.id]?.startsWith('colour')?q.art32!==undefined:m.id==='numTulis'&&a===10?q.trace24===358:organGames30.has(m.id)?q.observation30>=500&&q.observation30<600:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
+  const artwork33=game.bank16.some(q=>q.art33);
+  const at=game.bank16.findIndex(q=>artwork33?q.art33:modes26[m.id]?.startsWith('colour')?q.art32!==undefined:m.id==='numTulis'&&a===10?q.trace24===358:organGames30.has(m.id)?q.observation30>=500&&q.observation30<600:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
   if(at>=0){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');
    if(ctx9.b.querySelector('.choices16').getBoundingClientRect().bottom-document.querySelector('.play9').getBoundingClientRect().top>innerHeight+10)high.add(m.id+'-new');
    if(!game.current17.extra21)throw Error('wrong set');
-   if(game.current17.art32!==undefined){
+   if(game.current17.art32!==undefined||game.current17.art33){
     const img=ctx9.b.querySelector('.art32');
     if(!img||img.getBoundingClientRect().width<45)throw Error('colour illustration unavailable');
    }
