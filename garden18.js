@@ -111,7 +111,7 @@ bank16=function(m,a){
      num(23,tag,cue,i+j,[num9(i),word(x),labels[41],num9(j),word(y)])
     }else{
      const target=(x+3*y+i+j)%2===0?x:y;
-     const targetCue='<span style="display:grid;justify-items:center;width:100%;gap:5px"><span style="display:flex;align-items:center;gap:5px;background:#fff;border:2px solid #10786e;border-radius:15px;padding:1px 9px;font-size:clamp(20px,5vw,34px)">'+pic(target).replace('style="','style="width:min(11vw,6.5vh,56px);height:min(11vw,6.5vh,56px);display:block;')+' = ?</span>'+cue+'</span>';
+     const targetCue='<span style="display:grid;justify-items:center;width:100%;gap:5px"><span style="display:flex;align-items:center;gap:5px;background:#fff;border:2px solid #10786e;border-radius:15px;padding:1px 9px;font-size:clamp(20px,5vw,34px)">'+pic(target).replace('style="','style="width:min(11vw,6.5vh,56px);height:min(11vw,6.5vh,56px);display:block;')+'<b>'+esc(tx9(word(target)))+' = ?</b></span>'+cue+'</span>';
      num(5,tag,targetCue,target===x?i:j,[word(target)],String,cap)
     }
    }
@@ -377,9 +377,10 @@ ENG9.quest16=function(b,c,g){
   const q=g.current17,box=b.querySelector('.cue16'),answers=b.querySelector('.choices16');
   let opts=[...answers.children];
   if(opts.every(el=>!el.firstElementChild)&&opts.some(el=>el.textContent.length>5)&&opts.length===3)answers.classList.add('long16');
-  if(q.type==='count'){
+  let groups=q.type==='count'?box.querySelectorAll('.pile16'):['q18n4','q18n5','q18n22','q18n23'].includes(q.type)?box.querySelectorAll('.q18strip > span'):[];
+   for(const group of groups){
    let n=0;
-   for(const item of box.querySelectorAll('.pile16 > .pic9')){
+   for(const item of group.querySelectorAll('.pic9')){
     item.classList.add('count18');
     item.onclick=e=>{
      e.stopPropagation();
@@ -394,3 +395,6 @@ ENG9.quest16=function(b,c,g){
  };
  play18(b,c,g)
 };
+
+const choose18=choose;
+choose=function(i){choose18(i);if(screen==='hub')window.scrollTo?.(0,0)};
