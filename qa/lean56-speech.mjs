@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {newEnglishVoice} from '../english56/adapter.mjs';
 const inv=JSON.parse(fs.readFileSync('qa/voice56-inventory.json'));
 const keep=new Set([...JSON.parse(fs.readFileSync('qa/retained56-list.json')).map(x=>x[0]),...Object.keys(inv.dailyClips),...Object.keys(inv.voiceMap22)]);
-const all=[...new Set([...Object.keys(inv.core),...Object.keys(inv.readingMap13),...Object.keys(inv.bundle23)])].filter(x=>!keep.has(x));
+const all=[...new Set([...Object.keys(inv.core),...Object.keys(inv.readingMap13),...Object.keys(inv.bundle23),...(inv.extra||[])])].filter(x=>!keep.has(x));
 const parts=fs.readdirSync('english56/model').sort().map(x=>fs.readFileSync('english56/model/'+x)),model=Buffer.concat(parts);
 const voice=await newEnglishVoice(model),failures=[],timings=[];
 for(let i=0;i<all.length;i++){

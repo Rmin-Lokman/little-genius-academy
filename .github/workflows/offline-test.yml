@@ -8,7 +8,7 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 23
     strategy:
       fail-fast: false
       matrix:
@@ -45,6 +45,7 @@ jobs:
           node qa/voice56-inventory.cjs
           node qa/lean56-speech.mjs
       - run: node qa/ride55.cjs
+      - run: node qa/spatial57.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

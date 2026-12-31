@@ -5,7 +5,7 @@ save=flushTime=award=ding9=ding5=wait9=boom9=tune9=preFoto9=()=>{};
 let timings=[];let wide=new Set,high=new Set,missed=new Set,spoken=new Set;
 say9=async list=>{for(let v of [].concat(list||[])){
  if(typeof v!=='string')continue;
- let t=v.split('|')[1];if(state.lang==='en'&&t){spoken.add(t);if(!bundle23[t]&&!voiceMap22[t]&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])missed.add(t)}
+ let t=v.split('|')[1];if(state.lang==='en'&&t){spoken.add(t);if(!bundle23[t]&&!voiceMap22[t]&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t]&&!spatial57English.has(t))missed.add(t)}
 }return true};
 win9=(c,v)=>{say9(v);game.testPass=true};
 function point(el,x,y){let v=new DOMPoint(x,y).matrixTransform(el.getScreenCTM());return {clientX:v.x,clientY:v.y}}
@@ -175,6 +175,8 @@ $('testaudio').onclick=async()=>{
   if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent English '+phrase);
   generated++;count++
  }
+ let spatialCount=0;for(const phrase of spatial57English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent spatial English '+phrase);spatialCount++}
+ log('Spatial English '+spatialCount+' / '+spatial57English.size);
  engine.close();
  log('English '+kept+' preserved / '+generated+' generated');
  for(let file of OFFLINE_ASSETS.filter(f=>/\.mp3$/.test(f)&&!f.includes('music'))){try{await A.decodeAudioData(await cached(file));count++}catch{log('error '+file)}}
@@ -188,7 +190,7 @@ $('testaudio').onclick=async()=>{
  }
  let cars23=0;for(const [id,,,p,o,n] of angkut23){let d=await raw23(p);let im=new Image(),url=URL.createObjectURL(new Blob([d.slice(o,o+n)],{type:'image/webp'}));im.src=url;await im.decode();URL.revokeObjectURL(url);cars23++}
  log('Decoded '+count+' / photos '+photoCount+' / vehicles '+cars23);
- let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);for (const line of [...ride55rows.flatMap(row=>row.slice(3)),prompts16.ride55,'Hantar kenderaan|Send the vehicle','Bagus, jom jalan!|Great, off it goes!'])words.add(line.split('|')[0]);let samples=0;
+ let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);for (const line of [...ride55rows.flatMap(row=>row.slice(3)),prompts16.ride55,'Hantar kenderaan|Send the vehicle','Bagus, jom jalan!|Great, off it goes!'])words.add(line.split('|')[0]);for(const text of spatial57texts())words.add(text.split('|')[0]);let samples=0;
  for(let word of words){let x=await worker.speak(normalizeMalay18(word));let a=await A.decodeAudioData(await x.blob.arrayBuffer());if(a.duration<.17||!a.getChannelData(0).some(n=>Math.abs(n)>.001))throw Error('silent '+word);samples++;if(samples%10===0)log(samples+' BM');if(samples===words.size)log('BM '+samples+' / '+words.size)}
  }catch(e){log('Error '+e.message)}finally{worker?.close();release27();await A.close();log('END')}
 };
