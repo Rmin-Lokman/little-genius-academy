@@ -499,4 +499,4 @@ document.addEventListener?.('visibilitychange',()=>{if(document.hidden){hush9();
 let pre9=false;function preFoto9(){if(pre9||typeof Image==='undefined'||navigator.onLine===false||navigator.connection?.saveData)return;pre9=true;let ks=Object.keys(FOTO9),i=0;(function f(){if(i>=ks.length)return;let m=new Image();m.onload=m.onerror=()=>setTimeout(f,250);m.src=fotoUrl9(ks[i++],500)})()}
 const basePre9=openMod9;openMod9=function(id){if(id==='fauna')setTimeout(preFoto9,1500);return basePre9(id)};
 window.addEventListener?.('resize',()=>{if(game?.mode==='k9'&&['line','bodylabel'].includes(game.eng)&&!busy9)render()});
-init();
+if(!document.currentScript?.hasAttribute("data-test"))init();
