@@ -8,7 +8,7 @@ body44oldKeys.forEach((k,i)=>body44labels.set(k,nm9(BODY9[i])));
 const body44boards={
  front:{head:[50,14],neck:[50,25],shoulder:[39,32],arm:[34,42],elbow:[34,43],hand:[25,53],chest:[50,34],tummy:[49,46],waist:[49,51],hip:[57,57],thigh:[42,67],knee:[43,77],foot:[43,92]},
  back:{back:[50,39],head:[50,14],hand:[25,53],foot:[43,92],waist:[49,51],knee:[43,77]},
- face:{hair:[49,13],forehead:[50,29],eyebrow:[36,36],eye:[32,47],eyelash:[65,48],ear:[12,54],nose:[50,59],nostril:[47,62],cheek:[68,63],mouth:[50,72],lips:[50,72],chin:[50,84],neck:[50,91]},
+ face:{hair:[49,13],forehead:[50,27],eyebrow:[36,33],eye:[39,46],eyelash:[63,44],ear:[18,53],nose:[50,53],nostril:[48,56],cheek:[67,56],mouth:[50,62],lips:[50,62],chin:[50,72],neck:[50,81]},
  palm:{palm:[50,65],fingers:[50,26],thumb:[19,60],wrist:[49,88]},
  dorsal:{nails:[58,13],knuckles:[55,53],thumb:[21,58],wrist:[51,89],fingers:[53,31]},
  mouth:{teeth:[50,36],gums:[50,21],tongue:[50,66],lips:[50,91]},
