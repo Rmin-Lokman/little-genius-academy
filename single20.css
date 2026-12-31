@@ -1,0 +1,26 @@
+.k9 .e-quest16 .speaker20{width:min(27vw,15vh,140px);margin:auto;border:4px solid #fff}
+.k9 .e-quest16 .hint20{display:block;font-size:.82em;color:#165665;margin:4px}
+.k9 .e-quest16 .column20{text-align:right;border-bottom:4px solid #163a61;font-variant-numeric:tabular-nums}
+.k9 .e-quest16 .sum20{font-size:clamp(21px,5.1vw,38px);line-height:1.35}
+.k9.quest18 .stage16 button.sayWord20{
+ margin:0 auto 12px;display:grid;place-items:center;position:relative;border-radius:36%;padding:7px;
+ width:min(47vw,22dvh,228px);aspect-ratio:1;
+ background:radial-gradient(ellipse at 50% 43%,white 45%,#fff0bd 82%);box-shadow:inset 0 -5px #ffdf95,0 6px #c48523
+}
+.k9.quest18 .sayWord20 .speaker20,.k9.quest18 .sayWord20 .pic9{width:100%;height:auto;margin:auto}
+.k9 .sayWord20 .play18{position:absolute;right:-8px;bottom:0;border:3px solid #fff}
+.letters20{display:flex;align-items:center;justify-content:center;margin:clamp(6px,1.6vh,20px) auto clamp(16px,3.2vh,34px);gap:clamp(3px,1vw,8px);width:100%}
+.letters20>span{display:grid;place-items:center;width:min(calc(86vw / var(--length)),10vh,81px);aspect-ratio:.87;
+ background:#fffdf4;color:#536f87;box-shadow:0 4px #6a9da8;border:2px solid #fff;
+ font-size:min(calc(61vw / var(--length)),6.5vh,48px);font-weight:850;border-radius:clamp(9px,3vw,19px)}
+.letters20 .next20{background:#fff6b4;border:3px dashed #995017;box-shadow:0 4px #bf6a14;color:#7f390e}
+.letters20 .in20{background:#cbffdb;color:#005540;box-shadow:0 4px #17846d}
+.k9.quest18 .stage16 .choices16.keys20{display:flex;flex-wrap:wrap;gap:clamp(10px,2.75vw,18px);max-width:min(100%,66vh,640px);justify-content:center;width:100%;margin:auto}
+.k9.quest18 .stage16 .choices16.keys20 .answer16{padding:0 0 3px;min-height:0;flex:0 0 min(20vw,13vh,128px);aspect-ratio:1;
+ font-size:clamp(30px,min(10vw,7vh),56px);border-radius:clamp(15px,4vw,28px)}
+.k9.quest18 .stage16 .keys20 .placed20{opacity:.27;box-shadow:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .k9 .sayWord20 .speaker20,.k9 .sayWord20 .pic9{animation:float19 2s ease-in-out 2}
+ .letters20 .in20{animation:stamp18 .35s ease-out}
+ .letters20 .next20{animation:beat19 .6s ease-in-out 2 alternate}
+}
