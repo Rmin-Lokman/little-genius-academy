@@ -41,3 +41,4 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   assert.match(games,/\b0 errors /);assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+// Storage estimates are optional on mobile WebKit.

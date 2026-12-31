@@ -5,7 +5,7 @@ async function detail(){
 }
 detail();setInterval(detail,2500)
 navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.install11)document.querySelector('#step').textContent=(document.querySelector('#step').textContent+' '+e.data.install11).slice(-490)})
-navigator.storage.estimate().then(x=>document.querySelector('#disk').textContent=Math.round(x.usage/1048576)+' / '+Math.round(x.quota/1048576)+' MB')
+navigator.storage?.estimate?.().then(x=>document.querySelector('#disk').textContent=Math.round(x.usage/1048576)+' / '+Math.round(x.quota/1048576)+' MB')
 
 document.querySelector('#update').onclick=async()=>{
  let el=document.querySelector('#info');el.textContent='Updating';
