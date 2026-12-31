@@ -1,0 +1,57 @@
+.k9 .obj14{display:block;aspect-ratio:1;background-size:400% 400%;width:100%;border-radius:17%;background-color:white}
+.k9 .place14{background-size:404% 404%;border:4px solid #fff;box-shadow:0 5px 0 #17315228}
+.k9 .game9>.place14{width:min(100%,26vw,176px)}
+.set14{width:min(100%,800px);margin:auto;display:grid;gap:clamp(14px,3dvh,28px);color:#173651;line-height:1.16}
+.stage14,.tray14,.controls14,.pass14{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,14px);text-align:center}
+.stage14{padding:12px 8px;background:#fffbeb;border-radius:28px;border:4px solid white;box-shadow:0 6px #0e4e7138;min-height:20dvh}
+.set14 .stage14>.place14,.set14 .stage14>.pic9,.set14 .sample14>.obj14{width:min(51vw,32dvh,320px)}
+.set14 .stage14>.obj14:not(.place14){max-width:min(34vw,24dvh,210px);flex-shrink:1;min-width:0}
+.k9 .set14 button,.k9 .controls14 button{position:relative;background:#fff;color:#153554;border:3px solid #fff;border-radius:clamp(14px,4vw,26px);padding:5px;box-shadow:0 6px #afd5e6,0 10px 12px #15345326;min-width:0;flex:1 1 0;max-width:min(39vw,25dvh,220px);font-size:clamp(17px,4vw,25px);line-height:1.18;font-weight:800;min-height:64px;touch-action:none;overflow-wrap:anywhere}
+.k9 .set14 button span{display:block;padding:6px 0 3px}
+.k9 .set14 button b,.stage14>b{font-size:clamp(26px,6vw,54px);font-weight:900;display:block;line-height:1.15;padding:8px 0}
+.k9 .set14 button svg,.set14 .pic9{display:block;width:100%;max-height:23dvh;margin:auto;object-fit:contain}
+.k9 .set14 .target14{border:3px dashed #5093ad;background:#edf9ff}
+.k9 .set14 .current14,.k9 .set14 .sel9,.k9 .set14 .aim9{border:4px solid #ffad13;background:#fff4bd}
+.k9 .set14 .right14,.k9 .controls14 [aria-pressed=true]{background:#c5ffd1;border:4px solid #0d995d}
+.shadow14{filter:grayscale(1) brightness(.55)}
+.mini14{display:grid;grid-template-columns:repeat(2,1fr);min-height:65px}
+.set14 .mini14 .pic9{max-width:9dvh}
+.pass14{flex-wrap:wrap;max-width:100%}
+.k9 .set14 .pass14 button,.set14 .pass14>.pic9{flex:none;width:min(16vw,12dvh);min-height:0;margin:0}
+.k9 .set14 button:disabled{opacity:.45}
+.k9 .set14 button.exit14,.k9 .set14 button.burst14{visibility:hidden}
+.k9 .set14 progress{display:block;width:95%;height:25px;margin:8px auto;accent-color:#128554}
+.k9 .controls14 button{flex:none;min-height:46px;min-width:52px;font-size:18px}
+.controls14{margin:4px auto 16px;flex-wrap:wrap}
+.k9 .set14 button:active{transform:translateY(4px)}
+.note14:not(:empty){margin:auto;font-size:21px;font-weight:800;background:#fff;padding:8px 14px;border-radius:22px}
+@media(prefers-reduced-motion:no-preference){
+.set14 .float14 button:not(:disabled):not(.drag9){animation:drift14 2.3s ease-in-out infinite alternate;animation-delay:calc(-.6s * var(--j))}
+.k9 .set14 button.burst14{animation:burst14 .36s backwards}
+.k9 .set14 button.exit14{animation:exit14 .4s backwards}
+.launch14 .pic9{animation:exit14 .85s forwards}
+.grow14 i,.mini14 i,.k9 .set14 .right14{animation:arrive14 .38s}
+.k9 .mod9:active,.k9 .opt9:active{transform:translateY(4px) scale(.97)}
+.k9 .mod9 .pic9,.k9 .opt9 .pic9,.set14 .pic9{filter:drop-shadow(0 3px 2px #172e471a)}
+.k9 .slot9.full9>*{animation:arrive14 .3s}
+@keyframes arrive14{0%{transform:scale(.65)}75%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes drift14{to{transform:translateY(-10px) rotate(2deg)}}
+@keyframes burst14{0%,70%{visibility:visible;opacity:1;transform:scale(1.15)}100%{transform:scale(.12);opacity:0}}
+@keyframes exit14{from{visibility:visible;opacity:1}to{transform:translate(30%,-70%) scale(.4);opacity:0}}
+}
+@media(max-height:710px){.set14 .stage14>.place14{width:min(48vw,26dvh)}.set14 .stage14{padding:6px}.set14{gap:15px}.k9 .set14 button{padding:3px}}
+.k9 .set14 .stage14>.pic9{margin:0;flex:0 1 auto}
+.k9 .set14 .stage14>.pic9+.place14{width:min(32vw,21dvh)}
+.k9 .set14 .stage14 .obj14{min-width:0}
+.k9 .set14 button.drag9{z-index:7}
+.k9 .set14 .target14:has(progress){max-width:50%;flex:1}
+.k9 .set14 .target14:has(progress) b{font-size:clamp(18px,5vw,34px)}
+.k9 .set14 .target14:has(progress) strong{font-size:20px}
+.k9 .set14 button>.pic9{width:min(100%,22dvh)}
+.k9 .set14 .tray14 button:has(.note9) img,.k9 .set14 .tray14 button:has(.coin9) img{max-width:100%}
+.k9 .set14 .tray14 button:has(.note9) svg{max-width:100%}
+.k9 .set14 .tray14 button:has(.note9) span{font-size:18px}
+.k9 .set14 button[data-v] svg{max-width:100%}
+.k9 .set14 .stage14:has(progress)>.pic9{width:36%}
+.k9 .mod9.game9{border-bottom-width:5px}
+@media(prefers-reduced-motion:reduce){.k9 *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
