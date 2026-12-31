@@ -19,7 +19,7 @@ async function rangeResponse(response,range){
 }
 self.addEventListener("fetch",event=>{
   const req=event.request,url=new URL(req.url);
-  if(req.method==="GET"&&url.hostname==="upload.wikimedia.org")return event.respondWith((async()=>{
+  if(req.method==="GET"&&["upload.wikimedia.org","images.pexels.com"].includes(url.hostname))return event.respondWith((async()=>{
     const store=await caches.open("kb-foto"),hit=await store.match(req.url);if(hit)return hit;
     const res=await fetch(req.url,{mode:"cors",credentials:"omit"});if(res.ok)await store.put(req.url,res.clone()).catch(()=>{});return res;
   })());
