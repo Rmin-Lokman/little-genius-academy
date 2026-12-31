@@ -12,3 +12,12 @@
 @keyframes hot44win{50%{scale:1.18}100%{scale:1}}
 @media(prefers-reduced-motion:reduce){.hot44point.hit16 .hot44dot{animation:none}}
 @media(max-height:535px) and (orientation:landscape){.k9.quest18 .stage16 .choices16.hot44board{width:min(44vw,55dvh,355px)}}
+
+/* Keep the full anatomical board and its large targets inside narrow Safari
+   viewports. The second picture is a clue, not an additional answer board. */
+@media (max-width:600px) and (orientation:portrait){
+ .k9.quest18 .stage16.hot44stage .cue16{min-height:0;padding:5px;margin-bottom:8px}
+ .k9.quest18 .stage16.hot44stage .cue16 .art33{width:min(43vw,19dvh,195px)}
+ .k9.quest18 .stage16.hot44stage .body44scene .body44art{width:min(41vw,18dvh,180px)}
+ .k9.quest18 .stage16.hot44stage .choices16.hot44board{width:min(86vw,37dvh,410px);margin-top:3px;margin-bottom:12px}
+}

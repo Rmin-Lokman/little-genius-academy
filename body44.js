@@ -88,7 +88,7 @@ ENG9.quest16=function(b,c,g){
  cue.onclick=e=>{e.stopPropagation();if(voiceOn9())say9(c.voice);else toast(T('Hidupkan suara dahulu.','Turn on sound first.'))};
  if(!q.hot44)return;
  const {view,positions,keys}=q.hot44;
- choices.classList.add('hot44board');choices.style.backgroundImage='url(./body44-'+view+'.webp)';
+ choices.closest('.stage16')?.classList.add('hot44stage');choices.classList.add('hot44board');choices.style.backgroundImage='url(./body44-'+view+'.webp)';
  choices.setAttribute('role','group');choices.setAttribute('aria-label',T('Sentuh anggota badan pada gambar','Touch a body part on the picture'));
  const buttons=[...choices.querySelectorAll('.answer16')];
  buttons.forEach((el,i)=>{
