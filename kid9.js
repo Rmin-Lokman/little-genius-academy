@@ -1,6 +1,6 @@
 // Kampung Bijak: permainan asli Little Genius Academy, keluaran 9
 const U9={
- pick:'Pilih satu permainan.|Choose a game.',mod:'Pilih kotak yang kamu suka.|Pick the one you like.',who:'Siapa nak bermain?|Who wants to play?',go:'Jom main!|Let\'s play!',next:'Seterusnya|Next',prev:'Sebelumnya|Back',again:'Main lagi|Play again',other:'Permainan lain|Another game',cat:'Pilih kumpulan haiwan.|Choose an animal group.',
+ bunyi:'Dengar bunyinya. Haiwan apakah ini?|Listen to the sound. Which animal is it?',pick:'Pilih satu permainan.|Choose a game.',mod:'Pilih kotak yang kamu suka.|Pick the one you like.',who:'Siapa nak bermain?|Who wants to play?',go:'Jom main!|Let\'s play!',next:'Seterusnya|Next',prev:'Sebelumnya|Back',again:'Main lagi|Play again',other:'Permainan lain|Another game',cat:'Pilih kumpulan haiwan.|Choose an animal group.',
  card:'Tekan gambar untuk dengar.|Tap the picture to listen.',gather:'Tekan semua buah yang sama dan masukkan ke dalam bakul.|Tap every matching fruit to fill the basket.',
  line:'Lukis garisan ke pasangan yang betul.|Draw a line to the matching one.',train:'Seret kotak ke gerabak yang kosong.|Drag the boxes into the empty carriages.',bridge:'Lengkapkan titi supaya Belang sampai ke rumah.|Finish the bridge so Belang can get home.',
  trace:'Ikut anak panah dengan jari kamu.|Follow the arrow with your finger.',traceNext:'Bagus! Sekarang garisan seterusnya.|Good! Now the next line.',spell:'Dengar, kemudian susun huruf.|Listen, then put the letters in order.',
@@ -54,15 +54,25 @@ function pack9(l){return packs9[l]||=fetch('./voice9-'+l+'.bin').then(r=>{if(!r.
 function hush9(){voiceTok9++;talk9=false;if(audio9){audio9.pause()}if('speechSynthesis' in window)speechSynthesis.cancel()}
 const SIL9='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlock9(){if(!audio9){audio9=new Audio();audio9.src=SIL9;audio9.play().catch(()=>{})}}
-// Suara BM: utamakan suara Melayu Malaysia pada telefon, rakaman sebagai simpanan
+// Suara BM: suara Melayu Malaysia pada telefon dahulu, kemudian suara Yati (Malaysia). Tiada suara Indonesia.
 const voiceOn9=()=>localStorage.getItem('voice9')!=='0';
 let talk9=false,utt9=null,badTts9=0;
 function msVoice9(){if(!('speechSynthesis' in window))return null;
  let vs=speechSynthesis.getVoices().filter(v=>/^(ms|msa|zsm)([-_]|$)/i.test(v.lang)&&!/[-_]ID$/i.test(v.lang));
  let pts=v=>(/premium|enhanced|natural|neural/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/female|amira|yasmin/i.test(v.name)?1:0);
  return vs.sort((a,b)=>pts(b)-pts(a))[0]||null}
-const src9=()=>localStorage.getItem('vsrc9')==='rakam'?'rakam':'telefon';
-const usePhone9=(l,t)=>l==='ms'&&badTts9<2&&src9()==='telefon'&&!/^~[aeiou]$/.test(t)&&msVoice9();
+const src9=()=>localStorage.getItem('vsrc9')==='yati'?'yati':'telefon';
+const usePhone9=l=>l==='ms'&&badTts9<2&&src9()==='telefon'&&msVoice9();
+let yati9=null,yatiOk9=0,yatiMem9=new Map();
+function loadYati9(){return yati9||=(yatiOk9=1,toast(T('⏬ Suara Melayu sedang dimuat turun (sekali sahaja, kira-kira 20 MB)…','⏬ Downloading the Malay voice (once only, about 20 MB)…')),import('./yati/yati.js').then(async m=>{await m.load();yatiOk9=2;if(document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9();return m}).catch(e=>{console.warn(e);yati9=null;yatiOk9=3;return null}))}
+async function sayYati9(t,opt,tok){t=t.replace('~','');let m=await loadYati9();if(tok!==voiceTok9||!m)return !!m;let c=yatiMem9.get(t);
+ if(!c){try{let q=await m.speak(t);c=[URL.createObjectURL(q.blob),q.ms];if(yatiMem9.size>250){let [k,v]=yatiMem9.entries().next().value;URL.revokeObjectURL(v[0]);yatiMem9.delete(k)}yatiMem9.set(t,c)}catch(e){console.warn(e);return false}}
+ if(tok!==voiceTok9)return true;await play9(c[0],c[1],opt,tok);return true}
+function play9(src,ms,opt,tok,max=9000){return new Promise(done=>{let end=()=>{clearTimeout(tm);if(max<9000&&audio9.src===src)audio9.pause();done(true)},tm=setTimeout(end,max);unlock9();audio9.onended=end;audio9.onerror=end;audio9.onpause=()=>{if(tok!==voiceTok9)end()};audio9.src=src;opt.start?.(ms);audio9.play().catch(end)})}
+// bunyi haiwan sebenar
+let bunyiMem9={};
+async function bunyi9(k,tok){let u=bunyiUrl9(k);if(!u)return;if(!bunyiMem9[k]){try{let r=await fetch(u);if(!r.ok)throw 0;bunyiMem9[k]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch{return}}
+ if(tok===voiceTok9)await play9(bunyiMem9[k],0,{},tok,4200)}
 function clip9(l,t,buf,opt,tok){let c=typeof CLIPS9!=='undefined'&&CLIPS9[l][t];if(!c||!buf)return null;
  return new Promise(done=>{let end=()=>{clearTimeout(tm);done(true)},tm=setTimeout(end,9000);
   unlock9();if(url9)URL.revokeObjectURL(url9);url9=URL.createObjectURL(new Blob([buf.slice(c[0],c[0]+c[1])],{type:'audio/mpeg'}));
@@ -76,16 +86,17 @@ function tts9(l,t,v,opt){return new Promise(done=>{t=t.replace('~','');let on=fa
 async function say9(list,opt={}){
  hush9();let tok=voiceTok9,l=state.lang;if(typeof list==='string')list=[list];lastSaid9=list;
  if(!voiceOn9()){await new Promise(r=>setTimeout(r,700));return tok===voiceTok9}
- talk9=true;let buf=l==='ms'&&usePhone9(l,'')?null:await pack9(l);
+ talk9=true;let buf=l==='en'?await pack9(l):null;
  for(let s of list){
   if(tok!==voiceTok9)return false;
+  if(s[0]==='♪'){await bunyi9(s.slice(1),tok);continue}
   let t=s[0]==='~'?s:(s.split('|')[l==='ms'?0:1]||'');if(!t)continue;
-  let v=usePhone9(l,t);
-  if(v){let ok=await tts9(l,t,v,opt);if(tok!==voiceTok9)return false;if(ok){badTts9=0;continue}badTts9++}
-  buf||=await pack9(l);if(tok!==voiceTok9)return false;
+  if(l==='ms'){
+   let v=usePhone9(l);if(v){let ok=await tts9(l,t,v,opt);if(tok!==voiceTok9)return false;if(ok){badTts9=0;continue}badTts9++}
+   if(!await sayYati9(t,opt,tok))missed9.add('ms:'+t);continue}
   let c=clip9(l,t,buf,opt,tok);if(c){await c;continue}
   missed9.add(l+':'+t);
-  if('speechSynthesis' in window){let w=l==='ms'?msVoice9():speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('en'));if(w)await tts9(l,t,w,opt)}
+  if('speechSynthesis' in window){let w=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('en'));if(w)await tts9(l,t,w,opt)}
  }
  if(tok===voiceTok9)talk9=false;
  return tok===voiceTok9}
@@ -111,10 +122,13 @@ const wau9=c=>svg9(`<path d="M50 4Q62 26 96 22Q82 48 50 48Q18 48 4 22Q38 26 50 4
 const slip9=(c,k)=>svg9(`<path d="M50 4C72 4 78 24 72 44C68 58 74 68 70 82C66 97 34 97 30 82C26 68 32 58 28 44C22 24 28 4 50 4z" fill="${c}" stroke="#0003" stroke-width="3"/>${['<g fill="#fff8"><circle cx="50" cy="66" r="4"/><circle cx="42" cy="80" r="4"/><circle cx="58" cy="80" r="4"/></g>','<path d="M36 66h28M35 78h30" stroke="#fff8" stroke-width="5"/>','<path d="M50 60l5 10 11 1-8 7 3 11-11-6-11 6 3-11-8-7 11-1z" fill="#fff9"/>'][k]}<path d="M50 20Q32 30 30 52M50 20Q68 30 70 52" stroke="#24314a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="20" r="5" fill="#24314a"/>`);
 const jar9=c=>svg9(`<path d="M24 24h52v8q12 6 12 20v32q0 12-12 12H24q-12 0-12-12V52q0-14 12-20z" fill="#eaf6ff" stroke="#8fb4cc" stroke-width="3"/><rect x="21" y="8" width="58" height="17" rx="5" fill="#b9c8d4"/><g class="juice9"><path d="M15 54h70v30q0 10-10 10H25q-10 0-10-10z" fill="${c}"/><circle cx="36" cy="66" r="5" fill="#fff6"/><circle cx="60" cy="78" r="7" fill="#fff5"/></g><rect x="30" y="38" width="40" height="13" rx="6" fill="${c}" stroke="#fff" stroke-width="3"/>`);
 const drink9=c=>svg9(`<path d="M22 26h56l-8 66q-1 5-6 5H36q-5 0-6-5z" fill="${c}" stroke="#0003" stroke-width="3"/><path d="M58 26L70 2" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round"/><rect x="38" y="36" width="15" height="15" rx="4" fill="#fff8" transform="rotate(12 45 43)"/><path d="M18 24h64" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M34 40l4 46" stroke="#fff7" stroke-width="5" stroke-linecap="round"/>`);
-function money9(v){if(v>=100){let c={100:'#2f7fc1',500:'#3f9b4f',1000:'#d6403d'}[v];return svg9(`<rect x="3" y="3" width="134" height="72" rx="8" fill="${c}"/><rect x="10" y="10" width="120" height="58" rx="5" fill="#fff4"/><circle cx="22" cy="22" r="7" fill="#fff8"/><circle cx="118" cy="56" r="7" fill="#fff8"/><text x="70" y="53" font-size="40" font-weight="900" text-anchor="middle" fill="#fff" stroke="#0005" stroke-width="3" paint-order="stroke">RM${v/100}</text>`,'0 0 140 78','note9')}
- let g=v>=20?['#e0a92c','#f6d160','#7b5200']:['#9eabb6','#dde5eb','#40515f'],r={5:34,10:38,20:43,50:47}[v];return svg9(`<circle cx="50" cy="50" r="${r}" fill="${g[0]}"/><circle cx="50" cy="50" r="${r-6}" fill="${g[1]}"/><text x="50" y="${55}" font-size="${r*.85}" font-weight="900" text-anchor="middle" fill="${g[2]}">${v}</text><text x="50" y="${50+r*.52}" font-size="${r*.36}" font-weight="800" text-anchor="middle" fill="${g[2]}">sen</text>`)}
+function money9(v){let ft=duit9()[v];if(ft)return `<img class="${v>=100?'note9':'coin9'} real9" src="${ft}" alt="">`;if(v>=100){let c={100:'#2f7fc1',500:'#3f9b4f',1000:'#d6403d'}[v];return svg9(`<rect x="3" y="3" width="134" height="72" rx="8" fill="${c}"/><rect x="10" y="10" width="120" height="58" rx="5" fill="#fff4"/><circle cx="22" cy="22" r="7" fill="#fff8"/><circle cx="118" cy="56" r="7" fill="#fff8"/><text x="70" y="53" font-size="40" font-weight="900" text-anchor="middle" fill="#fff" stroke="#0005" stroke-width="3" paint-order="stroke">RM${v/100}</text>`,'0 0 140 78','note9')}
+ let g=v>=20?['#e0a92c','#f6d160','#7b5200']:['#9eabb6','#dde5eb','#40515f'],r={5:41,10:43,20:46,50:48}[v];return svg9(`<circle cx="50" cy="50" r="${r}" fill="${g[0]}"/><circle cx="50" cy="50" r="${r-6}" fill="${g[1]}"/><text x="50" y="${55}" font-size="${r*.85}" font-weight="900" text-anchor="middle" fill="${g[2]}">${v}</text><text x="50" y="${50+r*.52}" font-size="${r*.36}" font-weight="800" text-anchor="middle" fill="${g[2]}">sen</text>`)}
 function clock9(h){let t='';for(let i=1;i<13;i++){let a=i*30*Math.PI/180;t+=`<text x="${50+36*Math.sin(a)}" y="${54.500-36*Math.cos(a)}" font-size="12" font-weight="900" text-anchor="middle" fill="#24314a">${i}</text>`}return svg9(`<circle cx="50" cy="50" r="48" fill="#ff8a3d"/><circle cx="50" cy="50" r="43" fill="#fff"/>${t}<path d="M50 50V20" stroke="#1f7ee0" stroke-width="4" stroke-linecap="round"/><path d="M50 50V31" stroke="#e63946" stroke-width="7" stroke-linecap="round" transform="rotate(${h*30} 50 50)"/><circle cx="50" cy="50" r="4" fill="#24314a"/>`)}
-const face9=x=>x.p!==undefined?pic9(x.p):x.g!==undefined?`<b class="gl9">${x.g}</b>`:x.c?blob9(x.c):x.s?shape9(x.s,SHCOL9[SHAPES9.indexOf(x)%SHCOL9.length]):'';
+const foto9=(x,w=500)=>FOTO9[x.ms]?`<i class="pic9 foto9" style="background-image:url(${fotoUrl9(x.ms,w)}),url(./p${x.p>>4}.webp);background-size:cover,400% 400%;background-position:${FPOS9[x.ms]||'center'},${x.p%4*100/3}% ${(x.p%16>>2)*100/3}%"></i>`:pic9(x.p);
+const pF9=p=>{let x=ANIMALS9.find(y=>y.p===+p);return x?foto9(x):pic9(+p)};
+const snd9=x=>bunyiUrl9(x.ms)?['♪'+x.ms]:[];
+const face9=(x,w)=>FOTO9[x.ms]?foto9(x,w):x.p!==undefined?pic9(x.p):x.g!==undefined?`<b class="gl9">${x.g}</b>`:x.c?blob9(x.c):x.s?shape9(x.s,SHCOL9[SHAPES9.indexOf(x)%SHCOL9.length]):'';
 const SHCOL9=['#ff5d6c','#2f86f0','#ffb81a','#3cb868','#8e5bea','#ff8a3d','#ff5fa2','#17b2c3'];
 const body9=(ring='')=>`<svg class="kid9" viewBox="0 -4 100 154">${KID9}${ring}</svg>`;
 const ring9=x=>`<circle class="ring9" cx="${x.x}" cy="${x.y}" r="8"/>`;
@@ -153,7 +167,7 @@ function modPage9(){let m=mod9(v9.mod);
  <div class="grid9">${gs.map((g,i)=>gameBtn9(g,i,m)).join('')}</div>${later.length?`<p class="soon9">${T('Untuk umur lebih besar','For older children')}</p><div class="grid9 later9">${later.map((g,i)=>gameBtn9(g,i,m)).join('')}</div>`:''}</div>`}
 const gameBtn9=(g,i,m)=>`<button class="mod9 game9" style="--c:${m.c};--i:${i}" onclick="start9('${g[0]}')">${gicon9(g,m)}<b>${T(g[1],g[2])}</b></button>`;
 function gicon9(g,m){let e=g[3],w=s=>`<span class="ic9">${s}</span>`;
- let R={card:()=>pic9({abcKenal:17,numKenal:px('num'),faunaKenal:4,warnaKenal:px('warna'),bentukKenal:px('bentuk'),rideKenal:63,buahKenal:px('durian'),sayurKenal:95,kerjaKenal:53}[g[0]]),pick:()=>w(({abcCari:'<b class="gl9">B</b>',numCari:'<b class="gl9">7</b>',warnaCari:blob9('#ee2737'),bentukCari:shape9('star','#ffb81a')}[g[0]]||pic9({faunaCari:5,rideCari:42,makanCari:18,kerjaCari:52}[g[0]]))+'<i class="mag9">🔍</i>'),
+ let R={card:()=>pic9({abcKenal:17,numKenal:px('num'),faunaKenal:4,warnaKenal:px('warna'),bentukKenal:px('bentuk'),rideKenal:63,buahKenal:px('durian'),sayurKenal:95,kerjaKenal:53}[g[0]]),pick:()=>w(({abcCari:'<b class="gl9">B</b>',numCari:'<b class="gl9">7</b>',warnaCari:blob9('#ee2737'),bentukCari:shape9('star','#ffb81a')}[g[0]]||pic9({faunaCari:5,faunaBunyi:10,rideCari:42,makanCari:18,kerjaCari:52}[g[0]]))+`<i class="mag9">${g[0]==='faunaBunyi'?'🔊':'🔍'}</i>`),
  gather:()=>w(pic9(px('durian'))+'<b class="on9t">A</b>'),line:()=>w({abcPadan:'<b class="gl9 sm9">A⟶a</b>',sukuPadan:'<b class="gl9 sm9">bu·ku</b>',faunaPadan:pic9(8)+'<i class="mag9">✏️</i>',warnaPadan:blob9('#22b14c')+'<i class="mag9">✏️</i>',bentukPadan:shape9('triangle','#2f86f0')+'<i class="mag9">✏️</i>',ridePadan:pic9(25)+'<i class="mag9">✏️</i>'}[g[0]]),train:()=>pic9(px('light-rail')),bridge:()=>pic9(px('house-with-garden')),trace:()=>pic9(111),spell:()=>pic9(px('abc')),sylcard:()=>pic9(px('suku')),syl:()=>w('<b class="gl9 sm9">ba+ju</b>'),
  count:()=>w(pic9(17)+'<b class="on9t">3</b>'),'fruit+':()=>w(pic9(19)+'<b class="on9t">+</b>'),'fruit-':()=>w(pic9(px('basket'))+'<b class="on9t">−</b>'),rows:()=>w('<b class="gl9 sm9">2+3</b>'),'col+':()=>w('<b class="gl9 sm9">12<br>+5</b>'),'col-':()=>w('<b class="gl9 sm9">18<br>−6</b>'),clock:()=>w(clock9(3)),half:()=>w(`<span class="hv9 l9">${pic9(8)}</span>`),pop:()=>w(lantern9('#ee2737')),pairs:()=>w(slip9('#1a73e8',0)),jars:()=>w(jar9('#ff8a1f')),swap:()=>w(wau9('#8e3ccb')),shadow:()=>w(shape9('heart','#24314a')),bodycard:()=>pic9(px('badan')),bodytap:()=>pic9(88),bodylabel:()=>pic9(85),sort:()=>pic9(g[0]==='makanAsing'?px('basket'):29),word:()=>w('<b class="gl9 sm9">Abc</b>'),riddle:()=>w('<b class="gl9">?</b>'),planet:()=>pic9(101),scale:()=>pic9(104),orderp:()=>pic9(98),spaceq:()=>pic9(106),sos:()=>pic9(60),cash:()=>w(money9(20)),pay:()=>w(money9(500)),old:()=>pic9(g[0]==='old:orbit'?107:px('jawi')),world:()=>pic9(px('mosque'))}[e];
  return R?R():pic9(m.host)}
@@ -213,8 +227,14 @@ function finish9(){let s=Math.round(game.ok/game.n*3);return `<div class="k9 pla
 function scores9(){let q=p(),h=(q.hist||[]).slice().reverse();say9(U9.score);let d=document.createElement('div');d.className='modal9';d.innerHTML=`<div><button class="rnd9 x9" aria-label="${T('Tutup','Close')}">✕</button><h2>🏆 ${T('Skor','Scores')}: ${esc(q.name)}</h2><p>⭐ ${q.stars}</p>${histTable9(h)}</div>`;d.onclick=e=>{if(e.target===d||e.target.closest('.x9')){d.remove();hush9()}};document.body.append(d)}
 const histTable9=h=>h.length?`<div class="hist9"><table><tr><th>${T('Permainan','Game')}</th><th>%</th><th>${T('Tarikh','Date')}</th></tr>${h.map(x=>`<tr><td>${esc(tx9(x[0]))}</td><td><b>${x[1]}%</b></td><td>${new Date(x[2]).toLocaleString(state.lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</td></tr>`).join('')}</table></div>`:`<p>${T('Belum ada skor. Jom main!','No scores yet. Let\'s play!')}</p>`;
 function voicePanel9(){let v=msVoice9(),k=src9();let o=(id,t,d)=>`<button class="vopt9 ${k===id?'on9':''}" onclick="vsrc9('${id}')"><b>${k===id?'✅':'⚪'} ${t}</b><span>${d}</span></button>`;
- return `<section class="panel" id="vs9"><h2>🔊 ${T('Suara Bahasa Melayu','Malay voice')}</h2>${o('telefon',T('Suara Melayu Malaysia (telefon)','Malaysian Malay (phone voice)'),v?T('Sedia: ','Ready: ')+esc(v.name):T('Belum ada pada peranti ini. Rakaman digunakan buat sementara.','Not on this device yet. The recording is used for now.'))}${o('rakam',T('Suara rakaman','Recorded voice'),T('Suara komputer yang disertakan dalam aplikasi.','The computer voice that comes with the app.'))}<p class="muted">${T('Tekan pilihan untuk dengar contoh. Untuk memasang atau menukar suara: iPhone/iPad, Settings › Accessibility › Read & Speak (atau Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Kemudian buka semula aplikasi ini.','Tap an option to hear a sample. To add or change voices: iPhone/iPad, Settings › Accessibility › Read & Speak (or Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Then reopen this app.')}</p></section>`}
-parentsPage=function(){let h=original9.parentsPage();let mine=`<section class="panel"><h2>🏆 ${T('Sejarah skor','Score history')}</h2>${state.profiles.map(q=>`<details><summary>${q.avatar} ${esc(q.name)} (${(q.hist||[]).length})</summary>${histTable9((q.hist||[]).slice().reverse())}</details>`).join('')}</section><section class="panel"><h2>📘 ${T('Panduan silibus','Syllabus guide')}</h2>${SILIBUS9.map(s=>`<p><b>${T(s[0],s[1])}</b><br>${T(s[2],s[3])}</p>`).join('')}<p class="muted">${T('Rujukan ibu bapa sahaja. Laman ini bukan bahan rasmi KPM.','A guide for parents only. This is not official Ministry of Education material.')}</p></section>`;return h+voicePanel9()+mine};
+ return `<section class="panel" id="vs9"><h2>🔊 ${T('Suara Bahasa Melayu','Malay voice')}</h2>${o('telefon',T('Suara Melayu Malaysia pada telefon','Malaysian Malay phone voice'),v?T('Sedia: ','Ready: ')+esc(v.name):T('Belum ada pada peranti ini, jadi suara Yati digunakan.','Not on this device yet, so the Yati voice is used.'))}${o('yati',T('Suara Yati (Melayu Malaysia)','Yati voice (Malaysian Malay)'),[T('Dimuat turun sekali, kira-kira 20 MB, kemudian boleh digunakan tanpa internet.','Downloads once, about 20 MB, then works offline.'),T('Sedang dimuat turun…','Downloading…'),T('Sedia digunakan.','Ready to use.'),T('Muat turun gagal. Semak internet dan tekan sekali lagi.','Download failed. Check the internet and tap again.')][yatiOk9])}<p class="muted">${T('Tekan pilihan untuk dengar contoh. Untuk memasang suara telefon: iPhone/iPad, Settings › Accessibility › Read & Speak (atau Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Kemudian buka semula aplikasi ini.','Tap an option to hear a sample. To install a phone voice: iPhone/iPad, Settings › Accessibility › Read & Speak (or Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Then reopen this app.')}</p></section>`}
+// foto duit sebenar yang diambil sendiri oleh ibu bapa (disimpan pada peranti sahaja)
+const duit9=()=>{try{return JSON.parse(localStorage.getItem('duit9')||'{}')}catch{return {}}};
+function duitPanel9(){let d=duit9();return `<section class="panel" id="dt9"><h2>💵 ${T('Gambar duit sebenar','Real money photos')}</h2><p class="muted">${T('Tekan setiap duit dan ambil gambarnya dari atas, rapat dan terang. Bahagian tengah gambar akan digunakan dalam permainan. Gambar disimpan pada peranti ini sahaja.','Tap each one and photograph it from above, close up and well lit. The middle of the photo is used in the games. Photos stay on this device only.')}</p><div class="duit9">${CASH9.map(([v,n])=>`<label>${money9(v)}<b>${v<100?v+' sen':'RM'+v/100}</b><input type="file" accept="image/*" onchange="duitFoto9(${v},this)">${d[v]?`<button class="small" onclick="event.preventDefault();duitFoto9(${v})">${T('Buang','Remove')}</button>`:''}</label>`).join('')}</div></section>`}
+async function duitFoto9(v,inp){let d=duit9();if(!inp)delete d[v];else{let f=inp.files[0];if(!f)return;let u=URL.createObjectURL(f),i=new Image();i.src=u;try{await i.decode()}catch{return toast(T('Gambar tidak dapat dibuka.','That photo could not be opened.'))}
+  let W=v>=100?640:360,H=v>=100?320:360,k=Math.max(W/i.naturalWidth,H/i.naturalHeight),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(i,(W-i.naturalWidth*k)/2,(H-i.naturalHeight*k)/2,i.naturalWidth*k,i.naturalHeight*k);d[v]=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u)}
+ try{localStorage.setItem('duit9',JSON.stringify(d))}catch{return toast(T('Storan peranti penuh.','Device storage is full.'))}document.getElementById('dt9').outerHTML=duitPanel9()}
+parentsPage=function(){let h=original9.parentsPage();let mine=`<section class="panel"><h2>🏆 ${T('Sejarah skor','Score history')}</h2>${state.profiles.map(q=>`<details><summary>${q.avatar} ${esc(q.name)} (${(q.hist||[]).length})</summary>${histTable9((q.hist||[]).slice().reverse())}</details>`).join('')}</section><section class="panel"><h2>📘 ${T('Panduan silibus','Syllabus guide')}</h2>${SILIBUS9.map(s=>`<p><b>${T(s[0],s[1])}</b><br>${T(s[2],s[3])}</p>`).join('')}<p class="muted">${T('Rujukan ibu bapa sahaja. Laman ini bukan bahan rasmi KPM.','A guide for parents only. This is not official Ministry of Education material.')}</p></section>`;return h+voicePanel9()+duitPanel9()+mine+`<p style="text-align:center"><a href="./kredit.html">${T('Kredit foto dan bunyi','Photo and sound credits')}</a></p>`};
 // ---------- alat seret ----------
 // seret atau tekan-tekan: item [data-v], sasaran [data-t]
 function dnd9(root,{can,drop,tap,name}){
@@ -238,10 +258,12 @@ function fill9(b,c,{slots,tiles,tileHtml,slotHtml,name,onFill,wrap,done}){
  c.demo=()=>{let el=[...b.querySelectorAll('[data-v]')].find(x=>!x.disabled&&[...b.querySelectorAll('[data-t]')].some(t=>!t.dataset.full&&t.dataset.t===x.dataset.v));return el&&[el,[...b.querySelectorAll('[data-t]')].find(t=>!t.dataset.full&&t.dataset.t===el.dataset.v)]}}
 const tray9=(vals,html,cls='')=>`<div class="tray9 ${cls}">${mix9(vals).map(v=>`<button class="tile9" data-v="${v}">${html(v)}</button>`).join('')}</div>`;
 // ---------- set kandungan ----------
+const MUDAH9=['kucing','anjing','lembu','kambing','kuda','ayam jantan','itik','biri-biri','gajah','singa','burung'];
+const MIRIP9=[['singa','harimau'],['kambing','biri-biri'],['ayam jantan','ayam betina']];
 function set9(id){let L=lv9();
  if(id.startsWith('abc'))return ['abc',LETTERS9];
  if(id.startsWith('num'))return ['num',NUMS9.slice(L?0:1,[6,11,21,51,101][L])];
- if(id.startsWith('fauna'))return ['x',ANIMALS9];if(id.startsWith('warna'))return ['warna',COLOURS9.slice(0,[6,8,11,11,11][L])];
+ if(id==='faunaBunyi')return ['x',ANIMALS9.filter(x=>(L<2?MUDAH9:Object.keys({...BUNYI9,...BUNYIWM9})).includes(x.ms)&&(BUNYI9[x.ms]||navigator.onLine!==false))];if(id.startsWith('fauna'))return ['x',ANIMALS9];if(id.startsWith('warna'))return ['warna',COLOURS9.slice(0,[6,8,11,11,11][L])];
  if(id.startsWith('bentuk'))return ['bentuk',SHAPES9.slice(0,[4,7,8,12,12][L])];if(id.startsWith('ride'))return ['x',RIDES9];
  if(id==='buahKenal')return ['x',FRUIT9];if(id==='sayurKenal')return ['x',VEG9];if(id.startsWith('makan'))return ['x',[...FRUIT9,...VEG9]];
  if(id.startsWith('kerja'))return ['x',JOBS9.slice(0,L<2?9:13)];return ['x',ANIMALS9]}
@@ -251,18 +273,18 @@ const grid9c=n=>n<=2?1:2;
 // ---------- enjin ----------
 const ENG9={
  card(b,c,g){let list;
-  if(g.id==='faunaKenal'&&!v9.cat){b.innerHTML=`<div class="grid9 three9 cats9">${Object.entries(FAUNA9).map(([k,v],i)=>`<button class="mod9" style="--c:${SHCOL9[i]};--i:${i}" data-k="${k}">${pic9(v[1][0].p)}<b>${tx9(v[0].replace(/^\S+ /,''))}</b></button>`).join('')}</div>`;b.onclick=e=>{let k=e.target.closest('[data-k]')?.dataset.k;if(k){v9.cat=k;say9(FAUNA9[k][0].replace(/^\S+ /,''));b.onclick=null;setTimeout(()=>game===g&&render(),900)}};c.demo=()=>[b.querySelector('[data-k]')];return c.ask(U9.cat)}
+  if(g.id==='faunaKenal'&&!v9.cat){b.innerHTML=`<div class="grid9 three9 cats9">${Object.entries(FAUNA9).map(([k,v],i)=>`<button class="mod9" style="--c:${SHCOL9[i]};--i:${i}" data-k="${k}">${foto9(v[1][0])}<b>${tx9(v[0].replace(/^\S+ /,''))}</b></button>`).join('')}</div>`;b.onclick=e=>{let k=e.target.closest('[data-k]')?.dataset.k;if(k){v9.cat=k;say9(FAUNA9[k][0].replace(/^\S+ /,''));b.onclick=null;setTimeout(()=>game===g&&render(),900)}};c.demo=()=>[b.querySelector('[data-k]')];return c.ask(U9.cat)}
   list=g.id==='faunaKenal'?FAUNA9[v9.cat][1]:set9(g.id)[1];if(g.id==='numKenal')list=NUMS9.slice(0,[6,11,21,31,101][lv9()]);let i=0;
   const show=()=>{let x=list[i],w=g.id==='abcKenal'&&wordOf(state.lang,i);
-   let face=w?`<div class="abc9"><b>${x.g}</b><b>${x.g.toLowerCase()}</b></div>${pic9(w.p)}<h2>${w.w}</h2>`:g.id==='numKenal'?`<b class="gl9 huge9">${x.g}</b>${x.n&&x.n<=20?`<div class="many9 ${x.n>10?'lots9':''}">${pic9(17).repeat(x.n)}</div>`:''}<h2>${tx9(nm9(x))}</h2>`:`${face9(x)}<h2>${tx9(nm9(x))}</h2>`;
+   let face=w?`<div class="abc9"><b>${x.g}</b><b>${x.g.toLowerCase()}</b></div>${pic9(w.p)}<h2>${w.w}</h2>`:g.id==='numKenal'?`<b class="gl9 huge9">${x.g}</b>${x.n&&x.n<=20?`<div class="many9 ${x.n>10?'lots9':''}">${pic9(17).repeat(x.n)}</div>`:''}<h2>${tx9(nm9(x))}</h2>`:`${face9(x,960)}<h2>${tx9(nm9(x))}${snd9(x).length?' <small>🔊</small>':''}</h2>`;
    b.innerHTML=`<button class="card9 in9" id="card9">${face}</button><div class="nav9"><button class="rnd9 go9" id="pv9" ${i?'':'disabled'} aria-label="${tx9(U9.prev)}">◀</button><b>${i+1} / ${list.length}</b><button class="rnd9 go9" id="nx9" aria-label="${tx9(U9.next)}">▶</button></div>`;
-   let voice=g.id==='abcKenal'?[nm9(x),forT9(i)]:[nm9(x)];c.voice=voice;$('ask9').textContent=tx9(U9.card);
+   let voice=g.id==='abcKenal'?[nm9(x),forT9(i)]:[nm9(x),...snd9(x)];c.voice=voice;$('ask9').textContent=tx9(U9.card);
    say9(i||g.keep?voice:[U9.card,...voice]);
    $('card9').onclick=()=>{let k=$('card9');k.classList.remove('in9');void k.offsetWidth;k.classList.add('in9');ding9(true);say9(voice)};
    $('pv9').onclick=()=>{i--;ding9(true);show()};$('nx9').onclick=()=>{ding9(true);if(i<list.length-1){i++;show()}else c.good()}};show();c.demo=()=>[$('nx9')]},
- pick(b,c,g){let [set,list]=set9(g.id),x=draw9(g,list),near=set==='num'?list.filter(y=>Math.abs(y.n-x.n)<9):list;let os=mix9([x,...mix9(near.filter(y=>y!==x)).slice(0,opts9()-1)]);
+ pick(b,c,g){let [set,list]=set9(g.id),x=draw9(g,list),near=set==='num'?list.filter(y=>Math.abs(y.n-x.n)<9):g.id==='faunaBunyi'?list.filter(y=>!MIRIP9.some(q=>q.includes(x.ms)&&q.includes(y.ms))):list;let os=mix9([x,...mix9(near.filter(y=>y!==x)).slice(0,opts9()-1)]);
   b.innerHTML=`<div class="opts9 n${os.length}">${os.map((o,i)=>`<button class="opt9" data-i="${i}" aria-label="${esc(tx9(nm9(o)))}">${face9(o)}</button>`).join('')}</div>`;
-  b.onclick=e=>{let el=e.target.closest('[data-i]');if(!el||busy9)return;let o=os[el.dataset.i];if(o===x){el.classList.add('yes9');c.good(nm9(x))}else{el.classList.add('no9');c.bad(nm9(o),el)}};c.demo=()=>c.miss>1?[b.querySelector(`[data-i="${os.indexOf(x)}"]`)]:null;c.ask(askT9(set,x))},
+  b.onclick=e=>{let el=e.target.closest('[data-i]');if(!el||busy9)return;let o=os[el.dataset.i];if(o===x){el.classList.add('yes9');c.good([nm9(x),...(g.id==='faunaBunyi'?[]:snd9(x))])}else{el.classList.add('no9');c.bad(nm9(o),el)}};c.demo=()=>c.miss>1?[b.querySelector(`[data-i="${os.indexOf(x)}"]`)]:null;g.id==='faunaBunyi'?c.ask(U9.bunyi,g.i?['♪'+x.ms]:[U9.bunyi,'♪'+x.ms]):c.ask(askT9(set,x))},
  gather(b,c,g){let L=lv9(),x=draw9(g,LETTERS9.slice(0,L?26:10)),n=[8,10,12,14,16][L],k=[2,3,4,4,5][L],low=L>1&&Math.random()<.5;let ls=mix9([...Array(k).fill(x),...mix9(LETTERS9.filter(y=>y!==x)).slice(0,n-k)]),left=k;
   b.innerHTML=`<div class="tree9"><div class="fruits9">${ls.map((y,i)=>`<button class="dur9" style="--i:${i}" data-g="${y.g}">${pic9(px('durian'))}<b>${low?y.g.toLowerCase():y.g}</b></button>`).join('')}</div></div><div class="basket9" id="bsk9">${pic9(px('basket'))}<b id="cnt9">0 / ${k}</b></div>`;
   b.onclick=e=>{let el=e.target.closest('.dur9');if(!el||busy9||el.disabled)return;let y=LETTERS9.find(z=>z.g===el.dataset.g);if(y===x){el.disabled=true;let r=el.getBoundingClientRect(),q=$('bsk9').getBoundingClientRect();el.style.setProperty('--dx',q.left+q.width/2-r.left-r.width/2+'px');el.style.setProperty('--dy',q.top-r.top+'px');el.classList.add('fall9');ding9(true);left--;$('cnt9').textContent=(k-left)+' / '+k;if(!left)c.good(nm9(x));else{say9(nm9(x));wait9()}}else c.bad(nm9(y),el)};
@@ -270,7 +292,7 @@ const ENG9={
  line(b,c,g){let L=lv9(),n=[3,3,4,5,5][L],id=g.id,items,left,right,voice=nm9;
   if(id==='abcPadan'){items=mix9(LETTERS9).slice(0,n);left=x=>`<b class="gl9">${x.g}</b>`;right=x=>`<b class="gl9">${x.g.toLowerCase()}</b>`}
   else if(id==='sukuPadan'){items=mix9(SUKU9).slice(0,n);left=x=>`<b class="wd9">${x.a}<em>${x.b}</em></b>`;right=x=>pic9(x.p);voice=x=>x.w+'|'}
-  else{let s=set9(id);items=mix9(L<2&&id==='faunaPadan'?s[1].filter(x=>x.p<80):s[1]).slice(0,n);left=x=>`<b class="wd9">${tx9(nm9(x))}</b>`;right=x=>face9(x);if(L<2&&s[0]==='x')left=x=>`<span class="hv9 l9">${pic9(x.p)}</span>`,right=x=>`<span class="hv9 r9">${pic9(x.p)}</span>`}
+  else{let s=set9(id);items=mix9(s[1]).slice(0,n);left=x=>`<b class="wd9">${tx9(nm9(x))}</b>`;right=x=>face9(x);if(L<2&&s[0]==='x')left=x=>`<span class="hv9 l9">${foto9(x)}</span>`,right=x=>`<span class="hv9 r9">${foto9(x)}</span>`}
   let rs=mix9(items);if(rs.every((x,i)=>x===items[i]))rs.push(rs.shift());let done=0,cur=null;
   b.innerHTML=`<div class="line9" style="--n:${n}"><svg id="wires9"></svg><div>${items.map((x,i)=>`<button class="node9" data-l="${i}">${left(x)}</button>`).join('')}</div><div>${rs.map((x,i)=>`<button class="node9" data-r="${items.indexOf(x)}">${right(x)}</button>`).join('')}</div></div>`;
   let box=b.querySelector('.line9'),w=$('wires9');const pt=(el,s)=>{let r=el.getBoundingClientRect(),q=box.getBoundingClientRect();return [(s?r.left:r.right)-q.left,r.top+r.height/2-q.top]};
@@ -322,7 +344,7 @@ const ENG9={
  'col+'(b,c,g){let L=lv9(),a,z;do{let mx=L<=2?20:L===3?30:99;a=10+Math.floor(Math.random()*(mx-12));z=1+Math.floor(Math.random()*(mx-a))}while((a%10+z%10>9&&L<3)||a+z>(L<=2?20:L===3?30:99));col9(b,c,a,z,'+')},
  'col-'(b,c,g){let L=lv9(),a,z;do{let mx=L<=2?20:L===3?30:99;a=11+Math.floor(Math.random()*(mx-11));z=1+Math.floor(Math.random()*(a-1))}while(a%10<z%10&&L<3);col9(b,c,a,z,'−')},
  clock(b,c,g){let hs=Array.from({length:12},(_,i)=>i+1),h=draw9(g,hs,x=>x),os=mix9([h,...mix9(hs.filter(x=>x!==h)).slice(0,3)]);b.innerHTML=`<div class="clock9">${clock9(h)}</div><div class="opts9 nums9 n4">${os.map(o=>`<button class="opt9" data-o="${o}"><b class="gl9">${o}:00</b></button>`).join('')}</div>`;b.onclick=e=>{let o=e.target.closest('[data-o]');if(!o||busy9)return;if(+o.dataset.o===h){o.classList.add('yes9');c.good(clockT9(h))}else c.bad(clockT9(+o.dataset.o),o)};c.demo=()=>c.miss>1?[b.querySelector(`[data-o="${h}"]`)]:null;c.ask(U9.clock)},
- half(b,c,g){let k=[2,3,3,4,4][lv9()],xs=mix9(ANIMALS9.filter(x=>x.p<80)).slice(0,k);b.innerHTML=`<div class="halves9 h${k}">${xs.map(x=>`<div class="hs9"><span class="hv9 l9">${pic9(x.p)}</span><span class="hv9 r9 slot9" data-t="${x.p}"></span></div>`).join('')}</div>${tray9(xs.map(x=>x.p),v=>`<span class="hv9 r9">${pic9(+v)}</span>`,'half9t')}`;let nm=v=>nm9(xs.find(x=>x.p===+v));fill9(b,c,{slots:xs,tileHtml:v=>pic9(+v),name:el=>nm(el.dataset.v),onFill:(v,t)=>t.parentElement.classList.add('hop9')});c.ask(U9.half)},
+ half(b,c,g){let k=[2,3,3,4,4][lv9()],xs=mix9(ANIMALS9).slice(0,k);b.innerHTML=`<div class="halves9 h${k}">${xs.map(x=>`<div class="hs9"><span class="hv9 l9">${foto9(x)}</span><span class="hv9 r9 slot9" data-t="${x.p}"></span></div>`).join('')}</div>${tray9(xs.map(x=>x.p),v=>`<span class="hv9 r9">${pF9(v)}</span>`,'half9t')}`;let nm=v=>nm9(xs.find(x=>x.p===+v));fill9(b,c,{slots:xs,tileHtml:v=>pF9(v),name:el=>nm(el.dataset.v),onFill:(v,t)=>t.parentElement.classList.add('hop9')});c.ask(U9.half)},
  pop(b,c,g){let L=lv9(),cs=COLOURS9.slice(0,[4,6,8,11,11][L]),x=draw9(g,cs),k=[2,3,4,4,5][L],n=[6,9,12,15,16][L],ls=mix9([...Array(k).fill(x),...Array.from({length:n-k},()=>pick9(cs.filter(y=>y!==x)))]),left=k;
   b.innerHTML=`<div class="sky9">${ls.map((y,i)=>`<button class="lan9" style="--i:${i}" data-c="${y.ms}" aria-label="${tx9(nm9(y))}">${lantern9(y.c)}</button>`).join('')}</div>`;
   b.onclick=e=>{let el=e.target.closest('.lan9');if(!el||el.disabled||busy9)return;let y=cs.find(q=>q.ms===el.dataset.c);if(y===x){el.disabled=true;el.classList.add('pop9');ding9(true);if(!--left)c.good(nm9(x));else{say9(nm9(x));wait9()}}else c.bad(nm9(y),el)};c.demo=()=>[[...b.querySelectorAll('.lan9')].find(e=>e.dataset.c===x.ms&&!e.disabled)];c.ask(popT9(x))},
@@ -388,13 +410,13 @@ const baseChoices9=choices7;choices7=()=>baseChoices9().filter(k=>KEEP9.includes
 const basePlay9=play7;play7=function(id){let a=games7[id];oldSaid9='';basePlay9(id);if(a&&game?.mode!=='studio')say9([a.title,OLDSAY9[id]].filter(Boolean))};
 let oldSaid9='';
 const baseSpeak9=speakCurrent;speakCurrent=function(){if(moduleKey==='jawi'&&game?.items)say9(game.items[game.index][1]+'|'+game.items[game.index][2]);else baseSpeak9()};
-const baseLearn9=learnPage;learnPage=function(){let h=baseLearn9();return moduleKey==='jawi'?h.replace(/<p class="muted">.*?<\/p>/,''):h};
+const baseLearn9=learnPage;learnPage=function(){let h=baseLearn9();return h.replace(/<p class="muted">.*?<\/p>/,'')};
 function oldVoice9(){if(screen!=='activity'||!game)return;
  if(game.mode==='studio'&&game.q&&!game.finished&&!game.answered){let k=game.a.id+game.index;if(k===oldSaid9)return;oldSaid9=k;say9([...(game.index?[]:[game.a.title]),game.a.mode==='orbit'?U9.planet:game.q.prompt])}
  else if(game.mode==='learn'&&!game.finished){let k=moduleKey+game.index+state.lang;if(k===oldSaid9)return;let first=!oldSaid9;oldSaid9=k;let g=game,i=game.index;(first?say9(OLDSAY9.jawi):Promise.resolve(true)).then(ok=>ok&&game===g&&game.index===i&&!g.finished&&screen==='activity'&&speakCurrent())}}
 const baseHeader9=header;header=function(){return baseHeader9().replace('<button class="small" onclick="installHelp()"',vBtn9('small')+'<button class="small" onclick="installHelp()"')};
-const baseSpeakT9=speak;speak=function(t){if(voiceOn9())baseSpeakT9(t)};
-const baseClip9=playClip;playClip=function(k,f){if(voiceOn9())baseClip9(k,f)};
+const baseSpeakT9=speak;speak=function(t){if(state.lang==='ms')return say9(t+'|');if(voiceOn9())baseSpeakT9(t)};
+const baseClip9=playClip;playClip=function(k,f){if(state.lang==='ms')return say9(f+'|');if(voiceOn9())baseClip9(k,f)};
 if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(screen==='parents'&&document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9()});
 const baseWorld9=world;world=function(k){if(!v9.old){classic7=false;return leave9()}baseWorld9(k)};
 const baseWrong9=wrong7;wrong7=function(){baseWrong9();say9(pick9(RETRY9))};
@@ -447,5 +469,7 @@ function mountStory9(){let g=game;$('words9').onclick=e=>{let b=e.target.closest
 function turn9(d){let s=STORIES9[game.s],n=game.pg+d;if(n<0)return;ding9(true);clearInterval(hl9);if(n>=s.pages.length){award(3);hist9(s.ms+'|'+s.en,1,1);complete('stories',0);boom9();let g=game;say9(pick9(FIN9)).then(()=>{if(game===g)leave9()});setTimeout(()=>{if(game===g)leave9()},7000);return}game.pg=n;render()}
 document.addEventListener?.('pointerdown',()=>{unlock9();tune9()},{passive:true});
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden){hush9();music9?.pause()}else tune9()});
+let pre9=false;function preFoto9(){if(pre9||typeof Image==='undefined'||navigator.onLine===false||navigator.connection?.saveData)return;pre9=true;let ks=Object.keys(FOTO9),i=0;(function f(){if(i>=ks.length)return;let m=new Image();m.onload=m.onerror=()=>setTimeout(f,250);m.src=fotoUrl9(ks[i++],500)})()}
+const basePre9=openMod9;openMod9=function(id){if(id==='fauna')setTimeout(preFoto9,1500);return basePre9(id)};
 window.addEventListener?.('resize',()=>{if(game?.mode==='k9'&&['line','bodylabel'].includes(game.eng)&&!busy9)render()});
 init();

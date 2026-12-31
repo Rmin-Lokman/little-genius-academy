@@ -214,3 +214,15 @@ body.luar9 .welcome h1,body.luar9 .welcome p{color:#fff!important;text-shadow:0 
 .right9 .rnd9{width:48px;height:48px}.right9 .rnd9 svg{width:28px}
 .vopt9{display:block;width:100%;text-align:left;background:#fff;border:3px solid #d5dcec;border-radius:18px;padding:12px 14px;margin:8px 0;color:#23304a}.vopt9 span{display:block;font-size:14px;margin-top:4px}.vopt9.on9{border-color:#12b84a;background:#eafff0}
 @media(max-width:430px){.bar9{gap:6px}.right9{gap:4px}.k9 .right9 .rnd9{width:44px;height:44px;font-size:20px;border-width:3px}.right9 .rnd9 svg{width:23px}.k9 .right9 .lang9,.k9 .right9 .star9{height:44px;padding:0 8px;font-size:15px;border-width:3px}.bar9>b{font-size:19px}}
+/* foto sebenar, gambar lebih besar, tulisan lebih jelas */
+.pic9{background-color:transparent}.foto9{border-radius:22px;box-shadow:inset 0 0 0 2px #0002}.opt9 .foto9{border-radius:20px}.k9 .opt9:has(.foto9){padding:4px}.hv9 .foto9{border-radius:0}.node9>.foto9{border-radius:14px}
+.card9>.foto9{width:min(82vw,46dvh,440px);border-radius:28px}.card9 h2 small{font-size:.55em;vertical-align:middle}
+.card9>.pic9:not(.foto9),.card9>svg:not(.kid9){width:min(78vw,42dvh,420px)}
+.k9,.k9 button{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.k9 .say9{font-size:clamp(22px,5.8vw,33px);color:#1b1250}
+.many9 .pic9{width:64px}.lots9 .pic9{width:46px}.plate9 .pic9{width:46px}.basket9 .pic9{width:128px}.bin9>.pic9{width:clamp(76px,22vw,120px)}
+.k9 .names9 .tile9{height:66px;font-size:27px}.lab9 .slot9{font-size:clamp(18px,4.8vw,26px)}.k9 .labels9 svg.kid9{max-width:50vw}
+.stairs9 .slp9 svg{max-height:min(132px,16dvh)}.k9 .cash9 .opt9 svg,.k9 .cash9 .opt9 img{width:100%}
+.real9{display:block;width:100%;height:auto;pointer-events:none}.note9.real9{border-radius:6px}.coin9{aspect-ratio:1;border-radius:50%;object-fit:cover}
+.till9 .real9,.cashtray9 .note9.real9{width:112px}.cashtray9 .coin9{width:64px}
+.duit9{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.duit9 label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;border:3px dashed #9fb3d6;border-radius:18px;padding:10px;background:#fff;cursor:pointer}.duit9 svg,.duit9 .real9{width:110px;height:auto}.duit9 .coin9,.duit9 svg:not(.note9){width:80px}.duit9 input{position:absolute;opacity:0;width:1px;height:1px}

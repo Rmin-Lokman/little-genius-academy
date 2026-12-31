@@ -18,7 +18,12 @@ async function rangeResponse(response,range){
   return new Response(body.slice(start,end+1),{status:206,statusText:"Partial Content",headers});
 }
 self.addEventListener("fetch",event=>{
-  const req=event.request,url=new URL(req.url);if(req.method!=="GET"||url.origin!==self.location.origin)return;
+  const req=event.request,url=new URL(req.url);
+  if(req.method==="GET"&&url.hostname==="upload.wikimedia.org")return event.respondWith((async()=>{
+    const store=await caches.open("kb-foto"),hit=await store.match(req.url);if(hit)return hit;
+    const res=await fetch(req.url,{mode:"cors",credentials:"omit"});if(res.ok)await store.put(req.url,res.clone()).catch(()=>{});return res;
+  })());
+  if(req.method!=="GET"||url.origin!==self.location.origin)return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE),cached=await cache.match(req,{ignoreSearch:false});
     if(cached){const range=req.headers.get("range");return range?rangeResponse(cached,range):cached}

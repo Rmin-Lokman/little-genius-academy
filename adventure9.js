@@ -256,7 +256,7 @@ function next7(key,length){let bag=p().deck7||={},k=key+state.lang,idx=bag[k]||0
 function buddy7(){return p().buddy??active}
 function cheer7(){
  let i=(p().stars+active)%4;
- try{if(localStorage.getItem('silent5')!=='1'&&localStorage.getItem('voice9')!=='0'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
+ try{if(localStorage.getItem('silent5')!=='1'&&localStorage.getItem('voice9')!=='0'&&state.lang!=='ms'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
  if(!document.body||game?.mode==='studio')return;
  clearTimeout(cheerTimer7);document.getElementById('praise7')?.remove();
  let e=document.createElement('aside');e.id='praise7';e.setAttribute('role','status');e.innerHTML=art7(cast7[buddy7()])+'<b>'+ml7(cheers7[i])+'</b>';document.body.append(e);cheerTimer7=setTimeout(()=>e.remove(),1900)
