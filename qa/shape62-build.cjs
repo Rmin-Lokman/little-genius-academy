@@ -15,13 +15,8 @@ for(const file of ['index.html','test22.html']){
  assert.ok(s.includes(insert));write(file,s.replace('</head>','<link rel="stylesheet" href="./shape62.css"></head>').replace(insert,insert+'<script src="./shape62-data.js"></script><script src="./shape62.js"></script>'));
 }
 let test=read('test22.js');
-const limited='(young60limited(m.id,a)'+(test.includes('colour61limited(m.id)')?'||colour61limited(m.id)':'')+')';
-const condition=limited.slice(1,-1);
 const replaceChecked=(s,a,b)=>{assert.ok(s.includes(a),a);return s.replace(a,b)};
-test=test.replaceAll(limited,'('+condition+'||shape62limited(m.id,a))');
-if(!test.includes('shape62limited(m.id,a)')){
- test=test.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||shape62limited(m.id,a))');
-}
+test=test.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||shape62limited(m.id,a))');
 assert.equal((test.match(/shape62limited\(m.id,a\)/g)||[]).length,3);
 test=replaceChecked(test,'!young60English.has(t)','!young60English.has(t)&&!shape62English.has(t)');
 test=replaceChecked(test,' engine.close();',` let shapeCount=0;for(const phrase of shape62English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent shape English '+phrase);shapeCount++}log('Shape English '+shapeCount+' / '+shape62English.size);\n engine.close();`);
