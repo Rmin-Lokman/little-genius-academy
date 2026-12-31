@@ -1,0 +1,3 @@
+# Body/senses release 64 (candidate)
+
+25 original bilingual activities separated across four games, 8 basic internal anatomy, 7 body coordination, 5 sensory organs and 5 safe real-life decisions. Older children receive more detail; basic organs at 5–6 are enrichment, muscles 7+, intestines 9+. Retired shared organ/sense template banks from these four games and cross-game duplication in external names/body action; preserved original body44 actions and reviewed motor tasks. Image atlas verified manually for each scene and intended choice; educational anatomy is schematic, not a medical diagram. Art is original. 500 meaningful questions are not yet attained, and KPM expert validation is pending. Full automated QA and physical device validation required.

@@ -1,0 +1,278 @@
+// Original bilingual educational questions; scene and choice positions checked against atlas.
+const body64rows=[
+  [
+    "badanLabel",
+    5,
+    0,
+    "brain",
+    "Organ mana membantu kita berfikir dan mengingat?|Which organ helps us think and remember?",
+    "Otak|Brain",
+    "Jantung|Heart",
+    0,
+    "Otak membantu kita berfikir, mengingat dan mengawal banyak fungsi badan.|The brain helps us think, remember and control many body functions."
+  ],
+  [
+    "badanLabel",
+    5,
+    1,
+    "heart",
+    "Apakah organ yang mengepam darah ke seluruh badan?|Which organ pumps blood around the body?",
+    "Jantung|Heart",
+    "Paru-paru|Lungs",
+    1,
+    "Jantung mengepam darah melalui salur darah.|The heart pumps blood through blood vessels."
+  ],
+  [
+    "badanLabel",
+    5,
+    2,
+    "lungs",
+    "Apakah organ yang membantu kita bernafas?|Which organs help us breathe?",
+    "Paru-paru|Lungs",
+    "Perut|Stomach",
+    0,
+    "Paru-paru membantu pertukaran oksigen dan karbon dioksida.|The lungs help exchange oxygen and carbon dioxide."
+  ],
+  [
+    "badanLabel",
+    6,
+    3,
+    "stomach",
+    "Organ mana mencampurkan makanan yang ditelan?|Which organ mixes swallowed food?",
+    "Perut|Stomach",
+    "Tulang|Bone",
+    1,
+    "Perut mencampurkan makanan dengan cecair pencernaan.|The stomach mixes food with digestive fluids."
+  ],
+  [
+    "badanLabel",
+    5,
+    4,
+    "skeleton",
+    "Rangka apa yang menyokong badan dan melindungi banyak organ?|What framework supports our body and protects many organs?",
+    "Rangka tulang|Skeleton",
+    "Otot lengan|Arm muscle",
+    0,
+    "Tulang membentuk rangka yang menyokong badan dan melindungi organ tertentu.|Bones form a framework that supports the body and protects some organs."
+  ],
+  [
+    "badanLabel",
+    7,
+    5,
+    "muscles",
+    "Apakah bahagian yang menarik tulang untuk menggerakkan sendi?|What pulls on bones to move joints?",
+    "Otot|Muscle",
+    "Rambut|Hair",
+    1,
+    "Otot mengecut dan menarik tulang untuk menghasilkan banyak pergerakan.|Muscles contract and pull on bones to create many movements."
+  ],
+  [
+    "badanLabel",
+    9,
+    6,
+    "small-intestine",
+    "Organ mana menyerap kebanyakan nutrien daripada makanan?|Which organ absorbs most nutrients from food?",
+    "Usus kecil|Small intestine",
+    "Esofagus|Oesophagus",
+    0,
+    "Kebanyakan nutrien diserap melalui dinding usus kecil.|Most nutrients are absorbed through the wall of the small intestine."
+  ],
+  [
+    "badanLabel",
+    9,
+    7,
+    "large-intestine",
+    "Bahagian mana menyerap air daripada baki makanan?|Which part absorbs water from remaining food?",
+    "Usus besar|Large intestine",
+    "Paru-paru|Lungs",
+    1,
+    "Usus besar menyerap air daripada baki bahan yang bergerak melaluinya.|The large intestine absorbs water from the remaining material passing through it."
+  ],
+  [
+    "bodyPair12",
+    4,
+    8,
+    "pool-goggles",
+    "Sebelum berenang bersama orang dewasa, pilih benda yang melindungi mata daripada air.|Before swimming with an adult, choose what helps keep water out of your eyes.",
+    "Cermin mata renang|Swimming goggles",
+    "Selipar|Slippers",
+    0,
+    "Cermin mata renang membantu mengelakkan air daripada masuk ke mata.|Swimming goggles help keep water out of the eyes."
+  ],
+  [
+    "bodyPair12",
+    4,
+    9,
+    "ear-protection",
+    "Bunyi peralatan sangat kuat. Pilih pelindung telinga.|Equipment is very loud. Choose ear protection.",
+    "Pelindung telinga|Ear defenders",
+    "Sarung tangan|Gloves",
+    1,
+    "Pelindung telinga yang sesuai membantu mengurangkan bunyi kuat.|Suitable ear defenders help reduce loud sound."
+  ],
+  [
+    "bodyPair12",
+    4,
+    10,
+    "hands-together",
+    "Satu tangan pegang mangkuk, satu lagi kacau. Berapa tangan digunakan?|One hand holds the bowl, the other stirs. How many hands are used?",
+    "Dua tangan|Two hands",
+    "Satu tangan|One hand",
+    0,
+    "Dua tangan bekerjasama untuk memegang mangkuk dan mengacau.|Both hands work together to hold the bowl and stir."
+  ],
+  [
+    "bodyPair12",
+    5,
+    11,
+    "reading-aloud",
+    "Mata melihat perkataan. Anggota mana menyebutnya?|Eyes see words. Which body part speaks them?",
+    "Mulut|Mouth",
+    "Lutut|Knee",
+    1,
+    "Mata melihat perkataan dan mulut membantu kita menyebutnya.|The eyes see words and the mouth helps us pronounce them."
+  ],
+  [
+    "bodyPair12",
+    5,
+    12,
+    "hear-walk",
+    "Dengar arahan berhenti. Anggota mana membantu berhenti berjalan?|Hear the instruction to stop. Which part helps you stop walking?",
+    "Kaki|Legs",
+    "Rambut|Hair",
+    0,
+    "Telinga menerima bunyi, otot dan sendi kaki membantu badan berhenti berjalan.|Ears receive sound, and leg muscles and joints help the body stop walking."
+  ],
+  [
+    "bodyPair12",
+    6,
+    13,
+    "hold-and-turn",
+    "Satu tangan pegang balang. Apa dibuat tangan satu lagi?|One hand holds the jar. What does the other do?",
+    "Pusing penutup|Turn the lid",
+    "Tutup mata|Cover the eyes",
+    1,
+    "Dua tangan boleh melakukan pergerakan yang berbeza pada masa yang sama.|Two hands can perform different movements at the same time."
+  ],
+  [
+    "bodyPair12",
+    5,
+    14,
+    "step-and-rail",
+    "Naik tangga bersama ibu. Tangan patut memegang apa?|Climb stairs with Mum. What should a hand hold?",
+    "Susur tangan|Handrail",
+    "Buku terbuka|Open book",
+    0,
+    "Memegang susur tangan membantu menjaga keseimbangan ketika naik tangga.|Holding a handrail helps us balance while climbing stairs."
+  ],
+  [
+    "sense14",
+    3,
+    15,
+    "traffic-light",
+    "Lampu bertukar hijau. Anggota mana melihat warna itu?|The light turns green. Which body part sees that colour?",
+    "Mata|Eyes",
+    "Telinga|Ears",
+    1,
+    "Mata menerima cahaya supaya kita boleh melihat perubahan warna.|Eyes receive light so we can see changes in colour."
+  ],
+  [
+    "sense14",
+    3,
+    16,
+    "hidden-bell",
+    "Loceng berbunyi. Anggota mana mendengarnya?|A bell rings. Which body part hears it?",
+    "Telinga|Ears",
+    "Tangan|Hands",
+    0,
+    "Telinga menerima bunyi walaupun kita tidak melihat puncanya.|Ears receive sound even when we do not see its source."
+  ],
+  [
+    "sense14",
+    3,
+    17,
+    "flower-fragrance",
+    "Bunga melur harum. Anggota mana mengesan bau?|Jasmine smells fragrant. Which part detects the smell?",
+    "Hidung|Nose",
+    "Kaki|Feet",
+    1,
+    "Hidung membantu kita mengesan bau.|The nose helps detect smells."
+  ],
+  [
+    "sense14",
+    4,
+    18,
+    "food-taste",
+    "Mangga terasa manis. Anggota mana membantu merasainya?|Mango tastes sweet. Which part helps taste it?",
+    "Lidah|Tongue",
+    "Mata|Eyes",
+    0,
+    "Tunas rasa pada lidah membantu mengesan rasa manis.|Taste buds on the tongue help detect sweetness."
+  ],
+  [
+    "sense14",
+    3,
+    19,
+    "texture-hand",
+    "Kain lembut atau kasar. Anggota mana membantu merasainya?|Soft or rough cloth. Which part helps feel it?",
+    "Tangan|Hands",
+    "Telinga|Ears",
+    1,
+    "Kulit pada tangan menerima maklumat tentang sentuhan.|Skin on the hands receives information about touch."
+  ],
+  [
+    "sense",
+    4,
+    20,
+    "dark-room-lamp",
+    "Bilik malap. Apa membantu kita melihat buku?|The room is dim. What helps us see the book?",
+    "Lampu|Lamp",
+    "Kipas|Fan",
+    0,
+    "Cahaya yang sesuai membantu mata melihat objek dengan jelas.|Suitable light helps eyes see objects clearly."
+  ],
+  [
+    "sense",
+    4,
+    21,
+    "hidden-bag",
+    "Mainan dalam beg. Cara mana membantu mengenal bentuknya?|A toy is in a bag. How can we work out its shape?",
+    "Rasa bentuk dengan tangan|Feel the shape by hand",
+    "Dengar bunyi|Listen for sound",
+    1,
+    "Sentuhan membantu mengenal bentuk walaupun objek tidak kelihatan.|Touch helps identify shape even when an object cannot be seen."
+  ],
+  [
+    "sense",
+    5,
+    22,
+    "warning-hearing",
+    "Dengar bunyi amaran kenderaan. Apakah tindakan selamat?|Hear a vehicle warning. What is the safe action?",
+    "Berhenti bersama orang dewasa|Stop with an adult",
+    "Berlari ke jalan|Run into the road",
+    0,
+    "Bunyi amaran membantu kita menyedari bahaya. Kekal bersama orang dewasa di tempat selamat.|Warning sounds help us notice danger. Stay with an adult in a safe place."
+  ],
+  [
+    "sense",
+    5,
+    23,
+    "unknown-food",
+    "Serbuk putih tidak berlabel. Apa patut dibuat?|White powder has no label. What should we do?",
+    "Tanya orang dewasa|Ask an adult",
+    "Rasa serbuk|Taste the powder",
+    1,
+    "Jangan rasa bahan yang tidak dikenali. Minta orang dewasa memeriksa label dan kandungannya.|Do not taste unfamiliar substances. Ask an adult to check the label and contents."
+  ],
+  [
+    "sense",
+    6,
+    24,
+    "hot-water-check",
+    "Air mandi mungkin panas. Bagaimana memeriksa suhunya?|Bath water may be hot. How can we check its temperature?",
+    "Orang dewasa guna termometer|Adult uses a thermometer",
+    "Sentuh sendiri|Touch it yourself",
+    0,
+    "Termometer mengukur suhu. Minta orang dewasa menyemak air sebelum mandi.|A thermometer measures temperature. Ask an adult to check the water before bathing."
+  ]
+];
