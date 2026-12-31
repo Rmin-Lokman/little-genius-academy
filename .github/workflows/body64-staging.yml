@@ -1,0 +1,45 @@
+name: Body 64 candidate test (not public)
+on:
+  push:
+    branches: [prototype-body64]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --disable-pip-version-check pillow==11.3.0 --break-system-packages
+          node qa/body64-build.cjs
+          node qa/body64-adapt.cjs
+          node qa/worker48.cjs
+          node qa/body64-check.cjs
+          node qa/body44.cjs
+          node qa/semantic57-report.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/body64"; cd "$RUNNER_TEMP/body64"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Full offline checks
+        run: |
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/body64-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/body64/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: body64-${{ matrix.engine }}
+          path: |
+            semantic57-report.json
+            lean56-speech-report.json
+          retention-days: 5
