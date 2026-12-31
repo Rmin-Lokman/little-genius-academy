@@ -430,7 +430,7 @@ retry11=async function(){
  saving22=true;space22=false;check11='loading';show11();
  try{
   const gaps=await unavailable21(),cache=await caches.open(OFFLINE_CACHE);
-  if(gaps.some(f=>!/^\.\/(nature22|yati\/model22)\//.test(f))){
+  if(gaps.some(f=>!/^\.\/(nature22|bekal23|yati\/model22)\//.test(f))){
    await navigator.serviceWorker.getRegistration().then(r=>r?.update());
   }
   for(let i=0;i<gaps.length;i+=3){

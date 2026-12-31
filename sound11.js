@@ -94,7 +94,7 @@ async function prepare11(){
   for(let [buf,map] of [[en,CLIPS9.en],[daily,dailyClips],[books,readingMap13]]){
    for(let [o,n] of Object.values(map))if(o+n>buf.byteLength||!n)throw Error('short audio')
   }
-  for(let v of texts9()){let t=v.split('|')[1];if(t&&!(typeof voiceMap22!=="undefined"&&voiceMap22[t])&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])throw Error('clip')}
+  for(let v of texts9()){let t=v.split('|')[1];if(t&&!(typeof bundle23!=="undefined"&&bundle23[t])&&!(typeof voiceMap22!=="undefined"&&voiceMap22[t])&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])throw Error('clip')}
   const test=await model.speak('Selamat pagi.');
   if(test.blob.size<2000)throw Error('voice');
   if(!await caches.match(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('wasm');
