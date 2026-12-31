@@ -12,7 +12,7 @@ for(const l of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=l;p().age=a;
  for(const m of list.filter(m=>m.min<=a)){
   const rows=pool20(m),illustrated=rows.filter(q=>q.art32!==undefined);
-  if(typeof young60limited==='function'&&young60limited(m.id,a))assert.equal(illustrated.length,young60prior(m).filter(q=>q.art32!==undefined&&young60allowed(m,q,a)).length);else assert.ok(illustrated.length>=145,m.id+' '+a+' '+illustrated.length);
+  if(typeof colour61limited==='function'&&colour61limited(m.id))assert.equal(illustrated.length,0);else if(typeof young60limited==='function'&&young60limited(m.id,a))assert.equal(illustrated.length,young60prior(m).filter(q=>q.art32!==undefined&&young60allowed(m,q,a)).length);else assert.ok(illustrated.length>=145,m.id+' '+a+' '+illustrated.length);
   assert.equal(new Set(illustrated.map(q=>q.art32)).size,illustrated.length);
   assert.equal(new Set(illustrated.map(q=>prompt30(m,q))).size,illustrated.length);
   for(const q of illustrated){
