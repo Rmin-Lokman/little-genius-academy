@@ -15,3 +15,10 @@
 @keyframes draw63pulse{to{transform:scale(1.13)}}@keyframes draw63finish{45%{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.draw63dot.next63 i,.draw63done .draw63picture{animation:none}.draw63ink{transition:none}}
 @media(orientation:landscape) and (max-height:620px){.k9.quest18 .draw63layout{grid-template-columns:minmax(100px,1fr) minmax(0,2fr)}.k9.quest18 .draw63picture{max-width:min(26vw,46vh)}.k9.quest18 .draw63board.choices16{max-width:min(47vw,55vh)}}
+
+/* Keep the whole guided board within the game area, even in the narrow test shell. */
+.k9.quest18 .draw63stage{width:100%;min-width:0;box-sizing:border-box;align-items:stretch}
+.k9.quest18 .draw63layout{width:100%;min-width:0;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.k9.quest18 .draw63picture,.k9.quest18 .draw63board.choices16{box-sizing:border-box;min-width:0;flex:none}
+.k9.quest18 .draw63board.choices16{width:min(100%,440px,43dvh);max-width:100%;padding:0}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .draw63layout{grid-template-columns:minmax(90px,1fr) minmax(0,2fr)}.k9.quest18 .draw63board.choices16{width:min(100%,47vw,55dvh)}}
