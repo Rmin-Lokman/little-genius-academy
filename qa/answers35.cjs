@@ -7,7 +7,7 @@ const ctx=vm.createContext({console,localStorage:{getItem(){},setItem(){}},docum
 vm.runInContext(code+`
 state=defaults();
 const counts={}, errors={}, examples={};
-const allEn35=new Set([...Object.keys({...CLIPS9.en,...bundle23,...voiceMap22,...dailyClips,...readingMap13}),...(typeof spatial57English==='undefined'?[]:spatial57English)]);
+const allEn35=new Set([...Object.keys({...CLIPS9.en,...bundle23,...voiceMap22,...dailyClips,...readingMap13}),...(typeof spatial57English==='undefined'?[]:spatial57English),...(typeof colour58English==='undefined'?[]:colour58English)]);
 const legs35=new Map([
  ['ular',0],['ikan',0],['jerung',0],['lumba-lumba',0],['paus',0],
  ['itik',2],['burung enggang',2],['burung hantu',2],['merak',2],['flamingo',2],['burung helang',2],['burung merpati',2],['penguin',2],['ayam betina',2],
@@ -65,6 +65,7 @@ for(const l of ['ms','en'])for(let a=2;a<=10;a++){
    const question=bm35(q.voice[0]),spoken=bm35(sp[0]);
    const arr=k.includes(':')?k.slice(k.indexOf(':')+1).split(/[./]/).map(Number):[];
    check(m,q,'valid-choice',q.opts.includes(q.right)&&new Set(q.opts).size===q.opts.length&&q.opts.length>=2,q.right);
+   if(q.colour58){const row=colour58rows.find(r=>r[3]===q.colour58.tag);check(m,q,'colour-reviewed-answer',!!row&&q.colour58.i===row[2]&&m.id===row[0]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.colour58.why===row[7],row?.[5])}
    if(q.spatial57){const row=spatial57rows.find(r=>r[2]===q.spatial57.tag);check(m,q,'spatial-reviewed-answer',!!row&&q.spatial57.i===row[1]&&a>=row[0]&&q.voice[0]===row[3]&&option17(q,q.right)[0]===row[4]&&q.spatial57.why===row[6],row?.[4])}
    check(m,q,'valid-audio',sp.length&&sp.every(x=>typeof x==='string'&&x&&!/undefined|NaN/.test(x)),sp);
    check(m,q,'nonblank',q.opts.every(s=>typeof s==='string'&&s.trim()&&!/undefined|NaN/.test(s)),q.opts.map(strip));

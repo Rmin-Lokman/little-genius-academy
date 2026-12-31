@@ -1,0 +1,91 @@
+name: Colour and quota recovery staging (not public)
+on:
+  push:
+    branches: [prototype-colour58]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build atlas and offline pack
+        run: |
+          if ! command -v cwebp >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq webp; fi
+          node qa/spatial57-build.cjs
+          node qa/colour58-build.cjs
+          node qa/colour58.cjs
+          node qa/rescue58.cjs
+          node qa/spatial57.cjs
+          node qa/storage50.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/semantic57-report.cjs
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/spatial57"
+          cd "$RUNNER_TEMP/spatial57"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Integrated offline game, layout, audio and gesture checks
+        run: |
+          cp sw.js "$RUNNER_TEMP/sw-pristine.js"
+          trap 'cp "$RUNNER_TEMP/sw-pristine.js" sw.js' EXIT
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/spatial57-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/spatial57/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: colour58-${{ matrix.engine }}
+          path: |
+            spatial57-atlas.webp
+            colour58-atlas.webp
+            colour58-build-report.json
+            spatial57-build-report.json
+            index.html
+            test22.html
+            sw.js
+            assets9.js
+            lean56-speech-report.json
+            semantic57-report.json
+          retention-days: 5
+  candidate:
+    needs: layout
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: colour58-webkit
+          path: .
+      - name: Verify every candidate asset and materialize a non-production candidate branch
+        run: |
+          node <<'NODE'
+          const fs=require('fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          const sw=fs.readFileSync('sw.js','utf8');
+          assert.ok(!sw.includes('const nativePut37='));
+          assert.ok(sw.includes('lga-v11-play058'));
+          const assets=JSON.parse(sw.match(/^const OFFLINE_ASSETS=(\[[^\n]+\]);$/m)[1]);
+          const sizes=JSON.parse(sw.match(/^    const sizes=(\{[^\n]+\});$/m)[1]);
+          const hashes=JSON.parse(sw.match(/^    const hashes=(\{[^\n]+\});$/m)[1]);
+          for(const p of assets){const data=fs.readFileSync(p==='./'?'index.html':p.slice(2));assert.equal(data.length,sizes[p],p);assert.equal(crypto.createHash('sha256').update(data).digest('hex'),hashes[p],p)}
+          console.log('Candidate integrity verified',assets.length,'assets')
+          NODE
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- colour58-atlas.webp colour58-build-report.json spatial57-atlas.webp spatial57-build-report.json index.html test22.html sw.js assets9.js
+          git commit -m "Materialize tested colour and recovery release 58 candidate"
+          candidate="candidate-colour58-${GITHUB_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$candidate"
+          echo "Candidate branch: $candidate"

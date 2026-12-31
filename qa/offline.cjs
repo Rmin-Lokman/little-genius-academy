@@ -54,6 +54,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   })));
   assert.deepEqual(fallback,[true,true,true]);
   console.log('Forced CacheStorage quota: three assets recovered from IndexedDB');
+  await require('./rescue58-browser.cjs')(t,ctx);
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}
   await assert.rejects(fetch(url));console.log('Offline server disconnected');
@@ -203,6 +204,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await require('./market53-layout.cjs')(t);
   await require('./ride55-layout.cjs')(t);
   await require('./spatial57-layout.cjs')(t);
+  await require('./colour58-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{
@@ -247,6 +249,6 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await t.getByRole('button',{name:'Jom teka'}).click();
   await t.waitForSelector('.answer16');
   console.log('Offline touch album and quiz ok',errors.length,'page errors');assert.equal(errors.length,0);
-  assert.match(games,/\b0 errors /);assert.match(result,/English 384 preserved \/ 100 generated/);const bm=result.match(/\bBM (\d+) \/ (\d+)/),spatial=result.match(/Spatial English (\d+) \/ (\d+)/);assert.ok(bm&&+bm[1]===+bm[2]&&+bm[1]>=900);assert.ok(spatial&&+spatial[1]===+spatial[2]&&+spatial[1]===await t.evaluate(()=>spatial57English.size));assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
+  assert.match(games,/\b0 errors /);assert.match(result,/English 384 preserved \/ 100 generated/);const bm=result.match(/\bBM (\d+) \/ (\d+)/),spatial=result.match(/Spatial English (\d+) \/ (\d+)/);assert.ok(bm&&+bm[1]===+bm[2]&&+bm[1]>=900);assert.ok(spatial&&+spatial[1]===+spatial[2]&&+spatial[1]===await t.evaluate(()=>spatial57English.size));const colour=result.match(/Colour English (\d+) \/ (\d+)/);assert.ok(colour&&+colour[1]===+colour[2]&&+colour[1]===await t.evaluate(()=>colour58English.size));assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
