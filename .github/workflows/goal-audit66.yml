@@ -1,0 +1,18 @@
+name: Full 107 game goal screening audit
+on:
+  push:
+    branches: [prototype-audit66]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --max-old-space-size=6144 qa/goal-audit66.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit66-all-107-games
+          path: goal-audit66.json
+          retention-days: 30
