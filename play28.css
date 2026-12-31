@@ -1,0 +1,33 @@
+.k9.quest18 .stage16.task28{--text28:clamp(14px,3.9vw,23px);--navy28:#163961;--grass28:#04795e;color:var(--navy28);max-width:760px}
+.task28 .taskCard28{background:#fffdf6;border:3px solid white;box-shadow:0 5px #9fc2cd,0 9px 20px #00586630;border-radius:25px;margin:0 auto min(2.2dvh,20px);padding:8px;width:100%}
+.task28 .taskCard28.aim9{outline:4px solid #057654}
+.task28 .routes28{display:grid;gap:5px}
+.task28 .lane28,.task28 .journey28{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 6% 20% 6% minmax(0,1fr);align-items:center;justify-items:center;line-height:1.05;border-radius:15px;padding:3px 2px;color:var(--navy28);box-shadow:none;border:0;background:#e6f4ff;min-width:0}
+.task28 .journey28{grid-template-columns:1fr 11% 1fr;background:#ffe693;padding:5px 2px;box-shadow:inset 0 -3px #edc447}
+.task28 .lane28:nth-child(odd){background:#d8f8ed}
+.task28 .lane28:active,.task28 .want28:active{transform:scale(.97)}
+.task28 .journey28 i,.task28 .lane28 i{font:900 min(6vw,29px)/1 system-ui;color:#0c587c}
+.task28 .stop28,.task28 .item28,.task28 .sign28,.task28 .ticket28{display:grid;justify-items:center;align-items:center;gap:3px;min-width:0;max-width:100%;line-height:1.04}
+.task28 .stop28>span{font-size:min(7vw,3.7dvh,40px)}
+.task28 .journey28 .stop28>span{font-size:min(10vw,5.2dvh,55px)}
+.task28 .stop28 b,.task28 .item28 b,.task28 .sign28 b,.task28 .ticket28 b{font:inherit;font-weight:850;font-size:var(--text28);color:var(--navy28);line-height:1.14;overflow-wrap:anywhere;min-width:0}
+.task28 .bus28,.task28 .tray28,.task28 .request28{display:flex;justify-content:center;align-items:center;gap:4px;width:100%}
+.k9.quest18 .stage16.task28 .lane28 .bus28 .pic9{width:min(16vw,7.3dvh,84px);height:min(16vw,7.3dvh,84px);margin:0}
+.task28 .bag28{font-size:min(10vw,5dvh,60px)}
+.task28 .want28,.task28 .ticket28{position:relative;display:grid;flex:1;justify-items:center;border:2px solid #b1d6e5;border-radius:16px;padding:5px 1px;min-width:0;background:#f4fbff;box-shadow:0 3px #acc8cf}
+.k9.quest18 .stage16.task28 .want28 .pic9{width:min(21vw,13dvh,150px);height:min(21vw,13dvh,150px);margin:0}
+.k9.quest18 .stage16.task28 .food23{background-size:500% 500%}
+.task28 .taskCard28 .active28{background:#fff0ae;outline:3px solid #ce7300;z-index:1}
+.task28 .filled28,.task28 .avoid28{position:relative}
+.task28 .filled28:after,.task28 .avoid28:after{position:absolute;display:grid;place-items:center;right:0;top:0;width:1.35em;height:1.35em;border-radius:100%;background:#00754a;color:white;content:'✓';font:900 clamp(16px,5vw,25px)/1 system-ui;box-shadow:0 0 0 2px white}
+.task28 .avoid28:after{content:'×';background:#b02237}
+.task28 .avoid28:before{content:'';position:absolute;width:103%;height:6px;top:47%;background:#b02237;transform:rotate(-44deg);z-index:2;border-radius:6px}
+.k9.quest18 .stage16.task28 .choices16 .answer16{min-height:min(14dvh,140px);padding:7px 2px 10px;min-width:0;flex:1}
+.k9.quest18 .stage16.task28 .choices16 .answer16 .pic9{width:min(23vw,14dvh,160px);height:min(23vw,14dvh,160px);margin:0}
+.k9.quest18 .stage16.task28 .choices16 .tray28:has(>:nth-child(2)){flex-direction:column}
+.k9.quest18 .stage16.task28 .tray28:has(>:nth-child(2)) .item28 .pic9{width:min(19vw,10dvh,118px);height:min(19vw,10dvh,118px)}
+.task28 .choices16 .sign28>span,.task28 .choices16 .stop28>span{font-size:min(14vw,8dvh,84px)}
+.task28 .ticket28{border:2px dashed #30788b;padding:4px;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.task28 .active28 .pic9,.task28 .filled28:after{animation:pop28 .36s ease-out}@keyframes pop28{50%{transform:scale(1.09) translateY(-4px)}}}
+.task28 .lane28 .read28{font-size:clamp(14px,3.7vw,21px);line-height:1.05;overflow-wrap:anywhere}
+.task28 .lane28:has(.read28){grid-template-columns:minmax(0,1fr) 5% 30% 5% minmax(0,1fr)}

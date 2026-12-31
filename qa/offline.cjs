@@ -22,7 +22,7 @@ if(engine==='chromium')require('./numbers25.cjs');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();
   console.log('Game result',games.slice(0,2200));
-  assert.deepEqual(await t.evaluate(()=>[real27.length,little27.length,shapes27.length,cycles27.length,odd27.length]),[501,142,3600,520,520]);
+  assert.deepEqual(await t.evaluate(()=>[real27.length,little27.length,places28.length,shapes27.length,cycles27.length,odd27.length]),[501,142,40,3600,520,520]);
   await t.evaluate(()=>ridesAlbum26());
   await t.waitForFunction(()=>document.querySelector('.photos26 .photo26')?.style.backgroundImage.includes('blob:'));
   await t.click('.photos26 [data-right]');
