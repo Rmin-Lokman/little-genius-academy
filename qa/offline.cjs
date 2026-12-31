@@ -11,7 +11,10 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:90000});
   const gaps=await t.evaluate(()=>unavailable21());console.log('Missing:',gaps.length,gaps.slice(0,3));assert.equal(gaps.length,0);
-  await ctx.setOffline(true);
+  const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
+  for(let i=0;i<20;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}
+  await assert.rejects(fetch(url));console.log('Offline server disconnected');
+  if(engine==='chromium')await ctx.setOffline(true);
   await t.click('#testaudio');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const result=await t.locator('#result').innerText();

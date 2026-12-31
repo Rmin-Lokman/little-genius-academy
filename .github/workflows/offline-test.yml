@@ -24,4 +24,4 @@ jobs:
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
-          NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }}
