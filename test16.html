@@ -16,7 +16,7 @@ document.querySelector('#update').onclick=async()=>{
 }
 
 async function checkInstall(){
- let c=await caches.open('lga-v11-play016'),err=await c.match('./last-install-error');
+ let c=await caches.open('lga-v11-play016b'),err=await c.match('./last-install-error');
  document.getElementById('diag').textContent=err?await err.text():''
 }
 checkInstall();setInterval(checkInstall,4500)

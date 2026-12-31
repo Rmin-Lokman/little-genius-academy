@@ -26,3 +26,19 @@
 @keyframes arrive16{from{transform:translateY(10px) scale(.93)}}
 @keyframes yay16{45%{transform:translateY(-9px) scale(1.08) rotate(-4deg)}}
 @keyframes oops16{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+/* Keep large touch targets even when the base theme resets button fonts. */
+.k9 .tabs16 button{font-size:clamp(17px,4vw,23px);min-height:49px;font-weight:850;color:#153e5a}
+.k9 .tabs16 [aria-pressed=true]{color:white}
+.k9 .stage16 button{color:#163355;font-weight:850;line-height:1.17;border:3px solid white;box-shadow:0 5px 0 #639bb0}
+.k9 .stage16 .cue16{font-size:clamp(27px,7vw,54px);margin:0 auto 19px;min-height:clamp(120px,22vh,260px)}
+.k9 .stage16 .answer16{font-size:clamp(28px,7.4vw,58px);min-height:clamp(108px,18vh,220px);touch-action:none}
+.k9 .stage16 .word16,.k9 .stage16 .sentence16{font-size:clamp(18px,4.7vw,31px);line-height:1.2}
+.k9 .stage16 .answer16:nth-child(2){box-shadow:0 5px 0 #ce9226}
+.k9 .stage16 .answer16:nth-child(3){box-shadow:0 5px 0 #9279cf}
+.k9 .stage16 .long16 .answer16{min-height:54px;font-size:clamp(18px,4.8vw,28px)}
+.k9 .stage16 button.hit16{box-shadow:0 5px 0 #06815a;border-color:#06815a}
+.k9 .stage16 .sentence16{font-size:clamp(18px,4.8vw,32px)}
+.k9 .stage16 .cue16:has(.sentence16) .scene16{width:min(20vw,145px)}
+.k9 .stage16 .cue16 .mid16{font-size:clamp(22px,5.3vw,42px)}
+.k9 .stage16 .answer16.money16{font-size:clamp(20px,5vw,42px)}
+@media(max-height:700px){.k9 .stage16 .cue16{padding:5px}.stage16 .meter16{margin-bottom:6px}.k9 .stage16 .cue16 .scene16{width:min(23vw,110px)}}

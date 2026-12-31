@@ -38,11 +38,19 @@ $('run').onclick=async()=>{
  check('jig',()=>solve('jig'));
  for(let m of catalog16)if(m.min===a||a===10)check('mission-'+m.id,()=>{
   begin16(m.id);
+  if(m.id==='eja'||m.id==='post14'){
+   const template=document.createElement('template');
+   for(const q of game.bank16){
+    template.innerHTML=q.cue;
+    const word=template.content.textContent.replace('_',q.right);
+    if(word!==tx9(q.voice[0]).toUpperCase())throw Error('spelling '+word);
+   }
+  }
   for(let t=0;t<6&&!game.testPass;t++){
    let el=ctx9.demo()[0];if(!el)throw Error('no choice');
    if(t===0){let wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted')}
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id);
-   if(document.documentElement.scrollHeight>innerHeight+10)high.add(m.id);
+   if(ctx9.b.querySelector(".choices16").getBoundingClientRect().bottom-$('app').getBoundingClientRect().top>innerHeight+10)high.add(m.id);
    el.click()
   }
   if(!game.testPass)throw Error('unfinished')

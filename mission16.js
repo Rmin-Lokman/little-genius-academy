@@ -194,8 +194,8 @@ function bank16(m,a){
  else if(id==='pattern'||id==='maze')patterns(id==='maze'?RIDES9.slice(0,9):play);
  else if(id==='float'){
  let os=[T('Tenggelam','Sink'),T('Terapung','Float')];
- for(let [i,v] of [[65,0],[71,0],[35,0],[2,1],[16,1],[92,0],[55,1],[5,1]])card('sink',pic9(400+i),os[v],os);
- photos(stuff(65,71,35,2,16,92,55,5),'word',true)
+ for(let [i,v] of [[65,0],[71,0],[35,0],[2,1],[16,1],[93,0],[55,1],[5,1]])card('sink',pic9(400+i),os[v],os);
+ photos(stuff(65,71,35,2,16,93,55,5),'word',true)
  }
  else photos([...play,...kit,...nature],'match');
  return b
@@ -259,7 +259,7 @@ ENG9.quest16=function(b,c,g){
   let q=bank[part.ids[part.k]],opts=mix9([q.right,...mix9([...new Set(q.opts)].filter(z=>z!==q.right)).slice(0,age()<5?1:2)]);
   correct=opts.indexOf(q.right);
   let label=prompts16[q.type],long=opts.some(t=>!t.startsWith('<')&&t.length>9);
-  b.innerHTML='<div class="stage16"><div class="meter16">'+T('Misi','Mission')+' '+(at+1)+' / 360 <span>'+part.ids.map((_,i)=>i<part.k?'★':i===part.k?'●':'○').join(' ')+'</span></div><button data-t="cue" class="cue16" onclick="repeat9()">'+tile16(q.scene)+'<strong class="'+(!q.cue.includes('<')&&q.cue.length>14?'sentence16':'')+'">'+q.cue+'</strong></button><div class="choices16 '+(long?'long16':'')+'">'+opts.map((s,i)=>'<button data-v="'+i+'" class="answer16 '+(!s.includes('<')&&s.length>4?'word16':'')+'">'+s+'</button>').join('')+'</div></div>';
+  b.innerHTML='<div class="stage16"><div class="meter16">'+T('Misi','Mission')+' '+(at+1)+' / 360 <span>'+part.ids.map((_,i)=>i<part.k?'★':i===part.k?'●':'○').join(' ')+'</span></div><button data-t="cue" class="cue16" onclick="repeat9()">'+tile16(q.scene)+'<strong class="'+(!q.cue.includes('<')&&q.cue.length>14?'sentence16':!q.cue.includes('<')&&q.cue.length>7?'mid16':'')+'">'+q.cue+'</strong></button><div class="choices16 '+(long?'long16':'')+'">'+opts.map((s,i)=>'<button data-v="'+i+'" class="answer16 '+(!s.includes('<')&&s.length>4?'word16':s.startsWith('RM')||s.includes(':')?'money16':'')+'">'+s+'</button>').join('')+'</div></div>';
   c.ask(label,[label,...q.voice]);c.demo=()=>[b.querySelector('[data-v="'+correct+'"]')];
  }
  function check(el){
