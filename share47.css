@@ -1,0 +1,32 @@
+.share47art{display:inline-block;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;border-radius:10px;flex:none}
+.share47top{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;max-width:620px;margin:0 auto 12px;align-items:stretch}
+.k9.quest18 .stage16.share47stage .share47cue{min-height:0;min-width:0;margin:0;padding:4px;display:grid;place-items:center;background:#fffbea;border:3px solid #fff;border-radius:18px}
+.share47-scene{width:min(35vw,16dvh,170px);max-width:100%;border-radius:15px}
+.share47-item{width:clamp(27px,8vw,45px);border-radius:8px}
+.k9.quest18 .stage16.share47stage .choices16.share47groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:620px;width:100%;margin-inline:auto}
+.share47plate,.share47reserve{min-width:0;display:grid;grid-template-rows:auto minmax(32px,auto) auto;justify-items:center;align-content:center;gap:3px;min-height:92px;border:3px solid #73a9b7;border-radius:20px;background:linear-gradient(#fff,#e3faff);box-shadow:0 5px 0 #8bbfc0;color:#153955;padding:7px;touch-action:manipulation}
+.share47reserve{background:linear-gradient(#fff5cb,#ffedb2);border-color:#dca855;box-shadow:0 4px 0 #c89a4e}
+.share47reserve:disabled{opacity:1;color:#51666f;background:#f4f8ed;border-color:#b9c9ac;box-shadow:0 4px 0 #b9c9ac}
+.share47title{font:780 clamp(15px,3.8vw,21px)/1.1 system-ui;text-align:center}
+.share47pieces{display:flex;justify-content:center;align-items:center;align-content:center;flex-wrap:wrap;gap:3px;max-width:100%;min-height:35px;pointer-events:none}
+.share47empty{font-size:25px;font-weight:800;color:#9dadb3}
+.share47number{font:900 clamp(24px,6vw,35px)/1 system-ui;color:#17465c;background:#fff;border-radius:14px;min-width:42px;padding:2px 8px}
+.share47source{border-color:#bc7a2d;touch-action:none}
+.share47source.sel9,.share47source.drag9{outline:4px solid #b77106;z-index:5;background:#fff4cc}
+.share47plate.aim9{outline:4px solid #167f73;background:#cffbef}
+.share47plate.share47equal{border-color:#46a791}
+.share47done .share47plate{border-color:#289651;background:#d9fbe5;animation:share47win .45s ease-out both}
+@keyframes share47win{50%{transform:scale(1.045)}}
+@media(min-width:700px){.k9.quest18 .stage16.share47stage .choices16.share47groups[data-groups="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.k9.quest18 .stage16.share47stage .choices16.share47groups[data-groups="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.share47top{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+@media(max-width:420px){.share47top{margin-bottom:7px;gap:7px}.share47plate,.share47reserve{padding:5px;gap:2px;min-height:82px}.k9.quest18 .stage16.share47stage .choices16.share47groups{gap:7px}.share47-item{width:clamp(27px,8vw,35px)}}
+@media(orientation:landscape) and (max-height:540px){.share47top{grid-template-columns:1fr 2fr;margin-bottom:6px}.share47-scene{width:min(16vw,11dvh,100px)}.share47plate,.share47reserve{padding:4px;gap:1px;min-height:62px}.share47-item{width:25px}.share47title{font-size:15px}.share47number{font-size:22px}.k9.quest18 .stage16.share47stage .choices16.share47groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
+@media(prefers-reduced-motion:reduce){.share47done .share47plate{animation:none}}
+.share47well{position:relative;min-width:0;min-height:0;display:grid}
+.share47well>.share47plate,.share47well>.share47reserve{width:100%;height:100%}
+.share47take{position:absolute;top:3px;right:3px;z-index:2;display:grid;place-items:center;width:58px;height:58px;border:3px solid #cc902d;border-radius:13px;background:#fff8dc;box-shadow:0 3px 0 #b67a2d;touch-action:none;padding:2px}
+.share47take[hidden]{display:none}
+.share47take .share47-item{width:42px;max-width:100%;pointer-events:none}
+.share47take span{position:absolute;right:-3px;bottom:-3px;border-radius:50%;background:#168a68;color:#fff;font-size:16px;font-weight:900;width:19px;height:19px;display:grid;place-items:center;pointer-events:none}
+.share47take.sel9,.share47take.drag9{outline:4px solid #a96904;z-index:8;background:#ffe89b}
+.share47well:has(.share47take:not([hidden])) .share47title{justify-self:start;padding-right:51px}
+.share47well:has(.share47take:not([hidden])) .share47pieces{padding-top:4px}

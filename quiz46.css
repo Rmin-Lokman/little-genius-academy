@@ -22,3 +22,4 @@
 @media(min-width:660px){.k9.quest18 .stage16.quiz46stage .quiz46board{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.quiz46observe .quiz46art{width:min(26vw,26dvh,240px)}}
 @media(orientation:landscape) and (max-height:540px){.k9.quest18 .stage16.quiz46stage .quiz46board{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.quiz46observe .quiz46art{width:min(30vw,29dvh,180px)}.quiz46row{gap:6px}.quiz46rows{gap:6px}.k9.quest18 .stage16.quiz46stage .answer16{min-height:45px;padding:4px 7px}.quiz46label{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.quiz46art,.quiz46observe{animation:none!important}}
+.k9.quest18 .stage16.quiz46stage .choices16.quiz46rows{grid-template-columns:minmax(0,1fr);display:grid;width:100%;gap:8px;max-width:520px;margin-inline:auto}

@@ -51,7 +51,7 @@ $('run').onclick=async()=>{
    if(t===0){let wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el&&(m.id!=='eja'||x.textContent!==el.textContent));if(wrong){wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted')}}
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id);
    if(ctx9.b.querySelector('.choices16').getBoundingClientRect().bottom-document.querySelector('.play9').getBoundingClientRect().top>innerHeight+10)high.add(m.id);
-   el.click()
+   if(game.current17?.share47){for(const e of ctx9.demo())if(e?.isConnected&&!game.testPass)e.click()}else el.click()
   }
   if(!game.testPass)throw Error('unfinished')
  });
@@ -74,8 +74,14 @@ $('run').onclick=async()=>{
     if(controls.length!==(spatial31(game.current17)?2:1))throw Error('clue count');
     for(const button of controls){button.click();if(!button.classList.contains('active31')||game.testPass)throw Error('clue action')}
    }
-   let el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);
-   wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted');
+   if(game.current17.share47){
+    const [source]=ctx9.demo(),wrong=[...ctx9.b.querySelectorAll('.share47plate')].find(el=>el.dataset.t!==source.dataset.v&&Number(el.querySelector('.share47number').textContent)>=game.current17.share47.size);
+    if(wrong){source.click();wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted')}
+   }else{
+    let el=ctx9.demo()[0],wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el);
+    if(!wrong)throw Error('no wrong choice');
+    wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted');
+   }
   }
   if(game.current17?.type==='draw23'||game.current17?.trace24){
    const before=game.at16,svg=ctx9.b.querySelector('.cue16 svg.design21,.cue16 svg.digit24');
@@ -92,7 +98,7 @@ $('run').onclick=async()=>{
   if(!q||!ctx9.voice.length)throw Error('voice');
   if(!Array.from(ctx9.b.querySelectorAll('.answer16')).every(el=>el.hear17?.length))throw Error('option audio');
   let key=signature17(m,q);
-  for(let i=0;i<12&&!game.testPass;i++)ctx9.demo()[0].click();
+  for(let i=0;i<12&&!game.testPass;i++){const pair=ctx9.demo();if(game.current17?.share47){for(const e of pair)if(e?.isConnected&&!game.testPass)e.click()}else pair[0].click()}
   if(!game.testPass)throw Error('pass');
   let d=initDeck17(m,true);if(d.bank16.some(x=>signature17(m,x)===key))throw Error('repeat');
  });
