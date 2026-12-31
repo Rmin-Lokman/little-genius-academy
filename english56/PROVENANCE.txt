@@ -1,0 +1,1 @@
+Upstream pinned: festvox/flite v2.2 e9e2e37c329dbe98bfeb27a1828ef9a71fa84f88. Experimental build, not installed in production.

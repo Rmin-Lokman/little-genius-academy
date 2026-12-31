@@ -1,0 +1,90 @@
+// Optional lean offline English model: all source audio retained in GitHub.
+// Select recordings where exact local pronunciation/praise matters, otherwise
+// synthesize on a worker with cancellation handled by the existing audio channel.
+let english56=null;
+function englishSession56(){
+ return new Promise((resolve,reject)=>{
+  const w=new Worker('./english56/worker.mjs',{type:'module'}),pending=new Map();let seq=0,closed=false;
+  const close=(reason=new Error('English voice closed'))=>{
+   if(closed)return;closed=true;w.onmessage=w.onerror=null;w.terminate();
+   for(const [,q] of pending){clearTimeout(q[2]);q[1](reason)}pending.clear()
+  };
+  const ask=text=>new Promise((yes,no)=>{
+   if(closed){no(new Error('English voice closed'));return}
+   const id=++seq,timer=setTimeout(()=>close(new Error('English synthesis timeout')),60000);
+   pending.set(id,[yes,no,timer]);
+   try{w.postMessage({id,text})}catch(e){close(e)}
+  });
+  w.onmessage=e=>{
+   const p=pending.get(e.data.id);if(!p)return;
+   pending.delete(e.data.id);clearTimeout(p[2]);
+   e.data.error?p[1](new Error(e.data.error)):p[0](e.data)
+  };
+  w.onerror=e=>{const error=new Error(e.message||'English worker');close(error);reject(error)};
+  ask().then(()=>resolve({speak:ask,close,get closed(){return closed}}),e=>{close(e);reject(e)})
+ })
+}
+async function englishModel56(){
+ if(english56){
+  try{const m=await english56;if(!m.closed)return m}catch{}
+  english56=null
+ }
+ let promise=englishSession56();english56=promise;
+ try{return await promise}catch(e){if(english56===promise)english56=null;throw e}
+}
+async function sayEnglish56(t,opt,tok){
+ try{
+  if(tok!==voiceTok9)return false;
+  const m=await englishModel56();if(tok!==voiceTok9)return false;
+  const r=await m.speak(t);if(tok!==voiceTok9)return false;
+  return playBuffer11(r.data,r.type,r.ms,opt,tok)
+ }catch(e){console.warn('English offline voice',e.message);return false}
+}
+const englishAudio56=new Map();
+function retainedBytes56(part){
+ if(!englishAudio56.has(part)){
+  if(englishAudio56.size>=2)englishAudio56.delete(englishAudio56.keys().next().value);
+  englishAudio56.set(part,fetch('./english56/recordings/'+part+'.bin').then(r=>{if(!r.ok)throw Error('retained');return r.arrayBuffer()}).catch(e=>{englishAudio56.delete(part);throw e}))
+ }
+ return englishAudio56.get(part)
+}
+const priorPack56=pack9;
+pack9=l=>l==='en'?Promise.resolve(null):priorPack56(l);
+const priorClip56=clip9;
+clip9=function(l,t,buf,opt,tok){
+ if(l!=='en')return priorClip56(l,t,buf,opt,tok);
+ return (async()=>{
+  if(tok!==voiceTok9)return false;
+  try{
+   const keep=retained56[t],daily=dailyClips[t],nature=voiceMap22[t];
+   let data,o,n,d;
+   if(keep){[data,o,n,d]=[await retainedBytes56(keep[0]),keep[1],keep[2],keep[3]]}
+   else if(daily){data=await dailyBytes11();[o,n,d]=daily}
+   else if(nature){data=await bytes22(nature[0]);[,o,n]=nature;d=n/4}
+   if(data&&n>0&&o+n<=data.byteLength&&await playBuffer11(data.slice(o,o+n),'audio/mpeg',d,opt,tok))return true
+  }catch{}
+  if(tok!==voiceTok9)return false;
+  return sayEnglish56(t,opt,tok)
+ })()
+};
+prepare11=async function(){
+ check11='loading';show11();
+ try{
+  if(!offlineReady){if(!offlineProblem45)offlineProblem45='files';throw Error('offline files incomplete')}
+  offlineProblem45='voice';
+  const [english,malay,daily]=await Promise.all([englishModel56(),loadYati9(),dailyBytes11()]);
+  if(!english||!malay||!daily)throw Error('audio');
+  const [en,bm]=await Promise.all([english.speak('Good morning!'),malay.speak('Selamat pagi.')]);
+  if(en.data.byteLength<2000||bm.blob.size<2000)throw Error('voice');
+  if(!await localAsset37(new URL('./yati/ort-wasm-simd-threaded.wasm',location.href).href))throw Error('BM model');
+  // Check retained recording ranges one file at a time and release buffers.
+  const parts=new Set(Object.values(retained56).map(r=>r[0]));
+  for(const part of parts){
+   const bytes=await retainedBytes56(part);
+   for(const [p,o,n] of Object.values(retained56))if(p===part&&(o<0||n<=0||o+n>bytes.byteLength))throw Error('short retained recording')
+  }
+  englishAudio56.clear();
+  if(!offlineReady||!navigator.serviceWorker.controller||!await localAsset37('./daily.bin'))throw Error('cache');
+  offlineProblem45='';missingCount45=0;verified11=true;check11='ok';setTimeout(()=>warm15(malay).catch(()=>{}),200)
+ }catch(err){console.warn('Lean pack check',err.message);check11='failed'}finally{show11()}
+};

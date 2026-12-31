@@ -5,7 +5,7 @@ const ride55before=pool20,ride55memo=new WeakMap();
 // Atlas position can be adjusted for independently checked tile bounds.
 const ride55pos=(i,k)=>{
  const x=(i%5+.5)/5,y=(Math.floor(i/5)+.5)/5;
- return [x,y].map(center=>((5.5*center-.5)/4.5*100).toFixed(3)+'%').join(' ')
+ return [x,y].map(center=>((5.1*center-.5)/4.1*100).toFixed(3)+'%').join(' ')
 };
 const ride55art=(i,k)=>'<i class="ride55art" aria-hidden="true" style="background-image:url(./ride55-'+k+'.webp);background-position:'+ride55pos(i,k)+'"></i>';
 const ride55choice=(i,k,label)=>'<span class="ride55choice">'+ride55art(i,k)+'<b>'+esc(tx9(label))+'</b></span>';

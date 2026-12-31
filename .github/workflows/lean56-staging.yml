@@ -1,0 +1,45 @@
+name: Lean offline speech staging (not public)
+on:
+  push:
+    branches: [prototype-lean56]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node qa/voice56-inventory.cjs
+      - run: node qa/lean56-build.cjs
+      - if: matrix.engine == 'chromium'
+        run: node qa/lean56-speech.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/lean56"
+          cd "$RUNNER_TEMP/lean56"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8256 --bind 127.0.0.1 >/tmp/lean56-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/lean56/node_modules" node qa/lean56-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean56-${{ matrix.engine }}
+          path: |
+            lean56-build-report.json
+            lean56-speech-report.json
+            english56-retired.json
+            english56/recordings/
+            audioRetained56.js
+            assets9.js
+            sw.js
+            index.html
+            test22.html
+          retention-days: 5
