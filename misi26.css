@@ -1,0 +1,26 @@
+.k9.quest18 .stage16 .pair26{display:grid;justify-items:center;gap:5px;width:100%;min-width:0;--cell26:min(22vw,13dvh,142px);--edge26:#b5d9e9}
+.k9.quest18 .stage16 .rail26{display:flex;align-items:center;justify-content:center;gap:min(2.2vw,14px);padding:5px 10px;border-radius:24px;background:linear-gradient(#e0f6ff,#bae4f7);box-shadow:inset 0 3px 4px #00436729,0 3px #80b8d4}
+.k9.quest18 .stage16 .rail26:nth-child(3){background:linear-gradient(#def9ed,#b9f2dc);box-shadow:inset 0 3px 4px #12634823,0 3px #64b9a2}
+.k9.quest18 .stage16 .cell26,.k9.quest18 .stage16 .choice26{display:grid;place-items:center;border-radius:20%;width:var(--cell26);height:var(--cell26);background:white;box-shadow:0 3px 0 var(--edge26);padding:2px;min-width:0;isolation:isolate}
+.k9.quest18 .stage16 .cell26.focus26{box-shadow:0 0 0 4px #275cc6;z-index:1}
+.k9.quest18 .stage16 .answer16 .choice26{width:min(23vw,16dvh,180px);height:min(23vw,16dvh,180px);background:transparent;box-shadow:none}
+.k9.quest18 .stage16 .cell26>.pic9,.k9.quest18 .stage16 .choice26>.pic9,.k9.quest18 .stage16 .choice26>svg,.k9.quest18 .stage16 .cell26>svg{height:100%;width:100%;max-width:100%;max-height:100%;margin:0;filter:drop-shadow(0 3px 1px #16345422)}
+.k9.quest18 .stage16 .arrow26{font:900 20px/1 system-ui;color:#13618c;letter-spacing:2px;padding-top:3px}
+.k9.quest18 .stage16 .pair26.body26{--cell26:min(22vw,14.5dvh,157px)}
+.k9.quest18 .stage16 .body26 .cell26{height:calc(1.25 * var(--cell26))}
+.k9.quest18 .stage16 .cell26 .ring9,.k9.quest18 .stage16 .choice26 .ring9{fill:#ffdc5273;stroke:#a3093b;stroke-width:3;animation:none}
+.k9.quest18 .stage16 .answer16 .word26{font-size:clamp(17px,4.6vw,31px);line-height:1.08;overflow-wrap:anywhere;min-width:0}
+.k9.quest18 .stage16 .cue16:has(.pair26){padding:8px 4px 10px;margin-bottom:14px;min-height:12dvh}
+.k9.quest18 .stage16 .cue16:has(.pair26) strong{width:100%;min-width:0}
+.k9.quest18 .stage16 .choices16 .answer16:has(.choice26,.word26){padding:5px 3px 8px;min-height:13dvh}
+.k9.quest18 .stage16 .choice26 .food23,.k9.quest18 .stage16 .cell26 .food23{background-size:500% 500%}
+.photos26 .photo26{display:block;background:transparent center/contain no-repeat;width:min(78vw,480px);height:min(44vh,335px);border-radius:20px}
+.photos26 .listen22 b{font-size:clamp(18px,5vw,30px);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .k9.quest18 .cell26.focus26{animation:lift26 .3s ease-out}
+ .k9.quest18 .rail26:nth-child(3){animation:showcase23 .38s ease-out}
+ @keyframes lift26{50%{transform:scale(1.1) rotate(3deg)}}
+}
+.k9.quest18 .stage16 .jig26{position:relative;display:grid;place-items:center;width:min(55vw,25dvh,275px);aspect-ratio:1;background:radial-gradient(#fff,#c0ecfc);border:4px solid #4297ad;border-radius:15%;box-shadow:0 5px #1a597c}
+.k9.quest18 .stage16 .cue16 strong>.jig26>.pic9{width:98%;height:98%;opacity:.87}
+.k9.quest18 .stage16 .jig26>svg{position:absolute;width:87%;height:87%;filter:drop-shadow(0 0 3px white);top:7%;left:7%}
