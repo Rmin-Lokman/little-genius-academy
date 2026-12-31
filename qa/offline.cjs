@@ -3,6 +3,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
  const browser=await pw[engine].launch({headless:true});
  try{
   const ctx=await browser.newContext({viewport:engine==="chromium"?{width:820,height:1080}:{width:390,height:844},hasTouch:true,isMobile:true});
+  await ctx.route('https://**/*',r=>r.abort('internetdisconnected'));
   const t=await ctx.newPage();
   const errors=[];t.on('pageerror',e=>{errors.push(e.message);if(errors.length<5)console.log('page error',e.message,e.stack?.slice(0,340))});
   t.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.text().slice(0,165))});
@@ -15,6 +16,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   for(let i=0;i<20;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}
   await assert.rejects(fetch(url));console.log('Offline server disconnected');
   if(engine==='chromium')await ctx.setOffline(true);
+  else await ctx.addInitScript(()=>Object.defineProperty(navigator,"onLine",{get:()=>false}));
   await t.click('#run');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();

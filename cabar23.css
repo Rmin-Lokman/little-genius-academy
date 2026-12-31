@@ -21,3 +21,17 @@
 .k9.quest18 .stage16 .answer16:has(.veh23){display:grid;grid-template-columns:100%;padding:3px}
 .k9.quest18 .stage16 .answer16 .vehWord23{font-size:clamp(16px,4vw,26px);overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){.k9.quest18 .stage16 .veh23,.k9.quest18 .stage16 .food23{animation:showcase23 .25s ease-out}@keyframes showcase23{from{transform:translateY(5px);opacity:.72}to{transform:none;opacity:1}}}
+/* Keep the targets comfortably within reach on portrait phones. */
+@media (max-width:560px) and (orientation:portrait){
+ .k9.quest18{padding-top:max(5px,env(safe-area-inset-top));-webkit-text-size-adjust:100%}
+ .k9.quest18 .bar9{margin-bottom:5px}
+ .k9.quest18 .ask9{margin-top:2px}
+ .k9.quest18 .ask9 .host9{width:clamp(55px,15vw,73px)}
+ .k9.quest18 .say9{min-height:60px;padding:6px 9px}
+ .k9.quest18 .stage16 .meter16{margin:10px auto;padding:4px 9px}
+ .k9.quest18 .stage16 .cue16{margin-bottom:16px;min-height:22dvh;padding:6px 6px 9px}
+ .k9.quest18 .stage16 .choices16 .answer16{min-height:16dvh}
+ .k9.quest18 .stage16 .choices16.long16 .answer16{min-height:54px}
+ .k9.quest18 .stage16 .veh23{height:min(25dvh,210px)}
+ .k9.quest18 .stage16 .answer16 .veh23{height:14dvh}
+}
