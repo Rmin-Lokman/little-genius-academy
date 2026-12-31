@@ -1,0 +1,49 @@
+/* Tactile twin puzzle pockets. All dimensions use the available board, not device detection. */
+.k9.quest18 .tray19{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.8vw,22px);margin:4px 0 clamp(20px,3vh,36px)}
+.k9.quest18 .stage16 button.challenge19{position:relative;display:grid;align-items:center;justify-items:stretch;min-height:clamp(142px,26dvh,292px);min-width:0;padding:18px 4px 8px;color:#133757;border-radius:clamp(24px,6vw,42px);border:4px solid #fff;box-shadow:inset 0 -6px #e3ebf9,0 6px #6496b8,0 12px 13px #23557525;background:linear-gradient(160deg,#fff,#edf6ff)}
+.k9.quest18 .stage16 .challenge19.active19{background:radial-gradient(ellipse,#fff 36%,#fff0bd);border-color:#ffcf54;box-shadow:inset 0 -5px #ffe7a9,0 6px #b66814,0 12px 16px #4731152e}
+.k9.quest18 .stage16 .challenge19:is(.aim9,.done19,.solved19){border-color:#29ad88;box-shadow:inset 0 -6px #bbedd6,0 6px #178464;background:#ecfff3}
+.step19{display:grid;place-items:center;position:absolute;inset:-10px auto auto -4px;width:clamp(33px,9vw,48px);aspect-ratio:1;border-radius:100%;background:#225877;color:#fff;font-weight:850;font-size:clamp(18px,4.8vw,30px);border:3px solid #fff;box-shadow:0 3px #10245440;line-height:1;z-index:1}
+.active19 .step19{background:#a44c00}.done19 .step19{background:#057257}
+.pocket19{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%;min-width:0;overflow-wrap:anywhere;font-size:clamp(23px,5.4vw,40px);line-height:1.18}
+.k9 .pocket19 .v19{white-space:normal;text-wrap:balance;font:inherit;font-weight:800}
+.k9 .sentence19 .pocket19{font-size:clamp(18px,4.55vw,30px);line-height:1.24;padding:4px}
+.k9 .story19 .pocket19{font-size:clamp(17px,4.35vw,27px)}
+.k9 .pocket19 :is(.pic9,svg,.scene16){width:min(34vw,21dvh,222px);height:min(34vw,21dvh,222px);max-width:100%;margin:auto}
+.k9 .pocket19 .spell16{display:block;font-size:clamp(18px,4.55vw,34px);line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.k9 .pocket19 .spell16 .pic9{display:block;width:min(26vw,14dvh,150px);height:min(26vw,14dvh,150px)}
+.k9 .pocket19 .pile16{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+.k9 .pocket19 .pile16 .pic9{width:min(11vw,7.3dvh,65px);height:min(11vw,7.3dvh,65px)}
+.k9 .pocket19 .pile16[style] .pic9{width:min(10vw,6dvh,65px);height:min(10vw,6dvh,65px)}
+.k9 .pocket19 .q18strip{gap:2px!important;font-size:clamp(15px,4vw,26px)!important}
+.k9 .pocket19 .q18strip .pic9{width:min(7vw,5vh,42px)!important;height:min(7vw,5vh,42px)!important}
+.k9 .pocket19 .q18tray .pic9{width:min(12vw,9vh,84px)!important;height:min(12vw,9vh,84px)!important}
+.k9 .pocket19 .q18tray{padding:2px!important}
+.k9 .pocket19 .q18tray b{font-size:clamp(14px,3.65vw,24px)!important}
+.k9.quest18 [data-kind=duo19] .choices16 .answer16 .v19{font-size:clamp(24px,6.7vw,48px);line-height:1.2;white-space:normal;font-weight:800}
+.k9.quest18 [data-kind=duo19] .choices16 .answer16 svg{width:min(33vw,18dvh,180px);height:min(33vw,18dvh,180px)}
+.k9.quest18 [data-kind=duo19] .choices16 .answer16 svg.kid9{height:min(22vh,222px)}
+.k9.quest18 [data-kind=duo19] .choices16 .answer16:has(.caption17) .pic9{height:min(31vw,15dvh,155px);width:min(31vw,15dvh,155px)}
+.k9 .total19{background:#fff8df;box-shadow:0 5px #c67b20;color:#163f60;font-size:clamp(20px,5vw,32px);line-height:1.24;text-align:center;margin:0 auto 16px;border:4px solid white;border-radius:22px;padding:8px 16px}
+.k9 .meter16 .session19{background:#126958;color:white;white-space:nowrap;font-size:inherit;border-radius:18px;padding:4px 10px}
+.k9 .meter16:has(.session19){gap:6px;padding:4px 8px}
+.k9 .meter16:has(.session19) .track18{max-width:160px}
+.k9 .stage16 .choices16 .answer16 .pic9,.k9 .pocket19>.pic9,.k9 .stage16 .cue16 strong>.pic9:only-child{filter:drop-shadow(0 4px 2px #16305520)}
+.k9 .pocket19>svg,.k9 .stage16 .cue16 strong>svg,.k9 .stage16 .choices16 .answer16>svg:not(.kid9){filter:drop-shadow(0 3px 0 #18354447) drop-shadow(0 5px 3px #1b467525)}
+@media(max-height:705px){
+ .k9.quest18 .stage16 button.challenge19{min-height:clamp(120px,22dvh,166px)}
+ .k9.quest18 .tray19{margin-bottom:17px}
+ .k9 .pocket19 :is(.pic9,svg){height:min(29vw,18dvh);width:min(29vw,18dvh)}
+ .k9.quest18 [data-kind=duo19] .choices16 .answer16 svg.kid9{height:18dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .k9 .stage16 .active19 .step19{animation:beat19 .58s ease-in-out 3 alternate}
+ .k9 .stage16 .pocket19>.pic9,.k9 .stage16 .cue16 strong>.pic9:only-child,.k9 .stage16 .answer16:not(.drag9)>.pic9{animation:float19 2.2s ease-in-out 2}
+ .k9 .stage16 .answer16:nth-child(2)>.pic9{animation-delay:.25s}
+ .k9 .stage16 .solved19 .pocket19,.k9 .stage16 .done19 .step19{animation:stamp18 .43s ease-out}
+ .k9 .club17 .toy18,.k9.club17 .toy18{animation:pop19 .42s ease-out}
+ .k9 .stage16 .challenge19.active19{animation:pop19 .34s ease-out}
+}
+@keyframes beat19{to{transform:translateY(3px) scale(1.11)}}
+@keyframes float19{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(1.8deg)}}
+@keyframes pop19{from{transform:perspective(650px) rotateX(9deg) translateY(5px) scale(.95)}}
