@@ -119,6 +119,48 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   });
   assert.deepEqual(shapesRendered,[190,[]]);
   console.log('Offline 190 new shape question layouts, large targets and audio controls verified');
+  // Full offline render of all new animal-care situations and curated real bird calls.
+  const careRendered=await t.evaluate(()=>{
+   let n=0,invalid=[];
+   for(const lang of ['ms','en'])for(const a of [3,10]){
+    state=defaults();state.lang=lang;p().age=a;
+    const m=catalog16.find(x=>x.id==='animal14'),questions=pool20(m).filter(q=>q.care42);
+    game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+    begin17(m.id,true);
+    for(const q of questions){
+     game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+     const right=ctx9.demo()[0],pic=ctx9.b.querySelector('.care42art'),speakers=[...ctx9.b.querySelectorAll('.hear42')];
+     const choices=[...ctx9.b.querySelectorAll('.answer16')],prior=game.at16;
+     if(!right||!pic||pic.getBoundingClientRect().width<70||!right.textContent.includes(tx9(option17(q,q.right)[0]))||speakers.length!==choices.length||speakers.length!==(a<5?2:3)||ctx9.b.scrollWidth>ctx9.b.clientWidth+6||choices.some(el=>el.getBoundingClientRect().width<44||el.getBoundingClientRect().height<44))invalid.push(lang+':'+a+':'+q.care42.tag);
+     speakers[0]?.click();
+     if(game.at16!==prior||ctx9.miss||game.testPass)invalid.push('speaker scored');
+     n++;
+    }
+   }
+   return [n,invalid]
+  });
+  assert.deepEqual(careRendered,[66,[]]);
+  const soundRendered=await t.evaluate(async()=>{
+   const n=[],invalid=[];
+   for(const lang of ['ms','en'])for(const a of [3,7]){
+    state=defaults();state.lang=lang;p().age=a;const m=catalog16.find(x=>x.id==='faunaBunyi'),questions=book19(m).bank16.filter(q=>bird42.has(q.species22));
+    game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(m.id,true);
+    for(const q of questions){
+     game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+     const right=ctx9.demo()[0],choices=[...ctx9.b.querySelectorAll('.answer16')],speakers=[...ctx9.b.querySelectorAll('.hear42')];
+     const info=hearing42.get(q.right),prior=game.at16;
+     if(!right||right.getAttribute('aria-label')!==tx9(info.label)||speakers.length!==choices.length||ctx9.b.scrollWidth>ctx9.b.clientWidth+6||choices.some(el=>el.getBoundingClientRect().width<44||el.getBoundingClientRect().height<44))invalid.push(lang+':'+a+':'+q.species22);
+     for(const img of choices.flatMap(el=>[...el.querySelectorAll('[data-bird]')])){await photo22(img);if(!img.classList.contains('ready22'))invalid.push('missing '+img.dataset.bird)}
+     speakers[0]?.click();if(game.at16!==prior||ctx9.miss||game.testPass)invalid.push('speaker scored');
+     n.push(q.species22)
+    }
+   }
+   return [n.length,invalid]
+  });
+  assert.deepEqual(soundRendered,[42,[]]);
+  const careAtlas=await t.evaluate(async()=>{const im=new Image();im.src='./haiwan42.webp';await im.decode();return [im.naturalWidth,im.naturalHeight]});
+  assert.deepEqual(careAtlas,[1250,1250]);
+  console.log('Offline 66 animal-care layouts, 42 bird call layouts, photo packs and non-scoring audio controls verified');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{

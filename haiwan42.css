@@ -1,0 +1,11 @@
+.care42art{background-image:url(./haiwan42.webp)}
+.k9.quest18 .stage16[data-kind="care42"] .care42art,.k9.quest18 [data-kind="care42"] .care42art{border-radius:18px}
+.k9.quest18 .stage16 .care42choice{font-size:clamp(17px,4.6vw,28px);line-height:1.12;overflow-wrap:anywhere}
+.k9.quest18 .stage16 .audio42{display:grid;grid-template-columns:repeat(var(--choices42),minmax(0,1fr));gap:8px;align-items:center}
+.k9.quest18 .stage16 .hear42{min-height:48px;min-width:48px;border-radius:16px;background:#e1f9f3;color:#195150;border:2px solid #5fb0a2}
+.k9.quest18 .stage16 .hear42.speaking42{background:#f9e19c;box-shadow:inset 0 0 0 3px #f7a72c;animation:listenPulse42 .75s alternate infinite}
+@keyframes listenPulse42{to{box-shadow:inset 0 0 0 3px #f7a72c,0 0 0 2px #f7a72c50}}
+@media(prefers-reduced-motion:reduce){.k9.quest18 .stage16 .hear42.speaking42{animation:none}}
+.k9.quest18 .stage16 .answer16 .name42{font-weight:750;font-size:clamp(15px,3.9vw,23px);line-height:1.1;text-align:center;display:block;color:#17435b;overflow-wrap:anywhere}
+.k9.quest18 .stage16 .answer16:has(.name42){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.k9.quest18 .stage16 .answer16:has(.name42) .pic9{width:min(31vw,15dvh,175px);height:min(31vw,15dvh,175px)}
