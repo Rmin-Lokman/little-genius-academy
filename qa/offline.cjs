@@ -201,6 +201,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await require('./mission51-layout.cjs')(t);
   await require('./produce52-layout.cjs')(t);
   await require('./market53-layout.cjs')(t);
+  await require('./ride55-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{

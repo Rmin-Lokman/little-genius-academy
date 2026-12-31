@@ -1,0 +1,26 @@
+.k9.quest18 .stage16.ride55stage{max-width:780px;margin-inline:auto}
+.ride55board{display:grid;gap:10px;align-items:center}
+.ride55garage{background:linear-gradient(#d0f0ff,#6ca3d0);border:3px solid #e7f8ff;padding:0 7px 8px;border-radius:20px;box-shadow:0 6px 0 #386f94;overflow:visible}
+.ride55roof{height:19px;margin:0 -7px 6px;border-radius:17px 17px 4px 4px;background:repeating-linear-gradient(90deg,#258ed0 0px,#2475ae 38px,#fff5d8 38px,#fff9ec 76px);box-shadow:0 4px 0 #306c9a}
+.k9.quest18 .stage16.ride55stage .choices16.ride55choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:0 auto;max-width:680px}
+.ride55tile{display:grid;grid-template-rows:1fr auto;gap:5px;min-width:0}
+.k9.quest18 .stage16.ride55stage .answer16{display:grid;place-items:center;align-self:stretch;width:100%;min-width:0;height:auto;min-height:110px;padding:5px;border:3px solid white;border-radius:20px;background:#fbfaff;box-shadow:0 4px 0 #477789;touch-action:none}
+.ride55choice{display:grid;grid-template-rows:auto 1fr;gap:5px;justify-items:center;align-items:center;width:100%;min-width:0;pointer-events:none}
+.ride55art{display:block;flex:none;aspect-ratio:1;width:min(36vw,22dvh,230px);max-width:100%;background-size:550% 550%;background-repeat:no-repeat;border-radius:13px;animation:ride55pop .25s ease-out}
+.ride55choice b{font:800 clamp(16px,4vw,23px)/1.12 system-ui;white-space:normal;overflow-wrap:anywhere;text-align:center;color:#183e60}
+.k9.quest18 .stage16.ride55stage .ride55hear{width:100%;min-height:52px;height:52px;min-width:48px;border:2px solid #7dbbd1;background:#f1fcff;color:#225e79;display:grid;place-items:center;border-radius:14px;box-shadow:0 3px #527d92}
+.ride55hear svg{width:26px;height:26px}.ride55hear.speaking42{outline:3px solid #078caa;background:#ddf7fa}
+.ride55stage .answer16.drag9{z-index:15;outline:4px solid #d28c36}
+@keyframes ride55pop{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:none}}
+.k9.quest18 .stage16.ride55stage .ride55target{position:relative;overflow:hidden;width:min(96%,500px);justify-self:center;min-height:86px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;border:3px dashed #008174;background:#e5fff0;border-radius:20px;color:#164f58;box-shadow:0 5px #83bdaa;touch-action:manipulation}
+.ride55target b{position:relative;font:850 clamp(18px,4.5vw,24px)/1.1 system-ui;background:#fffdf2;border-radius:12px;padding:8px;text-align:center}
+.ride55slot{position:relative;display:grid;place-items:center;width:62px;height:62px;flex:none;background:white;border-radius:12px;font:900 38px/1 system-ui;color:#12786b}
+.ride55slot .ride55art{width:100%;border-radius:10px}
+.ride55slot>span{position:absolute;bottom:-3px;right:-4px;background:#167d52;color:white;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font:900 18px/1 system-ui}
+.ride55track{position:absolute;inset:0;background:repeating-linear-gradient(120deg,#e6fff5 0 25px,#cef5e8 25px 50px);pointer-events:none}
+.ride55target.aim9{outline:4px solid #1c9779}
+.ride55target.ride55sent{border-style:solid;border-color:#26805b}.ride55sent .ride55slot{animation:ride55drive .55s ease-out both}
+@keyframes ride55drive{0%{transform:translateX(-24px) scale(.8);opacity:.6}70%{transform:translateX(7px) scale(1.07)}100%{transform:none;opacity:1}}
+@media(max-width:420px){.ride55board{gap:8px}.ride55roof{height:15px}.ride55art{width:min(34vw,20dvh,170px)}.k9.quest18 .stage16.ride55stage .answer16{padding:3px;border-radius:15px}.ride55choice b{font-size:16px}}
+@media(orientation:landscape) and (max-height:540px){.ride55board{grid-template-columns:minmax(0,1.8fr) minmax(0,.9fr);gap:10px}.ride55art{width:min(17vw,23dvh,105px)}.ride55roof{height:13px}.ride55choice b{font-size:16px}.k9.quest18 .stage16.ride55stage .answer16{min-height:75px}.k9.quest18 .stage16.ride55stage .ride55hear{height:48px;min-height:48px}.k9.quest18 .stage16.ride55stage .ride55target{flex-direction:column;min-height:90px}}
+@media(prefers-reduced-motion:reduce){.ride55art,.ride55sent .ride55slot{animation:none!important}}
