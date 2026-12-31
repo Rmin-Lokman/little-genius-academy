@@ -12,7 +12,8 @@ function colours27(m){
  const items=sources26('colour',m.id),young=age()<=5;
  const result=previous27(m).filter(q=>!q.logic26);
  const advanced=t=>/bendera|litmus|sulfat|kalium|sulfur|natrium|klorofil|planet|olimpik/i.test(t);
- const subjects=age()<7?real27.filter(r=>!advanced(r[1])).concat(little27):real27;
+ // Retain familiar, valid illustrated subjects at older levels; age changes must not discard earlier learning.
+ const subjects=(age()<7?real27.filter(r=>!advanced(r[1])):real27).concat(little27);
  for(const [k,t,id,icon] of subjects){
   let flag=flagIcon27(id),pic=icon||flag||familiar27[id]||'',line=tx9(t);
   const hard=/bendera|litmus|sulfat|kalium|sulfur|natrium|klorofil|planet|olimpik/i.test(t);

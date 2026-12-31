@@ -40,9 +40,19 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
   const lifeArts=await t.evaluate(async()=>Promise.all(atlas33.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
   assert.equal(lifeArts.length,4);assert.ok(lifeArts.every(Boolean));assert.equal(await t.evaluate(()=>scenes33.size),98);
-  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
-  assert.deepEqual(newArts,[true,true,true,true]);
-  console.log('Offline art color, real-life and mathematical 3D scenes loaded');
+  const newArts=await t.evaluate(async()=>Promise.all(['kira34',...atlas34.map(x=>x[0]),'sahabat36','adab38'].map(async file=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth>=1000&&im.naturalWidth===im.naturalHeight})));
+  assert.deepEqual(newArts,[true,true,true,true,true]);
+  assert.equal(await t.evaluate(()=>scenes38.size),23);
+  const manners=await t.evaluate(()=>{
+   state=defaults();p().age=6;state.lang='ms';
+   const m=catalog16.find(x=>x.id==='world:doa'),q=pool20(m).find(q=>q.fact20==='action:Kongsi pensel warna');
+   if(!q||!q.art33)return null;
+   game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;
+   begin17(m.id,true);game.bank16[game.at16-game.base17]=q;game.part16=null;render();
+   return [q.art33,document.querySelector('.art33')?.style.backgroundImage.includes('adab38.webp'),option17(q,q.right)[0],!!ctx9.demo()[0]];
+  });
+  assert.deepEqual(manners,['action:Kongsi pensel warna',true,'Adab baik|Good manners',true]);
+  console.log('Offline art colour, real-life and mathematical 3D scenes loaded; school manners question verified');
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{

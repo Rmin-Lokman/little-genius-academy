@@ -7,3 +7,9 @@
 .k9 .modes33 button b{font-size:clamp(15px,3.8vw,20px)}
 .k9 .modes33 button small{font-size:clamp(11px,3vw,15px);font-weight:700}
 .k9 .modes33 button[aria-pressed=true] small{color:#fff}
+
+/* Bigger clear task illustrations on phones and tablets. Keep a compact
+   portrait board and respect the user's reduced-motion setting. */
+@media (orientation:portrait) and (min-height:640px){
+ .k9.quest18 .stage16 .art33{width:min(64vw,31dvh,288px)}
+}
