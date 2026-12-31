@@ -4,7 +4,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
  try{
   const ctx=await browser.newContext({viewport:engine==="chromium"?{width:820,height:1080}:{width:390,height:844},hasTouch:true,isMobile:true});
   const t=await ctx.newPage();
-  t.on('pageerror',e=>console.log('page error',e.message.slice(0,160)));
+  const errors=[];t.on('pageerror',e=>{errors.push(e.message);if(errors.length<5)console.log('page error',e.message,e.stack?.slice(0,340))});
   t.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.text().slice(0,165))});
   const url='http://127.0.0.1:8123/';
   await t.goto(url+'test22.html');
@@ -35,7 +35,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   await t.waitForSelector('.album22 .ready22');
   await t.getByRole('button',{name:'Jom teka'}).click();
   await t.waitForSelector('.answer16');
-  console.log('Offline touch album and quiz ok');
+  console.log('Offline touch album and quiz ok',errors.length,'page errors');assert.equal(errors.length,0);
   assert.match(games,/\b0 errors /);assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
