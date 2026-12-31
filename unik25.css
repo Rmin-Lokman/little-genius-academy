@@ -1,0 +1,16 @@
+.k9.quest18 .stage16 .guide25{display:grid;justify-items:center;align-content:center;gap:9px;min-width:0;width:100%;font-size:clamp(29px,8vw,48px);font-variant-numeric:tabular-nums;color:#153a5e;line-height:1.12}
+.k9.quest18 .stage16 .guide25>.pic9{height:min(12dvh,24vw);width:min(12dvh,24vw)}
+.k9.quest18 .stage16 .code25{display:flex;justify-content:center;gap:6px}
+.k9.quest18 .stage16 .code25>b{display:grid;place-items:center;background:linear-gradient(#fff9e7,#ffdf84);border:2px solid #aa6717;border-radius:18%;box-shadow:0 4px #b76d23;font:900 clamp(34px,10vw,74px)/1 system-ui;color:#16375c;min-width:min(16vw,12dvh,105px);aspect-ratio:.88}
+.k9.quest18 .stage16 .guide25 .code25>b{min-width:min(13vw,9dvh);font-size:clamp(27px,8vw,58px)}
+.k9.quest18 .stage16 .counters25{display:grid;grid-template-columns:repeat(5,auto);gap:4px}
+.k9.quest18 .stage16 .counters25>.pic9{width:min(14vw,9dvh,102px);height:min(14vw,9dvh,102px)}
+.k9.quest18 .stage16 .blocks25,.k9.quest18 .stage16 .plates25{display:flex;gap:5px;max-width:100%;align-items:start;justify-content:center}
+.k9.quest18 .stage16 .unit25{display:grid;grid-template-columns:repeat(3,auto);gap:2px}
+.k9.quest18 .stage16 .unit25 i,.k9.quest18 .stage16 .plates25 i{box-sizing:border-box;background:#dbf7de;padding:4px 1px;color:#133455;border-radius:6px;border:1px solid #217652;box-shadow:inset 0 -2px #0001;font:800 clamp(14px,3.65vw,24px)/1.2 system-ui;min-width:min(6vw,45px)}
+.k9.quest18 .stage16 .unit25.u100 i{background:#ffe0af;border-color:#a45317}
+.k9.quest18 .stage16 .unit25.u10 i{background:#c9effe;border-color:#16709e}
+.k9.quest18 .stage16 .plates25{flex-wrap:wrap}
+.k9.quest18 .stage16 .plates25 i{background:#e0f6ff;border:3px solid #72bfdb;border-radius:50%;min-width:0;width:min(10vw,6dvh);aspect-ratio:1;display:grid;place-items:center;line-height:1}
+.k9.quest18 .stage16 .digit24.pen25:has(circle){width:min(76vw,570px);height:min(25dvh,238px);touch-action:none}
+@media(prefers-reduced-motion:no-preference){.k9.quest18 .stage16 .code25,.k9.quest18 .stage16 .plates25{animation:showcase23 .2s ease-out}}

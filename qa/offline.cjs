@@ -1,4 +1,5 @@
 const engine=process.argv[2],pw=require('playwright'),assert=require('node:assert/strict');
+if(engine==='chromium')require('./numbers25.cjs');
 (async()=>{
  const browser=await pw[engine].launch({headless:true});
  try{
@@ -20,7 +21,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   await t.click('#run');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const games=await t.locator('#result').innerText();
-  console.log('Game result',games.slice(0,1900));
+  console.log('Game result',games.slice(0,2000));
   await t.click('#testaudio');
   await t.waitForFunction(()=>document.querySelector('#result').textContent.includes('END'),null,{timeout:480000});
   const result=await t.locator('#result').innerText();

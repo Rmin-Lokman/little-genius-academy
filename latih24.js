@@ -94,8 +94,8 @@ function plates24(x,a,y,b,cut=false){
  const size=a+b<=3?'big':a+b<=6?'mid':'mini';
  return '<span class="tray24 '+size+'">'+x.pic.repeat(a)+(cut?'<s>':'')+y.pic.repeat(b)+(cut?'</s>':'')+'</span>'
 }
-function food24(id){
- const out=[],age0=age(),small=age0<=3;
+function food24(id,year=age()){
+ const out=[],age0=year,small=age0<=3;
  const plus=['tambah','tambahBaris'].includes(id),minus=id==='tolak',share=id==='share10',box=id==='box14',pair=id==='numPair12';
  const type=plus?'fruit24':minus?'left24':share?'share24':box?'meal24':pair?'pairNum24':id==='numTulis'?'trace24':id==='numKenal'?'spot24':'basket24';
  const items=id==='box14'?fresh23.slice(39):fresh23.slice(0,39);

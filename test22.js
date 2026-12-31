@@ -58,7 +58,7 @@ $('run').onclick=async()=>{
  for(let m of catalog16)if(m.min===a||a===10)check('fresh-'+m.id,()=>{
   five19=true;begin17(m.id,true);
   if(game.n!==Math.min(5,game.total17-game.at16)||game.bank16.some(q=>q.duo)||game.total17<500)throw Error('length');
-  const at=game.bank16.findIndex(q=>q.extra21);
+  const at=game.bank16.findIndex(q=>m.id==='numTulis'&&a===10?q.trace24===358:q.extra21);
   if(at>=0){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');
