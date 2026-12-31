@@ -1,5 +1,5 @@
 const engine=process.argv[2],pw=require('playwright'),assert=require('node:assert/strict');
-if(engine==='chromium')require('./numbers25.cjs');
+if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs')}
 (async()=>{
  const browser=await pw[engine].launch({headless:true});
  try{
@@ -30,7 +30,9 @@ if(engine==='chromium')require('./numbers25.cjs');
   assert.deepEqual(await t.evaluate(()=>[real27.length,little27.length,places28.length,shapes27.length,cycles27.length,odd27.length]),[501,142,40,3600,520,520]);
   assert.deepEqual(await t.evaluate(async()=>Promise.all(['deria','lihat','taste','touch','sound'].map(async k=>{const im=new Image();im.src='./'+k+'30.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000}))),[true,true,true,true,true]);
   assert.equal(await t.evaluate(()=>Object.keys(cue31).length),6);
-  console.log('Offline art 5 sheets, clue controls loaded');
+  const colourArts=await t.evaluate(async()=>Promise.all(atlas32.map(async ([file])=>{const im=new Image();im.src='./'+file+'.webp';await im.decode();return im.naturalWidth===im.naturalHeight&&im.naturalWidth>=1000})));
+  assert.equal(colourArts.length,6);assert.ok(colourArts.every(Boolean));
+  console.log('Offline art 11 sheets, 150 new colour scenes, clue controls loaded');
   await t.evaluate(()=>ridesAlbum26());
   await t.waitForFunction(()=>document.querySelector('.photos26 .photo26')?.style.backgroundImage.includes('blob:'));
   await t.click('.photos26 [data-right]');

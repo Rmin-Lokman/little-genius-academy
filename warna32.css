@@ -1,0 +1,11 @@
+.k9.quest18 .stage16 .scene32{margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px}
+.k9.quest18 .stage16 .art32{display:inline-block;background-size:500%;background-repeat:no-repeat;flex:none;width:min(42vw,25dvh,220px);aspect-ratio:1;border-radius:18px;box-shadow:0 4px 0 #bead8c30,0 9px 14px #21314f17;position:relative;animation:emerge32 .24s ease-out both}
+.k9.quest18 .stage16 .swatch32{width:min(16vw,11dvh,76px);border-radius:45%;border:3px solid white;box-shadow:0 2px 5px #19284455}
+.k9.quest18 .stage16 .stop32::after{content:"BERHENTI";position:absolute;top:43%;left:7%;right:7%;font-size:clamp(7px,2.4vw,19px);font-weight:900;line-height:1.2;color:white;text-align:center;letter-spacing:.02em}
+.k9.quest18 .stage16 .colour32{padding-block:8px}
+.k9.quest18 .stage16 .colour32.aim9 .art32,.k9.quest18 .stage16 .colour32.yay16 .art32{animation:cheer32 .4s ease-out both}
+.k9.quest18 .stage16 .token27 svg{filter:drop-shadow(0 3px 1px #21314f2d)}
+@keyframes emerge32{from{opacity:.65;transform:translateY(7px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cheer32{0%,100%{transform:none}45%{transform:scale(1.055)}}
+@media (orientation:landscape) and (max-height:540px){.k9.quest18 .stage16 .art32{width:min(32vw,25dvh,150px);border-radius:12px}.k9.quest18 .stage16 .scene32{gap:8px}}
+@media(prefers-reduced-motion:reduce){.k9.quest18 .stage16 .art32{animation:none!important}}
