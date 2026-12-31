@@ -37,7 +37,7 @@ ENG9.quest16=function(b,c,g){
  const dots=points.map((v,i)=>{
   const el=document.createElement('button');el.type='button';el.className='draw63dot';
   el.style.left=v.x+'%';el.style.top=v.y+'%';el.setAttribute('aria-label',T('Titik ','Point ')+(i+1)+'. '+tx9(draw63point));el.innerHTML='<i aria-hidden="true"></i>';
-  prepareAudio17(el,[draw63point]);el.onclick=e=>{if(e.detail===0)choose(i,true)};wrap.append(el);return el
+  prepareAudio17(el,[draw63point]);el.setAttribute('aria-label',T('Titik ','Point ')+(i+1)+'. '+tx9(draw63point));el.onclick=e=>{if(e.detail===0)choose(i,true)};wrap.append(el);return el
  });
  function update(){
   dots.forEach((el,i)=>{el.classList.toggle('passed63',i<next);el.classList.toggle('next63',i===next);el.tabIndex=i===next?0:-1;el.setAttribute('aria-current',i===next?'step':'false');if(i<next)el.setAttribute('aria-disabled','true')});
@@ -54,7 +54,7 @@ ENG9.quest16=function(b,c,g){
   if(locked||!points[next])return;
   if(Math.hypot(v.x-points[next].x,v.y-points[next].y)<9.5)choose(next);
  }
- board.onpointerdown=e=>{if(pointer!==null||locked)return;pointer=e.pointerId;board.setPointerCapture(pointer);previous=pos(e);follow(previous);e.preventDefault()};
+ board.onpointerdown=e=>{if(pointer!==null||locked)return;pointer=e.pointerId;board.setPointerCapture(pointer);previous=pos(e);const before=next;follow(previous);if(before===next){const wrong=points.findIndex((v,i)=>i>next&&Math.hypot(v.x-previous.x,v.y-previous.y)<8);if(wrong>=0)choose(wrong,true)}e.preventDefault()};
  board.onpointermove=e=>{
   if(pointer!==e.pointerId||!previous||locked)return;const v=pos(e),dx=v.x-previous.x,dy=v.y-previous.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));
   for(let i=1;i<=n&&!locked;i++)follow({x:previous.x+dx*i/n,y:previous.y+dy*i/n});previous=v
