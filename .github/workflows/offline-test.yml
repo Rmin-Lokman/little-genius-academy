@@ -52,7 +52,8 @@ jobs:
       - run: node qa/young60-check.cjs
       - run: node qa/compact61-migration.cjs
       - run: node qa/colour61-check.cjs
-      - run: node qa/release61-paths.cjs "$RUNNER_TEMP/release61-paths.txt"
+      - run: node qa/shape62-check.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play062
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

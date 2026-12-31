@@ -7,7 +7,7 @@ const ctx=vm.createContext({console,localStorage:{getItem(){},setItem(){}},docum
 vm.runInContext(code+`
 state=defaults();
 const counts={}, errors={}, examples={};
-const allEn35=new Set([...Object.keys({...CLIPS9.en,...bundle23,...voiceMap22,...dailyClips,...readingMap13}),...(typeof spatial57English==='undefined'?[]:spatial57English),...(typeof colour58English==='undefined'?[]:colour58English),...(typeof pack59English==='undefined'?[]:pack59English),...(typeof young60English==='undefined'?[]:young60English),...(typeof colour61English==='undefined'?[]:colour61English)]);
+const allEn35=new Set([...Object.keys({...CLIPS9.en,...bundle23,...voiceMap22,...dailyClips,...readingMap13}),...(typeof spatial57English==='undefined'?[]:spatial57English),...(typeof colour58English==='undefined'?[]:colour58English),...(typeof pack59English==='undefined'?[]:pack59English),...(typeof young60English==='undefined'?[]:young60English),...(typeof shape62English==='undefined'?[]:shape62English),...(typeof colour61English==='undefined'?[]:colour61English)]);
 const legs35=new Map([
  ['ular',0],['ikan',0],['jerung',0],['lumba-lumba',0],['paus',0],
  ['itik',2],['burung enggang',2],['burung hantu',2],['merak',2],['flamingo',2],['burung helang',2],['burung merpati',2],['penguin',2],['ayam betina',2],
@@ -66,6 +66,7 @@ for(const l of ['ms','en'])for(let a=2;a<=10;a++){
    const arr=k.includes(':')?k.slice(k.indexOf(':')+1).split(/[./]/).map(Number):[];
    check(m,q,'valid-choice',q.opts.includes(q.right)&&new Set(q.opts).size===q.opts.length&&q.opts.length>=2,q.right);
    if(q.colour61){const row=colour61rows.find(r=>r[0]===m.id&&r[3]===q.colour61.tag);check(m,q,'daily-colour-reviewed-answer',!!row&&q.colour61.source===row[2]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.colour61.why===row[8]&&q.colour61.side===row[7],row?.[5])}
+   if(q.shape62){const row=shape62rows.find(r=>r[0]===m.id&&r[3]===q.shape62.tag);check(m,q,'shape-reviewed-answer',!!row&&q.shape62.source===row[2]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.shape62.why===row[8]&&q.shape62.side===row[7],row?.[5])}
    if(q.young60){const row=young60rows.find(r=>r[0]===m.id&&r[3]===q.young60.tag);check(m,q,'young-reviewed-answer',!!row&&q.young60.source===row[2]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.young60.why===row[8]&&q.young60.side===row[7],row?.[5])}
    if(q.pack59){const row=pack59rows.find(r=>r[2]===q.pack59.tag);check(m,q,'pack-reviewed-answer',!!row&&q.pack59.source===row[1]&&m.id==='pack10'&&a>=row[0]&&q.voice[0]===row[3]&&option17(q,q.right)[0]===row[4]&&q.pack59.why===row[7],row?.[4])}
    if(q.colour58){const row=colour58rows.find(r=>r[3]===q.colour58.tag);check(m,q,'colour-reviewed-answer',!!row&&q.colour58.i===row[2]&&m.id===row[0]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.colour58.why===row[7],row?.[5])}

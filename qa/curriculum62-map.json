@@ -1,0 +1,996 @@
+{
+  "status": "editorial topic mapping; NOT certification of individual questions, DSKP codes, or KPM approval",
+  "date": "2026-12-31",
+  "sources": [
+    {
+      "url": "https://www.moe.gov.my/setiap-anak-permata-negara",
+      "purpose": "PERMATA bawah umur 4; pengalaman perkembangan awal"
+    },
+    {
+      "url": "https://www.jpnin.gov.my/pdf/Garis%20Panduan%20Pelaksanaan%20Program%20Jom%20Baca%20%40TGP.pdf",
+      "purpose": "Belajar melalui permainan; bidang perkembangan awal, 0–4"
+    },
+    {
+      "url": "https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/2026/SPI%20KPM%20Bilangan%201%20Tahun%202026%20Pelaksanaan%20Kurikulum%20Prasekolah%202026%20Dan%20Kurikulum%20Prasekolah%202026%20-%20Pendidikan%20Khas.pdf",
+      "purpose": "Kurikulum Prasekolah 2026 bagi tadika/prasekolah"
+    },
+    {
+      "url": "https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/2026/SPI%20KPM%20BIL%207%20TAHUN%202026%20-%20Pelaksanaan%20KP2027%20Tahap%201%20dan%20Peringkat%20Menengah%20Rendah.pdf",
+      "purpose": "Peralihan KP2027 Tahun 1 pada 2027, Tahun 2 pada 2028, Tahun 3 pada 2029; KSSR Semakan 2017 bagi kohort selebihnya sementara peralihan"
+    },
+    {
+      "url": "https://www.moe.gov.my/dokumen-kurikulum-persekolahan-2027",
+      "purpose": "Dokumen Tahun 1 yang telah diumumkan; pautan BPK tidak dapat dibuka semasa semakan ini"
+    }
+  ],
+  "ageGuidance": {
+    "2-3": "PERMATA / play-based developmental exploration, 2 large pictures, spoken brief instruction, no reading assumed; adult supervision.",
+    "4-6": "Prasekolah 2026 and early transition/readiness depending on actual school year, not age alone.",
+    "7-10": "Match actual school year and official transition; KP2027 enters Year 1 in 2027, remaining year groups move in stages. Prior KSSR Semakan 2017 during transition."
+  },
+  "games": [
+    {
+      "id": "pack10",
+      "title": "Kemas beg",
+      "minAge": 2,
+      "category": "daily",
+      "label": "Pengurusan diri, penjagaan dan rutin harian",
+      "objective": "Peralatan sesuai dan rutin mudah; pilihan visual/audio dahulu.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "weather10",
+      "title": "Hujan atau panas?",
+      "minAge": 3,
+      "category": "weather",
+      "label": "Pemerhatian cuaca dan tindakan selamat",
+      "objective": "Kenali hujan/panas, pakaian dan keadaan sebenar; beza pemerhatian dengan ramalan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "shop10",
+      "title": "Bakul pasar",
+      "minAge": 3,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "share10",
+      "title": "Kongsi sama rata",
+      "minAge": 4,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "plant14",
+      "title": "Kebun saya",
+      "minAge": 4,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "listen15",
+      "title": "Dengar dan cari",
+      "minAge": 2,
+      "category": "oral",
+      "label": "Bahasa, pendengaran, komunikasi dan literasi awal",
+      "objective": "Kenali perkataan BM Malaysia dan padanan English melalui objek serta bunyi.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcKenal",
+      "title": "Kenal huruf",
+      "minAge": 2,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcCari",
+      "title": "Cari huruf",
+      "minAge": 3,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcKebun",
+      "title": "Kebun durian",
+      "minAge": 3,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcPadan",
+      "title": "Huruf besar dan kecil",
+      "minAge": 4,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcTren",
+      "title": "LRT huruf",
+      "minAge": 4,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcJambatan",
+      "title": "Titi ke kampung",
+      "minAge": 5,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "abcTulis",
+      "title": "Surih huruf",
+      "minAge": 3,
+      "category": "letter",
+      "label": "Literasi: bentuk dan bunyi huruf",
+      "objective": "Bunyi, bentuk, huruf besar dan kecil; elakkan soalan baca panjang untuk anak prabaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "eja",
+      "title": "Eja perkataan",
+      "minAge": 5,
+      "category": "word",
+      "label": "Literasi: perkataan, suku kata dan ejaan",
+      "objective": "Perkataan lazim Malaysia, ejaan standard, perbezaan suku kata BM/English; satu kata bukan banyak rekod.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "post14",
+      "title": "Pos huruf",
+      "minAge": 4,
+      "category": "word",
+      "label": "Literasi: perkataan, suku kata dan ejaan",
+      "objective": "Perkataan lazim Malaysia, ejaan standard, perbezaan suku kata BM/English; satu kata bukan banyak rekod.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sukuKenal",
+      "title": "Bunyi suku kata",
+      "minAge": 4,
+      "category": "word",
+      "label": "Literasi: perkataan, suku kata dan ejaan",
+      "objective": "Perkataan lazim Malaysia, ejaan standard, perbezaan suku kata BM/English; satu kata bukan banyak rekod.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sukuSambung",
+      "title": "Sambung suku kata",
+      "minAge": 4,
+      "category": "word",
+      "label": "Literasi: perkataan, suku kata dan ejaan",
+      "objective": "Perkataan lazim Malaysia, ejaan standard, perbezaan suku kata BM/English; satu kata bukan banyak rekod.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sukuPadan",
+      "title": "Padan perkataan",
+      "minAge": 5,
+      "category": "word",
+      "label": "Literasi: perkataan, suku kata dan ejaan",
+      "objective": "Perkataan lazim Malaysia, ejaan standard, perbezaan suku kata BM/English; satu kata bukan banyak rekod.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numKenal",
+      "title": "Kenal nombor",
+      "minAge": 2,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numCari",
+      "title": "Cari nombor",
+      "minAge": 3,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numKira",
+      "title": "Kira dan padan",
+      "minAge": 3,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numTren",
+      "title": "LRT nombor",
+      "minAge": 4,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numTulis",
+      "title": "Surih nombor",
+      "minAge": 3,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "tambah",
+      "title": "Tambah buah",
+      "minAge": 4,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "tolak",
+      "title": "Ambil buah",
+      "minAge": 5,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "tambahBaris",
+      "title": "Papan tambah",
+      "minAge": 5,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "lazim+",
+      "title": "Tambah bentuk lazim",
+      "minAge": 6,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "lazim-",
+      "title": "Tolak bentuk lazim",
+      "minAge": 7,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "jam",
+      "title": "Pukul berapa?",
+      "minAge": 6,
+      "category": "time",
+      "label": "Masa dan jadual harian",
+      "objective": "Jam analog/digital, waktu, rutin; periksa minit serta kedudukan jarum.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "numPair12",
+      "title": "Padan bilangan",
+      "minAge": 3,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "box14",
+      "title": "Bekal sekolah",
+      "minAge": 3,
+      "category": "daily",
+      "label": "Pengurusan diri, penjagaan dan rutin harian",
+      "objective": "Peralatan sesuai dan rutin mudah; pilihan visual/audio dahulu.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bus14",
+      "title": "Bas sekolah",
+      "minAge": 5,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "number15",
+      "title": "Nombor hilang",
+      "minAge": 5,
+      "category": "earlyMath",
+      "label": "Pramatematik dan nombor",
+      "objective": "Kuantiti dan simbol, turutan serta padanan satu dengan satu; perluasan nombor mengikut kebolehan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "faunaKenal",
+      "title": "Kenal haiwan",
+      "minAge": 2,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "faunaCari",
+      "title": "Cari haiwan",
+      "minAge": 2,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "faunaBunyi",
+      "title": "Teka bunyi haiwan",
+      "minAge": 2,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "faunaPadan",
+      "title": "Padan haiwan",
+      "minAge": 4,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "faunaCantum",
+      "title": "Cantum haiwan",
+      "minAge": 3,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "animal14",
+      "title": "Penjaga haiwan",
+      "minAge": 3,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "warnaKenal",
+      "title": "Kenal warna",
+      "minAge": 2,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "warnaCari",
+      "title": "Cari warna",
+      "minAge": 2,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "tanglung",
+      "title": "Petik tanglung",
+      "minAge": 2,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "selipar",
+      "title": "Pasangan selipar",
+      "minAge": 3,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "balang",
+      "title": "Air balang",
+      "minAge": 3,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "wau",
+      "title": "Susun wau",
+      "minAge": 4,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "warnaPadan",
+      "title": "Padan warna",
+      "minAge": 4,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "crayon12",
+      "title": "Kotak krayon",
+      "minAge": 3,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sock14",
+      "title": "Stoking di ampaian",
+      "minAge": 2,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "pop14",
+      "title": "Parti belon",
+      "minAge": 2,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "swap14",
+      "title": "Bengkel cat",
+      "minAge": 3,
+      "category": "colour",
+      "label": "Pembezaan, seni dan padanan warna",
+      "objective": "Warna asas, padanan berfungsi, pencampuran dan tujuan warna; jangan anggap satu warna benar bagi semua objek.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bentukKenal",
+      "title": "Kenal bentuk",
+      "minAge": 2,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bentukCari",
+      "title": "Cari bentuk",
+      "minAge": 2,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bentukPadan",
+      "title": "Padan nama bentuk",
+      "minAge": 5,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bayang",
+      "title": "Padan bayang",
+      "minAge": 3,
+      "category": "shadow",
+      "label": "Sains: cahaya, bayang dan pemerhatian",
+      "objective": "Perbezaan bayang/pantulan, kedudukan sumber cahaya, halangan, teduh.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bentukLukis",
+      "title": "Lukis bentuk",
+      "minAge": 3,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "blocks14",
+      "title": "Kotak bentuk",
+      "minAge": 2,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "badanKenal",
+      "title": "Kenal anggota badan",
+      "minAge": 2,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "badanSentuh",
+      "title": "Sentuh anggota badan",
+      "minAge": 3,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "badanLabel",
+      "title": "Namakan anggota badan",
+      "minAge": 5,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "bodyPair12",
+      "title": "Padan anggota badan",
+      "minAge": 4,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sense14",
+      "title": "Lima deria",
+      "minAge": 3,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "rideKenal",
+      "title": "Kenal kenderaan",
+      "minAge": 2,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "rideCari",
+      "title": "Cari kenderaan",
+      "minAge": 3,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "rideAsing",
+      "title": "Darat, udara, air",
+      "minAge": 3,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "rideTeka",
+      "title": "Baca dan pilih",
+      "minAge": 5,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "ridePadan",
+      "title": "Padan kenderaan",
+      "minAge": 4,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "trip14",
+      "title": "Tiket perjalanan",
+      "minAge": 3,
+      "category": "transport",
+      "label": "Pengangkutan dan mobiliti selamat",
+      "objective": "Kategori, fungsi, pilihan pengangkutan dan pengalaman tempatan; periksa fakta mod perjalanan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "buahKenal",
+      "title": "Buah-buahan",
+      "minAge": 2,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sayurKenal",
+      "title": "Sayur-sayuran",
+      "minAge": 2,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "makanCari",
+      "title": "Cari di pasar",
+      "minAge": 3,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "makanAsing",
+      "title": "Buah atau sayur?",
+      "minAge": 3,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "recipe14",
+      "title": "Pesanan dapur",
+      "minAge": 3,
+      "category": "market",
+      "label": "Keperluan harian, pemerhatian makanan dan pilihan pasar",
+      "objective": "Nama makanan, pengelasan dengan takrif jelas, situasi membeli dan menyediakan makanan dengan bantuan dewasa.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "kerjaKenal",
+      "title": "Kenal pekerjaan",
+      "minAge": 3,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "kerjaCari",
+      "title": "Cari orangnya",
+      "minAge": 3,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "kerjaSiapa",
+      "title": "Siapa saya?",
+      "minAge": 4,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "kerjaTeka",
+      "title": "Baca dan pilih",
+      "minAge": 6,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "shift14",
+      "title": "Tempat kerja",
+      "minAge": 3,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "planetKenal",
+      "title": "Kenal planet",
+      "minAge": 3,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "planetSaiz",
+      "title": "Berapa besar?",
+      "minAge": 5,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "planetSusun",
+      "title": "Susun planet",
+      "minAge": 6,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "planetKuiz",
+      "title": "Kuiz angkasa",
+      "minAge": 5,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "old:orbit",
+      "title": "Planet berputar",
+      "minAge": 6,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "land14",
+      "title": "Misi mendarat",
+      "minAge": 5,
+      "category": "space",
+      "label": "Pemerhatian langit dan penerokaan sains",
+      "objective": "Planet dan orbit, susunan, beza pemerhatian dengan fakta abstrak; skop pengayaan, bukan menganggap wajib pada usia muda.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sos",
+      "title": "Siapa boleh bantu?",
+      "minAge": 4,
+      "category": "community",
+      "label": "Kehidupan masyarakat dan peranan pekerjaan",
+      "objective": "Pekerjaan Malaysia, tugas sebenar, minta orang dewasa dipercayai; jangan jadikan kanak-kanak responden kecemasan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "duitKenal",
+      "title": "Kenal duit",
+      "minAge": 4,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "duitBayar",
+      "title": "Bayar di kaunter",
+      "minAge": 6,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "cashier12",
+      "title": "Gerai buah",
+      "minAge": 6,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "change12",
+      "title": "Pulangkan baki",
+      "minAge": 7,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "save14",
+      "title": "Tabung saya",
+      "minAge": 6,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "old:jawi",
+      "title": "Kenal huruf Jawi",
+      "minAge": 5,
+      "category": "jawi",
+      "label": "Literasi Jawi dan adab",
+      "objective": "Jawi dan adab mengikut keluarga dan kebolehan; sebutan serta teks perlu semakan guru yang berkelayakan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "world:doa",
+      "title": "Doa dan adab",
+      "minAge": 3,
+      "category": "jawi",
+      "label": "Literasi Jawi dan adab",
+      "objective": "Jawi dan adab mengikut keluarga dan kebolehan; sebutan serta teks perlu semakan guru yang berkelayakan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "feed",
+      "title": "Beri makan",
+      "minAge": 3,
+      "category": "nature",
+      "label": "Hidupan dan alam sekitar",
+      "objective": "Kenal haiwan dan pokok; habitat, makanan dan keperluan. Bunyi mesti padan spesies, gambar bukan sekadar variasi kulit.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "odd",
+      "title": "Mana berbeza?",
+      "minAge": 4,
+      "category": "logic",
+      "label": "Pemikiran logik, ingatan dan penyelesaian masalah",
+      "objective": "Pola, arah, beza, ingatan dan laluan; objektif berbeza, mudah difahami dan tidak bergantung kemampuan membaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "sense",
+      "title": "Deria saya",
+      "minAge": 4,
+      "category": "body",
+      "label": "Tubuh badan, deria dan penjagaan diri",
+      "objective": "Kenal anggota dan lima deria; gunakan dialog ringkas dan tindakan selamat, tidak beri diagnosis.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "solid",
+      "title": "Bentuk sepadan",
+      "minAge": 4,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "pattern",
+      "title": "Rentak rimba",
+      "minAge": 4,
+      "category": "logic",
+      "label": "Pemikiran logik, ingatan dan penyelesaian masalah",
+      "objective": "Pola, arah, beza, ingatan dan laluan; objektif berbeza, mudah difahami dan tidak bergantung kemampuan membaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "science",
+      "title": "Fikir sains",
+      "minAge": 5,
+      "category": "science",
+      "label": "Penerokaan, pemerhatian dan inferens sains",
+      "objective": "Ramalan berpunca daripada bukti, eksperimen selamat bersama dewasa; bukan soalan kabur yang mempunyai dua jawapan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "float",
+      "title": "Terapung atau tenggelam?",
+      "minAge": 5,
+      "category": "science",
+      "label": "Penerokaan, pemerhatian dan inferens sains",
+      "objective": "Ramalan berpunca daripada bukti, eksperimen selamat bersama dewasa; bukan soalan kabur yang mempunyai dua jawapan.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "blocks",
+      "title": "Menara 3D",
+      "minAge": 6,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "times",
+      "title": "Kumpulan sama",
+      "minAge": 8,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "division",
+      "title": "Kongsi sama rata",
+      "minAge": 9,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "calc",
+      "title": "Cabaran kira",
+      "minAge": 7,
+      "category": "arithmetic",
+      "label": "Matematik: operasi, nombor dan pengagihan",
+      "objective": "Tambah/tolak, pembahagian dan darab dalam situasi nyata; operasi songsang yang sama jangan dikira dua soalan jika semantik sama.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "balance",
+      "title": "Kira baki",
+      "minAge": 8,
+      "category": "money",
+      "label": "Matematik kewangan dan penggunaan wang Malaysia",
+      "objective": "Ringgit/sen, nilai, bayaran, baki, simpanan; jawapan tepat, bezakan nilai daripada warna syiling.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "memory",
+      "title": "Ingat kad",
+      "minAge": 4,
+      "category": "logic",
+      "label": "Pemikiran logik, ingatan dan penyelesaian masalah",
+      "objective": "Pola, arah, beza, ingatan dan laluan; objektif berbeza, mudah difahami dan tidak bergantung kemampuan membaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "maze",
+      "title": "Jejak si Belang",
+      "minAge": 4,
+      "category": "logic",
+      "label": "Pemikiran logik, ingatan dan penyelesaian masalah",
+      "objective": "Pola, arah, beza, ingatan dan laluan; objektif berbeza, mudah difahami dan tidak bergantung kemampuan membaca.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "same",
+      "title": "Kawan kembar",
+      "minAge": 2,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    },
+    {
+      "id": "jig",
+      "title": "Cantum gambar",
+      "minAge": 2,
+      "category": "shape",
+      "label": "Matematik: ruang, bentuk dan hubungan visual",
+      "objective": "Pengenalan bentuk, binaan, padanan dan komposisi; bentuk tepat, tidak sekadar menukar corak.",
+      "status": "topic mapped; row-level curriculum verification pending"
+    }
+  ]
+}
