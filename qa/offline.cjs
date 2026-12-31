@@ -20,6 +20,7 @@ const engine=process.argv[2],pw=require('playwright'),assert=require('node:asser
   const result=await t.locator('#result').innerText();
   console.log(result.slice(0,280),result.slice(-90));
   await t.goto(url,{timeout:60000});
+  console.log('Offline state',await t.evaluate(async()=>[!!navigator.serviceWorker.controller,(await unavailable21()).length]));
   await t.waitForFunction(()=>document.body.innerText.includes('sedia di luar talian')||document.body.innerText.includes('Audio belum lengkap'),null,{timeout:90000});
   console.log('Offline launch',await t.locator('.status11').innerText());
   assert.ok((await t.locator('.status11').innerText()).includes('sedia di luar talian'));
