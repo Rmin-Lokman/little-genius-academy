@@ -2,7 +2,7 @@ name: Offline family checks
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/offline-test.yml','qa/offline.cjs']
+    paths: ['.github/workflows/offline-test.yml','qa/**','sw.js','assets9.js','index.html','test22.html']
 permissions:
   contents: read
 jobs:

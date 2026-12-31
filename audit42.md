@@ -27,3 +27,6 @@ Version 42 CI adds 66 care layouts and 42 curated-bird layouts, actual offline p
 |Penjaga haiwan|—|75|81|85|89|90|592|
 
 These are distinct stored fact identifiers, not proof of 500 semantically distinct questions or individual art for every offered age. Art for the sound-identification cards remains genuine photographic reference media to prevent incorrect species recognition. Further authoring, curation, art, offline hardware validation and educator review remain necessary.
+
+### Release 42b corrective patch
+The initial WebKit CI failed because local quota simulation had modified the production worker before upload. Removed the test-only monkey patch, bumped the cache key, and made the injection explicitly CI-only with a duplicate guard. Original asset contents and question IDs are unchanged. Re-run independent offline QA to verify.
