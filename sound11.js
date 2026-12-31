@@ -89,12 +89,12 @@ async function prepare11(){
  check11='loading';show11();
  try{
   let c=await caches.open(OFFLINE_CACHE),sc=await caches.open(voiceCache11);
-  let [en,daily,model]=await Promise.all([pack9('en'),dailyBytes11(),loadYati9()]);
+  let [en,daily,model,books]=await Promise.all([pack9('en'),dailyBytes11(),loadYati9(),booksAudio13()]);
   if(!model||!en||!daily)throw Error('audio');
-  for(let [buf,map] of [[en,CLIPS9.en],[daily,dailyClips]]){
+  for(let [buf,map] of [[en,CLIPS9.en],[daily,dailyClips],[books,readingMap13]]){
    for(let [o,n] of Object.values(map))if(o+n>buf.byteLength||!n)throw Error('short audio')
   }
-  for(let v of texts9()){let t=v.split('|')[1];if(t&&!CLIPS9.en[t]&&!dailyClips[t])throw Error('clip')}
+  for(let v of texts9()){let t=v.split('|')[1];if(t&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t])throw Error('clip')}
   const test=await model.speak('Selamat pagi.');
   if(test.blob.size<2000)throw Error('voice');
   if(!await sc.match('https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx'))throw Error('model');
