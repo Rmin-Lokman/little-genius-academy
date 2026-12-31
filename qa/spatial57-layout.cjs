@@ -34,7 +34,7 @@ module.exports=async function(t){
   const main=await run(true);console.log('Spatial layouts',JSON.stringify(main));assert.deepEqual(main,{n:360,errors:[]});
   const other=[];
   for(const v of [{width:375,height:667},{width:844,height:390}]){
-   await t.setViewportSize(v);const result=await run(false);other.push([v,result]);assert.deepEqual(result,{n:68,errors:[]});
+   await t.setViewportSize(v);const result=await run(false);other.push([v,result]);console.log('Spatial viewport',JSON.stringify({v,result}));assert.deepEqual(result,{n:68,errors:[]});
   }
   console.log('Spatial compact and landscape layouts',JSON.stringify(other));
   await t.setViewportSize(original);

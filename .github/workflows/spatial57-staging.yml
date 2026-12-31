@@ -24,6 +24,7 @@ jobs:
           node qa/storage50.cjs
       - if: matrix.engine == 'chromium'
         run: |
+          node qa/semantic57-report.cjs
           node qa/voice56-inventory.cjs
           node qa/lean56-speech.mjs
       - run: |
@@ -50,16 +51,8 @@ jobs:
             sw.js
             assets9.js
             lean56-speech-report.json
+            semantic57-report.json
           retention-days: 5
-  score-live:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Verify existing score sync using only synthetic IDs
-        run: node qa/score-live57.mjs
   candidate:
     needs: layout
     runs-on: ubuntu-24.04

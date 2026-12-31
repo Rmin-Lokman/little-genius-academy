@@ -38,5 +38,5 @@
 .spatial57stage .answer16.drag9{z-index:15;outline:4px solid #d28c36}
 @media(max-height:790px) and (orientation:portrait){.k9.quest18 .spatial57target{width:min(100%,28dvh,235px)}.spatial57mini{width:min(100%,16dvh,120px)}.spatial57board{gap:8px}.k9.quest18 .stage16.spatial57stage .answer16{padding:4px;min-height:94px}}
 @media(min-height:900px){.k9.quest18 .spatial57target{width:min(100%,330px)}.spatial57mini{width:min(100%,170px)}}
-@media(orientation:landscape) and (max-height:620px){.spatial57board{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:10px}.k9.quest18 .spatial57target{width:min(100%,46dvh,235px)}.spatial57mini{width:min(100%,25dvh,100px)}.spatial57choice b{font-size:15px}.k9.quest18 .spatial57hear{min-height:48px}.k9.quest18 .stage16.spatial57stage .answer16{min-height:88px}}
+@media(orientation:landscape) and (max-height:620px){.spatial57board{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:10px}.k9.quest18 .spatial57target{width:min(100%,46dvh,235px)}.spatial57mini{width:min(100%,23dvh,92px)}.spatial57choice b{font-size:15px}.k9.quest18 .spatial57hear{height:60px;min-height:60px;flex-shrink:0}.k9.quest18 .stage16.spatial57stage .answer16{min-height:82px;padding:4px}}
 @media(prefers-reduced-motion:reduce){.spatial57result{animation:none}}
