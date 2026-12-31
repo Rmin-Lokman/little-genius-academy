@@ -9,9 +9,12 @@ if(engine==='chromium')require('./numbers25.cjs');
   const errors=[];t.on('pageerror',e=>{errors.push(e.message);if(errors.length<5)console.log('page error',e.message,e.stack?.slice(0,340))});
   t.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.text().slice(0,165))});
   const url='http://127.0.0.1:8123/';
+  await t.addInitScript(()=>{window.seen31=0;navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.pack31)window.seen31=e.data.complete})});
   await t.goto(url+'test22.html');
   await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:180000});
+  const reported=await t.evaluate(()=>window.seen31);
+  console.log('Offline progress',reported);assert.ok(reported>0);
   const gaps=await t.evaluate(()=>unavailable21());console.log('Missing:',gaps.length,gaps.slice(0,3));assert.equal(gaps.length,0);
   const server=Number(process.env.TEST_HTTP_PID);assert.ok(server>1);process.kill(server,'SIGTERM');
   for(let i=0;i<20;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}

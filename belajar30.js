@@ -60,7 +60,7 @@ pool20=function(m){
  if(attic30.has(bank))return attic30.get(bank);
  let rows=bank;
  if(organGames30.has(m.id)){
-  rows=rows.filter(q=>q.sense23===undefined&&!(q.type==='task17'&&m.id.startsWith('sense'))&&![48,79,81].includes(moves27.findIndex(x=>x[1]===q.voice[0]))).concat(observations30(m))
+  rows=rows.filter(q=>q.sense23===undefined&&!(['task17','word'].includes(q.type)&&m.id.startsWith('sense'))&&![48,79,81].includes(moves27.findIndex(x=>x[1]===q.voice[0]))).concat(observations30(m))
  }
  if(m.id==='world:doa')rows=rows.filter(q=>!['Beri salam apabila bertemu kawan.','Ketuk pintu sebelum masuk.'].includes(q.voice[0].split('|')[0]));
  if(['plant14','weather10','jam','float'].includes(m.id))rows=rows.map(q=>regular30.has(q.type)?observationScale30(m,q):q);

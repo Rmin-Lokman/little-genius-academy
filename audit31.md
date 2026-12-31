@@ -1,4 +1,4 @@
-# Little Genius Academy · Semakan 31
+# Little Genius Academy · Semakan 31b
 
 ## Bahan pembelajaran keluarga
 
@@ -11,7 +11,11 @@ Jadual meliputi 107 permainan dalam mod cabaran. Angka ialah bilangan rekod dala
 * Umur 7–10 tahun. Rujukan umum merangkumi [senarai DSKP Tahun 1](https://bpk.moe.gov.my/kurikulum/kssr/kssr-tahun-1) dan [pengumuman Kurikulum Persekolahan 2027](https://www.moe.gov.my/index.php/dokumen-kurikulum-persekolahan-2027). Tahun persekolahan sebenar bergantung pada murid. Aplikasi tidak memetakan setiap soalan kepada standard pembelajaran rasmi Tahun 1–4.
 * Aktiviti Teroka termasuk padanan kod lanjutan dan planet di luar sistem suria. Gambar planet ialah model perbandingan. Hentian dan laluan ialah rekaan untuk latihan. Sebahagian tugasan lanjutan memerlukan bantuan. Bahan ini bukan bank soalan rasmi atau pentaksiran yang disahkan KPM.
 
+Sumber pelaksanaan Tahap I termasuk [surat siaran KPM tentang Sains dan Matematik](https://www.moe.gov.my/index.php/surat-siaran-kpm-bil-6-tahun-2024) dan [surat siaran BM dan bahasa Inggeris](https://www.moe.gov.my/surat-siaran-kpm-bil-1-tahun-2025-pelaksanaan-dokumen-penjajaran-kurikulum-standard-sekolah-rendah-semakan-2017).
+
 ## Perubahan
+
+Lima Deria dan Deria Saya terus menggunakan situasi deria. Paparan pemasangan menunjukkan bilangan fail yang telah diproses dan tempoh menunggu dilanjutkan apabila ada kemajuan.
 
 125 situasi deria tambahan dan 16 situasi adab baharu. Contoh tentang kemanisan yang hanya menukar nama makanan dipangkas. Beberapa tugas mengucapkan terima kasih kepada orang berlainan dikeluarkan. Kulit ialah organ deria sentuhan. Gambar jari dan bulu menunjukkan sentuhan pada kulit. Lima helaian grafik mengandungi 109 ilustrasi termasuk 100 gambar situasi. Ikon jawapan boleh digunakan semula.
 
@@ -83,7 +87,7 @@ Ujian menyemak kod soalan, pilihan jawapan, rujukan suara, susunan huruf dan beb
 | Sentuh anggota badan | badanSentuh | — | 612 | 612 | 612 | 612 | 612 | 612 | 612 | 612 |
 | Namakan anggota badan | badanLabel | — | — | — | 612 | 612 | 612 | 612 | 612 | 612 |
 | Padan anggota badan | bodyPair12 | — | — | 612 | 612 | 612 | 612 | 612 | 612 | 612 |
-| Lima deria | sense14 | — | 521 | 521 | 521 | 521 | 521 | 521 | 521 | 521 |
+| Lima deria | sense14 | — | 513 | 513 | 513 | 513 | 513 | 513 | 513 | 513 |
 | Kenal kenderaan | rideKenal | 552 | 552 | 552 | 552 | 552 | 552 | 552 | 552 | 552 |
 | Cari kenderaan | rideCari | — | 552 | 552 | 552 | 552 | 552 | 552 | 552 | 552 |
 | Darat, udara, air | rideAsing | — | 530 | 530 | 530 | 530 | 530 | 530 | 530 | 530 |
@@ -116,7 +120,7 @@ Ujian menyemak kod soalan, pilihan jawapan, rujukan suara, susunan huruf dan beb
 | Doa dan adab | world:doa | — | 510 | 510 | 510 | 510 | 510 | 510 | 510 | 510 |
 | Beri makan | feed | — | 560 | 560 | 560 | 560 | 560 | 560 | 560 | 560 |
 | Mana berbeza? | odd | — | — | 520 | 520 | 520 | 520 | 520 | 520 | 520 |
-| Deria saya | sense | — | — | 521 | 521 | 521 | 521 | 521 | 521 | 521 |
+| Deria saya | sense | — | — | 513 | 513 | 513 | 513 | 513 | 513 | 513 |
 | Bentuk sepadan | solid | — | — | 554 | 554 | 554 | 554 | 554 | 554 | 554 |
 | Rentak rimba | pattern | — | — | 520 | 520 | 520 | 520 | 520 | 520 | 520 |
 | Fikir sains | science | — | — | — | 787 | 787 | 955 | 955 | 955 | 955 |
