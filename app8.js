@@ -70,7 +70,41 @@ function probeWorker45(worker,message,ms=4000){
   try{worker.postMessage(message,[channel.port2])}catch{done(null)}
  })
 }
-let offlineProblem45='',missingCount45=0;
+let offlineProblem45='',missingCount45=0,updateRelease46='';
+function releaseOrder46(x){
+ const m=/^lga-v11-play(\d+)([a-z]*)$/.exec(x||'');
+ return m?[Number(m[1]),m[2]]:null
+}
+function newerRelease46(x){
+ const a=releaseOrder46(x),b=releaseOrder46(OFFLINE_CACHE);
+ return !!(a&&b&&(a[0]>b[0]||a[0]===b[0]&&a[1]>b[1]))
+}
+function announceUpdate46(release){
+ if(!newerRelease46(release))return false;
+ const first=updateRelease46!==release;updateRelease46=release;
+ offlineProblem45='new-release';
+ if(typeof show11==='function')show11();
+ // Never interrupt a child's game or a parent's editing session.
+ if(first&&screen==='profiles'){
+  try{
+   const marker='lga-reloaded:'+release;
+   if(sessionStorage.getItem(marker)!=='yes'){
+    sessionStorage.setItem(marker,'yes');save();
+    location.reload();return true
+   }
+  }catch{}
+ }
+ if(first&&screen!=='profiles')toast(T('Versi baharu sedia. Muat semula dari laman utama selepas bermain.','A new version is ready. Reload from the home page after playing.'));
+ return true
+}
+function watchUpdate46(){
+ const sw=navigator.serviceWorker;
+ sw.addEventListener('controllerchange',async()=>{
+   const ctl=sw.controller,result=await probeWorker45(ctl,{verifyEmbedded21:[]});
+   if(ctl===sw.controller)announceUpdate46(result?.release);
+ })
+}
+
 async function waitForPack31(reg){
  const sw=navigator.serviceWorker;
  let deadline=Date.now()+180000;
@@ -87,17 +121,17 @@ async function waitForPack31(reg){
   for(;;){
    const worker=sw.controller;
    const status=await probeWorker45(worker,{verifyEmbedded21:[]},2500);
-   if(worker&&worker===sw.controller&&status?.release===OFFLINE_CACHE)return;
+   if(worker&&worker===sw.controller){if(status?.release===OFFLINE_CACHE)return;if(announceUpdate46(status?.release))throw Error('newer release ready')}
    if(navigator.onLine===false&&!reg?.installing&&!reg?.waiting)throw Error('offline update needs internet');
    if(Date.now()>=deadline)throw Error('offline install stalled');
    await new Promise(resolve=>setTimeout(resolve,650))
   }
  }finally{sw.removeEventListener('message',advance);remaining22=''}
 }
-async function init(){try{db=await openDB();let s=await readDB();if(!s){let raw=localStorage.getItem("lga-state");if(raw)s=JSON.parse(raw)}if(s)state=normalize(s)}catch{}boot8();render();if("serviceWorker" in navigator){try{registration8=await navigator.serviceWorker.getRegistration();
+async function init(){try{db=await openDB();let s=await readDB();if(!s){let raw=localStorage.getItem("lga-state");if(raw)s=JSON.parse(raw)}if(s)state=normalize(s)}catch{}boot8();render();if("serviceWorker" in navigator){try{watchUpdate46();registration8=await navigator.serviceWorker.getRegistration();
 if(!registration8?.active)registration8=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
 else if(navigator.onLine)await registration8.update().catch(()=>{});
-await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;if(!ctrl){await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});setTimeout(resolve,8000)})}let cache=await caches.open(OFFLINE_CACHE);const absent=await unavailable21();missingCount45=absent.length;offlineReady=!!navigator.serviceWorker.controller&&!absent.length;offlineProblem45=offlineReady?'':'files';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}catch(e){console.warn('Offline setup',e.message);offlineReady=false;offlineFailed=true;offlineProblem45='update';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}}timer=setInterval(()=>{flushTime();if((screen==="hub"||screen==="activity")&&limitHit())hub()},15000);document.addEventListener("visibilitychange",()=>{if(document.hidden){if(screen==="hub"||screen==="activity"){p().minutes+=Math.min(60,Math.max(0,(Date.now()-lastTick)/1000))/60}save()}lastTick=Date.now()});window.addEventListener("pagehide",()=>{flushTime();save()})}
+await waitForPack31(registration8);let ctrl=navigator.serviceWorker.controller;if(!ctrl){await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});setTimeout(resolve,8000)})}let cache=await caches.open(OFFLINE_CACHE);const absent=await unavailable21();missingCount45=absent.length;offlineReady=!!navigator.serviceWorker.controller&&!absent.length;offlineProblem45=offlineReady?'':'files';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}catch(e){console.warn('Offline setup',e.message);offlineReady=false;offlineFailed=true;if(!updateRelease46)offlineProblem45='update';document.querySelectorAll(".notice").forEach(el=>{el.outerHTML=notice()})}}timer=setInterval(()=>{flushTime();if((screen==="hub"||screen==="activity")&&limitHit())hub()},15000);document.addEventListener("visibilitychange",()=>{if(document.hidden){if(screen==="hub"||screen==="activity"){p().minutes+=Math.min(60,Math.max(0,(Date.now()-lastTick)/1000))/60}save()}lastTick=Date.now()});window.addEventListener("pagehide",()=>{flushTime();save()})}
 // v3 bootstrap in adventure.js
 
 // Probe through the controlling worker, including embedded and IndexedDB assets.

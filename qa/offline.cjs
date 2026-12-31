@@ -27,6 +27,18 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
    }finally{probeWorker45=saved}
   });
   assert.equal(releaseCheck[0],releaseCheck[1]);assert.ok(releaseCheck[2]>=3);
+  const updateFlow=await t.evaluate(()=>{
+   const was=screen,problem=offlineProblem45,release=updateRelease46;
+   try{
+    screen='activity';
+    const old=newerRelease46('lga-v11-play044c'),same=newerRelease46(OFFLINE_CACHE);
+    const next=OFFLINE_CACHE.replace(/play(\d+)[a-z]*$/,(_,n)=>'play'+String(Number(n)+1).padStart(3,'0'));
+    const future=announceUpdate46(next);
+    return [old,same,future,updateRelease46===next,screen==='activity',offlineProblem45==='new-release']
+   }finally{screen=was;offlineProblem45=problem;updateRelease46=release;document.getElementById('toast').style.display='none'}
+  });
+  assert.deepEqual(updateFlow,[false,false,true,true,true,true]);
+
   const missingCheck=await t.evaluate(async()=>{
     const cache=await caches.open(OFFLINE_CACHE),f='./pack45-item.webp',saved=await cache.match(f);
     if(!saved)return false;
@@ -182,6 +194,7 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   console.log('Offline 66 animal-care layouts, 42 bird call layouts, photo packs and non-scoring audio controls verified');
   await require('./layout44.cjs')(t);
   await require('./pack45-layout.cjs')(t);
+  await require('./quiz46-layout.cjs')(t);
   // Explicitly exercise the corrected planting card in both engines without
   // altering actual user profiles. The test page uses isolated state.
   const corrected=await t.evaluate(()=>{

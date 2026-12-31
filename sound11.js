@@ -73,9 +73,9 @@ async function optionalAnimals11(){
  }
 }
 let check11='loading',verified11=false,checking11=null;
-const msg11=()=>check11==='ok'?T('Permainan dan suara BM + EN sedia di luar talian','Games and BM + EN voices ready offline'):check11==='failed'?(offlineProblem45==='update'?T('Kemas kini belum selesai. Sambung ke Internet dan cuba lagi.','Update incomplete. Connect and retry.'):offlineProblem45==='files'&&missingCount45?T(missingCount45+' fail offline belum tersedia. Sambung ke Internet dan cuba lagi.',missingCount45+' offline files unavailable. Connect and retry.'):T('Suara belum sedia. Tekan Cuba lagi.','Voice not ready. Tap Retry.')):T('Menyediakan permainan dan suara BM + EN…','Preparing games and BM + EN voices…');
+const msg11=()=>updateRelease46?T('Versi baharu sedia. Muat semula aplikasi.','A new version is ready. Reload the app.'):check11==='ok'?T('Permainan dan suara BM + EN sedia di luar talian','Games and BM + EN voices ready offline')+' · v'+OFFLINE_CACHE.split('play').pop():check11==='failed'?(offlineProblem45==='update'?T('Kemas kini belum selesai. Sambung ke Internet dan cuba lagi.','Update incomplete. Connect and retry.'):offlineProblem45==='files'&&missingCount45?T(missingCount45+' fail offline belum tersedia. Sambung ke Internet dan cuba lagi.',missingCount45+' offline files unavailable. Connect and retry.'):T('Suara belum sedia. Tekan Cuba lagi.','Voice not ready. Tap Retry.')):T('Menyediakan permainan dan suara BM + EN…','Preparing games and BM + EN voices…');
 function panel11(){
- return '<section class="status11 '+check11+'"><div role="status"><b>'+msg11()+'</b></div><div class="samples11">'+(check11==='failed'?'<button onclick="retry11()">'+T('Cuba lagi','Retry')+'</button>':'')+'<button onclick="sample11(0)">🔊 BM</button><button onclick="sample11(1)">🔊 EN</button></div></section>'
+ return '<section class="status11 '+check11+'"><div role="status"><b>'+msg11()+'</b></div><div class="samples11">'+(updateRelease46?'<button onclick="location.reload()">'+T('Muat semula','Reload')+'</button>':check11==='failed'?'<button onclick="retry11()">'+T('Cuba lagi','Retry')+'</button>':'')+'<button onclick="sample11(0)">🔊 BM</button><button onclick="sample11(1)">🔊 EN</button></div></section>'
 }
 function show11(){document.querySelectorAll('.status11').forEach(e=>e.outerHTML=panel11())}
 function sample11(n){
