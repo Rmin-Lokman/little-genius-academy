@@ -16,7 +16,7 @@ module.exports=async function(t){
     if(!ctx9.voice.includes(q.voice[0]))fail.push('prompt');
     if(btns.some((el,i)=>!el.hear17?.includes(draw63point)||!el.getAttribute('aria-label').includes(String(i+1))))fail.push('dot audio or aria');
     for(const el of [guide,picture,...btns]){const rect=el.getBoundingClientRect();if(rect.width<43.5||rect.height<43.5||rect.top<0||rect.bottom>innerHeight+5)fail.push([el.className,Math.round(rect.width),Math.round(rect.height),Math.round(rect.top),Math.round(rect.bottom),innerHeight])}
-    if(guide.getBoundingClientRect().width<145||picture.getBoundingClientRect().width<90||ctx9.b.scrollWidth>ctx9.b.clientWidth+6)fail.push('minimum board or viewport');
+    if(guide.getBoundingClientRect().width<145||picture.getBoundingClientRect().width<90||ctx9.b.scrollWidth>ctx9.b.clientWidth+6)fail.push(['minimum board or viewport',Math.round(guide.getBoundingClientRect().width),Math.round(picture.getBoundingClientRect().width),ctx9.b.scrollWidth,ctx9.b.clientWidth,...[root,root.querySelector('.draw63layout'),guide,picture].map(e=>{const r=e.getBoundingClientRect();return [e.className,Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom),getComputedStyle(e).width,getComputedStyle(e).height]})]);
     picture.click();if(game.testPass||ctx9.miss||game.at16!==before)fail.push('audio scored');
     btns[1]?.click();if(ctx9.miss!==1||game.testPass||game.at16!==before||btns[0].classList.contains('passed63'))fail.push('wrong dot accepted');
     for(let i=0;i<btns.length;i++){
@@ -36,7 +36,7 @@ module.exports=async function(t){
   const q=pool20(catalog16.find(m=>m.id===id)).find(q=>q.draw63?.art===i);game.bank16[0]=q;game.part16=null;render()
  },{lang,a,i});
  try{
-  const main=await run(true);console.log('Draw63 layouts',JSON.stringify(main));assert.deepEqual(main,{n:316,errors:[]});
+  const main=await run(true);console.log('Draw63 document overflow',await t.evaluate(()=>window.draw63Wide?.slice(0,2)||[]));console.log('Draw63 layouts',JSON.stringify({n:main.n,errors:main.errors.slice(0,5),total:main.errors.length}));assert.deepEqual(main,{n:316,errors:[]});
   for(const v of [{width:375,height:667},{width:844,height:390}]){
    await t.setViewportSize(v);const result=await run(false);console.log('Draw63 viewport',JSON.stringify({v,result}));assert.deepEqual(result,{n:106,errors:[]});
   }
