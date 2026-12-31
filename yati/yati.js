@@ -1,3 +1,4 @@
+import {gunzipSync} from './fflate56.mjs';
 import {localOrt56} from './ort-pack56.mjs';
 // Suara Melayu simpanan: Kecil TTS "Yati" (Suarify, CC BY 4.0). Berjalan sepenuhnya pada peranti.
 import * as ort from './ort.wasm.bundle.min.mjs';
@@ -19,7 +20,8 @@ async function localVoice(){
  for(let n=0;n<22;n+=4){
   await Promise.all(Array.from({length:Math.min(4,22-n)},async(_,i)=>{
    const offset=(i+n)*387000;
-   const part=await bytes('./model22/'+String(n+i).padStart(2,'0')+'.bin');
+   const encoded=await bytes('./model22/'+String(n+i).padStart(2,'0')+'.bin');
+   const part=gunzipSync(new Uint8Array(encoded));
    if(part.byteLength!==Math.min(387000,raw.length-offset))throw Error('Short model');
    raw.set(new Uint8Array(part),offset)
   }))

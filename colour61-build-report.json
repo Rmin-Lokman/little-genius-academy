@@ -1,0 +1,15 @@
+{
+  "release": "lga-v11-play061",
+  "total": 60816001,
+  "assets": 607,
+  "atlasBytes": 289458,
+  "changed": [
+    "colour61-scenes.webp",
+    "colour61-items.webp",
+    "assets9.js",
+    "index.html",
+    "test22.html",
+    "test22.js",
+    "sw.js"
+  ]
+}
