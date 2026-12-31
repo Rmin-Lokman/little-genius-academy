@@ -1,0 +1,10 @@
+.k9.quest18 .stage16:has(.weather40art) .space39scene .space39art{width:min(46vw,23dvh,228px)}
+.k9.quest18 .stage16:has(.weather40art):has(.wide39) .space39scene .space39art{width:min(38vw,17dvh,175px)}
+.k9.quest18 .stage16 .listen40{display:flex;gap:8px;justify-content:center;align-items:center;max-width:100%;margin:3px auto}
+.k9.quest18 .stage16 .hear40{display:flex;justify-content:center;align-items:center;gap:3px;background:#fff;color:#174464;border:2px solid #7cbccc;box-shadow:0 2px 0 #49778a;border-radius:14px;min-width:56px;min-height:48px;font-size:18px;touch-action:manipulation}
+.k9.quest18 .stage16 .hear40 svg{width:24px;height:24px}
+.k9.quest18 .stage16:has(.listen40) .answer16{position:relative;padding-top:13px}
+.k9.quest18 .stage16 .number40{position:absolute;top:3px;left:4px;min-width:20px;min-height:20px;display:grid;place-items:center;border-radius:8px;background:#eaf6fc;color:#174464;font-size:13px;font-weight:800;line-height:1}
+.k9.quest18 .stage16:has(.listen40) .choices16:has(.wide39) .answer16{padding:8px 25px;min-height:49px}
+.k9.quest18 .stage16:has(.listen40):has(.wide39) .space39scene .space39art{width:min(36vw,17dvh,165px)}
+@media (orientation:landscape) and (max-height:540px){.k9.quest18 .stage16:has(.listen40) .space39scene .space39art{width:min(25vw,23dvh,130px)}}
