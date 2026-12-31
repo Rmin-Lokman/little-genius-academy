@@ -32,11 +32,14 @@ jobs:
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Full offline checks
         run: |
+          cp sw.js "$RUNNER_TEMP/shape62-pristine-sw.js"
           node qa/quota37.cjs
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/shape62-http.log 2>&1 &
           TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/shape62/node_modules" node qa/offline.cjs ${{ matrix.engine }}
       - name: Package materialized exact tested files
         run: |
+          cp "$RUNNER_TEMP/shape62-pristine-sw.js" sw.js
+          node qa/worker48.cjs
           tar -czf "$RUNNER_TEMP/shape62-materialized.tar.gz" assets9.js sw.js index.html test22.html test22.js shape62-scenes.webp shape62-items.webp qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
       - uses: actions/upload-artifact@v4
         with:
