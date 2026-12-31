@@ -246,6 +246,6 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await t.getByRole('button',{name:'Jom teka'}).click();
   await t.waitForSelector('.answer16');
   console.log('Offline touch album and quiz ok',errors.length,'page errors');assert.equal(errors.length,0);
-  assert.match(games,/\b0 errors /);assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
+  assert.match(games,/\b0 errors /);assert.match(result,/English 384 preserved \/ 100 generated/);assert.match(result,/BM 881 \/ 881/);assert.match(result,/vehicles 500/);assert.match(result,/photos 500/);assert.doesNotMatch(result,/Error|error |errors \["/);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

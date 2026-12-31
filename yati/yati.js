@@ -1,3 +1,4 @@
+import {localOrt56} from './ort-pack56.mjs';
 // Suara Melayu simpanan: Kecil TTS "Yati" (Suarify, CC BY 4.0). Berjalan sepenuhnya pada peranti.
 import * as ort from './ort.wasm.bundle.min.mjs';
 import { normalize } from './ms_norm.js';
@@ -32,7 +33,7 @@ const H={A:'e',B:'bi',C:'si',D:'di',E:'i',F:'ɛf',G:'ʤi',H:'hɛʧ',I:'aj',J:'ʤ
 export const fonem=(g,q)=>q.replace(/x-ray/gi,'eksrei').split(/((?<![\p{L}-])[A-Z](?![\p{L}-]))/u).map((p,i)=>i%2?H[p]:p.trim()?(/\p{L}/u.test(p)?g.phonemize(normalize(p.trim())):p.trim()):'').join(' ').replace(/ +([.,!?])/g,'$1').trim();
 let s=null,g=null;
 export async function load(){
-  let [w,m]=await Promise.all([bytes(new URL('./ort-wasm-simd-threaded.wasm',import.meta.url).href),localVoice()]);
+  let [w,m]=await Promise.all([localOrt56(bytes),localVoice()]);
   ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=w;
   s=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});g=createG2P();
   await speak('Selamat pagi.')}
