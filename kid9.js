@@ -217,7 +217,7 @@ function mount9(){
  ctx9={b,miss:0,voice:[],demo:null,alive:()=>my===round9&&screen==='activity',
   ask(txt,voice){$('ask9').textContent=tx9(txt);this.voice=[].concat(voice||txt);say9(this.voice);wait9()},
   good(say=[]){if(busy9||!this.alive())return;busy9=true;win9(this,[].concat(say))},
-  bad(say=[],el){this.miss++;ding9(false);if(el){el.classList.remove('shake9');void el.offsetWidth;el.classList.add('shake9')}say9([].concat(say,pick9(RETRY9)));if(this.miss>=2)demo9();wait9()}};
+  bad(say=[],el){this.miss++;ding9(false);if(el){el.classList.remove('shake9');void el.offsetWidth;el.classList.add('shake9')}encourage16();if(this.miss>=2)demo9();wait9()}};
  ENG9[game.eng](b,ctx9,game);
  // muatkan permainan dalam satu skrin supaya anak tidak perlu skrol semasa menyeret
  if(!['line','bodylabel','trace','jig'].includes(game.eng)&&!b.querySelector('.cats9')){let d=document.documentElement.scrollHeight-innerHeight;if(d>4&&game.eng!=="daily")b.style.zoom=Math.max(.78,1-(d+6)/b.scrollHeight)}}
@@ -458,7 +458,7 @@ const baseSpeakT9=speak;speak=function(t){if(state.lang==='ms')return say9(t+'|'
 const baseClip9=playClip;playClip=function(k,f){if(state.lang==='ms')return say9(f+'|');if(voiceOn9()){hush9();baseClip9(k,f)}};
 if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(screen==='parents'&&document.getElementById('vs9'))document.getElementById('vs9').outerHTML=voicePanel9()});
 const baseWorld9=world;world=function(k){if(!v9.old){classic7=false;return leave9()}baseWorld9(k)};
-const baseWrong9=wrong7;wrong7=function(){baseWrong9();say9(pick9(RETRY9))};
+const baseWrong9=wrong7;wrong7=function(){baseWrong9();encourage16()};
 const basePlanet9=planet7;planet7=function(i){basePlanet9(i);say9([nm9(PLANETS9[i]),PLANETS9[i].f])};
 // ---------- mewarna ----------
 const LINE9={wau:'<path d="M200 20Q240 110 380 90Q330 200 200 200Q70 200 20 90Q160 110 200 20z"/><path d="M200 200Q270 235 335 255Q270 330 200 300Q130 330 65 255Q130 235 200 200z"/><path d="M200 20V385"/><circle cx="200" cy="120" r="30"/><circle cx="105" cy="130" r="20"/><circle cx="295" cy="130" r="20"/><circle cx="200" cy="252" r="22"/><path d="M200 300q-60 40-24 88M200 300q60 40 24 88"/>',
