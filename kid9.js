@@ -66,11 +66,24 @@ function msVoice9(){if(!('speechSynthesis' in window))return null;
 const src9=()=>localStorage.getItem('vsrc9')==='yati'?'yati':'telefon';
 const usePhone9=l=>l==='ms'&&badTts9<2&&src9()==='telefon'&&msVoice9();
 let yati9=null,yatiOk9=0,yatiMem9=new Map();
-function yatiKerja9(cacheOnly=false){return new Promise((ok,no)=>{let w=new Worker('./yati/kerja.js',{type:'module',name:cacheOnly?'cache-only':'yati'}),n=0,m=new Map();
- let ask=t=>new Promise((y,x)=>{let id=++n;m.set(id,[y,x]);w.postMessage({id,t})});
- w.onmessage=e=>{let p=m.get(e.data.id);if(!p)return;m.delete(e.data.id);e.data.err?p[1](new Error(e.data.err)):p[0](e.data)};
- w.onerror=e=>{let x=new Error(e.message||'worker');for(let p of m.values())p[1](x);m.clear();no(x)};
- ask().then(()=>ok({speak:ask}),x=>{w.terminate();no(x)})})}
+// Keep precisely one live worker per voice session. A disposed session cannot
+// leave pending synthesis callbacks or WASM memory alive after navigation.
+function yatiKerja9(cacheOnly=false){return new Promise((ok,no)=>{
+ let w=new Worker('./yati/kerja.js',{type:'module',name:cacheOnly?'cache-only':'yati'}),n=0,m=new Map(),closed=false;
+ const close=(reason=new Error('Voice session closed'))=>{
+  if(closed)return;closed=true;w.onmessage=w.onerror=null;w.terminate();
+  for(const [resolve,reject,timer] of m.values()){clearTimeout(timer);reject(reason)}m.clear()
+ };
+ const ask=t=>new Promise((resolve,reject)=>{
+  if(closed){reject(new Error('Voice session closed'));return}
+  let id=++n,timer=setTimeout(()=>close(new Error('Voice worker timeout')),90000);
+  m.set(id,[resolve,reject,timer]);
+  try{w.postMessage({id,t})}catch(error){close(error)}
+ });
+ w.onmessage=e=>{let p=m.get(e.data.id);if(!p)return;m.delete(e.data.id);clearTimeout(p[2]);e.data.err?p[1](new Error(e.data.err)):p[0](e.data)};
+ w.onerror=e=>{let x=new Error(e.message||'worker');close(x);no(x)};
+ ask().then(()=>ok({speak:ask,close,get closed(){return closed}}),x=>{close(x);no(x)})
+})}
 let yatiGagal9=0;
 function loadYati9(){if(yati9)return yati9;if(Date.now()-yatiGagal9<60000)return Promise.resolve(null);
  yatiOk9=1;let lambat=setTimeout(()=>toast(T('⏬ Suara Melayu sedang dimuat turun (sekali sahaja, kira-kira 20 MB)…','⏬ Downloading the Malay voice (once only, about 20 MB)…')),1500);

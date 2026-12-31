@@ -149,9 +149,9 @@ $('run').onclick=async()=>{
  log(' · '+ids.size+' activities');log(errors.length+' errors '+[...new Set(errors.map(e=>e.replace(/ (en|ms)\d+ /,' ')))].slice(0,22).join('; '));log(spoken.size+' speech · missing '+JSON.stringify([...missed].slice(0,30)));log('Wide '+[...wide]+' · Tall '+[...high]);timings.sort((x,y)=>x-y);log('Board ms p50/p95/max '+[.5,.95,1].map(p=>timings[Math.floor((timings.length-1)*p)].toFixed(1)).join('/'));log('END');$('app').replaceChildren();$('run').disabled=false
 };
 $('testaudio').onclick=async()=>{
- out.textContent='';let A=new AudioContext();await A.resume();
+ out.textContent='';let A=new AudioContext(),worker;await A.resume();
  try{
- release27();let worker=await yatiKerja9(true);let count=0;let cache=await caches.open(OFFLINE_CACHE);
+ release27();worker=await yatiKerja9(true);let count=0;let cache=await caches.open(OFFLINE_CACHE);
  const cached=async file=>{let r=await cache.match(file)||await caches.match(file)||await fetch(file,{headers:{'X-Local-Pack':'1'}});if(!r?.ok)throw Error("not cached "+file);return r.arrayBuffer()};
  const missing=await unavailable21();
  log('Cache '+OFFLINE_ASSETS.length+' · missing '+JSON.stringify(missing.slice(0,4)));
@@ -175,7 +175,7 @@ $('testaudio').onclick=async()=>{
  log('Decoded '+count+' / photos '+photoCount+' / vehicles '+cars23);
  let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);let samples=0;
  for(let word of words){let x=await worker.speak(normalizeMalay18(word));let a=await A.decodeAudioData(await x.blob.arrayBuffer());if(a.duration<.17||!a.getChannelData(0).some(n=>Math.abs(n)>.001))throw Error('silent '+word);samples++;if(samples%10===0)log(samples+' BM');if(samples===words.size)log('BM '+samples+' / '+words.size)}
- }catch(e){log('Error '+e.message)}finally{await A.close();log('END')}
+ }catch(e){log('Error '+e.message)}finally{worker?.close();release27();await A.close();log('END')}
 };
 })();
 if(window.self===window.top){

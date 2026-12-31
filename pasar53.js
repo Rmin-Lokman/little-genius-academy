@@ -2,7 +2,11 @@
 Object.assign(bundle23,audioMarket53);
 prompts16.market53='Beli bahan yang diperlukan. Seret ke troli atau sentuh gambar.|Shop for the ingredient. Drag it to the trolley or tap its picture.';
 const market53before=pool20,market53memo=new WeakMap();
-const market53art=(i,k)=>'<i class="market53art" aria-hidden="true" style="background-image:url(./market53-'+k+'.webp);background-position:'+(i%5*25)+'% '+Math.floor(i/5)*25+'%"></i>';
+const market53pos=(i,k)=>{
+ const row=Math.floor(i/5),x=(i%5+.5)/5,y=k==='b'?[75,225,375,520,670][row]/750:(row+.5)/5;
+ return [x,y].map(center=>((5.5*center-.5)/4.5*100).toFixed(3)+'%').join(' ')
+};
+const market53art=(i,k)=>'<i class="market53art" aria-hidden="true" style="background-image:url(./market53-'+k+'.webp);background-position:'+market53pos(i,k)+'"></i>';
 const market53choice=(i,k,label)=>'<span class="market53choice">'+market53art(i,k)+'<b>'+esc(tx9(label))+'</b></span>';
 pool20=function(m){
  const base=market53before(m);if(m.id!=='makanCari')return base;

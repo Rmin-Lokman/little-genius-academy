@@ -39,6 +39,7 @@ jobs:
       - run: node qa/mission51.cjs
       - run: node qa/produce52.cjs
       - run: node qa/market53.cjs
+      - run: node qa/voice54.cjs
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

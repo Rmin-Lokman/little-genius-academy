@@ -145,7 +145,7 @@ yatiKerja9=async function(cacheOnly=false){
  for(let pass=0;pass<3;pass++){
   try{return await launchVoice27(cacheOnly)}
   catch(error){
-   if(pass===2||!/memory|bounds|allocate|wasm|OrtCreateSession/i.test(String(error)))throw error;
+   if(pass===2||!/memory|bounds|allocate|wasm|OrtCreateSession|^Error: \d+$/i.test(String(error)))throw error;
    release27();
    await new Promise(done=>setTimeout(done,pass?1400:450))
   }
