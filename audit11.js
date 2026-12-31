@@ -77,5 +77,5 @@ if(window.self===window.top){
  let screens=document.createElement('aside');
  screens.innerHTML='<button id="phone11">375 × 667</button> <button id="pad11">820 × 1080</button><div id="slot11"></div>';
  document.body.insertBefore(screens,document.body.firstChild);
- for(let [k,w,h] of [['phone',375,667],['pad',820,1080]])$(k+'11').onclick=()=>{$('slot11').innerHTML='<iframe title="Test" width="'+w+'" height="'+h+'" src="./semak.html"></iframe>'};
+ for(let [k,w,h] of [['phone',375,667],['pad',820,1080]])$(k+'11').onclick=()=>{$('slot11').innerHTML='<iframe title="Test" width="'+w+'" height="'+h+'" src="./ujian11.html"></iframe>'};
 }

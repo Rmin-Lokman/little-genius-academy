@@ -1,9 +1,28 @@
-// Kampung Bijak release 11
-importScripts("./assets9.js");
+// Kampung Bijak release 11.2
+importScripts("./assets9.js?build=family2");
 const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);
-    for(let i=0;i<ASSETS.length;i+=20)await cache.addAll(ASSETS.slice(i,i+20).map(path=>typeof self.registration==="undefined"?path:new Request(new URL(path,self.registration.scope),{cache:"reload"})));
+    const old=(await caches.keys()).find(n=>['lga-v11-audio1','lga-v10-daily2'].includes(n));
+    const previous=old?await caches.open(old):null;
+    const fresh=new Set(['./','./index.html','./daily.css','./daily.js','./daily.bin','./assets9.js','./kid9.js','./sound11.js','./yati/yati.js']);
+    async function load(path){
+      const key=new URL(path,self.registration.scope);
+      if(previous&&!fresh.has(path)){
+        const hit=await previous.match(key);
+        if(hit&&hit.ok&&hit.status===200){await cache.put(key,hit);return}
+      }
+      const target=new URL(path==='./'?'./index.html':path,self.registration.scope);
+      if(fresh.has(path))target.searchParams.set('build','family2');
+      for(let n=0;n<3;n++){
+        try{
+          const res=await fetch(target,{cache:'reload'});
+          if(!res.ok||res.status!==200)throw Error(path+' '+res.status);
+          await cache.put(key,res);return
+        }catch(e){if(n===2)throw e;await new Promise(r=>setTimeout(r,1200*(n+1)))}
+      }
+    }
+    for(let i=0;i<ASSETS.length;i+=8)await Promise.all(ASSETS.slice(i,i+8).map(load));
     const all=await Promise.all(ASSETS.map(a=>cache.match(a)));if(all.some(x=>!x))throw new Error("Incomplete offline cache");await self.skipWaiting();
   })());
 });
