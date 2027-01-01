@@ -64,3 +64,16 @@
  .k9.quest18 .count97group{min-height:95px}
  .count97tools{gap:6px;margin:0}
 }
+
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.count97stage{gap:2px 8px}
+ .count97tray{gap:3px;padding:4px;border-width:3px}
+ .k9.quest18 .count97group{min-height:76px;padding:2px;gap:2px;border-width:2px}
+ .count97group>b{font-size:14px;line-height:1}
+ .count97group .count97value{height:21px;font-size:15px}
+ .count97blocks{min-height:29px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .unit100 .count97block{width:21px}.unit10 .count97block{width:9px;height:23px}.unit1 .count97block{width:13px}
+ .k9.quest18 .count97reset,.k9.quest18 .count97listen{min-width:54px;min-height:54px;flex:none}
+ .k9.quest18 .stage16.count97stage .count97slot{min-height:54px;min-width:54px;flex:none}
+ .count97tools{gap:5px}
+}
