@@ -8,7 +8,7 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -58,7 +58,11 @@ jobs:
       - run: node qa/draw63-check.cjs
       - run: node qa/embedded67-check.cjs
       - run: node qa/jawi67-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play067
+      - run: node qa/puzzle68-check.cjs
+      - run: node qa/maze69-check.cjs
+      - run: node qa/memory70-check.cjs
+      - run: node qa/solid71-check.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play071
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs
