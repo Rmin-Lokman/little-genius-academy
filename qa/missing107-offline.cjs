@@ -24,11 +24,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
    const A=new AudioContext(),timings={ms:[],en:[]},check=a=>{if(a.duration<.13||!a.getChannelData(0).some(x=>Math.abs(x)>.001))throw Error('Silent audio')};
    const nums=[9,19,80,567,1000,40508,99999],phrases=lang=>nums.map(n=>missing107digits(n).map(x=>x.split('|')[lang==='ms'?0:1]).join(' '));let mal,eng;try{
     release27();mal=await yatiKerja9(true);for(const phrase of [...new Set([...missing107texts().map(x=>x.split('|')[0]),...phrases('ms')])]){const start=performance.now(),r=await mal.speak(normalizeMalay18(phrase));check(await A.decodeAudioData(await r.blob.arrayBuffer()));timings.ms.push(performance.now()-start)}
-    mal.close();mal=null;release27();eng=await englishModel56();for(const phrase of [...missing107English,...phrases('en')]){const start=performance.now(),r=await eng.speak(phrase);check(await A.decodeAudioData(r.data));timings.en.push(performance.now()-start)}
+    mal.close();mal=null;release27();eng=await englishModel56();for(const phrase of new Set([...missing107English,...phrases('en')])){const start=performance.now(),r=await eng.speak(phrase);check(await A.decodeAudioData(r.data));timings.en.push(performance.now()-start)}
     return Object.fromEntries(Object.entries(timings).map(([k,v])=>{v.sort((a,b)=>a-b);return [k,{count:v.length,p95:Math.round(v[Math.floor(v.length*.95)])}]}))
    }finally{mal?.close();eng?.close();release27();await A.close()}
   });
-  assert.equal(voices.ms.count,await t.evaluate(()=>new Set(missing107texts().map(x=>x.split('|')[0])).size+7));assert.equal(voices.en.count,(await t.evaluate(()=>missing107English.size))+7);console.log('Missing107 real offline synthesized and decoded speech',JSON.stringify(voices));
+  assert.equal(voices.ms.count,await t.evaluate(()=>new Set(missing107texts().map(x=>x.split('|')[0])).size+6));assert.equal(voices.en.count,(await t.evaluate(()=>missing107English.size))+6);console.log('Missing107 real offline synthesized and decoded speech',JSON.stringify(voices));
   await t.goto(url);await t.waitForFunction(()=>!!document.querySelector('.status11.ok,.status11.failed'),null,{timeout:180000});
   assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.match(await t.locator('.status11').innerText(),new RegExp('sedia di luar talian.*v'+fs.readFileSync('assets9.js','utf8').match(/lga-v11-play(\d+)/)[1]));assert.deepEqual(errors,[]);
   console.log('Missing107 actual offline relaunch and interaction PASS',engine)
