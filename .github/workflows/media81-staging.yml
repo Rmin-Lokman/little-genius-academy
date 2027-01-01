@@ -1,0 +1,55 @@
+name: Offline media resilience release 81
+on:
+  push:
+    branches: [prototype-media81]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/media81-build.cjs
+          node qa/release-integrity.cjs lga-v11-play081
+          node qa/worker48.cjs
+          node --check sw.js
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"; cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Block three image URLs and verify exact embedded offline bytes
+        run: |
+          python3 qa/media81-block.py > /tmp/media81-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/media81-test.cjs ${{ matrix.engine }}
+      - name: Materialize tested bytes
+        run: tar -czf "$RUNNER_TEMP/media81.tar.gz" assets9.js sw.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media81-${{ matrix.engine }}
+          path: ${{ runner.temp }}/media81.tar.gz
+  candidate:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: media81-webkit
+          path: ${{ runner.temp }}/deliver
+      - run: |
+          tar -xzf "$RUNNER_TEMP/deliver/media81.tar.gz"
+          node qa/release-integrity.cjs lga-v11-play081
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js
+          git commit -m "Materialize exact verified offline binary image fallback"
+          git push origin "HEAD:refs/heads/candidate-release81-${GITHUB_SHA:0:12}"
