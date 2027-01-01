@@ -6,7 +6,12 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
  const browser=await pw[engine].launch({headless:true,...(gate?{proxy:{server:gate.url}}:{})});
  try{
   const ctx=await browser.newContext({viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});
-  await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.abort('internetdisconnected'));
+  let blockedSync=0;
+  await ctx.route('**/*',r=>{
+   const u=new URL(r.request().url());
+   if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){blockedSync++;return r.fulfill({status:503,headers:{'access-control-allow-origin':'*','content-type':'application/json','cache-control':'no-store'},body:'{"error":"simulated offline-sync outage"}'})}
+   return u.origin===new URL(url).origin?r.continue():r.abort('internetdisconnected')
+  });
   const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.log('Page error',e.message)});
   const response=await t.goto(url,{waitUntil:'domcontentloaded'});assert.ok(response.ok(),response.status());
   await t.waitForFunction(()=>typeof OFFLINE_CACHE!=='undefined'&&!!document.querySelector('.status11'),null,{timeout:120000});
@@ -16,6 +21,7 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
   await t.waitForFunction(async()=>!(await unavailable21()).length,null,{timeout:180000});
   const inventory=await t.evaluate(()=>({release:OFFLINE_CACHE,count:OFFLINE_ASSETS.length,controller:!!navigator.serviceWorker.controller}));
   console.log('PUBLIC ONLINE AND CACHE READY',JSON.stringify(inventory));assert.ok(inventory.count>=700);
+  await t.waitForFunction(()=>phase8==='retry',null,{timeout:30000});assert.ok(blockedSync>0);assert.deepEqual(await t.evaluate(()=>sync8.mine),[0,0,0]);console.log('PUBLIC sync outage handled without changing locally stored stars');
   const files=['index.html','assets9.js','sw.js','weather96-scene.webp','weather96-correct.webp','count97-atlas.webp'];
   for(const f of files){const actual=await (await fetch(url+f+'?verify97='+Date.now(),{cache:'no-store'})).arrayBuffer();const sha=crypto.createHash('sha256').update(Buffer.from(actual)).digest('hex');assert.equal(sha,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),f)}
   console.log('PUBLIC six exact published files match candidate');

@@ -28,3 +28,12 @@ jobs:
           npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/live97.cjs ${{ matrix.engine }}
+
+  score-service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node qa/live-score97.cjs
