@@ -8,7 +8,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
  try{
   const ctx=await browser.newContext({viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});
   await ctx.route('https://**/*',r=>r.abort('internetdisconnected'));
-  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.log('pageerror',e.message)});
+  const t=await ctx.newPage(),errors=[];t.on('console',m=>{if(['warning','error'].includes(m.type()))console.log('Browser '+m.type()+': '+m.text())});t.on('pageerror',e=>{errors.push(e.message);console.log('pageerror',e.message)});
   await t.goto(url+'test22.html');await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
   await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:180000});
   assert.equal((await t.evaluate(()=>unavailable21())).length,0);
@@ -31,7 +31,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
   });
   assert.equal(voices.ms.count,await t.evaluate(()=>new Set(help105texts().map(x=>x.split('|')[0])).size));assert.equal(voices.en.count,await t.evaluate(()=>help105English.size));console.log('Help105 real offline synthesized and decoded speech',JSON.stringify(voices));
   await t.goto(url);await t.waitForFunction(()=>!!document.querySelector('.status11.ok,.status11.failed'),null,{timeout:180000});
-  assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.match(await t.locator('.status11').innerText(),new RegExp('sedia di luar talian.*v'+fs.readFileSync('assets9.js','utf8').match(/lga-v11-play(\d+)/)[1]));assert.deepEqual(errors,[]);
+  assert.equal((await t.evaluate(()=>unavailable21())).length,0);console.log('Help105 readiness state',JSON.stringify(await t.evaluate(()=>({check11,offlineProblem45,voice104stats,yatiOk9}))));assert.match(await t.locator('.status11').innerText(),new RegExp('sedia di luar talian.*v'+fs.readFileSync('assets9.js','utf8').match(/lga-v11-play(\d+)/)[1]));assert.deepEqual(errors,[]);
   console.log('Help105 actual offline relaunch and interaction PASS',engine)
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

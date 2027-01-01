@@ -38,6 +38,8 @@ jobs:
             test "$(identify -format '%wx%h' "$RUNNER_TEMP/help105-$name-normalized.png")" = 1250x1250
             cwebp -quiet -q 83 "$RUNNER_TEMP/help105-$name-normalized.png" -o help105-$name.webp
           done
+          node qa/voice104-build.cjs
+          node qa/voice104-check.cjs
           node --check help105.js
           node qa/help105-build.cjs
           node qa/help105-adapt.cjs
