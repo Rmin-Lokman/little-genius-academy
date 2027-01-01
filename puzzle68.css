@@ -14,7 +14,7 @@
 .puz68lens{position:absolute;right:2px;bottom:2px;font-size:18px;padding:3px;background:#fff;border-radius:12px;line-height:1}
 .puz68preview[aria-pressed=true] .puz68lens{background:#ffda79}
 .puz68piecewrap{display:grid;justify-items:center;gap:4px}
-.puz68piece{width:clamp(78px,14dvh,130px);border:4px solid #fff;border-radius:15px;background:#ffeea6;touch-action:none;box-shadow:0 6px 0 #cf9f38,0 8px 15px #25455344;animation:puz68arrive .22s ease-out}
+.puz68piece{width:clamp(86px,14dvh,130px);border:4px solid #fff;border-radius:15px;background:#ffeea6;touch-action:none;box-shadow:0 6px 0 #cf9f38,0 8px 15px #25455344;animation:puz68arrive .22s ease-out}
 .puz68piece:focus-visible,.puz68slot:focus-visible,.puz68preview:focus-visible{outline:4px solid #ffbe32;outline-offset:1px}
 .puz68count{font-weight:900;color:#123e58;background:#fff;border-radius:20px;padding:3px 14px;font-size:clamp(15px,2.8vw,20px);font-variant-numeric:tabular-nums;line-height:1.2}
 .puz68dragging{opacity:.45}.puz68ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);border:3px solid #fff;border-radius:13px;overflow:hidden;box-shadow:0 10px 20px #10283e77;box-sizing:border-box}
@@ -22,5 +22,5 @@
 @keyframes puz68arrive{from{transform:scale(.88);opacity:.6}to{transform:scale(1);opacity:1}}
 @keyframes puz68snap{50%{transform:scale(.91)}}@keyframes puz68finish{45%{transform:scale(1.035)}}
 @media(min-width:700px) and (min-height:660px){.k9.quest18 .puz68board.choices16{width:min(62vw,46dvh,440px)}.puz68tray{gap:40px}.puz68preview,.puz68piece{width:clamp(110px,15dvh,145px)}}
-@media(orientation:landscape) and (max-height:620px){.k9.quest18 .puz68layout{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px}.k9.quest18 .puz68board.choices16{width:min(45vw,55dvh,300px)}.puz68tray{gap:14px}.puz68preview,.puz68piece{width:clamp(64px,19dvh,100px)}.puz68count{font-size:14px}}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .puz68layout{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px}.k9.quest18 .puz68board.choices16{width:min(45vw,55dvh,300px)}.puz68tray{gap:14px}.puz68preview{width:clamp(70px,19dvh,100px)}.puz68piece{width:clamp(82px,20dvh,108px)}.puz68count{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.puz68piece,.puz68snap,.puz68complete .puz68board{animation:none}}
