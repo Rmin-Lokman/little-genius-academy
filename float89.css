@@ -1,0 +1,100 @@
+.k9.quest18 .stage16.float89stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:5px;min-height:0;max-height:none}
+.k9.quest18 .stage16.float89stage .meter16{margin:3px auto;padding:3px 8px}
+.k9.quest18 .float89board{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center;gap:9px;width:100%}
+.k9.quest18 .stage16.float89stage .float89target{display:grid;place-items:center;position:relative;padding:4px;margin:0;min-height:0;width:min(82vw,27dvh,320px);max-width:100%;aspect-ratio:1;border:4px solid #fff;border-radius:24px;background:#fff6df;box-shadow:0 5px #8aafad;overflow:hidden}
+.float89art{display:block;width:100%;height:100%;aspect-ratio:1;background-image:url('./float89-scene.webp');background-size:500% 500%;background-repeat:no-repeat;border-radius:16px}
+.float89optart{background-image:url('./float89-correct.webp')}
+.float89wrongart{background-image:url('./float89-wrong.webp')}
+.k9.quest18 .stage16.float89stage .choices16.float89choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:760px;margin:0}
+.float89tile{min-width:0;display:grid;justify-items:center;gap:5px;width:100%}
+.k9.quest18 .stage16.float89stage .answer16.float89answer{min-height:0;height:clamp(112px,20dvh,225px);width:100%;padding:4px 5px 6px;background:linear-gradient(145deg,#fff,#e8f8ff);border:3px solid #fff;border-radius:20px;box-shadow:0 5px #8caec9;color:#123d54;touch-action:none}
+.float89choice{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;width:100%;height:100%;gap:3px}
+.float89choice .float89art{width:auto;height:auto;max-height:100%;max-width:100%;aspect-ratio:1;min-width:0;min-height:0;width:min(100%,12dvh,140px);border-radius:12px}
+.float89choice b{font-size:clamp(14px,3.7vw,23px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center;color:#133c53;max-width:100%;overflow-wrap:break-word}
+.float89words{grid-template-rows:1fr}
+.float89words b{font-size:clamp(17px,4.6vw,30px);line-height:1.18}
+.k9.quest18 .float89stage .float89listen{display:grid;place-items:center;width:48px;height:48px;padding:10px;border:3px solid #fff;border-radius:50%;background:#c9f3ee;color:#155569;box-shadow:0 3px #6daea9}
+.k9.quest18 .float89stage .float89listen svg{width:100%;height:100%}
+.float89check{position:absolute;right:5px;top:5px;background:#148d65;color:white;width:43px;height:43px;border-radius:50%;font-size:30px;font-weight:900;place-items:center}.float89check:not([hidden]){display:grid}
+.float89complete .float89target{animation:float89win .35s ease}
+@keyframes float89win{45%{transform:scale(1.035)}}
+@media(max-width:360px){.float89choice b{font-size:clamp(13px,3.6vw,17px)}.float89words b{font-size:17px}.float89choice .float89art{width:min(100%,11dvh,110px)}.k9.quest18 .stage16.float89stage .float89target{width:min(78vw,24dvh,210px)}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.float89stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.float89stage) .say9{font-size:clamp(17px,2.9vw,22px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.float89stage) .host9{width:46px!important}
+ .k9.quest18 .stage16.float89stage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:3px 7px;align-items:center}
+ .k9.quest18 .float89board{display:contents}
+ .k9.quest18 .stage16.float89stage .meter16{grid-column:2;grid-row:1;width:min(98%,470px);margin:0!important;font-size:15px;align-self:start}
+ .k9.quest18 .stage16.float89stage .float89target{grid-column:1;grid-row:1/3;align-self:center;width:min(43vw,calc(100dvh - 173px),290px)}
+ .k9.quest18 .stage16.float89stage .float89choices{grid-column:2;grid-row:2;align-self:center}
+ .k9.quest18 .stage16.float89stage .answer16.float89answer{height:clamp(100px,31dvh,165px)}
+ .k9.quest18 .float89stage .float89listen{width:48px;height:48px}
+ .float89choice .float89art{width:min(100%,16dvh,125px)}
+ .float89choice b{font-size:clamp(13px,2.3vw,18px)}
+ .float89words b{font-size:clamp(16px,2.8vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){.float89complete .float89target{animation:none}}
+/* Explicit square sizing avoids percentage-height collapse in WebKit grids. */
+.k9.quest18 .stage16.float89stage .float89target{--float-size:min(82vw,27dvh,320px);width:var(--float-size);height:var(--float-size);aspect-ratio:auto}
+.float89target>.float89art{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);aspect-ratio:auto}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18:has(.float89stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.float89stage) .host9{width:44px!important}
+ .k9.quest18:has(.float89stage) .say9{font-size:clamp(16px,5.3vw,19px)!important;line-height:1.13!important;min-height:43px!important;padding:5px 7px!important}
+ .k9.quest18 .stage16.float89stage .float89target{--float-size:min(76vw,21dvh,190px)}
+ .k9.quest18 .float89board{gap:6px}
+ .k9.quest18 .stage16.float89stage .answer16.float89answer{height:108px}
+ .k9.quest18 .float89stage .float89listen{width:54px;height:54px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.float89stage .float89target{--float-size:min(43vw,calc(100dvh - 172px),290px)}
+}
+/* Let a longer answer occupy its own row; shrink its picture, never cover text. */
+.float89choice .float89art{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:1}
+@media(max-width:360px) and (orientation:portrait){.float89choice .float89art{height:min(100%,61px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){.float89choice .float89art{height:min(100%,67px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.float89stage) .say9{font-size:clamp(16px,2.5vw,20px)!important;line-height:1.1!important}
+ .k9.quest18 .stage16.float89stage .float89target{--float-size:min(43vw,calc(100dvh - 198px),290px);--body-size:min(43vw,calc(100dvh - 198px),290px)}
+ .k9.quest18 .stage16.float89stage .float89answer{height:clamp(94px,27dvh,155px)}
+ .k9.quest18 .float89stage .float89listen{width:58px;height:58px}
+ .float89choice .float89art{height:min(100%,60px);width:auto}
+}
+
+/* On correct selection, the packed item becomes a visible token on the scene. */
+.float89result{display:none;position:absolute;left:5px;bottom:5px;width:42%;height:42%;background:#fff;border:3px solid #fff;border-radius:13px;box-shadow:0 4px 9px #16375058;z-index:2}.float89result:not([hidden]){display:block;animation:float89drop .38s cubic-bezier(.21,.82,.36,1.2)}.float89result>.float89art{width:100%;height:100%;border-radius:9px}.float89check{z-index:3}@keyframes float89drop{0%{transform:translateY(25%) scale(.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.float89result:not([hidden]){animation:none}}
+
+
+/* Original interactive experiment panel; diagram is a qualitative illustration, not a numerical solver. */
+.float89preview,.float89diagram{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#fff6d9,#edfaff);border:2px solid #afd7e8}
+.float89preview{position:absolute;inset:6%;z-index:1;border-radius:16px}
+.float89preview[hidden]{display:none}
+.float89preview .f89water,.float89diagram .f89water{position:absolute;inset:39% 4% 5%;border-radius:5px 5px 12px 12px;background:linear-gradient(180deg,#6ce4faad,#35bde8d6 30%,#18a3d9);border:2px solid #37a4bd;box-shadow:inset 0 5px 0 #d1fbff99}
+.float89preview .f89water::before,.float89diagram .f89water::before{content:"";position:absolute;left:0;right:0;top:1px;height:5px;border-radius:45%;background:#e7fdff}
+.float89preview .f89thing,.float89diagram .f89thing{position:absolute;left:50%;top:45%;width:26%;aspect-ratio:1;background:linear-gradient(135deg,#98d6bd,#12918b 62%,#074b62);border-radius:24%;transform:translate(-50%,-50%);box-shadow:0 4px 5px #15576969;z-index:2}
+.float89preview .f89-metal{border-radius:50%;width:24%;background:radial-gradient(circle at 32% 25%,#f2f5f8,#8795a3 38%,#414d61 85%)}
+.float89preview .f89-cork{border-radius:45%;width:22%;height:32%;background:radial-gradient(circle at 36% 27%,#ffcea0,#b8732a 72%);border:3px solid #8c5127}
+.float89preview .f89-clay{width:48%;height:23%;border-radius:18% 18% 46% 46%;background:linear-gradient(#ffad72 17%,#c56f42 18%,#a74825);border:2px solid #a14d2c}
+.float89preview .f89-duck{width:39%;height:22%;border-radius:48% 48% 45% 47%;background:radial-gradient(circle at 24% 20%,#ffffad,#f6be15 74%);box-shadow:0 2px 4px #4a6655}
+.float89preview .f89-duck::before{content:"";position:absolute;right:3%;top:-48%;width:46%;aspect-ratio:1;background:#ffd544;border-radius:50%}
+.float89preview .f89-duck::after{content:"";position:absolute;right:-12%;top:1%;width:24%;height:15%;background:#ed8626;border-radius:50%}
+.float89preview .f89-ice{border-radius:25%;background:linear-gradient(130deg,#fff,#9bd7ef 52%,#6aaecc);border:2px solid #d8f7fb}
+.float89preview .f89-bubble{border-radius:50%;width:14%;border:2px solid #fcffff;background:radial-gradient(circle at 23% 22%,#fff,#9ce3ef55 55%,#68bbd5);box-shadow:none}
+.float89preview .f89-end-float{top:40%}.float89preview .f89-end-sink{top:80%}.float89preview .f89-end-neutral{top:63%}
+.float89preview.f89run .f89thing{animation:f89drop .8s cubic-bezier(.2,.8,.32,1) both}
+.float89preview.f89run .f89-bubble{animation:f89rise .8s ease-out both}
+.float89preview.f89run .f89water::before{animation:f89ripple .45s ease-out 2}
+@keyframes f89drop{from{top:10%;opacity:.85}to{opacity:1}}
+@keyframes f89rise{from{top:84%}to{top:40%}}
+@keyframes f89ripple{0%{transform:scaleY(.5)}50%{transform:scaleY(2)}100%{transform:scaleY(1)}}
+.float89testBadge{position:absolute;left:4px;right:4px;bottom:4px;padding:4px;display:flex;align-items:center;justify-content:center;gap:3px;border:2px solid #fff;background:#086e74;color:#fff;font-size:clamp(13px,3vw,17px);font-weight:900;line-height:1.05;border-radius:10px;z-index:2}
+.float89testBadge svg{flex:0 0 18px;width:18px;height:18px}
+.float89complete .float89testBadge{display:none}.float89complete .float89result{z-index:3}
+.float89diagram{background-image:none!important}
+.float89diagram.f89neutral .f89thing{top:64%}.float89diagram.f89sink .f89thing{top:80%}
+.float89diagram.f89berg .f89thing{width:58%;height:76%;border-radius:0;clip-path:polygon(50% 0%,92% 27%,99% 38%,84% 75%,50% 100%,17% 79%,2% 38%,15% 19%);background:linear-gradient(130deg,#f8fdff,#81cbe8 55%,#338cc1)}
+.float89diagram.f89berg-low .f89water{inset:22% 4% 5%}.float89diagram.f89berg-low .f89thing{top:54%}
+.float89diagram.f89berg-high .f89water{inset:69% 4% 5%}.float89diagram.f89berg-high .f89thing{top:53%}
+.float89choice .float89diagram{min-width:45px;aspect-ratio:1}
+@media(prefers-reduced-motion:reduce){.float89preview.f89run .f89thing,.float89preview.f89run .f89water::before{animation:none}}
