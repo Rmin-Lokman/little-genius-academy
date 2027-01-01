@@ -81,12 +81,6 @@ jobs:
         run: |
           node qa/voice56-inventory.cjs
           node qa/lean56-speech.mjs
-      - name: Full offline checks
-        run: |
-          cp sw.js "$RUNNER_TEMP/maze69-pristine-sw.js"
-          node qa/quota37.cjs
-          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/maze69-http.log 2>&1 &
-          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/offline.cjs ${{ matrix.engine }}
       - name: Exhaustive offline interaction tests in fresh browser processes
         run: |
           for suite in jar76 wau77 paint79 pop80 science83; do
@@ -95,11 +89,17 @@ jobs:
             TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/isolated82.cjs ${{ matrix.engine }} "$suite"
             wait "$PID" || true
           done
+      - name: Full offline checks
+        run: |
+          cp sw.js "$RUNNER_TEMP/maze69-pristine-sw.js"
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/maze69-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/offline.cjs ${{ matrix.engine }}
       - name: Package materialized exact tested files
         run: |
           cp "$RUNNER_TEMP/maze69-pristine-sw.js" sw.js
           node qa/worker48.cjs
-          tar -czf "$RUNNER_TEMP/maze69-materialized.tar.gz" assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          tar -czf "$RUNNER_TEMP/maze69-materialized.tar.gz" assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs qa/science65-check.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: maze69-material-${{ matrix.engine }}
@@ -127,6 +127,6 @@ jobs:
           node qa/worker48.cjs
           git config user.name "Little Genius QA"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git add assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs qa/science65-check.cjs
           git commit -m "Materialize release 83 exact tested candidate"
           git push origin "HEAD:refs/heads/candidate-release83-${GITHUB_SHA:0:12}"

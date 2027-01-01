@@ -14,7 +14,8 @@ const pw=require('playwright'),assert=require('node:assert/strict');
   await assert.rejects(fetch(url));
   if(engine==='chromium')await ctx.setOffline(true);else await ctx.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>false}));
   // New document after origin loss; all scripts and assets must load from the service worker.
-  await t.goto(url+'test22.html');await t.waitForFunction(()=>typeof ctx9!=='undefined'&&!!navigator.serviceWorker.controller,null,{timeout:60000});
+  await t.goto(url+'test22.html');await t.waitForFunction(()=>typeof ctx9!=='undefined'&&!!navigator.serviceWorker.controller&&typeof win9==='function'&&win9.toString().includes('game.testPass=true'),null,{timeout:60000});
+  assert.ok(await t.evaluate(()=>window.realSay56!==say9&&win9.toString().includes('game.testPass=true')),'offline diagnostic overrides loaded');
   await require('./'+suite+'-layout.cjs')(t);
   assert.deepEqual(errors,[]);assert.equal((await t.evaluate(()=>unavailable21())).length,0);
   console.log('Isolated offline exhaustive layout',suite,engine,'PASS');

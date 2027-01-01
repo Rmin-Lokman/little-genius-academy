@@ -15,6 +15,8 @@ t=edit(t,' engine.close();'," let science83Count=0;for(const phrase of science83
 t=edit(t,'...young60texts()','...young60texts(),...science83texts()');write('test22.js',t);
 sw=sw.replaceAll(prior,release).replace(/play082/g,'play083').replace(/\/\/ Kampung Bijak release 82[^\n]*/,'// Kampung Bijak release 83');
 sw=sw.replace(/^const OFFLINE_ASSETS=\[[^\n]+\];$/m,'const OFFLINE_ASSETS='+JSON.stringify(assets)+';');
+// Offline diagnostic page is embedded under the exact canonical name; unlike application assets it is not in the production asset manifest.
+const fixture=read('test22.html');assert.match(fixture,/src="\.\/test22\.js\?[^"\s]+"/);write('test22.html',fixture.replace(/src="\.\/test22\.js\?[^"\s]+"/,'src="./test22.js"'));
 const embedded=sw.match(/^const bundled20=(\{[^\n]+\});$/m),saved=JSON.parse(embedded[1]);for(const p of ['assets9.js','index.html','test22.html','test22.js','science83-data.js','science83.js','science83.css'])saved[p]=read(p);
 sw=sw.replace(embedded[0],'const bundled20='+JSON.stringify(saved)+';');const sizes={},hashes={};for(const p of assets){const b=fs.readFileSync(p==='./'?'index.html':p.slice(2));sizes[p]=b.length;hashes[p]=digest(b)}
 sw=sw.replace(/^    const sizes=\{[^\n]+\};$/m,'    const sizes='+JSON.stringify(sizes)+';').replace(/^    const hashes=\{[^\n]+\};$/m,'    const hashes='+JSON.stringify(hashes)+';');
