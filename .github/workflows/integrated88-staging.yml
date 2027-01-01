@@ -89,6 +89,7 @@ jobs:
       - run: node qa/shape85-check.cjs
       - run: node qa/sense86-check.cjs
       - run: node qa/word87.cjs
+      - run: node qa/tumbuh36.cjs
       - if: matrix.engine == 'chromium'
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)

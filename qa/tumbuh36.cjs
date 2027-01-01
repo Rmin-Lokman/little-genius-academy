@@ -49,7 +49,7 @@ let common=0,languageIndependent=0,languageSpecific=0;
 for(const m of catalog16){
  state.lang='ms';keep20(m.id,[]);const bm=book19(m),first=bm.bank16.slice(0,500).map(q=>identity17(m,q));keep20(m.id,first);
  state.lang='en';keep20(m.id,[]);const en=book19(m);
- if(language36(m)){languageSpecific++;assert.equal(en.total17,en.bank16.length)}
+ if(language36(m)&&m.cat!=='suku'){languageSpecific++;assert.equal(en.total17,en.bank16.length)}
  else{
   languageIndependent++;const overlap=pool20(m).filter(q=>first.includes(identity17(m,q))).length;
   common+=overlap;assert.equal(en.total17-en.bank16.length,overlap,m.id);
