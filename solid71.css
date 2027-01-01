@@ -1,0 +1,47 @@
+/* 3-D toy construction: each cube has a top and side face. Colour identifies position; it does not generate new puzzles. */
+.k9.quest18 .stage16.solid71stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:8px;min-height:0}
+.k9.quest18 .stage16.solid71stage .meter16{margin:4px auto;padding:4px 8px}
+.k9.quest18 .solid71board{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center;align-items:center;width:100%}
+.k9.quest18 .stage16.solid71stage .solid71target{display:grid;place-items:center;position:relative;width:min(91vw,420px);max-width:100%;padding:8px 12px 6px;margin:0;min-height:0;gap:3px;border-radius:24px;background:#fff9e7;border:4px solid white;box-shadow:0 6px #ceac6c;color:#15445c}
+.solid71shape{display:flex;justify-content:center;align-items:end;gap:clamp(4px,1.1vw,9px);width:100%;height:100%;padding:8px 8px 3px;box-sizing:border-box}
+.solid71tower{display:flex;flex-direction:column;align-items:center;justify-content:end;flex:1;min-width:0;height:100%;padding-right:4px}
+.solid71pile{display:flex;flex-direction:column;justify-content:end;align-items:center;width:100%}
+.solid71cube{display:block;position:relative;width:100%;height:var(--solid-cube);background:linear-gradient(150deg,#fff3,var(--solid-col));border:1px solid #fff9;border-radius:2px;box-sizing:border-box;box-shadow:inset 0 -2px #0002}
+.solid71cube:before{content:'';position:absolute;left:0;right:0;top:-4px;height:5px;background:var(--solid-col);filter:brightness(1.3);transform:skewX(-36deg);transform-origin:bottom left;border-radius:2px}
+.solid71cube:after{content:'';position:absolute;right:-4px;top:-1px;bottom:0;width:4px;background:var(--solid-col);filter:brightness(.7);transform:skewY(-45deg);transform-origin:bottom left}
+.solid71base{display:grid;place-items:center;width:100%;height:24px;border-radius:5px;background:var(--solid-col);color:#fff;box-shadow:0 3px #143e5855;font:900 14px/1 system-ui}
+.solid71tag{font-size:clamp(16px,4vw,22px);font-weight:900;line-height:1.15}
+.solid71target .solid71shape{--solid-cube:clamp(12px,2.7dvh,23px);height:clamp(130px,26dvh,245px);width:min(100%,330px)}
+.k9.quest18 .stage16.solid71stage .choices16.solid71choices{display:grid;grid-template-columns:repeat(var(--solid-options),minmax(0,1fr));gap:7px;width:100%;max-width:760px;margin:0}
+.solid71choice{min-width:0;display:grid;gap:6px;justify-items:center;width:100%}
+.k9.quest18 .stage16.solid71stage .answer16.solid71answer{width:100%;min-height:0;height:clamp(105px,19dvh,202px);padding:5px 3px;background:linear-gradient(145deg,#fff,#e2f3ff);border:3px solid #fff;border-radius:18px;box-shadow:0 5px #8fb6d3;color:#133e54;touch-action:none}
+.solid71answer .solid71shape{--solid-cube:clamp(9px,1.9dvh,17px);height:100%;padding:4px 3px 0;gap:3px}
+.solid71answer .solid71base{height:19px;font-size:11px}
+.k9.quest18 .solid71stage .solid71listen{display:grid;place-items:center;width:48px;height:48px;padding:10px;border:3px solid #fff;border-radius:50%;background:#c9f3ee;color:#125b65;box-shadow:0 3px #6daea9}
+.k9.quest18 .solid71stage .solid71listen svg{width:100%;height:100%}
+.solid71tick{position:absolute;right:5px;top:5px;border-radius:50%;background:#138a5b;color:white;font-weight:900;font-size:36px;width:48px;height:48px;place-items:center}
+.solid71tick:not([hidden]){display:grid}.solid71complete .solid71target{animation:solid71win .35s ease}
+@keyframes solid71win{45%{transform:scale(1.035)}}
+@media(max-width:360px){.solid71answer .solid71shape{gap:2px;padding-inline:2px}.solid71answer .solid71base{font-size:10px;height:16px}.solid71answer .solid71tower{padding-right:2px}.solid71answer .solid71cube:after{width:2px;right:-2px}.solid71answer .solid71cube:before{height:3px;top:-2px}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.solid71stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.solid71stage) .say9{font-size:clamp(18px,3vw,23px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.solid71stage) .host9{width:46px!important}
+ .k9.quest18 .solid71board{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:8px;align-items:start}
+ .k9.quest18 .stage16.solid71stage .solid71target{width:100%;padding:4px}
+ .solid71target .solid71shape{--solid-cube:clamp(13px,4dvh,22px);height:clamp(115px,37dvh,200px)}
+ .k9.quest18 .stage16.solid71stage .answer16.solid71answer{height:clamp(100px,33dvh,170px)}
+ .solid71answer .solid71shape{--solid-cube:clamp(10px,3.1dvh,16px)}
+ .k9.quest18 .solid71stage .solid71listen{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){.solid71complete .solid71target{animation:none}}
+
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.solid71stage{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr;gap:3px 6px;align-items:center}
+ .k9.quest18 .solid71board{display:contents}
+ .k9.quest18 .stage16.solid71stage .meter16{grid-column:2;grid-row:1;width:min(98%,470px);margin:0!important;font-size:15px;align-self:start}
+ .k9.quest18 .stage16.solid71stage .solid71target{grid-column:1;grid-row:1/3;align-self:center}
+ .k9.quest18 .stage16.solid71stage .solid71choices{grid-column:2;grid-row:2;align-self:center}
+ .k9.quest18 .stage16.solid71stage .answer16.solid71answer{height:clamp(90px,30dvh,155px)}
+ .k9.quest18 .solid71stage .solid71listen{width:54px;height:54px}
+}

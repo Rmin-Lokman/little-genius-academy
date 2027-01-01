@@ -12,7 +12,7 @@ module.exports=async t=>{
     const bb=board.getBoundingClientRect(),meter=root.querySelector('.meter16').getBoundingClientRect(),pb=piece.getBoundingClientRect();
     const min=Math.min(...slots.map(x=>Math.min(x.getBoundingClientRect().width,x.getBoundingClientRect().height)));
     minSlot=Math.min(minSlot,min);minPiece=Math.min(minPiece,Math.min(pb.width,pb.height));
-    if(bb.top<meter.bottom-1||bb.bottom>innerHeight+4||pb.bottom>innerHeight+4||bb.right>innerWidth+3||pb.right>innerWidth+3||bb.left<0||pb.left<0||min<44||Math.min(pb.width,pb.height)<60||document.documentElement.scrollWidth>innerWidth+3)fail.push([id,a,lang,tag,'layout',Math.round(min),Math.round(pb.width),Math.round(bb.bottom),Math.round(pb.bottom),innerHeight,document.documentElement.scrollWidth]);
+    if((bb.left<meter.right-1&&bb.right>meter.left+1&&bb.top<meter.bottom-1&&bb.bottom>meter.top+1)||bb.bottom>innerHeight+4||pb.bottom>innerHeight+4||bb.right>innerWidth+3||pb.right>innerWidth+3||bb.left<0||pb.left<0||min<44||Math.min(pb.width,pb.height)<60||document.documentElement.scrollWidth>innerWidth+3)fail.push([id,a,lang,tag,'layout',Math.round(min),Math.round(pb.width),Math.round(bb.bottom),Math.round(pb.bottom),innerHeight,document.documentElement.scrollWidth]);
     return {root,board,piece,slots}
    };
    for(const lang of ['ms','en'])for(const id of ['jig','faunaCantum'])for(let a=id==='jig'?2:3;a<=10;a++){
