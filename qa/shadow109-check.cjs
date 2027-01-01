@@ -4,7 +4,7 @@ const code=files.map(f=>fs.readFileSync(f,'utf8').replace(/if.*currentScript.*in
 const marks=new Map(),ctx=vm.createContext({console,assert,localStorage:{getItem:k=>marks.get(k)||null,setItem:(k,v)=>marks.set(k,v)},document:{createElement(){return {querySelector(){}}},getElementById(){return null},documentElement:{},addEventListener(){}},setTimeout(){},clearTimeout(){},navigator:{onLine:false},window:{addEventListener(){}},Audio:class{play(){return Promise.resolve()}pause(){}}});
 const r=vm.runInContext(code+String.raw`
 (()=>{
- state=defaults();sharedHistory36=false;const m=catalog16.find(x=>x.id==='same'),counts={},ids=new Map(),seenArt=new Set();
+ state=defaults();sharedHistory36=false;const m=catalog16.find(x=>x.id==='bayang'),counts={},ids=new Map(),seenArt=new Set();
  assert.equal(m.min,3);assert.equal(shadow109rows.length,50);
  for(let i=0;i<50;i++){const r=shadow109rows[i];assert.equal(r[8],Math.floor(i/25));assert.ok(r.every(v=>v!==''));assert.ok(shadow109art(i).includes('data-object="'+i+'"'));seenArt.add(shadow109art(i))}
  assert.equal(seenArt.size,50);for(const k of [0,2,3,4,5,6,7])assert.equal(new Set(shadow109rows.map(r=>r[k])).size,50,'distinct metadata '+k);let checks=0;
@@ -15,7 +15,7 @@ const r=vm.runInContext(code+String.raw`
   for(const q of pool){
    const r=q.shadow109,n=a===3?2:a===4?3:4;
    assert.equal(q.right,shadow109art(r.i));assert.equal(q.cue,shadow109art(r.i,true));assert.equal(r.ids[0],r.i);assert.equal(q.opts.length,n);assert.equal(new Set(q.opts).size,n);assert.equal(q.opts.filter(v=>v===q.right).length,1);
-   assert.deepEqual(q.opts,r.ids.map(shadow109art));assert.ok(r.ids.every(i=>i>=0&&i<50));assert.equal(new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size,n);
+   assert.deepEqual(q.opts,r.ids.map(i=>shadow109art(i)));assert.ok(r.ids.every(i=>i>=0&&i<50));assert.equal(new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size,n);
    assert.equal(r.tag,shadow109rows[r.i][0]);assert.equal(identity17(m,q),factCode20(q.fact20));const id=identity17(m,q);
    if(ids.has(r.tag))assert.equal(id,ids.get(r.tag));else ids.set(r.tag,id);
    assert.ok(q.voice.every(v=>v&&tx9(v)&&!v.includes('undefined')));checks++

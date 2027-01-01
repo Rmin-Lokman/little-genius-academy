@@ -49,3 +49,5 @@
  .k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:76px;padding:3px;border-width:3px}
  .k9.quest18 .stage16.shadow109stage .shadow109choices .shadow109art{max-width:84px}
 }
+
+@media(orientation:landscape) and (max-height:430px){.k9.quest18 .stage16.shadow109stage .shadow109choices{grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:5px}.k9.quest18 .stage16.shadow109stage .shadow109target{width:141px;min-height:141px!important;max-height:141px}.k9.quest18 .shadow109target .shadow109art{max-width:122px}.k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:84px;padding:2px}.k9.quest18 .stage16.shadow109stage .shadow109choices .shadow109art{max-width:77px}}
