@@ -5,14 +5,14 @@ const r=vm.runInContext(code+String.raw`
 (()=>{
  state=defaults();sharedHistory36=false;const m=catalog16.find(x=>x.id==='sos'),expected=[0,1,2,3,4,5,6,7,8,9,8,13,11,1,4,13,15,16,17,18,19,20,21,22,23],counts={},legacy={},idms=new Map();let checks=0;
  assert.equal(help105rows.length,25);assert.equal(help105roles.length,25);assert.deepEqual(help105rows.map(x=>x[2]),expected);
- for(const n of [1,4,5])assert.equal(new Set(help105rows.map(x=>x[n])).size,25);
+ for(const n of [1,4,5,6])assert.equal(new Set(help105rows.map(x=>x[n])).size,25);
  for(const lang of ['ms','en'])for(let a=4;a<=10;a++){
   state.lang=lang;p().age=a;keep20(m.id,[]);const pool=pool20(m),bank=book19(m).bank16,rows=bank.filter(q=>q.help105),older=bank.filter(q=>!q.help105),eligible=help105rows.filter(x=>x[0]<=a).length;
   assert.equal(rows.length,eligible,lang+a);assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length);assert.ok(rows.every(q=>appropriate34(m,q,a)));
   assert.ok(rows.every((q,i)=>bank[i]===q));assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);assert.equal(new Set(rows.map(q=>q.help105.i)).size,rows.length);
   for(const q of rows){
-   const r=q.help105,[min,tag,correct,wrong,line,why]=help105rows[r.i],id=identity17(m,q);
-   assert.equal(r.tag,tag);assert.equal(r.min,min);assert.ok(min<=a);assert.equal(q.right,help105choice(expected[r.i]));assert.equal(q.voice[0],line);assert.equal(r.why,why);assert.equal(option17(q,q.right)[0],help105roles[correct]);
+   const r=q.help105,[min,tag,correct,wrong,line,why,display]=help105rows[r.i],id=identity17(m,q);
+   assert.equal(r.tag,tag);assert.equal(r.min,min);assert.ok(min<=a);assert.equal(q.right,help105choice(expected[r.i]));assert.equal(q.voice[0],line);assert.equal(r.why,why);assert.equal(r.display,display);assert.equal(prompt30(m,q),tx9(display));assert.equal(option17(q,q.right)[0],help105roles[correct]);
    assert.equal(q.opts.length,a===4?2:3);assert.equal(new Set(q.opts).size,q.opts.length);assert.equal(new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size,q.opts.length);
    assert.equal(wrong.length,2);assert.ok(wrong.every(d=>d!==correct&&d>=0&&d<25));
    for(const v of q.opts){const opt=r.ids.find(j=>v===help105choice(j));assert.notEqual(opt,undefined);assert.equal(option17(q,v)[0],help105roles[opt]);assert.match(v,new RegExp('data-art="'+opt+'"'))}

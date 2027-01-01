@@ -29,3 +29,15 @@
  .k9.quest18 #board9:has(.help105stage){zoom:1!important;justify-content:flex-start}.k9.quest18 .stage16.help105stage{gap:3px;max-width:650px}.k9.quest18 .stage16.help105stage .meter16{margin:2px auto!important;padding:3px 8px}
  .k9.quest18 .help105board{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.k9.quest18 .stage16.help105stage .help105target{width:min(100%,max(120px,43dvh),190px)}.help105roleart{width:min(100%,85px)}.help105choice b{font-size:14px}.k9.quest18 .stage16.help105stage .answer16.help105answer{min-height:105px;padding:2px;border-width:3px}.k9.quest18 .help105hear{width:48px;height:48px}
 }
+
+/* Short visual instructions and full spoken context keep touch controls usable without zoom. */
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18.fit29:has(.help105stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.help105stage{transform:none!important}
+ .k9.quest18 .stage16.help105stage .help105target{width:126px}
+ .help105roleart{width:min(100%,83px)}
+ .k9.quest18 .stage16.help105stage .help105answer{min-height:94px}
+ .k9.quest18 .help105hear{width:48px;height:48px;min-width:48px;min-height:48px}
+ .k9.quest18 .stage16.help105stage .help105choices{gap:5px}
+ .help105tile{gap:3px}.help105choice{gap:3px}.help105choice b{font-size:14px;line-height:1.1}
+}

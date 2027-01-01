@@ -9,9 +9,9 @@ const help105choice=i=>'<span class="help105choice">'+help105art(i)+'<b>'+esc(tx
 const help105before=pool20;
 pool20=function(m){
  if(!help105limited(m.id))return help105before(m);const key=age()+'-'+state.lang;if(help105memo.has(key))return help105memo.get(key);
- const next=help105rows.map((r,i)=>[r,i]).filter(([r])=>r[0]<=age()).map(([[min,tag,correct,wrong,line,why],i])=>{
+ const next=help105rows.map((r,i)=>[r,i]).filter(([r])=>r[0]<=age()).map(([[min,tag,correct,wrong,line,why,display],i])=>{
   const ids=[correct,...wrong.slice(0,age()<=4?1:2)],q=card24('help105','help105:help:'+tag,help105art(i,true),[line],ids.map(j=>[help105choice(j),[help105roles[j]]]),0);
-  q.fact20='help105:help:'+tag;q.help105={i,min,tag,correct,ids,line,why};return q
+  q.fact20='help105:help:'+tag;q.help105={i,min,tag,correct,ids,line,why,display};return q
  });
  // Keep older, unverified safety skills; discard exact legacy wording duplicates.
  const seen=new Set();const older=help105before(m).filter(q=>{const s=JSON.stringify([q.voice,q.cue,q.right]);if(seen.has(s))return false;seen.add(s);return true});
@@ -19,7 +19,7 @@ pool20=function(m){
 };
 const help105oldA=appropriate34;appropriate34=(m,q,a)=>q.help105?q.help105.min<=a:help105oldA(m,q,a);
 const help105oldB=book19;book19=function(m){const b=help105oldB(m);if(help105limited(m.id))b.bank16.sort((x,y)=>Number(!!y.help105)-Number(!!x.help105));return b};
-const help105oldPrompt=prompt30;prompt30=(m,q)=>q.help105?tx9(q.help105.line):help105oldPrompt(m,q);
+const help105oldPrompt=prompt30;prompt30=(m,q)=>q.help105?tx9(q.help105.display):help105oldPrompt(m,q);
 const help105texts=()=>[...new Set([...help105roles,...help105rows.flatMap(r=>r.slice(4,6)),help105hint,help105hear,help105again,help105good,help105retry])];
 const help105English=new Set(help105texts().map(x=>x.split('|')[1]));const help105oldTexts=texts9;texts9=()=>[...help105oldTexts(),...help105texts()];
 prompts16.help105=help105hint;const help105start=start9;start9=id=>help105limited(id)?begin17(id):help105start(id);
@@ -37,5 +37,5 @@ ENG9.quest16=function(b,c,g){
  function check(el){if(!can())return true;if(+el.dataset.v!==correct){c.bad([help105retry],el);return true}
   locked=true;el.classList.add('hit16');root.classList.add('help105complete');target.querySelector('.help105check').hidden=false;saveCard17(g,q);g.at16++;c.good([help105good,r.why]);return true
  }
- dnd9(root,{tap:check,drop:check});c.demo=()=>[els[correct],target];c.ask(r.line,[...q.voice,help105hint])
+ dnd9(root,{tap:check,drop:check});c.demo=()=>[els[correct],target];c.ask(r.display,[...q.voice,help105hint])
 };
