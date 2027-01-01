@@ -1,0 +1,2 @@
+# Original footwear and sock tasks
+25 distinct reviewed concept prompts (16 footwear and 9 socks), with one 3D daily-life scene and two independently illustrated choices for each (75 tiles). Age gating 2–5 onward. BM Malaysia and English, picture listening and tap/drag, positive or encouraging audio, stable IDs, no repeated session credit. Existing appropriate banks preserved. Pedagogic age choices; not a claim of exact KPM validation.
