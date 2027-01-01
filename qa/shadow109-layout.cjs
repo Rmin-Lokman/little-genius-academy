@@ -6,7 +6,7 @@ module.exports=async t=>{
   let count=0,fail=[],minTouch=Infinity,minArt=Infinity;const rect=e=>e.getBoundingClientRect(),m=catalog16.find(x=>x.id==='bayang'),overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
   for(const lang of ['ms','en'])for(let a=3;a<=10;a++){
    state=defaults();state.lang=lang;p().age=a;keep20(m.id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(m.id);
-   const rows=book19(m).bank16;
+   const rows=book19(m).bank16.filter(q=>q.shadow109);
    for(const q of rows){
     game.at16=game.base17;game.testPass=false;game.i=0;game.bank16[0]=q;render();
     const g=game,r=q.shadow109,root=ctx9.b.querySelector('.shadow109stage'),target=root.querySelector('.shadow109target'),choices=[...root.querySelectorAll('.shadow109answer')],key=identity17(m,q),meter=root.querySelector('.meter16'),mr=rect(meter),shape=target.querySelector('.shadow109art');

@@ -14,8 +14,9 @@ pool20=function(m){
   const line=a===3?shadow109short(i):shadow109full(i),q=card24('shadow109','shadow109:'+r[0],shadow109art(i,true),[line],ids.map(j=>[shadow109art(j),[shadow109name(j)]]),0);
   q.fact20='shadow109:'+r[0];q.shadow109={i,tag:r[0],ids,line,display:shadow109short(i),full:shadow109full(i)};return q
  });
- if(shadow109memo.size>=6)shadow109memo.delete(shadow109memo.keys().next().value);shadow109memo.set(key,rows);return rows
+ if(shadow109memo.size>=6)shadow109memo.delete(shadow109memo.keys().next().value);const prior=shadow109before(m).filter(q=>q.shape62),bank=rows.concat(prior);shadow109memo.set(key,bank);return bank
 };
+const shadow109oldBook=book19;book19=function(m){const out=shadow109oldBook(m);if(shadow109limited(m.id))out.bank16.sort((a,b)=>Number(!!b.shadow109)-Number(!!a.shadow109));return out};
 const shadow109oldA=appropriate34;appropriate34=(m,q,a)=>q.shadow109?a>=3:shadow109oldA(m,q,a);
 const shadow109oldP=prompt30;prompt30=(m,q)=>q.shadow109?tx9(q.shadow109.full):shadow109oldP(m,q);
 const shadow109texts=()=>[...new Set([...shadow109rows.flatMap((_,i)=>[shadow109name(i),shadow109full(i),shadow109short(i)]),shadow109hint,shadow109target,shadow109good,shadow109retry])];
