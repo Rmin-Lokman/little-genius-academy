@@ -35,9 +35,11 @@ module.exports=async function(t){
   return {count,minTouch,minArt,minScene,failureCount:fail.length,fail:fail.slice(0,12)}
  });
  try{
+  const results=[];
   for(const v of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){
-   await t.setViewportSize(v);const r=await run();console.log('Pattern117 layouts',JSON.stringify({viewport:v,...r}));assert.equal(r.count,244);assert.equal(r.failureCount,0)
+   await t.setViewportSize(v);const r=await run();console.log('Pattern117 layouts',JSON.stringify({viewport:v,...r}));assert.equal(r.count,244);results.push(r.failureCount)
   }
+  assert.deepEqual(results,[0,0,0,0,0]);
   for(const [lang,a,tag,v] of [['ms',4,'two-round-one-star',{width:390,height:844}],['en',4,'three-fruits',{width:320,height:568}],['ms',6,'two-more',{width:667,height:375}],['en',10,'square-numbers',{width:820,height:1080}]]){
    await t.setViewportSize(v);await t.evaluate(({lang,a,tag})=>{state=defaults();state.lang=lang;p().age=a;keep20('pattern',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('pattern');game.bank16[0]=pool20(catalog16.find(x=>x.id==='pattern')).find(q=>q.pattern117?.tag===tag);render()},{lang,a,tag});
    const value=await t.evaluate(()=>game.current17.pattern117.choices[0]),source=t.locator('.pattern117answer').filter({has:t.locator('[data-value="'+value+'"]')}),target=t.locator('.pattern117target');

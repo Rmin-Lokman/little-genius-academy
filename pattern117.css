@@ -73,3 +73,10 @@
 @media(max-width:360px) and (orientation:portrait),(max-height:460px) and (orientation:landscape){
  .k9.quest18 .pattern117stage .choices16.pattern117choices .pattern117hear{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important}
 }
+
+.k9.quest18 .pattern117stage .pattern117choice{grid-template-columns:minmax(0,1fr);max-width:100%}
+.k9.quest18 .pattern117stage .pattern117choice .pattern117face{max-width:100%}
+.k9.quest18 .pattern117stage .pattern117choice>b{max-width:100%;overflow-wrap:break-word}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .pattern117stage .pattern117choice:has(.pattern117-token[data-value="7"])>b{font-size:13px!important;letter-spacing:-.25px}
+}
