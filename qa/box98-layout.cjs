@@ -16,6 +16,8 @@ module.exports=async t=>{
     if(errors.length||document.documentElement.scrollWidth>innerWidth+3)fail.push([a,lang,r.tag,'layout',min,errors.map(e=>[e.className,Math.round(rect(e).left),Math.round(rect(e).top),Math.round(rect(e).width),Math.round(rect(e).height)])]);
     const actual=()=>cups.map(c=>c.querySelectorAll('.box98contents .box98art').length);
     if(JSON.stringify(actual())!==JSON.stringify(r.before))fail.push([a,lang,r.tag,'initial contents',actual()]);
+    if(r.kind==='short'||r.kind==='space'){const cap=r.kind==='short'?r.param/r.after.length:r.param;if(cups.some(c=>Number(c.querySelector('.box98count').textContent.split('/')[1])!==cap))fail.push([a,lang,r.tag,'incorrect capacity']);}
+    if(r.kind==='short'){cups.at(-1).click();if(actual().at(-1)!==1||g.testPass||ctx9.miss)fail.push([a,lang,r.tag,'valid alternate distribution rejected']);reset.click()}
     if(!right||Number(right.textContent)!==box98answer(r))fail.push([a,lang,r.tag,'quantity']);
     let beforeMiss=ctx9.miss;
     speakers[0].click();if(g.testPass||g.at16!==g.base17||beforeMiss!==ctx9.miss)fail.push([a,lang,r.tag,'listen scored']);

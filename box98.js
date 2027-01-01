@@ -49,19 +49,21 @@ ENG9.quest16=function(b,c,g){
  b.innerHTML='<div class="stage16 box98stage"><div class="meter16">'+showCount17(g,q,{ids:[0],k:0})+'</div><div class="box98board"><div class="box98play"><div class="box98supply"><button type="button" class="box98source" data-v="supply" aria-label="'+esc(tx9(remove?box98take:box98pack))+'">'+box98art(r.art)+'<b class="box98stock"></b></button><div class="box98supplyLabel"><b>'+esc(tx9(box98names[r.art]))+'</b><span class="box98rest"></span></div><button type="button" class="box98reset" aria-label="'+esc(tx9(box98reset))+'">↻</button></div><div class="box98containers" data-size="'+counts.length+'">'+counts.map((n,i)=>'<button type="button" class="box98container" data-t="'+i+'"><span class="box98label">'+esc(container(i))+' '+(i+1)+'</span><span class="box98contents"></span><b class="box98count"></b></button>').join('')+'</div></div><div class="box98solve"><div class="box98status" role="status" aria-live="polite"></div><div class="choices16 box98choices">'+opts.map((s,i)=>'<div class="box98tile"><button type="button" class="answer16 box98answer" data-v="answer'+i+'"><span>'+esc(s)+'</span></button><button type="button" class="box98listen" aria-label="'+esc(tx9(box98hear)+' '+s)+'">'+vIcon9()+'</button></div>').join('')+'</div><div class="cue16 box98slot" data-t="answer" aria-label="'+esc(tx9(box98done))+'">?</div></div></div></div>';
  const root=b.querySelector('.box98stage'),source=root.querySelector('.box98source'),cups=[...root.querySelectorAll('.box98container')],buttons=[...root.querySelectorAll('.box98answer')],hears=[...root.querySelectorAll('.box98listen')],slot=root.querySelector('.box98slot');
  const ok=()=>!locked&&!busy9&&c.alive()&&g===game;
- const ready=()=>counts.every((n,i)=>n===r.after[i]);
- const next=()=>counts.findIndex((n,i)=>n!==r.after[i]);
+ const capacity=i=>r.kind==='short'?r.param/counts.length:r.kind==='space'?r.param:r.after[i];
+ const needed=i=>r.kind==='short'?capacity(i):r.after[i];
+ const ready=()=>r.kind==='short'?reserve===0&&box98sum(counts)===box98sum(r.after):counts.every((n,i)=>n===r.after[i]);
+ const next=()=>counts.findIndex((n,i)=>n!==needed(i));
  function read(words){if(!ok()||!voiceOn9())return;wait9();say9(words)}
  function paint(){
   source.querySelector('.box98stock').textContent=String(remove?Math.max(0,box98sum(counts)-box98sum(r.after)):reserve);
   root.querySelector('.box98rest').textContent=remove?tx9('Keluarkan|Take out'):tx9('Baki|Remaining');
   source.classList.toggle('box98empty',ready());
-  for(let i=0;i<cups.length;i++){const n=counts[i],limit=Math.max(n,r.after[i]);cups[i].querySelector('.box98count').textContent=n+' / '+r.after[i];cups[i].querySelector('.box98contents').innerHTML=Array.from({length:limit},(_,j)=>j<n?box98art(r.art):'<i class="box98vacant" aria-hidden="true"></i>').join('');cups[i].classList.toggle('box98filled',n===r.after[i]);cups[i].setAttribute('aria-label',container(i)+' '+(i+1)+': '+n+' / '+r.after[i])}
+  for(let i=0;i<cups.length;i++){const n=counts[i],cap=capacity(i),limit=Math.max(n,cap);cups[i].querySelector('.box98count').textContent=n+' / '+cap;cups[i].querySelector('.box98contents').innerHTML=Array.from({length:limit},(_,j)=>j<n?box98art(r.art):'<i class="box98vacant" aria-hidden="true"></i>').join('');cups[i].classList.toggle('box98filled',n===cap);cups[i].setAttribute('aria-label',container(i)+' '+(i+1)+': '+n+' / '+cap)}
   root.querySelector('.box98status').textContent=tx9(ready()?box98done:hint);root.dataset.ready=String(ready());
  }
  function move(i){
-  if(!ok())return true;if(ready())return true;if(i<0||i>=counts.length||counts[i]===r.after[i]){c.bad([box98full],cups[i]||source);return true}
-  if(counts[i]<r.after[i]&&reserve>0){counts[i]++;reserve--}else if(counts[i]>r.after[i]){counts[i]--;reserve++}else{c.bad([box98wrong],cups[i]);return true}
+  if(!ok())return true;if(ready())return true;if(i<0||i>=counts.length||counts[i]===needed(i)){c.bad([box98full],cups[i]||source);return true}
+  if(counts[i]<needed(i)&&reserve>0){counts[i]++;reserve--}else if(counts[i]>needed(i)){counts[i]--;reserve++}else{c.bad([box98wrong],cups[i]);return true}
   paint();cups[i].classList.add('box98pop');setTimeout(()=>cups[i].classList.remove('box98pop'),220);ding9(true);read(ready()?[box98done]:digits22(counts[i]));return true
  }
  function check(el){
