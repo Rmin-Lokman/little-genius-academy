@@ -19,11 +19,11 @@ module.exports=async t=>{
     if(right.querySelector('.shape72choice').dataset.shape!==q.shape72.answer||new Set(opts.map(e=>e.getAttribute('aria-label'))).size!==opts.length)fail.push([id,a,lang,q.shape72.tag,'answer/audio']);
     target.click();speakers[0].click();if(g.testPass||g.at16!==g.base17||ctx9.miss)fail.push([id,a,lang,q.shape72.tag,'listen scored']);
     opts.find(x=>x!==right).click();if(ctx9.miss!==1||g.testPass||g.at16!==g.base17)fail.push([id,a,lang,q.shape72.tag,'wrong accepted']);
-    right.click();if(!g.testPass||g.at16!==g.base17+1||!root.classList.contains('shape72complete')||!reads20(id).includes(key))fail.push([id,a,lang,q.shape72.tag,'finish/history']);
+    right.click();if(!g.testPass||g.at16!==g.base17+1||!root.classList.contains('shape72complete')||!reads20(id).includes(key))fail.push([id,a,lang,q.shape72.tag,'finish/history',{passed:g.testPass,at:g.at16,base:g.base17,complete:root.classList.contains('shape72complete'),history:reads20(id).includes(key),gameId:g.id,age:age(),wrong:ctx9.miss,busy:busy9,expected:right.dataset.v}]);
     count++;if(count%25===0)await new Promise(r=>setTimeout(r,0));
    }
   }
-  return {count,minOption,minListen,fail:fail.slice(0,30),failureCount:fail.length};
+  return {count,minOption,minListen,fail:fail.slice(0,30),failureCount:fail.length,types:Object.fromEntries([...new Set(fail.map(x=>x[4]))].map(k=>[k,{count:fail.filter(x=>x[4]===k).length,examples:fail.filter(x=>x[4]===k).slice(0,3)}]))};
  },all);
  try{
   let r=await test(true);console.log('Shape72 full layouts',JSON.stringify(r));assert.equal(r.failureCount,0);assert.equal(r.count,668);
