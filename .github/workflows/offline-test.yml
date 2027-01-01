@@ -8,7 +8,7 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -74,7 +74,14 @@ jobs:
       - run: node qa/science83-check.cjs
       - run: node qa/pack84-check.cjs
       - run: node qa/shape85-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play085
+      - run: node qa/sense86-check.cjs
+      - run: node qa/word87.cjs
+      - run: node qa/tumbuh36.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node qa/wild88.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play088
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - name: Verify embedded artwork despite blocked asset delivery
@@ -103,6 +110,12 @@ jobs:
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/shape85-offline.cjs ${{ matrix.engine }}
+      - name: Five senses isolated checks including actual sound examples
+        run: |
+          python3 qa/sense86-block.py >/tmp/sense86-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/sense86-offline.cjs ${{ matrix.engine }}
       - run: node qa/quota37.cjs
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &

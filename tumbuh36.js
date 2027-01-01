@@ -4,7 +4,8 @@ const enrich36=i=>get17('enrich36.'+i,false);
 const language36=m=>m.cat==='abc'||wordGames20.has(m.id)||m.id==='listen15'||m.id.startsWith('abc');
 let sharedHistory36=!quality15;
 function alternateHistory36(m){
- if(!sharedHistory36||language36(m))return [];
+ // Suku kata is a Malay target even with English-language navigation.
+ if(!sharedHistory36||(language36(m)&&m.cat!=='suku'))return [];
  const lang=state.lang==='ms'?'en':'ms',key='facts20.'+active+'.'+lang+'.'+m.id;
  let h=cache17.get(key)||[];
  if(!quality15)try{const raw=localStorage.getItem(key);if(raw)h=[...new Set([...h,...readMarks19(raw)])]}catch{}

@@ -9,11 +9,11 @@ const r=vm.runInContext(code+String.raw`
  for(const r of sense74rows){const [id,min,i,tag,prompt,answer,wrong,why,rightArt,wrongArt]=r;assert.ok(sense74limited(id)&&min>=2&&min<=10);assert.ok(!pictures.has(i)&&i>=0&&i<25);pictures.add(i);assert.notEqual(answer,wrong);assert.ok(rightArt===null||rightArt>=0&&rightArt<50);assert.ok(wrongArt===null||wrongArt>=0&&wrongArt<50);assert.equal(rightArt===null,wrongArt===null);assert.ok(rightArt===null||rightArt!==wrongArt);for(const [j,lang] of ['ms','en'].entries()){const text=prompt.split('|')[j];assert.ok(text&&!prompts[lang].has(text),text);prompts[lang].add(text);for(const v of [answer,wrong,why])assert.ok(v.split('|')[j]);}}
  state=defaults();sharedHistory36=false;
  for(const id of ['sense14','sense'])for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
-  const m=catalog16.find(x=>x.id===id);if(m.min>a)continue;state.lang=lang;p().age=a;keep20(id,[]);const bank=book19(m).bank16,previous=sense74oldPool(m);
+  const m=catalog16.find(x=>x.id===id);if(m.min>a)continue;state.lang=lang;p().age=a;keep20(id,[]);const bank=book19(m).bank16.filter(q=>!q.sense86),previous=sense74oldPool(m);
   const next=bank.filter(q=>q.sense74),expected=sense74rows.filter(r=>r[0]===id&&r[1]<=a).length;
   assert.equal(next.length,expected,id+lang+a);assert.equal(bank.length,expected+previous.length);assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length);
   for(const q of next){const r=q.sense74;assert.ok(r.min<=a);assert.equal(option17(q,q.right)[0],r.answer);assert.equal(q.opts.length,2);assert.equal(new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size,2);assert.ok(q.cue.includes('data-art="'+r.i+'"'));const key=id+'/'+r.tag,identity=identity17(m,q);if(ids.has(key))assert.equal(ids.get(key),identity);else ids.set(key,identity)}
-  const used=bank.slice(0,Math.min(5,bank.length)).map(q=>identity17(m,q));keep20(id,used);const remaining=book19(m).bank16;assert.equal(remaining.length,bank.length-used.length);assert.ok(remaining.every(q=>!used.includes(identity17(m,q))));counts[id+'/'+a]={total:bank.length,new:expected};
+  const used=bank.slice(0,Math.min(5,bank.length)).map(q=>identity17(m,q));keep20(id,used);const remaining=book19(m).bank16.filter(q=>!q.sense86);assert.equal(remaining.length,bank.length-used.length);assert.ok(remaining.every(q=>!used.includes(identity17(m,q))));counts[id+'/'+a]={total:bank.length,new:expected};
  }
  return {counts,originalArt:pictures.size,uniquePrompts:{ms:prompts.ms.size,en:prompts.en.size},stableIdentity:ids.size};
 })()`,ctx);console.log('Sense74 audit',JSON.stringify(r));
