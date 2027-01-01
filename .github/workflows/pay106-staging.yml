@@ -1,0 +1,35 @@
+name: "Pay106 quantity visuals and corrected Malaysian wording"
+on:
+  push:
+    branches: [prototype-pay106]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/pay106-build.cjs
+          node qa/pay106-adapt.cjs
+          node --check pay101.js
+          node qa/release-integrity.cjs lga-v11-play106
+          node qa/pay101-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact product count, receipt, real payment and local speech
+        run: |
+          python3 qa/pay101-block.py >/tmp/pay106-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/pay101-offline.cjs ${{ matrix.engine }}
