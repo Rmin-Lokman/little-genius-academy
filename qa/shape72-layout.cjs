@@ -8,7 +8,7 @@ module.exports=async t=>{
   for(const id of ['bentukKenal','bentukCari'])for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
    const m=catalog16.find(x=>x.id===id);
    state=defaults();state.lang=lang;p().age=a;keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id);
-   let rows=pool20(m);if(!all)rows=[rows[0],rows.at(-1)].filter((q,i,arr)=>arr.indexOf(q)===i);
+   let rows=pool20(m).filter(q=>q.shape72);if(!all)rows=[rows[0],rows.at(-1)].filter((q,i,arr)=>arr.indexOf(q)===i);
    for(const q of rows){
     game.at16=game.base17;game.testPass=false;game.i=0;game.bank16[0]=q;render();
     const g=game,root=ctx9.b.querySelector('.shape72stage'),target=root.querySelector('.shape72target'),meter=root.querySelector('.meter16'),opts=[...root.querySelectorAll('.shape72answer')],speakers=[...root.querySelectorAll('.shape72listen')],right=ctx9.demo()[0],key=identity17(m,q),rect=e=>e.getBoundingClientRect(),mr=rect(meter);
@@ -29,7 +29,7 @@ module.exports=async t=>{
   let r=await test(true);console.log('Shape72 full layouts',JSON.stringify(r));assert.equal(r.failureCount,0);assert.equal(r.count,668);
   for(const viewport of [{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){await t.setViewportSize(viewport);r=await test(true);if(r.failureCount){let jpg=(await t.screenshot({type:'jpeg',quality:60})).toString('base64');for(let j=0;j<jpg.length;j+=16000)console.log('SHAPE72_IMAGE failure-'+viewport.width+' '+(j/16000)+' '+jpg.slice(j,j+16000))}console.log('Shape72 compact layouts',JSON.stringify({viewport,...r}));assert.equal(r.failureCount,0)}
   for(const [id,a,tag,v] of [['bentukKenal',2,'clock',{width:390,height:844}],['bentukCari',4,'round-faces',{width:390,height:844}],['bentukKenal',8,'slanted-unequal',{width:820,height:1080}],['bentukCari',9,'rectangle-symmetry',{width:667,height:375}]]){
-   await t.setViewportSize(v);await t.evaluate(({id,a,tag})=>{state=defaults();state.lang='ms';p().age=a;keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id);game.bank16[0]=pool20(catalog16.find(x=>x.id===id)).find(q=>q.shape72.tag===tag);render()},{id,a,tag});
+   await t.setViewportSize(v);await t.evaluate(({id,a,tag})=>{state=defaults();state.lang='ms';p().age=a;keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id);game.bank16[0]=pool20(catalog16.find(x=>x.id===id)).find(q=>q.shape72?.tag===tag);render()},{id,a,tag});
    await t.waitForTimeout(180);let jpg=(await t.screenshot({type:'jpeg',quality:60})).toString('base64');for(let j=0;j<jpg.length;j+=16000)console.log('SHAPE72_IMAGE '+id+'-'+a+'-'+v.width+' '+(j/16000)+' '+jpg.slice(j,j+16000));
    const i=await t.evaluate(()=>+ctx9.demo()[0].dataset.v),source=t.locator('.shape72answer').nth(i),target=t.locator('.shape72target');
    if(a===4){const p=await source.boundingBox(),q=await target.boundingBox();await t.mouse.move(p.x+p.width/2,p.y+p.height/2);await t.mouse.down();await t.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:10});await t.mouse.up()}else await source.tap();
