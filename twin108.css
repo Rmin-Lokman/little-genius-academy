@@ -56,3 +56,15 @@
  .k9.quest18 .stage16.twin108stage .twin108choices .twin108art{max-width:83px}
  .k9.quest18 .twin108memory{height:47px;min-height:47px}
 }
+
+/* Keep sprite squares within the actual height of example and drop cards. */
+.k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,182px);width:100%;justify-self:center}
+@media(orientation:portrait) and (max-width:440px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,126px)}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,86px)}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,114px)}
+}
