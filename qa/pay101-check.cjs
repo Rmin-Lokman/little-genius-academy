@@ -15,7 +15,7 @@ const r=vm.runInContext(code+String.raw`
   for(const q of bank){
    const r=q.pay101;assert.ok(r.due>0&&r.due%5===0);assert.equal(r.due,pay101sum(r.kind,r.values));assert.equal(amount(q.right),r.due,JSON.stringify([q.fact20,q.right,r.due]));
    assert.ok(q.opts.includes(q.right)&&new Set(q.opts).size===q.opts.length);assert.ok(q.voice.length&&option17(q,q.right).length);assert.ok(q.voice.every(v=>v&&!v.includes('undefined')));
-   if(r.context){assert.equal(r.due,expected[r.art]);assert.ok(r.min<=a);assert.ok(pay101art(r.art).includes('data-art="'+r.art+'"'))}
+   if(r.context){const countsByArt=[1,2,1,1,1,1,3,2,1,2,2,1,1,1,1,6,1,1,2,4,2,3,1,3,4];assert.equal(pay106items(r).length,countsByArt[r.art]);if(r.art===10)assert.deepEqual(pay106items(r),[10,6]);if(r.art===4)assert.match(r.line,/Semangkuk.*A bowl/);assert.equal(r.due,expected[r.art]);assert.ok(r.min<=a);assert.ok(pay101art(r.art).includes('data-art="'+r.art+'"'))}
    else if(old.has(q.fact20)){assert.equal(identity17(m,q),identity17(m,old.get(q.fact20)));retained++}else newMath++;
    let remain=r.due,moves=0;const units=pay101units(r.due);assert.ok(units.every(v=>[5,10,20,50,100,500,1000,2000,5000].includes(v)));
    while(remain>0&&moves<24){const n=units.slice().reverse().find(x=>x<=remain);assert.ok(n);remain-=n;moves++}assert.equal(remain,0);

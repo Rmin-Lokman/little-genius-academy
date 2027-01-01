@@ -28,7 +28,7 @@ const pay101rows=[
     [
       50
     ],
-    "Kuih lapis berharga 50 sen. Pilih wang yang cukup.|Kuih lapis costs 50 sen. Choose enough money."
+    "Kuih lapis berharga 50 sen. Bayar jumlah tepat.|Kuih lapis costs 50 sen. Pay the exact amount."
   ],
   [
     6,
@@ -48,7 +48,7 @@ const pay101rows=[
     [
       500
     ],
-    "Sebungkus nasi goreng RM5. Bayar di kaunter.|A serving of fried rice costs RM5. Pay at the counter."
+    "Semangkuk nasi goreng RM5. Bayar di kaunter.|A bowl of fried rice costs RM5. Pay at the counter."
   ],
   [
     6,
@@ -255,7 +255,7 @@ const pay101rows=[
       235,
       3
     ],
-    "Tiga pek lobak merah, RM2.35 sepek. Bayar jumlahnya.|Three packs of carrots at RM2.35 each. Pay the total."
+    "Tiga ikat lobak merah, RM2.35 seikat. Bayar jumlahnya.|Three bunches of carrots at RM2.35 each. Pay the total."
   ],
   [
     10,
@@ -267,6 +267,6 @@ const pay101rows=[
       4,
       60
     ],
-    "Empat pek tomato, RM2.15 sepek. Diskaun 60 sen daripada jumlah. Bayar.|Four tomato packs at RM2.15 each. Take 60 sen off the total. Pay."
+    "Empat set tomato, RM2.15 satu set. Tolak diskaun 60 sen daripada jumlah.|Four tomato sets at RM2.15 each. Take 60 sen off the total."
   ]
 ];
