@@ -129,3 +129,13 @@
  .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px;font-size:17px;line-height:1.15;padding:5px 8px}
  .c91stage .c91hands button{min-height:48px}
 }
+@media(max-height:460px) and (orientation:landscape){
+ .k9.quest18 .stage16.c91stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:start;align-items:center;gap:3px 10px;width:min(100%,620px);min-height:0;max-height:none}
+ .k9.quest18 .c91stage .c91board{display:contents}
+ .k9.quest18 .c91stage .c91clockbox{grid-column:1;grid-row:1/3;align-self:center;min-height:0;gap:3px}
+ .k9.quest18 .c91stage .meter16{grid-column:2;grid-row:1;align-self:start;margin:0!important;max-width:100%;width:100%;padding:3px 8px;font-size:15px}
+ .k9.quest18 .stage16.c91stage .choices16.c91choices{grid-column:2;grid-row:2;align-self:center;gap:5px!important;margin:0!important;padding:0;min-height:0}
+ .k9.quest18 .c91stage .c91choices .c91hands button,.k9.quest18 .c91stage .c91choices .c91steps button,.k9.quest18 .c91stage .c91choices .c91confirm{height:48px!important;min-height:48px!important;max-height:48px!important;padding:3px 5px}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px!important;padding:4px 7px;font-size:17px}
+ .k9.quest18 .c91stage .c91scene{width:90px}
+}
