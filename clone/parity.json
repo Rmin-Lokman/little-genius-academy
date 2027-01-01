@@ -1,0 +1,266 @@
+{
+  "score_percent": 62.7,
+  "must_done": 8,
+  "must_total": 35,
+  "missing_or_partial": [
+    {
+      "id": "F06",
+      "feature": "Upper/lower case matching with multiple draggable pairs",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Own matching exists; simultaneous multi-pair connection board not verified"
+    },
+    {
+      "id": "F08",
+      "feature": "Spelling from speech and word completion",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Function exists, semantic bank coverage still short for younger ages"
+    },
+    {
+      "id": "F09",
+      "feature": "Alphabet and numeral tracing",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Core trace exists; age-specific breadth and all physical devices unverified"
+    },
+    {
+      "id": "F10",
+      "feature": "Malay syllable completion and matching",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Bank size and instruction quality still under audit"
+    },
+    {
+      "id": "F11",
+      "feature": "Number recognition, counting and matching",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Single-card and object interaction exist; multi-item board parity not fully verified"
+    },
+    {
+      "id": "F14",
+      "feature": "Learn colour and identify colour",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Limited concepts at very young ages; semantic breadth incomplete"
+    },
+    {
+      "id": "F15",
+      "feature": "Pop a target object by colour",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Latest improved mode staging, not deployed"
+    },
+    {
+      "id": "F16",
+      "feature": "Sort colour items and match colour labels",
+      "priority": "must",
+      "status": "partial",
+      "notes": "All simultaneous multi-item play and semantic breadth not yet checked"
+    },
+    {
+      "id": "F17",
+      "feature": "Rearrange items, pair socks, paint mixing",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Mixed colours concept expanded; swap-all-board interaction not fully matched"
+    },
+    {
+      "id": "F18",
+      "feature": "Learn, recognise and label body parts",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Direct touch exists; several distinct question banks short"
+    },
+    {
+      "id": "F19",
+      "feature": "Match names to multiple body illustrations",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Multiple-pair flow still unverified"
+    },
+    {
+      "id": "F20",
+      "feature": "Animal learning, recognition and categories",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Reference categories visible; every species fact not individually certified"
+    },
+    {
+      "id": "F21",
+      "feature": "Match animal name and picture; assemble incomplete animal",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Individual play exists; simultaneous line-matching and exact reference flow unverified"
+    },
+    {
+      "id": "F22",
+      "feature": "Hear genuine animal sounds",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Target reference not established; no claim every species sound is real"
+    },
+    {
+      "id": "F23",
+      "feature": "Learn fruits and vegetables; classify food",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Multi-item sorting and 500 meaningful tasks not verified"
+    },
+    {
+      "id": "F24",
+      "feature": "Recognise and classify land/air/water transport",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Multi-item sorting and complete visual variety not verified"
+    },
+    {
+      "id": "F25",
+      "feature": "Learn and match shapes and silhouettes",
+      "priority": "must",
+      "status": "partial",
+      "notes": "500 distinct meaningful concepts still unverified"
+    },
+    {
+      "id": "F27",
+      "feature": "Learn occupations and identify who can help",
+      "priority": "must",
+      "status": "partial",
+      "notes": "No authentic KPM expert certification"
+    },
+    {
+      "id": "F28",
+      "feature": "Free colouring studio: brush/fill/eraser/undo",
+      "priority": "must",
+      "status": "partial",
+      "notes": "All controls not individually verified on physical iOS"
+    },
+    {
+      "id": "F29",
+      "feature": "Choose session length, feedback, score/history",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Own default is 5; flexible settings parity not fully verified"
+    },
+    {
+      "id": "F30",
+      "feature": "Install web app and use BM/English audio entirely offline",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Desktop engine emulation only; physical iOS testing pending"
+    },
+    {
+      "id": "F31",
+      "feature": "Durable no-repeat bank with 500 genuinely distinct prompts per game per age",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Even banks with 500 records require human review"
+    },
+    {
+      "id": "F32",
+      "feature": "Correct answers and age-appropriate KPM alignment",
+      "priority": "must",
+      "status": "partial",
+      "notes": "KPM expert verification remains unverified"
+    },
+    {
+      "id": "F33",
+      "feature": "Distinct original 3D visuals and animation across all questions",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Not all cards satisfy unique original 3D artwork"
+    },
+    {
+      "id": "F34",
+      "feature": "Exact supplied KIDDORA account-flow comparison",
+      "priority": "must",
+      "status": "no",
+      "notes": "No one-to-one claims; public related reference is not authenticated version"
+    },
+    {
+      "id": "F35",
+      "feature": "Real-world daily-life tasks and large touch-friendly interactions",
+      "priority": "must",
+      "status": "partial",
+      "notes": "New pack84 has 25 unique scenarios, still awaiting QA"
+    },
+    {
+      "id": "F36",
+      "feature": "Offline scoring and cross-device online sync",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Actual physical device sync not yet independently verified"
+    },
+    {
+      "id": "F03",
+      "feature": "Account authentication and profile management",
+      "priority": "should",
+      "status": "partial",
+      "notes": "Do not assert identical account management; local-first design"
+    }
+  ],
+  "unknown_target": [
+    {
+      "id": "F04",
+      "feature": "Age-filtered activity selection",
+      "priority": "must",
+      "status": "yes",
+      "notes": "Requested improvement; exact reference age logic unknown"
+    },
+    {
+      "id": "F22",
+      "feature": "Hear genuine animal sounds",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Target reference not established; no claim every species sound is real"
+    },
+    {
+      "id": "F31",
+      "feature": "Durable no-repeat bank with 500 genuinely distinct prompts per game per age",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Even banks with 500 records require human review"
+    },
+    {
+      "id": "F32",
+      "feature": "Correct answers and age-appropriate KPM alignment",
+      "priority": "must",
+      "status": "partial",
+      "notes": "KPM expert verification remains unverified"
+    },
+    {
+      "id": "F33",
+      "feature": "Distinct original 3D visuals and animation across all questions",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Not all cards satisfy unique original 3D artwork"
+    },
+    {
+      "id": "F34",
+      "feature": "Exact supplied KIDDORA account-flow comparison",
+      "priority": "must",
+      "status": "no",
+      "notes": "No one-to-one claims; public related reference is not authenticated version"
+    },
+    {
+      "id": "F36",
+      "feature": "Offline scoring and cross-device online sync",
+      "priority": "must",
+      "status": "partial",
+      "notes": "Actual physical device sync not yet independently verified"
+    }
+  ],
+  "excluded": [],
+  "independent_improvements": [
+    {
+      "id": "F35",
+      "feature": "Real-world daily-life tasks and large touch-friendly interactions",
+      "priority": "must",
+      "status": "partial",
+      "notes": "New pack84 has 25 unique scenarios, still awaiting QA"
+    }
+  ],
+  "feature_gate_pass": false,
+  "note": "Ledger-only gate; verify evidence, all requested features, bugs, security, brand and production checks separately."
+}
