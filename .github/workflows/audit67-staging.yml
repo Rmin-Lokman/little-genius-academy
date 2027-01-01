@@ -1,0 +1,19 @@
+name: Audit 107 age-language banks on published v67
+on:
+  push:
+    branches: [prototype-audit67]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --max-old-space-size=6144 qa/goal-audit66.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-audit67
+          path: goal-audit66.json
+          retention-days: 14
