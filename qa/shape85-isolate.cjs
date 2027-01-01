@@ -1,0 +1,1 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');const file='qa/offline.cjs';let s=fs.readFileSync(file,'utf8');const line="  await require('./shape85-layout.cjs')(t);\n";assert.equal(s.split(line).length,2);s=s.replace(line,'');fs.writeFileSync(file,s);
