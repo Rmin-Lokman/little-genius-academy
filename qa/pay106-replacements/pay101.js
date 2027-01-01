@@ -29,6 +29,8 @@ function pay106product(r){
 }
 const pay101receipt=r=>{const [a,b,c]=r.values,f=pay101fmt;return r.kind==='single'?f(a):r.kind==='multiply'?f(a)+' × '+b:r.kind==='add'?f(a)+' + '+f(b):r.kind==='subtract'?f(a)+' − '+f(b):f(a)+' × '+b+' − '+f(c)};
 const pay101line=(a,b)=>'Bayar dua barang: '+pay101fmt(a)+' dan '+pay101fmt(b)+'.|Pay for two items: '+pay101fmt(a)+' and '+pay101fmt(b)+'.';
+const pay106names=["Nasi lemak|Nasi lemak","Roti canai|Roti canai","Kuih lapis|Layered kuih","Pisang|Bananas","Nasi goreng|Fried rice","Air kotak|Boxed drink","Pensel|Pencils","Buku latihan|Exercise books","Pembaris|Ruler","Pemadam|Erasers","Gam dan pensel|Glue and pencil","Bekas makanan|Lunch box","Botol air|Water bottle","Kain batik|Batik cloth","Buku dan pembalut|Book and wrapping","Bulu tangkis|Shuttlecocks","Bola dan upah pam|Ball and pumping fee","Bekas pensel|Pencil case","Berus gigi|Toothbrushes","Sabun|Soap bars","Tisu|Tissues","Mangga|Mangoes","Betik (2 kg)|Papaya (2 kg)","Lobak merah|Carrots","Tomato|Tomatoes"];
+function pay106display(r){if(!r.context)return r.line;const [ms,en]=pay106names[r.art].split('|'),receipt=pay101receipt(r);return ms+': '+receipt+'. Bayar tepat.|'+en+': '+receipt+'. Pay exactly.'}
 const pay101generic=(a,b,tag)=>({kind:'add',values:[a,b],due:a+b,tag,line:pay101line(a,b),art:null,context:false});
 function pay101card(r,stable){
  const n=r.due,step=n%100||n<100?5:100,opts=[n,n+step,Math.max(0,n-step)].map(x=>[pay101fmt(x),pay101speech(x)]);
@@ -52,7 +54,7 @@ const pay101oldPool=pool20;pool20=function(m){
  if(pay101memo.size>5)pay101memo.delete(pay101memo.keys().next().value);pay101memo.set(key,result);return result
 };
 const pay101oldBook=book19;book19=function(m){const b=pay101oldBook(m);if(pay101limited(m.id))b.bank16.sort((x,y)=>Number(!!y.pay101?.context)-Number(!!x.pay101?.context));return b};
-const pay101oldPrompt=prompt30;prompt30=(m,q)=>q.pay101?tx9(q.pay101.line):pay101oldPrompt(m,q);
+const pay101oldPrompt=prompt30;prompt30=(m,q)=>q.pay101?tx9(pay106display(q.pay101)):pay101oldPrompt(m,q);
 const pay101oldTexts=texts9;const pay101texts=()=>[...new Set([...pay101rows.map(r=>r[5]),pay101hint,pay101intro,pay101and,pay101total,pay101counter,pay101pay,pay101undo,pay101reset,pay101good,pay101short,pay101over,'ringgit|ringgit','sen|sen'])];texts9=()=>[...pay101oldTexts(),...pay101texts()];const pay101English=new Set(pay101texts().map(v=>v.split('|')[1]).filter(Boolean));
 prompts16.pay101=pay101hint;const pay101oldStart=start9;start9=id=>pay101limited(id)?begin17(id):pay101oldStart(id);
 const pay101units=due=>[...(due%100||due<100?[5,10,20,50]:[]),100,500,1000,...(due>=1500?[2000]:[]),...(due>=3500?[5000]:[])];
@@ -69,5 +71,5 @@ const pay101engine=ENG9.quest16;ENG9.quest16=function(b,c,g){
  buttons.forEach(el=>prepareAudio17(el,pay101speech(+el.dataset.v)));prepareAudio17(confirm,[pay101pay]);
  undo.onclick=()=>{if(can()){picked.pop();refresh()}};reset.onclick=()=>{if(can()){picked.length=0;refresh()}};
  confirm.onclick=()=>{if(!can())return;if(sum!==r.due){c.bad([sum<r.due?pay101short:pay101over],confirm);return}locked=true;tray.classList.add('pay101done');confirm.classList.add('hit16');saveCard17(g,q);g.at16++;c.good([...pay101speech(sum),pay101good])};
- dnd9(root,{tap:take,drop:take});refresh();c.demo=()=>sum>r.due?[undo]:sum===r.due?[confirm]:[buttons.slice().reverse().find(btn=>+btn.dataset.v<=r.due-sum),tray];c.ask(r.line,[...q.voice,pay101hint])
+ dnd9(root,{tap:take,drop:take});refresh();c.demo=()=>sum>r.due?[undo]:sum===r.due?[confirm]:[buttons.slice().reverse().find(btn=>+btn.dataset.v<=r.due-sum),tray];c.ask(pay106display(r),[...q.voice,pay101hint])
 };
