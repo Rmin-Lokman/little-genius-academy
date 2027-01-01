@@ -13,7 +13,7 @@ const match=t.match(/if\(at>=0[^)\n]*\)\{/);assert.ok(match);t=t.replace(match[0
 t=edit(t,'!young60English.has(t)','!young60English.has(t)&&!clock91English.has(t)');
 t=edit(t,' engine.close();'," let clock91Count=0;for(const phrase of clock91English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent clock English '+phrase);clock91Count++}log('Clock91 English '+clock91Count+' / '+clock91English.size);\n engine.close();");
 t=edit(t,'...young60texts()','...young60texts(),...clock91texts()');
-const multi="function clock91TestDemo(){let q=game.current17;for(let i=0;i<7&&!game.testPass&&game.current17===q;i++){const el=ctx9.demo()[0];if(!el||!el.isConnected)throw Error('clock demo');el.click()}}\n";
+const multi="function clock91TestDemo(){let q=game.current17;for(let i=0;i<18&&!game.testPass&&game.current17===q;i++){const el=ctx9.demo()[0];if(!el||!el.isConnected)throw Error('clock demo');el.click()}}\n";
 t=edit(t,"function solve(id){",multi+"function solve(id){");
 t=edit(t,"if(game.current17?.share47){for(const e of ctx9.demo())","if(game.current17?.clock91?.mode==='set'){clock91TestDemo()}else if(game.current17?.share47){for(const e of ctx9.demo())");
 t=edit(t,"if(game.current17?.share47){for(const e of pair)","if(game.current17?.clock91?.mode==='set'){clock91TestDemo()}else if(game.current17?.share47){for(const e of pair)");

@@ -86,14 +86,14 @@ ENG9.quest16=function(b,c,g){
  if(five19)g.n=g.i+Math.min(5-g.i,g.total17-g.at16);
  g.current17=q;b.dataset.kind=q.type;let locked=false,cur=r.initial,hand='hour',drag=null;
  const opts=choices17(q,g),correct=opts.indexOf(q.right);g.lastChoices17=opts;
- const action=set?'<div class="c91hands"><button type="button" data-hand="hour" aria-pressed="true"><i class="c91color hour"></i>'+esc(tx9(clock91Hour))+'</button><button type="button" data-hand="minute" aria-pressed="false"><i class="c91color minute"></i>'+esc(tx9(clock91Minute))+'</button></div><div class="c91picker" role="group" aria-label="'+esc(tx9(clock91Hour))+'">'+Array.from({length:12},(_,i)=>'<button type="button" data-pos="'+i+'">'+(i||12)+'</button>').join('')+'</div><button type="button" class="answer16 c91confirm">'+esc(tx9(clock91Check))+'</button>':opts.map((s,i)=>'<div class="c91tile"><button type="button" class="answer16 c91answer" data-v="'+i+'">'+s+'</button><button type="button" class="c91listen">'+vIcon9()+'</button></div>').join('');
+ const action=set?'<div class="c91hands"><button type="button" data-hand="hour" aria-pressed="true"><i class="c91color hour"></i>'+esc(tx9(clock91Hour))+'</button><button type="button" data-hand="minute" aria-pressed="false"><i class="c91color minute"></i>'+esc(tx9(clock91Minute))+'</button></div><div class="c91picker" role="group" aria-label="'+esc(tx9(clock91Hour))+'">'+Array.from({length:12},(_,i)=>'<button type="button" data-pos="'+i+'">'+(i||12)+'</button>').join('')+'</div><div class="c91steps"><button type="button" data-step="-1" aria-label="'+esc(tx9('Undur|Back'))+'">−</button><button type="button" data-step="1" aria-label="'+esc(tx9('Maju|Forward'))+'">+</button></div><button type="button" class="answer16 c91confirm">'+esc(tx9(clock91Check))+'</button>':opts.map((s,i)=>'<div class="c91tile"><button type="button" class="answer16 c91answer" data-v="'+i+'">'+s+'</button><button type="button" class="c91listen">'+vIcon9()+'</button></div>').join('');
  b.innerHTML='<div class="stage16 c91stage" data-mode="'+r.mode+'"><div class="meter16">'+showCount17(g,q,{ids:[0],k:0})+'</div><div class="c91board"><div class="c91clockbox">'+(r.kind==='addition'?'<div class="c91ticket">'+clock91fmt(r.start)+' <b>+</b> '+r.dur+' '+esc(tx9(clock91Minutes))+'</div>':'')+(r.kind==='applied'?'<div class="c91modelPair">'+clock91art(r.art)+clock91face(cur,set)+'</div>':clock91face(cur,set))+(set?'<output class="c91readout" aria-live="polite">'+clock91fmt(cur)+'</output>':'')+'</div><div class="choices16 c91choices">'+action+'</div></div></div>';
  const root=b.querySelector('.c91stage'),dial=root.querySelector('.c91dial'),can=()=>!locked&&!busy9&&c.alive()&&game===g;
  const speak=(words,el)=>{if(!can()||!voiceOn9())return;el?.classList.add('speaking42');wait9();Promise.resolve(say9(words)).finally(()=>el?.classList.remove('speaking42'))};
  function success(el){if(!can())return true;locked=true;root.classList.add('c91complete');el.classList.add('hit16');saveCard17(g,q);g.at16++;
   const tail=r.kind==='applied'?[r.why,clock91Good]:[clock91Good];c.good([...(set?clock91spoken(r.target):option17(q,q.right)),...tail]);return true}
  if(set){
-  const readout=root.querySelector('.c91readout'),picker=root.querySelector('.c91picker'),picks=[...picker.querySelectorAll('button')],modes=[...root.querySelectorAll('[data-hand]')],check=root.querySelector('.c91confirm');
+  const readout=root.querySelector('.c91readout'),picker=root.querySelector('.c91picker'),picks=[...picker.querySelectorAll('button')],modes=[...root.querySelectorAll('[data-hand]')],steps=[...root.querySelectorAll('[data-step]')],check=root.querySelector('.c91confirm');
   prepareAudio17(check,[clock91Check]);
   const repaint=()=>{const [h,m]=clock91handAngles(cur);dial.style.setProperty('--hour',h+'deg');dial.style.setProperty('--minute',m+'deg');dial.dataset.hourAngle=h;dial.dataset.minuteAngle=m;readout.textContent=clock91fmt(cur);
    const selected=hand==='hour'?Math.floor(cur/60):Math.round((cur%60)/5)%12;
@@ -103,6 +103,7 @@ ENG9.quest16=function(b,c,g){
   function choose(i){if(!can())return;cur=hand==='hour'?i*60+cur%60:Math.floor(cur/60)*60+i*5;repaint()}
   for(const el of modes)el.onclick=()=>{if(can()){hand=el.dataset.hand;repaint()}};
   picks.forEach((el,i)=>el.onclick=()=>choose(i));
+  steps.forEach(el=>el.onclick=()=>{const i=hand==='hour'?Math.floor(cur/60):Math.round((cur%60)/5)%12;choose((i+Number(el.dataset.step)+12)%12)});
   function pointer(e){const rect=dial.getBoundingClientRect(),dx=e.clientX-(rect.left+rect.width/2),dy=e.clientY-(rect.top+rect.height/2);if(Math.hypot(dx,dy)<rect.width*.09)return;const i=Math.round((Math.atan2(dx,-dy)*180/Math.PI+360)%360/30)%12;choose(i)}
   dial.onpointerdown=e=>{if(!can())return;e.preventDefault();drag=e.pointerId;try{dial.setPointerCapture(drag)}catch{}pointer(e)};
   dial.onpointermove=e=>{if(drag===e.pointerId)pointer(e)};
@@ -110,8 +111,9 @@ ENG9.quest16=function(b,c,g){
   dial.onpointercancel=()=>drag=null;
   check.onclick=()=>{if(!can())return;if(cur!==r.target){c.bad([clock91Retry],check);return}success(check)};
   c.demo=()=>{const h=Math.floor(cur/60),th=Math.floor(r.target/60),m=cur%60,tm=r.target%60;
-   if(h!==th)return [hand==='hour'?picks[th]:modes[0]];
-   if(m!==tm)return [hand==='minute'?picks[tm/5]:modes[1]];
+   const move=(from,to)=>picker.getBoundingClientRect().width? picks[to]:steps[(to-from+12)%12<=6?1:0];
+   if(h!==th)return [hand==='hour'?move(h,th):modes[0]];
+   if(m!==tm)return [hand==='minute'?move(m/5,tm/5):modes[1]];
    return [check]
   };repaint()
  }else{

@@ -70,3 +70,25 @@
 .c91stage .c91choices .c91picker button{min-width:44px;min-height:44px;max-width:none}
 .c91stage .c91choices .c91hands button,.c91stage .c91choices .c91confirm,.c91stage .c91choices .c91answer{min-width:44px;min-height:44px}
 @media(max-width:340px) and (orientation:portrait){.c91stage .c91board{padding-inline:0}.c91picker{gap:3px}}
+.c91steps{display:none}
+@media(max-height:680px) and (orientation:portrait){
+ .c91stage[data-mode=set] .c91board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;max-width:100%}
+ .c91stage[data-mode=set] .c91clockbox{gap:3px}
+ .c91stage[data-mode=set] .c91modelPair{flex-direction:column;gap:3px}
+ .c91stage[data-mode=set] .c91modelPair .c91dial,.c91stage[data-mode=set] .c91dial{width:min(100%,126px,24vh)}
+ .c91stage[data-mode=set] .c91scene{width:min(75%,84px);border-width:3px;border-radius:13px}
+ .c91stage[data-mode=set] .c91choices{gap:5px}
+ .c91stage[data-mode=set] .c91hands{grid-template-columns:1fr;gap:4px}
+ .c91stage[data-mode=set] .c91hands button{min-height:44px;padding:4px 2px}
+ .c91stage[data-mode=set] .c91picker{display:none}
+ .c91stage[data-mode=set] .c91steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .c91stage .c91steps button{height:48px;min-height:44px;min-width:44px;background:#fffef0;color:#173854;font-size:29px;font-weight:900;border:2px solid #fff;border-radius:13px;box-shadow:0 3px 0 #81abb3;touch-action:manipulation}
+ .c91stage[data-mode=set] .c91confirm{padding:5px;min-height:44px}
+ .c91stage:not([data-mode=set]) .c91board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+ .c91stage:not([data-mode=set]) .c91modelPair{flex-direction:column;gap:4px}
+ .c91stage:not([data-mode=set]) .c91modelPair .c91dial,.c91stage:not([data-mode=set]) .c91dial{width:min(100%,128px,24vh)}
+ .c91stage:not([data-mode=set]) .c91scene{width:min(80%,88px);border-width:3px}
+ .c91stage:not([data-mode=set]) .c91tile{grid-template-columns:minmax(0,1fr);gap:3px}
+ .c91stage:not([data-mode=set]) .c91answer{font-size:16px;padding:5px;min-height:44px}
+ .c91stage:not([data-mode=set]) .c91listen{justify-self:center}
+}

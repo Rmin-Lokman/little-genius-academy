@@ -9,16 +9,16 @@ module.exports=async t=>{
    const rows=applied.concat(time.slice(0,2),time.slice(-2),math.filter(q=>q.clock91.start===60||q.clock91.start===675));
    for(const q of [...new Set(rows)]){
     game.at16=game.base17;game.testPass=false;game.i=0;game.bank16[0]=q;render();
-    const g=game,root=ctx9.b.querySelector('.c91stage'),dial=root.querySelector('.c91dial'),buttons=[...root.querySelectorAll('.c91choices button')],rect=e=>e.getBoundingClientRect(),meter=root.querySelector('.meter16');
+    const g=game,root=ctx9.b.querySelector('.c91stage'),dial=root.querySelector('.c91dial'),buttons=[...root.querySelectorAll('.c91choices button')].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height),rect=e=>e.getBoundingClientRect(),meter=root.querySelector('.meter16');
     const bounds=[dial,...buttons,...root.querySelectorAll('.c91scene,.c91readout,.c91ticket')];
     const bad=bounds.filter(e=>{const r=rect(e);return r.bottom>innerHeight+4||r.left<-2||r.right>innerWidth+2||r.top<rect(meter).bottom-2});
     const touch=Math.min(...buttons.map(e=>Math.min(rect(e).width,rect(e).height)));min=Math.min(min,touch);
-    if(bad.length||touch<43||document.documentElement.scrollWidth>innerWidth+3)fails.push([lang,a,q.clock91.tag,'layout',touch,buttons.filter(e=>Math.min(rect(e).width,rect(e).height)<43).map(e=>[e.className,Math.round(rect(e).width),Math.round(rect(e).height)]),bad.map(e=>[e.className,Math.round(rect(e).bottom),Math.round(rect(e).width)]),innerHeight]);
+    if(bad.length||touch<43||document.documentElement.scrollWidth>innerWidth+3)fails.push([lang,a,q.clock91.tag,'layout',touch,buttons.filter(e=>Math.min(rect(e).width,rect(e).height)<43).map(e=>[e.className,Math.round(rect(e).width),Math.round(rect(e).height)]),bad.map(e=>[e.className,Math.round(rect(e).bottom),Math.round(rect(e).width)]),innerHeight,Math.round(rect(root).top),Math.round(rect(root).height),getComputedStyle(root).transform]);
     if(q.clock91.kind==='applied'){const pic=root.querySelector('.c91scene');if(!pic||rect(pic).width<75||rect(pic).height<75)fails.push([lang,a,q.clock91.tag,'scene',pic&&rect(pic).width])}
     const r=q.clock91,hist=identity17(m,q);
     if(r.mode==='set'){
      const check=root.querySelector('.c91confirm');check.click();if(ctx9.miss!==1||g.testPass||g.at16!==g.base17)fails.push([lang,a,r.tag,'wrong-set accepted']);
-     for(let i=0;i<7&&!g.testPass;i++){const el=ctx9.demo()[0];if(!el||!el.isConnected){fails.push([lang,a,r.tag,'missing hint']);break}el.click();moves++}
+     for(let i=0;i<18&&!g.testPass;i++){const el=ctx9.demo()[0];if(!el||!el.isConnected){fails.push([lang,a,r.tag,'missing hint']);break}el.click();moves++}
      const [h,mi]=clock91handAngles(r.target);if(+dial.dataset.hourAngle!==h||+dial.dataset.minuteAngle!==mi)fails.push([lang,a,r.tag,'wrong final hand geometry'])
     }else{const right=ctx9.demo()[0],wrong=buttons.find(x=>x.classList.contains('c91answer')&&x!==right);root.querySelector('.c91listen').click();if(g.testPass||ctx9.miss)fails.push([lang,a,r.tag,'listen scored']);wrong.click();if(ctx9.miss!==1||g.testPass)fails.push([lang,a,r.tag,'wrong choice accepted']);right.click()}
     if(!g.testPass||g.at16!==g.base17+1||!root.classList.contains('c91complete')||!reads20('jam').includes(hist))fails.push([lang,a,r.tag,'finish/history',g.testPass,g.at16,g.base17]);
