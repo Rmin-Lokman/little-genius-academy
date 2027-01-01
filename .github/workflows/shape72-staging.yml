@@ -1,0 +1,46 @@
+name: Shape72 focused geometry and interaction QA
+on:
+  push:
+    branches: [prototype-shape72]
+permissions:
+  contents: read
+jobs:
+  shape:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --disable-pip-version-check pillow==11.3.0 --break-system-packages
+          node qa/puzzle68-build.cjs
+          node qa/puzzle68-adapt.cjs
+          node qa/maze69-build.cjs
+          node qa/maze69-adapt.cjs
+          node qa/memory70-build.cjs
+          node qa/memory70-adapt.cjs
+          node qa/solid71-build.cjs
+          node qa/solid71-adapt.cjs
+          node qa/shape72-build.cjs
+          node qa/shape72-adapt.cjs
+          node qa/audio69-timeout.cjs
+          node qa/shape72-check.cjs
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play072
+      - run: |
+          mkdir -p "$RUNNER_TEMP/shape72"; cd "$RUNNER_TEMP/shape72"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Focused geometry interaction and layout
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 >/tmp/shape72-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/shape72/node_modules" node qa/shape72-fast.cjs ${{ matrix.engine }}
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
