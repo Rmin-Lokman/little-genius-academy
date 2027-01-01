@@ -91,3 +91,10 @@
  .k9.quest18 .pattern117stage .pattern117choice>b{font-size:14px;line-height:1.05}
  .k9.quest18 .pattern117stage .pattern117choice:has(.pattern117-token[data-value="7"])>b{font-size:13px!important;letter-spacing:-.25px}
 }
+
+@media(orientation:landscape) and (max-height:460px){
+ /* Contain the entire progress text in the narrow left column. The text remains the progress indicator. */
+ .k9.quest18 .pattern117stage .meter16{display:grid!important;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;width:100%;max-width:100%;gap:2px;font-size:13px;line-height:1.1;padding:3px 4px}
+ .k9.quest18 .pattern117stage .meter16 .session19{padding:2px 8px}
+ .k9.quest18 .pattern117stage .meter16 .track18{display:none}
+}
