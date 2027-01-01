@@ -1,0 +1,141 @@
+.c91stage{width:100%;max-width:850px;margin-inline:auto;--c91navy:#173854;--c91teal:#077d83;--c91gold:#f8a845}
+.c91stage .c91board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,22px);width:min(100%,800px);margin:auto;padding:6px;box-sizing:border-box}
+.c91clockbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+.c91dial{width:min(100%,310px,43vh);aspect-ratio:1;position:relative;flex:none;box-sizing:border-box;border-radius:50%;background:linear-gradient(145deg,#ffee9c 0%,#ffc249 36%,#eb890d 77%,#bc6715 100%);border:clamp(5px,1.1vw,10px) solid #fff4cc;box-shadow:0 8px 0 #ac621f,0 12px 20px #17445555,inset 0 1px 3px #fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.c91dial .c91tick,.c91dial .c91face{position:absolute;border-radius:50%;pointer-events:none}
+.c91tick{inset:4%;background:repeating-conic-gradient(from -.5deg,#34758b 0deg 1deg,#fffdf1 1deg 6deg);box-shadow:inset 0 0 0 2px #d8caa9}
+.c91face{inset:9%;background:radial-gradient(circle at 32% 27%,#fff 0,#fbfff7 35%,#e9f4eb 100%);box-shadow:inset 0 2px 4px #b8cfcc}
+.c91num{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:15%;height:15%;font-family:inherit;font-size:clamp(15px,2.1vw,24px);font-weight:900;color:#163953;line-height:1;pointer-events:none;text-shadow:0 1px #fff}
+.c91hand{position:absolute;bottom:50%;left:50%;transform-origin:50% 100%;border-radius:100px 100px 7px 7px;z-index:4;box-sizing:border-box;transition:transform .12s ease-out;pointer-events:none;box-shadow:2px -1px 3px #10324b38}
+.c91h{height:25%;width:5.2%;background:linear-gradient(90deg,#106457,#1ab7a4);border:1px solid #076966;transform:translateX(-50%) rotate(var(--hour))}
+.c91m{height:36%;width:3.6%;background:linear-gradient(90deg,#1550a5,#6ba6ff);border:1px solid #124a94;transform:translateX(-50%) rotate(var(--minute));z-index:5}
+.c91pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fffdb2 5%,#f8bc4c 55%,#ab6a18 100%);border:2px solid #fff5d4;box-shadow:0 2px 4px #163b5260;z-index:6;pointer-events:none}
+.c91adjust{cursor:grab}
+.c91adjust:active{cursor:grabbing}
+.c91adjust:active .c91hand{transition:none}
+.c91ticket,.c91readout{background:#fffef0;color:var(--c91navy);border:2px solid #e4f1e5;border-radius:16px;box-shadow:0 3px 0 #77a6a6;font-weight:900;line-height:1.05;padding:8px 14px;font-variant-numeric:tabular-nums}
+.c91ticket{font-size:clamp(18px,2.3vw,25px);white-space:nowrap}
+.c91ticket b{color:#087d83}
+.c91readout{font-size:clamp(23px,3vw,32px);min-width:96px;text-align:center}
+.c91stage .choices16.c91choices{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0;width:100%;margin:0;padding:0;grid-template-columns:none}
+.c91hands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.c91hands button,.c91picker button,.c91stage .c91confirm,.c91stage .c91answer,.c91listen{font:inherit;font-weight:850;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;touch-action:manipulation;color:var(--c91navy)}
+.c91hands button{display:flex;gap:6px;align-items:center;justify-content:center;font-size:clamp(13px,1.8vw,18px);min-height:47px;border:2px solid #fff;border-radius:14px;background:#fffef0;box-shadow:0 3px 0 #79a3aa;padding:6px}
+.c91hands button[aria-pressed=true]{background:#d6fbef;border-color:#148778;box-shadow:0 3px 0 #08706b}
+.c91color{width:14px;height:14px;border-radius:50%;flex:none;background:#159d88;border:2px solid #fff;box-shadow:0 1px 2px #244b60}
+.c91color.minute{background:#3274d1}
+.c91picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.c91picker button{height:clamp(44px,6vh,53px);min-width:0;background:linear-gradient(#fffce9,#e8f5f3);border:2px solid #fff;border-radius:12px;box-shadow:0 3px 0 #7fabb0;font-size:clamp(19px,2vw,24px);padding:0}
+.c91picker button[aria-pressed=true]{background:linear-gradient(#e3ffd7,#b9e9bc);border-color:#2a947f;color:#064b48;box-shadow:0 3px 0 #14796d}
+.c91stage .c91confirm{min-height:49px;width:100%;font-size:clamp(17px,2vw,22px);border:3px solid #fff;border-radius:18px;background:linear-gradient(#12a198,#087d83);color:#fff;box-shadow:0 4px 0 #07585c;padding:8px}
+.c91tile{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px;align-items:stretch}
+.c91stage .c91answer{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(70px,11vh,112px);color:var(--c91navy);background:linear-gradient(#fffdf5,#e1f7f8);border:3px solid white;box-shadow:0 4px 0 #83b1b5;border-radius:20px;padding:10px 12px;font-size:clamp(17px,2.1vw,24px);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.c91listen{width:48px;min-height:48px;align-self:center;border:2px solid #fff;border-radius:50%;background:#d5f2f2;box-shadow:0 3px 0 #81abb3;display:grid;place-items:center}
+.c91listen svg{width:26px;height:26px}
+.c91stage button:focus-visible{outline:3px solid #173854;outline-offset:2px}
+.c91stage .c91confirm.hit16,.c91stage .c91answer.hit16{background:#b4edcb;color:#123a3b;box-shadow:0 4px 0 #328b7b}
+.c91complete .c91dial{animation:c91win .46s ease-out}
+@keyframes c91win{0%,100%{transform:scale(1)}45%{transform:scale(1.045)}}
+@media(max-width:600px) and (orientation:portrait){
+ .c91stage .c91board{grid-template-columns:minmax(0,1fr);gap:10px;width:min(100%,360px);padding:2px 5px 5px}
+ .c91dial{width:min(100%,250px,31vh)}
+ .c91stage[data-mode=set] .c91dial{width:min(100%,218px,28vh)}
+ .c91clockbox{gap:5px}
+ .c91stage .choices16.c91choices{gap:8px}
+ .c91stage .c91answer{min-height:64px}
+}
+@media(max-height:680px) and (orientation:portrait){
+ .c91stage .c91board{gap:5px}.c91stage[data-mode=set] .c91dial{width:min(100%,180px,26vh)}.c91dial{width:min(100%,208px,30vh)}.c91ticket,.c91readout{padding:5px 8px;font-size:19px}.c91stage .choices16.c91choices{gap:5px}.c91picker{gap:4px}.c91stage .c91answer{min-height:56px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .c91stage .c91board{gap:8px;max-width:650px;padding:2px 5px}
+ .c91dial{width:min(100%,190px,48vh)}
+ .c91stage[data-mode=set] .c91dial{width:min(100%,150px,37vh)}
+ .c91clockbox{gap:3px}
+ .c91ticket,.c91readout{padding:4px 8px;font-size:16px}
+ .c91stage .choices16.c91choices{gap:6px}
+ .c91stage .c91answer{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.c91hand{transition:none}.c91complete .c91dial{animation:none}}
+.c91modelPair{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.c91modelPair .c91dial{width:min(61%,220px,39vh);flex:0 0 auto}
+.c91scene{display:block;width:min(37%,150px);aspect-ratio:1;flex:none;box-sizing:border-box;border:4px solid #fff;border-radius:20px;background-size:400% 400%;background-repeat:no-repeat;background-color:#fff2d4;box-shadow:0 5px 0 #7aabb0;overflow:hidden}
+.c91threeQuarter{display:grid;place-items:center;background:linear-gradient(145deg,#e6f8f2,#fff3bf)}
+.c91threeQuarter i{width:75%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ecad40 0deg 270deg,#e0eceb 270deg 360deg);box-shadow:0 3px 0 #a6b3aa,inset 0 0 0 2px #fff}
+@media(max-width:600px) and (orientation:portrait){.c91modelPair .c91dial{width:min(61%,205px,29vh)}.c91stage[data-mode=set] .c91modelPair .c91dial{width:min(61%,190px,26vh)}.c91scene{width:min(37%,132px)}}
+@media(max-height:460px) and (orientation:landscape){.c91modelPair .c91dial,.c91stage[data-mode=set] .c91modelPair .c91dial{width:min(62%,148px,37vh)}.c91scene{width:min(35%,93px)}}
+/* Override inherited generic game button limits: audio and number pads must
+   remain full touch targets even when a compact global game mode is active. */
+.c91stage .c91choices .c91listen{width:48px;min-width:44px;max-width:none;height:48px;min-height:44px;padding:0;flex:none;align-self:center}
+.c91stage .c91choices .c91picker button{min-width:44px;min-height:44px;max-width:none}
+.c91stage .c91choices .c91hands button,.c91stage .c91choices .c91confirm,.c91stage .c91choices .c91answer{min-width:44px;min-height:44px}
+@media(max-width:340px) and (orientation:portrait){.c91stage .c91board{padding-inline:0}.c91picker{gap:3px}}
+.c91steps{display:none}
+@media(max-height:680px) and (orientation:portrait){
+ .c91stage[data-mode=set] .c91board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;max-width:100%}
+ .c91stage[data-mode=set] .c91clockbox{gap:3px}
+ .c91stage[data-mode=set] .c91modelPair{flex-direction:column;gap:3px}
+ .c91stage[data-mode=set] .c91modelPair .c91dial,.c91stage[data-mode=set] .c91dial{width:min(100%,126px,24vh)}
+ .c91stage[data-mode=set] .c91scene{width:min(75%,84px);border-width:3px;border-radius:13px}
+ .c91stage[data-mode=set] .c91choices{gap:5px}
+ .c91stage[data-mode=set] .c91hands{grid-template-columns:1fr;gap:4px}
+ .c91stage[data-mode=set] .c91hands button{min-height:44px;padding:4px 2px}
+ .c91stage[data-mode=set] .c91picker{display:none}
+ .c91stage[data-mode=set] .c91steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .c91stage .c91steps button{height:48px;min-height:44px;min-width:44px;background:#fffef0;color:#173854;font-size:29px;font-weight:900;border:2px solid #fff;border-radius:13px;box-shadow:0 3px 0 #81abb3;touch-action:manipulation}
+ .c91stage[data-mode=set] .c91confirm{padding:5px;min-height:44px}
+ .c91stage:not([data-mode=set]) .c91board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+ .c91stage:not([data-mode=set]) .c91modelPair{flex-direction:column;gap:4px}
+ .c91stage:not([data-mode=set]) .c91modelPair .c91dial,.c91stage:not([data-mode=set]) .c91dial{width:min(100%,128px,24vh)}
+ .c91stage:not([data-mode=set]) .c91scene{width:min(80%,88px);border-width:3px}
+ .c91stage:not([data-mode=set]) .c91tile{grid-template-columns:minmax(0,1fr);gap:3px}
+ .c91stage:not([data-mode=set]) .c91answer{font-size:16px;padding:5px;min-height:44px}
+ .c91stage:not([data-mode=set]) .c91listen{justify-self:center}
+}
+/* The title repeats the chosen game; on compact phones use that space for
+   an unscaled play area. Preserve every actual navigation/audio control. */
+@media(max-height:680px) and (orientation:portrait){
+ .k9.quest18:has(.c91stage) .bar9{display:flex;margin:0 auto 5px;justify-content:space-between;gap:5px}
+ .k9.quest18:has(.c91stage) .bar9>b{display:none}
+ .k9.quest18:has(.c91stage) .ask9{margin:3px auto 0;gap:5px}
+ .k9.quest18:has(.c91stage) .ask9 .host9{width:44px;min-width:44px;min-height:44px}
+ .k9.quest18:has(.c91stage) .ask9 .say9{font-size:17px;line-height:1.18;padding:5px 7px;min-height:44px}
+ .k9.quest18:has(.c91stage) .ask9 .say9 span{font-size:17px;line-height:1.18}
+ .k9.quest18:has(.c91stage) .stage16.c91stage .meter16{margin:5px auto 7px;padding-block:3px;font-size:16px}
+ .c91stage .c91ticket{white-space:normal;max-width:100%;box-sizing:border-box;font-size:16px;text-align:center;padding:4px 6px;overflow-wrap:anywhere}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px;font-size:16px;line-height:1.18;padding:5px}
+ .k9.quest18 .c91stage .c91choices .c91confirm{min-height:48px;padding:4px}
+ .c91stage[data-mode=set] .c91hands button{min-height:48px}
+}
+/* Very short landscape screens: keep a readable one-row navigation and
+   use the tactile dial plus four large hand/step controls instead of a tall keypad. */
+@media(max-height:460px) and (orientation:landscape){
+ .k9.quest18:has(.c91stage) .bar9{display:flex;margin:0 auto 4px;justify-content:space-between;gap:5px}
+ .k9.quest18:has(.c91stage) .bar9>b{display:none}
+ .k9.quest18:has(.c91stage) .ask9{margin:2px auto 0;gap:5px}
+ .k9.quest18:has(.c91stage) .ask9 .host9{width:44px;min-width:44px;min-height:44px}
+ .k9.quest18:has(.c91stage) .say9{font-size:17px;line-height:1.15;padding:4px 8px;min-height:44px}
+ .k9.quest18:has(.c91stage) .say9 span{font-size:17px;line-height:1.15}
+ .k9.quest18:has(.c91stage) .stage16.c91stage .meter16{margin:4px auto 6px;padding-block:3px;font-size:15px}
+ .c91stage .c91board{max-width:620px;gap:8px;padding:2px 4px}
+ .c91stage .c91clockbox{gap:3px}
+ .c91stage .c91dial,.c91stage[data-mode=set] .c91dial,.c91stage[data-mode=set] .c91modelPair .c91dial,.c91modelPair .c91dial{width:min(100%,120px,32vh)}
+ .c91stage .c91scene{width:84px;border-width:3px}
+ .c91stage .c91readout,.c91stage .c91ticket{font-size:16px;padding:3px 7px}
+ .c91stage[data-mode=set] .c91picker{display:none}
+ .c91stage[data-mode=set] .c91steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .c91stage .c91steps button{height:48px;min-width:44px;min-height:44px;background:#fffef0;color:#173854;font-size:27px;font-weight:900;border:2px solid #fff;border-radius:13px;box-shadow:0 3px 0 #81abb3;touch-action:manipulation}
+ .k9.quest18 .c91stage .c91choices .c91confirm{min-height:48px;padding:4px}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px;font-size:17px;line-height:1.15;padding:5px 8px}
+ .c91stage .c91hands button{min-height:48px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .k9.quest18 .stage16.c91stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:start;align-items:center;gap:3px 10px;width:min(100%,620px);min-height:0;max-height:none}
+ .k9.quest18 .c91stage .c91board{display:contents}
+ .k9.quest18 .c91stage .c91clockbox{grid-column:1;grid-row:1/3;align-self:center;min-height:0;gap:3px}
+ .k9.quest18 .c91stage .meter16{grid-column:2;grid-row:1;align-self:start;margin:0!important;max-width:100%;width:100%;padding:3px 8px;font-size:15px}
+ .k9.quest18 .stage16.c91stage .choices16.c91choices{grid-column:2;grid-row:2;align-self:center;gap:5px!important;margin:0!important;padding:0;min-height:0}
+ .k9.quest18 .c91stage .c91choices .c91hands button,.k9.quest18 .c91stage .c91choices .c91steps button,.k9.quest18 .c91stage .c91choices .c91confirm{height:48px!important;min-height:48px!important;max-height:48px!important;padding:3px 5px}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px!important;padding:4px 7px;font-size:17px}
+ .k9.quest18 .c91stage .c91scene{width:90px}
+}

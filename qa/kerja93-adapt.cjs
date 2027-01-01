@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof kerja93English==="undefined"?[]:kerja93English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof kerja93English==='undefined'?[]:kerja93English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.kerja93){const r=q.kerja93;check(m,q,'occupational-role-reviewed-fact',kerja93limited(m.id)&&r.min<=a&&option17(q,q.right)[0]===r.answer&&new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const kerja93Match=result.match(/Kerja93 English (\\d+) \\/ (\\d+)/);assert.ok(kerja93Match&&+kerja93Match[1]===+kerja93Match[2]&&+kerja93Match[1]===await t.evaluate(()=>kerja93English.size));assert.match(result,/vehicles 500/);');
