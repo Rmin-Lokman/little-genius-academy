@@ -1,0 +1,45 @@
+name: Verify exact release 75 WebKit offline audio
+on:
+  push:
+    branches: [prototype-audio75]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: maze69-material-chromium
+          run-id: 53074457134
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/verified
+      - name: Compare runtime with exact successful Chromium test
+        run: |
+          node qa/sense74-build.cjs
+          node qa/sense74-adapt.cjs
+          node qa/body75-build.cjs
+          node qa/body75-adapt.cjs
+          mkdir "$RUNNER_TEMP/check75"
+          tar -xzf "$RUNNER_TEMP/verified/maze69-materialized.tar.gz" -C "$RUNNER_TEMP/check75"
+          for f in assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs; do cmp "$f" "$RUNNER_TEMP/check75/$f"; done
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play075
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw"; cd "$RUNNER_TEMP/pw"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps webkit
+      - name: WebKit audio with progress and sufficient deadline
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/audio75-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/pw/node_modules" node qa/audio75-retry.cjs
+      - name: Materialize the exact tested release
+        run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git commit -m "Materialize exact release 75 tested in Chromium and WebKit"
+          git push origin "HEAD:refs/heads/candidate-release75-${GITHUB_SHA:0:12}"
