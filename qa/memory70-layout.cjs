@@ -23,7 +23,7 @@ module.exports=async t=>{
  },all);
  try{
  const main=await run(true);console.log('Memory70 full layouts',JSON.stringify(main));assert.equal(main.failureCount,0);assert.equal(main.count,1055);
- for(const viewport of [{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){await t.setViewportSize(viewport);const r=await run(false);console.log('Memory70 compact layouts',JSON.stringify({viewport,...r}));assert.equal(r.failureCount,0)}
+ for(const viewport of [{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){await t.setViewportSize(viewport);const r=await run(false);console.log('Memory70 compact layouts',JSON.stringify({viewport,...r}));if(r.failureCount){console.log('Memory debug',await t.evaluate(()=>['.k9','#board9','.memory70stage','.memory70board','.memory70card'].map(sel=>{let x=document.querySelector(sel),r=x.getBoundingClientRect(),s=getComputedStyle(x);return [sel,s.zoom,s.width,s.height,r.x,r.y,r.width,r.height]})));}assert.equal(r.failureCount,0)}
  for(const [a,i,v] of [[4,2,{width:390,height:844}],[6,100,{width:390,height:844}],[8,650,{width:820,height:1080}],[8,1040,{width:667,height:375}]]){
   await t.setViewportSize(v);await t.evaluate(({a,i})=>{state=defaults();state.lang='ms';p().age=a;keep20('memory',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('memory');game.bank16[0]=pool20(catalog16.find(x=>x.id==='memory')).find(q=>q.memory70.i===i);render()},{a,i});
   const n=await t.locator('.memory70card').count();

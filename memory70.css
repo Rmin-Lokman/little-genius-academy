@@ -35,7 +35,7 @@
  .k9.quest18:has(.memory70stage) .host9{width:46px!important}
  .k9.quest18 #board9:has(.memory70stage){zoom:1!important;justify-content:flex-start}
  .k9.quest18 .stage16.memory70stage{grid-template-rows:auto auto;align-content:start;gap:2px;max-height:none}
- .k9.quest18 .stage16.memory70stage .choices16.memory70board{width:min(58vw,calc((100dvh - 155px) * var(--memory-w) / var(--memory-h)),550px)}
+ .k9.quest18 .stage16.memory70stage .choices16.memory70board{width:min(58vw,calc((100dvh - 130px) * var(--memory-w) / var(--memory-h)),550px)}
  .k9.quest18 .stage16.memory70stage .memory70board .memory70card{border-radius:13px;border-width:2px}
  .memory70toolbar{align-self:center}
 }
