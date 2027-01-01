@@ -22,6 +22,7 @@ const twin108oldP=prompt30;prompt30=(m,q)=>q.twin108?tx9(q.twin108.full):twin108
 const twin108texts=()=>[...new Set([...twin108rows.flatMap((_,i)=>[twin108name(i),twin108full(i),twin108display(i)]),twin108hint,twin108slot,twin108sample,twin108good,twin108retry,twin108hide,twin108show,twin108memory])];
 const twin108English=new Set(twin108texts().map(x=>x.split('|')[1]));const twin108oldT=texts9;texts9=()=>[...twin108oldT(),...twin108texts()];
 prompts16.twin108=twin108hint;const twin108start=start9;start9=id=>twin108limited(id)?begin17(id):twin108start(id);
+const twin108oldChoices=choices17;choices17=function(q,g){return q.twin108?(g.lastChoices17=mix9(q.opts.slice())):twin108oldChoices(q,g)};
 const twin108engine=ENG9.quest16;
 ENG9.quest16=function(b,c,g){
  const q=g.bank16[g.at16-g.base17],r=q?.twin108;if(!r)return twin108engine(b,c,g);

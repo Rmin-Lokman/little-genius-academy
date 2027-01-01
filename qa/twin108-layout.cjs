@@ -18,7 +18,7 @@ module.exports=async t=>{
      for(const e of controls){const aa=e.querySelector('.twin108art');if(aa&&!aa.hidden){const k=rect(aa),p=rect(e);minArt=Math.min(minArt,k.width,k.height);if(k.width<52||k.height<52||k.left<p.left-1||k.right>p.right+1||k.top<p.top-1||k.bottom>p.bottom+1)fail.push([a,lang,r.tag,phase,'clipped or tiny image',k.width,k.height,p.width,p.height]);const idx=+aa.dataset.object;if(!getComputedStyle(aa).backgroundImage.includes('twin108-'+(idx<25?'a':'b')+'.webp')||aa.style.backgroundPositionX!==((idx%25)%5*25)+'%'||aa.style.backgroundPositionY!==(Math.floor((idx%25)/5)*25)+'%')fail.push([a,lang,r.tag,'wrong art cell',idx])}}
      if(memory){const range=document.createRange();range.selectNodeContents(memory);const k=range.getBoundingClientRect(),p=rect(memory);if(k.left<p.left-1||k.right>p.right+1||k.top<p.top-1||k.bottom>p.bottom+1)fail.push([a,lang,r.tag,'memory label clip'])}
     }
-    if(art(sample)!==r.i||choices.filter(e=>art(e)===r.i).length!==1||choices.length!==(a===2?2:a===3?3:4))fail.push([a,lang,r.tag,'wrong choices']);
+    if(art(sample)!==r.i||choices.filter(e=>art(e)===r.i).length!==1||choices.length!==(a===2?2:a===3?3:4))fail.push([a,lang,r.tag,'wrong choices',art(sample),r.i,choices.map(art),r.ids]);
     geometry('initial');
     if(memory){memory.click();if(!sample.querySelector('.twin108art').hidden||sample.querySelector('.twin108covered').hidden)fail.push([a,lang,r.tag,'memory hide']);memory.click();if(sample.querySelector('.twin108art').hidden||!sample.querySelector('.twin108covered').hidden)fail.push([a,lang,r.tag,'memory reveal'])}
     choices.find(e=>art(e)!==r.i).click();if(ctx9.miss!==1||g.testPass||g.at16!==g.base17)fail.push([a,lang,r.tag,'wrong accepted']);
