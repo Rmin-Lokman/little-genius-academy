@@ -1,0 +1,49 @@
+name: "Independent offline v107 game-start and first-touch diagnostic"
+on:
+  push:
+    branches: [audit-performance107]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/release-integrity.cjs lga-v11-play107
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Offline screen-size and launch-time diagnostic all 107 games
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/perf107.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/performance107.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf107-${{ matrix.engine }}
+          path: clone/performance107-${{ matrix.engine }}.json
+          retention-days: 14
+  preserve:
+    needs: run
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: perf107-*
+          merge-multiple: true
+          path: clone/
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clone/performance107-*.json
+          git commit -m "Preserve independent diagnostic results; issues reported not suppressed"
+          git push origin HEAD:refs/heads/audit-performance-result107-${GITHUB_SHA:0:12}
