@@ -9,7 +9,7 @@ write('assets9.js',old.replace(cur[0],'const OFFLINE_ASSETS='+JSON.stringify(ass
 for(const file of ['index.html','test22.html']){const s=read(file),last=[...s.matchAll(/<script src="\.\/([^"?]+)\.js"><\/script>/g)].at(-1)?.[0];assert.ok(last);write(file,s.replace('</head>','<link rel="stylesheet" href="./pay101.css"></head>').replace(last,last+'<script src="./pay101-data.js"></script><script src="./pay101.js"></script>'))}
 const edit=(s,a,b)=>{assert.ok(s.includes(a),a);return s.replace(a,b)};let t=read('test22.js');
 t=t.replaceAll('box98limited(m.id)?40:12','box98limited(m.id)?40:pay101limited(m.id)?40:12');
-t=t.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||pay101limited(m.id))');assert.equal((t.match(/pay101limited\(m.id\)/g)||[]).length,3);
+t=t.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||pay101limited(m.id))');assert.equal((t.match(/pay101limited\(m.id\)/g)||[]).length,5);
 const match=t.match(/if\(at>=0[^)\n]*\)\{/);assert.ok(match);t=t.replace(match[0],match[0].replace('){','&&!game.bank16[at]?.pay101){'));
 t=edit(t,'!young60English.has(t)','!young60English.has(t)&&!pay101English.has(t)');
 t=edit(t,' engine.close();'," let pay101Count=0;for(const phrase of pay101English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent payment English '+phrase);pay101Count++}log('Pay101 English '+pay101Count+' / '+pay101English.size);\n engine.close();");
