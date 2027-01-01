@@ -11,7 +11,7 @@ for(const path of ['foot78-scene.webp','foot78-correct.webp','foot78-wrong.webp'
  const bytes=fs.readFileSync(path);assert.equal(bytes.length,sizes0['./'+path]);assert.equal(hash(bytes),hashes0['./'+path]);media[path]=bytes.toString('base64')
 }
 assets=assets.replaceAll(old,next);write('assets9.js',assets);
-sw=sw.replaceAll(old,next).replace(/\/\/ Kampung Bijak release 80[^\n]*/,'// Kampung Bijak release 82 — exact embedded footwear and balloon illustrations');
+sw=sw.replaceAll(old,next).replaceAll('play080','play082').replace(/\/\/ Kampung Bijak release 80[^\n]*/,'// Kampung Bijak release 82 — exact embedded footwear and balloon illustrations');
 const hook="function builtIn20(url){";
 assert.ok(sw.includes(hook));
 sw=sw.replace(hook,`// Exact binary data from release 80, verified against SHA-256 in the build.

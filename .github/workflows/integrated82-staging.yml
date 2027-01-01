@@ -32,6 +32,7 @@ jobs:
           node qa/pop80-adapt.cjs
           node qa/media82-build.cjs
           node qa/audio78-progress.cjs
+          node qa/isolated82-adapt.cjs
           node --check test22.js
           node --check qa/offline.cjs
           node --check qa/answers35.cjs
@@ -44,6 +45,7 @@ jobs:
           node qa/foot78-check.cjs
           node qa/paint79-check.cjs
           node qa/pop80-check.cjs
+          node qa/visual32.cjs
           node qa/body64-check.cjs
           node qa/young60-check.cjs
           node qa/puzzle68-check.cjs
@@ -81,6 +83,14 @@ jobs:
           node qa/quota37.cjs
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/maze69-http.log 2>&1 &
           TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - name: Exhaustive offline interaction tests in fresh browser processes
+        run: |
+          for suite in jar76 wau77 paint79 pop80; do
+            python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/isolated82-$suite.log 2>&1 &
+            PID=$!
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/isolated82.cjs ${{ matrix.engine }} "$suite"
+            wait "$PID" || true
+          done
       - name: Package materialized exact tested files
         run: |
           cp "$RUNNER_TEMP/maze69-pristine-sw.js" sw.js

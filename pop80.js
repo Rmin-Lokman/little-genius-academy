@@ -22,7 +22,15 @@ pool20=function(m){
  }
  const merged=base.filter(q=>!used.has(q)).concat(next);pop80memo.set(key,merged);return merged
 };
-const pop80oldBook=book19;book19=function(m){const b=pop80oldBook(m);if(pop80limited(m.id))b.bank16.sort((a,b)=>Number(!!b.pop80)-Number(!!a.pop80));return b};
+const pop80oldBook=book19;
+book19=function(m){
+ const deck=pop80oldBook(m);if(!pop80limited(m.id))return deck;
+ // Prioritise new illustrations only within the fresh / sister-history groups.
+ const related=new Set(shared32.filter(v=>v.includes(m.id)).flat().filter(id=>id!==m.id));
+ const seen=new Set([...related].flatMap(id=>reads20(id)));
+ deck.bank16.sort((a,b)=>Number(seen.has(identity17(m,a)))-Number(seen.has(identity17(m,b)))||Number(!!b.pop80)-Number(!!a.pop80));
+ return deck
+};
 const pop80oldPrompt=prompt30;prompt30=(m,q)=>q.pop80?tx9(q.voice[0]):pop80oldPrompt(m,q);
 const pop80oldTexts=texts9,pop80texts=()=>[...new Set([...pop80rows.flatMap(r=>[r[2],r[6]]),...Object.values(pop80col).map(v=>v[0]),pop80hint,pop80good,pop80retry,pop80hear])];
 texts9=()=>[...pop80oldTexts(),...pop80texts()];const pop80English=new Set(pop80texts().map(x=>x.split('|')[1]));
