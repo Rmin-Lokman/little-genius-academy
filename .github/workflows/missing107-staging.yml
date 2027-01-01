@@ -1,0 +1,35 @@
+name: "Missing107 genuine number sequences and tactile practice"
+on:
+  push:
+    branches: [prototype-missing107]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/missing107-build.cjs
+          node qa/missing107-adapt.cjs
+          node --check missing107.js
+          node qa/release-integrity.cjs lga-v11-play107
+          node qa/missing107-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual offline number sequence, touch, layout and speech
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/missing107-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/missing107-offline.cjs ${{ matrix.engine }}

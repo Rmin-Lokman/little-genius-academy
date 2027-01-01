@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof missing107English==="undefined"?[]:missing107English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof missing107English==='undefined'?[]:missing107English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.missing107){const r=q.missing107;check(m,q,'missing-reviewed-fact',missing107limited(m.id)&&+q.right===r.mid&&r.full.every((n,i)=>!i||n-r.full[i-1]===(r.desc?-r.step:r.step))&&r.shown[r.at]===null&&new Set(q.opts).size===3,r.key)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const missing107Match=result.match(/Missing107 English (\\d+) \\/ (\\d+)/);assert.ok(missing107Match&&+missing107Match[1]===+missing107Match[2]&&+missing107Match[1]===await t.evaluate(()=>missing107English.size));assert.match(result,/vehicles 500/);');
