@@ -90,3 +90,5 @@
 @media(prefers-reduced-motion:reduce){.weather96target.weather96preview,.weather96target.weather96preview::after{animation:none!important}}
 .weather96art[data-art="11"] .weather96measurement i:first-child{height:57%;background:linear-gradient(#ffefd9 30%,#f6b66a 31%)}
 .weather96art[data-art="11"] .weather96measurement i+ i{height:78%;background:linear-gradient(#ffefd9 22%,#f6b66a 23%)}
+
+@media(max-width:360px) and (orientation:portrait){.k9.quest18 .weather96stage .weather96listen{width:60px;height:60px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,19dvh,175px)}}
