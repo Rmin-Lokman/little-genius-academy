@@ -272,7 +272,7 @@ const pattern117rows=[
    2,
    5
   ],
-  "prompt": "Bilangan penanda di dulang ialah satu, dua, kemudian tiga. Tambah satu penanda setiap langkah. Berapa di dulang seterusnya?|The markers in the trays number one, then two, then three. Add one marker each step. How many in the next tray?",
+  "prompt": "Patung beruang di dulang berjumlah satu, dua, kemudian tiga. Tambah satu setiap langkah. Berapa patung di dulang seterusnya?|The trays hold one, two, then three toy bears. Add one each step. How many bears are in the next tray?",
   "display": "Tambah satu setiap kali.|Add one each time.",
   "why": "Tiga tambah satu ialah empat.|Three plus one is four.",
   "i": 12
@@ -334,7 +334,7 @@ const pattern117rows=[
    4,
    6
   ],
-  "prompt": "Pola berselang: satu, tiga, dua, empat, tiga. Bilangan pada tempat ganjil bertambah satu dan bilangan di tempat genap juga bertambah satu. Apakah bilangan yang hilang?|Interleaved pattern: one, three, two, four, three. The odd positions increase by one and the even positions also increase by one. What number fills the gap?",
+  "prompt": "Pola bilangan pasu berselang: satu, tiga, dua, empat, tiga. Kedua-dua turutan bertambah satu. Berapa pasu di tempat kosong?|Interleaved counts of plant pots: one, three, two, four, three. Both sequences increase by one. How many pots fill the gap?",
   "display": "Lengkapkan dua pola berselang.|Complete the two interleaved patterns.",
   "why": "Tempat genap ialah tiga, empat, lima.|The even positions are three, four, five.",
   "i": 15
@@ -356,7 +356,7 @@ const pattern117rows=[
    4,
    2
   ],
-  "prompt": "Setiap dua bakul mempunyai bilangan yang sama. Pasangan bermula dengan satu, satu, dua, dua, tiga. Berapa untuk melengkapkan pasangan akhir?|Each pair of baskets has the same count. It starts one, one, two, two, three. How many complete the final pair?",
+  "prompt": "Setiap pasangan kumpulan bakul ada bilangan bakul yang sama. Satu, satu, dua, dua, tiga. Berapa bakul untuk melengkapkan pasangan akhir?|Each pair of basket groups has the same number of baskets. One, one, two, two, three. How many baskets complete the final pair?",
   "display": "Lengkapkan pasangan bilangan.|Complete the pair of counts.",
   "why": "Pasangan ketiga perlu tiga dan tiga.|The third pair must be three and three.",
   "i": 16

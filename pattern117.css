@@ -16,7 +16,7 @@
 .pattern117sprite{display:block;width:100%;aspect-ratio:1;background:url('./pattern117-tokens.webp') no-repeat;background-size:500% 500%;border-radius:10px}
 .pattern117rotate,.pattern117size{display:block;width:84%;aspect-ratio:1}
 .pattern117beads{display:grid;grid-template-columns:repeat(var(--dots),minmax(0,1fr));width:94%;max-width:102px;gap:3px;justify-content:center;align-content:center;justify-items:center}
-.pattern117beads i{width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 23%,#fff9df 0,#ffee82 18%,#fbbc33 48%,#d9801e 77%,#a34d1c 100%);box-shadow:0 2px 1px #94612a6b}
+.pattern117beads i{width:100%;aspect-ratio:1;border-radius:3px;background-repeat:no-repeat;box-sizing:border-box;box-shadow:0 1px 2px #927e4d38}
 .pattern117number{font-size:clamp(22px,5.8vw,50px);color:#23495e;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .k9.quest18 .pattern117stage .choices16.pattern117choices{display:grid;grid-template-columns:repeat(var(--choices),minmax(0,1fr));gap:9px;width:100%;max-width:660px;margin:0;padding:0}
 .pattern117tile{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:4px;min-width:0}
@@ -67,3 +67,9 @@
  .pattern117choice>b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.pattern117target.pattern117done{animation:none}}
+
+/* The generic choice-button rule must not enlarge the independent speaker into another picture tile. */
+.k9.quest18 .pattern117stage .choices16.pattern117choices .pattern117hear{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;aspect-ratio:1!important;justify-self:center;margin:0}
+@media(max-width:360px) and (orientation:portrait),(max-height:460px) and (orientation:landscape){
+ .k9.quest18 .pattern117stage .choices16.pattern117choices .pattern117hear{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important}
+}

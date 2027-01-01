@@ -4,7 +4,7 @@ const old=read('assets9.js'),prior=old.match(/lga-v11-play(?:109|115|116)/)?.[0]
 let sw=read('sw.js');assert.ok(sw.includes(prior));
 const cur=old.match(/^const OFFLINE_ASSETS=(\[[^\n]+\]);$/m),before=JSON.parse(cur[1]),sizes0=JSON.parse(sw.match(/^    const sizes=(\{[^\n]+\});$/m)[1]),hashes0=JSON.parse(sw.match(/^    const hashes=(\{[^\n]+\});$/m)[1]);
 for(const p of before){const b=fs.readFileSync(p==='./'?'index.html':p.slice(2));assert.equal(b.length,sizes0[p],p);assert.equal(digest(b),hashes0[p],p)}
-const add=['./pattern117-data.js','./pattern117.js','./pattern117.css','./pattern117-scenes.webp','./pattern117-tokens.webp','./worker-media117.js'],assets=[...add,...before];
+const add=['./pattern117-data.js','./pattern117.js','./pattern117.css','./pattern117-scenes.webp','./pattern117-tokens.webp','./pattern117-count.webp','./worker-media117.js'],assets=[...add,...before];
 write('assets9.js',old.replace(cur[0],'const OFFLINE_ASSETS='+JSON.stringify(assets)+';').replaceAll(prior,release));
 for(const file of ['index.html','test22.html']){const s=read(file),last=[...s.matchAll(/<script src="\.\/([^"?]+)\.js"><\/script>/g)].at(-1)?.[0];assert.ok(last);write(file,s.replace('</head>','<link rel="stylesheet" href="./pattern117.css"></head>').replace(last,last+'<script src="./pattern117-data.js"></script><script src="./pattern117.js"></script>'))}
 const edit=(s,a,b)=>{assert.ok(s.includes(a),a);return s.replace(a,b)};let t=read('test22.js');
@@ -18,7 +18,7 @@ sw=sw.replace(/^const OFFLINE_ASSETS=\[[^\n]+\];$/m,'const OFFLINE_ASSETS='+JSON
 // Diagnostic script is served under its exact embedded key after the origin is gone.
 const fixture=read('test22.html');write('test22.html',fixture.replace(/src="\.\/test22\.js\?[^"\s]+"/,'src="./test22.js"'));
 const mediaMatch=sw.match(/^const media81=(\{[^\n]+\}),media81memo=new Map\(\);$/m);assert.ok(mediaMatch);
-const part={};for(const p of ['pattern117-scenes.webp','pattern117-tokens.webp'])part[p]=fs.readFileSync(p).toString('base64');
+const part={};for(const p of ['pattern117-scenes.webp','pattern117-tokens.webp','pattern117-count.webp'])part[p]=fs.readFileSync(p).toString('base64');
 write('worker-media117.js','self.lgaMedia117='+JSON.stringify(part)+';\n');
 sw=sw.replace(mediaMatch[0],mediaMatch[0]+'\nif(typeof self.importScripts==="function")self.importScripts("./worker-media117.js");\nif(self.lgaMedia117)Object.assign(media81,self.lgaMedia117);');
 const embedded=sw.match(/^const bundled20=(\{[^\n]+\});$/m),saved=JSON.parse(embedded[1]);for(const p of ['assets9.js','index.html','test22.html','test22.js','pattern117-data.js','pattern117.js','pattern117.css'])saved[p]=read(p);

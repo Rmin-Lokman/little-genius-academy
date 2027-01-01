@@ -18,12 +18,12 @@ module.exports=async function(t){
     for(const [i,e] of slots.entries()){
      const rr=rect(e);if(rr.width<43.9||rr.height<43.9||rr.top<0||rr.bottom>innerHeight+4||rr.left<0||rr.right>innerWidth+3)errs.push(['strip',i,Math.round(rr.width),Math.round(rr.height)]);
      if(r.seq[i]!==null&&+e.querySelector('[data-value]').dataset.value!==r.seq[i])errs.push('sequence mismatch');
-     if(r.kind==='count'&&r.seq[i]!==null&&e.querySelectorAll('.pattern117beads i').length!==r.seq[i])errs.push('visual count mismatch')
+     if(r.kind==='count'&&r.seq[i]!==null&&(e.querySelectorAll('.pattern117beads i').length!==r.seq[i]||[...e.querySelectorAll('.pattern117beads i')].some(x=>+x.dataset.countobject!==r.i)))errs.push('visual count mismatch')
     }
     for(const [i,e] of answers.entries()){const face=e.querySelector('.pattern117face'),label=e.querySelector('.pattern117choice>b'),ar=rect(face),er=rect(e),hr=rect(hear[i]);minArt=Math.min(minArt,ar.width,ar.height);
      if(ar.width<50||ar.height<50||ar.bottom>er.bottom+1||ar.top<er.top-1||ar.left<er.left-1||ar.right>er.right+1||overlap(hr,ar))errs.push(['face',Math.round(ar.width),Math.round(ar.height),Math.round(ar.bottom-er.bottom)]);
      if(label){const lr=rect(label);if(ar.bottom>lr.top+2||lr.bottom>er.bottom+2||lr.left<er.left-1||lr.right>er.right+1||overlap(hr,lr))errs.push(['label',label.textContent,Math.round(lr.bottom-er.bottom),Math.round(lr.right-er.right)])}
-     if(r.kind==='count'&&face.querySelectorAll('.pattern117beads i').length!==+face.dataset.value)errs.push('answer count mismatch')
+     if(r.kind==='count'&&(face.querySelectorAll('.pattern117beads i').length!==+face.dataset.value||[...face.querySelectorAll('.pattern117beads i')].some(x=>+x.dataset.countobject!==r.i)))errs.push('answer count mismatch')
     }
     if(document.documentElement.scrollWidth>innerWidth+3)errs.push('horizontal overflow');
     hear[0].click();if(ctx9.miss||g.testPass||g.at16!==g.base17)errs.push('audio scored');

@@ -9,22 +9,23 @@ const pattern117label=(k,v)=>k==='token'?pattern117tokens[v]:k==='cup'||k==='bow
 const pattern117pos=i=>i%5*25+'% '+Math.floor(i/5)*25+'%';
 const pattern117sprite=(i,add='')=>'<i class="pattern117sprite '+add+'" data-token="'+i+'" aria-hidden="true" style="background-position:'+pattern117pos(i)+'"></i>';
 const pattern117scene=i=>'<span class="pattern117sceneArt" data-scene="'+i+'" aria-hidden="true" style="background-image:url(./pattern117-'+(i===2?'tokens':'scenes')+'.webp);background-position:'+pattern117pos(i===2?24:i)+'"></span>';
-const pattern117face=(k,v)=>{
+const pattern117counter=i=>{const j=i<14?(i===12?23:0):i-14,atlas=i<14?'tokens':'count',size=i<14?500:200,pos=i<14?pattern117pos(j):j%2*100+'% '+Math.floor(j/2)*100+'%';return '<i data-countobject="'+i+'" aria-hidden="true" style="background-image:url(./pattern117-'+atlas+'.webp);background-size:'+size+'% '+size+'%;background-position:'+pos+'"></i>'};
+const pattern117face=(k,v,i)=>{
  const name=pattern117label(k,v);
  let art;
  if(k==='token')art=pattern117sprite(v);
  else if(k==='arrow')art='<span class="pattern117rotate" style="transform:rotate('+v+'deg)">'+pattern117sprite(22)+'</span>';
  else if(k==='cup'||k==='bowl')art='<span class="pattern117size" style="width:'+([42,60,78,96][v-1])+'%">'+pattern117sprite(k==='cup'?20:21)+'</span>';
- else if(k==='count')art='<span class="pattern117beads" style="--dots:'+Math.min(v,3)+'">'+Array.from({length:v},()=>'<i></i>').join('')+'</span>';
+ else if(k==='count')art='<span class="pattern117beads" style="--dots:'+Math.min(v,3)+'">'+Array.from({length:v},()=>pattern117counter(i)).join('')+'</span>';
  else art='<b class="pattern117number">'+v+'</b>';
  return '<span class="pattern117face pattern117-'+k+'" data-value="'+v+'" aria-label="'+esc(tx9(name))+'">'+art+'</span>';
 };
-const pattern117choice=(k,v)=>'<span class="pattern117choice">'+pattern117face(k,v)+(k==='number'?'':'<b>'+esc(k==='count'?String(v):tx9(pattern117label(k,v)))+'</b>')+'</span>';
+const pattern117choice=(k,v,i)=>'<span class="pattern117choice">'+pattern117face(k,v,i)+(k==='number'?'':'<b>'+esc(k==='count'?String(v):tx9(pattern117label(k,v)))+'</b>')+'</span>';
 const pattern117prior=pool20;
 pool20=function(m){
  if(!pattern117limited(m.id))return pattern117prior(m);const a=age(),key=a+'-'+state.lang;if(pattern117memo.has(key))return pattern117memo.get(key);
  const out=pattern117rows.filter(r=>r.min<=a).map(r=>{
-  const q=card24('pattern117','pattern117:'+r.tag,'<span class="pattern117cue">'+pattern117scene(r.i)+'</span>',[r.prompt],r.choices.map(v=>[pattern117choice(r.kind,v),[pattern117label(r.kind,v)]]),r.min-4);
+  const q=card24('pattern117','pattern117:'+r.tag,'<span class="pattern117cue">'+pattern117scene(r.i)+'</span>',[r.prompt],r.choices.map(v=>[pattern117choice(r.kind,v,r.i),[pattern117label(r.kind,v)]]),r.min-4);
   q.fact20='pattern117:'+r.tag;q.pattern117=r;return q
  });
  if(pattern117memo.size>=6)pattern117memo.delete(pattern117memo.keys().next().value);pattern117memo.set(key,out);return out
@@ -41,14 +42,14 @@ ENG9.quest16=function(b,c,g){
  const q=g.bank16[g.at16-g.base17],r=q?.pattern117;if(!r)return pattern117Engine(b,c,g);
  if(five19)g.n=g.i+Math.min(5-g.i,g.total17-g.at16);g.current17=q;b.dataset.kind=q.type;
  const opts=choices17(q,g),correct=opts.indexOf(q.right);let locked=false;
- const strip=r.seq.map((v,i)=>v===null?'<button type="button" class="pattern117slot pattern117target" data-t="gap" aria-label="'+esc(tx9(pattern117gap))+'"><b class="pattern117question">?</b></button>':'<span class="pattern117slot">'+pattern117face(r.kind,v)+'</span>').join('');
+ const strip=r.seq.map((v,i)=>v===null?'<button type="button" class="pattern117slot pattern117target" data-t="gap" aria-label="'+esc(tx9(pattern117gap))+'"><b class="pattern117question">?</b></button>':'<span class="pattern117slot">'+pattern117face(r.kind,v,r.i)+'</span>').join('');
  b.innerHTML='<div class="stage16 pattern117stage"><div class="meter16">'+showCount17(g,q,{ids:[0],k:0})+'</div><div class="pattern117board"><div class="pattern117scene">'+pattern117scene(r.i)+'</div><div class="pattern117content"><div class="pattern117strip" style="--slots:'+r.seq.length+'">'+strip+'</div><div class="choices16 pattern117choices" style="--choices:'+opts.length+'">'+opts.map((s,i)=>'<div class="pattern117tile"><button type="button" class="answer16 pattern117answer" data-v="'+i+'">'+s+'</button><button type="button" class="pattern117hear" aria-label="'+esc(T('Dengar: ','Listen to: ')+tx9(option17(q,s)[0]))+'">'+vIcon9()+'</button></div>').join('')+'</div></div></div></div>';
  const root=b.querySelector('.pattern117stage'),target=root.querySelector('.pattern117target'),buttons=[...root.querySelectorAll('.pattern117answer')],hear=[...root.querySelectorAll('.pattern117hear')];
  const alive=()=>!locked&&!busy9&&c.alive()&&g===game;
  buttons.forEach((el,i)=>{const label=option17(q,opts[i]);prepareAudio17(el,label);el.setAttribute('aria-label',tx9(label[0]));hear[i].onclick=async()=>{if(!alive()||!voiceOn9())return;hear[i].classList.add('speaking42');wait9();await say9(label);hear[i].classList.remove('speaking42')}});
  target.onclick=()=>{if(alive()&&voiceOn9()&&!root.querySelector('.sel9'))say9([r.prompt,pattern117hint])};
  function check(el){if(!alive())return true;if(+el.dataset.v!==correct){c.bad([pattern117retry],el);return true}
-  locked=true;el.classList.add('hit16');target.classList.add('pattern117done');target.innerHTML=pattern117face(r.kind,r.choices[0])+'<i class="pattern117tick" aria-hidden="true">✓</i>';target.setAttribute('aria-label',tx9(r.why));
+  locked=true;el.classList.add('hit16');target.classList.add('pattern117done');target.innerHTML=pattern117face(r.kind,r.choices[0],r.i)+'<i class="pattern117tick" aria-hidden="true">✓</i>';target.setAttribute('aria-label',tx9(r.why));
   saveCard17(g,q);g.at16++;c.good([pattern117positive,...option17(q,q.right),r.why]);return true
  }
  dnd9(root,{tap:check,drop:check});c.ask(r.display,[...q.voice,pattern117hint]);c.demo=()=>[buttons[correct],target]

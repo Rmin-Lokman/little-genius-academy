@@ -1,7 +1,7 @@
 // Actual origin disconnection, blocked image delivery, correct/wrong history, and local speech synthesis.
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),pw=require('playwright');
 (async()=>{
- const engine=process.argv[2],url='http://127.0.0.1:8123/',paths=['pattern117-scenes.webp','pattern117-tokens.webp'];
+ const engine=process.argv[2],url='http://127.0.0.1:8123/',paths=['pattern117-scenes.webp','pattern117-tokens.webp','pattern117-count.webp'];
  for(let i=0;i<100;i++){try{await fetch(url);break}catch{await new Promise(r=>setTimeout(r,100))}}
  for(const p of paths)assert.equal((await fetch(url+p)).status,503,p);
  const browser=await pw[engine].launch({headless:true});
@@ -18,7 +18,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
   if(engine==='chromium')await ctx.setOffline(true);else await ctx.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>false}));
   await t.goto(url+'test22.html');await t.waitForFunction(()=>win9.toString().includes('game.testPass=true')&&window.realSay56!==say9&&!!navigator.serviceWorker.controller,null,{timeout:60000});
   const found=await t.evaluate(async paths=>{const out={};for(const p of paths){const r=await fetch('./'+p),b=await r.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',b),img=new Image();img.src=URL.createObjectURL(new Blob([b],{type:'image/webp'}));await img.decode();out[p]={hash:[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join(''),width:img.naturalWidth,height:img.naturalHeight};URL.revokeObjectURL(img.src)}return out},paths);
-  for(const p of paths){assert.equal(found[p].hash,hashes[p]);const dim=1250;assert.equal(found[p].width,dim);assert.equal(found[p].height,dim)}
+  for(const p of paths){assert.equal(found[p].hash,hashes[p]);const dim=p.includes('count.webp')?600:1250;assert.equal(found[p].width,dim);assert.equal(found[p].height,dim)}
   console.log('Pattern117 exact artwork verified offline',JSON.stringify(found));
   await require('./pattern117-layout.cjs')(t);
   const voices=await t.evaluate(async()=>{
