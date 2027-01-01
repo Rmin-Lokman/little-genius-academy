@@ -53,3 +53,8 @@
  .k9.quest18 .pay101actions button{font-size:clamp(14px,2.15vw,18px);padding:4px 2px;white-space:normal;overflow-wrap:normal;line-height:1.05}
  .k9.quest18 .stage16.pay101stage .answer16.pay101submit{font-size:clamp(17px,2.7vw,24px)}
 }
+
+@media(max-width:400px) and (orientation:portrait){
+ .pay101actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1.1fr)}
+ .k9.quest18 .pay101actions button{font-size:15px;padding:4px 2px;line-height:1.1}
+}
