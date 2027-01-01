@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof twin108English==="undefined"?[]:twin108English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof twin108English==='undefined'?[]:twin108English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.twin108){const r=q.twin108;check(m,q,'matching-reviewed-object',twin108limited(m.id)&&q.right===twin108art(r.i)&&r.ids[0]===r.i&&new Set(q.opts).size===r.ids.length&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const twin108Match=result.match(/Twin108 English (\\d+) \\/ (\\d+)/);assert.ok(twin108Match&&+twin108Match[1]===+twin108Match[2]&&+twin108Match[1]===await t.evaluate(()=>twin108English.size));assert.match(result,/vehicles 500/);');
