@@ -1,0 +1,5 @@
+# Blocks73 shape fitting review
+
+The shape sorter keeps the 22 distinct manually reviewed construction activities (age-filtered) while removing older ambiguous contour-only records. It adds 1,662 mathematically distinct free polyominoes, excluding all rotated, mirrored and translated duplicates, with exact cell-by-cell fitting, an animated filled tray, a tap or drag interaction, separate audio controls and bilingual encouragement. Each board and raised toy piece is generated as original CSS geometry, not an emoji or recolored image.
+
+Counts per age, including authored activities: 2:12; 3:20; 4:28; 5:40; 6–7:559; 8–10:1684. These are distinct spatial tasks, not 1,662 semantically different natural-language prompts. Younger groups intentionally remain below 500; avoid inflating simple shape identity concepts. Geometry supports spatial recognition and problem solving, with the advanced puzzles treated as enrichment, not certified KPM alignment. Independent tests verify connected pieces, canonical signatures, one correct option, correct cells, age limits and history. Physical iPhone and iPad and professional curriculum/voice review remain unverified.

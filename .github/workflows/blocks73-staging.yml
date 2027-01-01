@@ -1,0 +1,40 @@
+name: Blocks73 focused shape fitting and interaction QA
+on:
+  push:
+    branches: [prototype-blocks73]
+permissions:
+  contents: read
+jobs:
+  shape:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/blocks73-generator.cjs /tmp/blocks73-generated.js
+          node qa/blocks73-build.cjs
+          node qa/blocks73-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node --check qa/answers35.cjs
+          node qa/blocks73-check.cjs
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play073
+      - run: |
+          mkdir -p "$RUNNER_TEMP/blocks73"; cd "$RUNNER_TEMP/blocks73"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Focused shape fitting interaction and layout
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 >/tmp/blocks73-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/blocks73/node_modules" node qa/blocks73-fast.cjs ${{ matrix.engine }}
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
