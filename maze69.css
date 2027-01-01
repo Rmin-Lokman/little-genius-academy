@@ -1,0 +1,60 @@
+/* Original maze board: raised teal walls, paper-bright paths, large arrows. */
+.k9.quest18 .maze69stage{display:grid;grid-template-rows:auto minmax(0,1fr);gap:5px;max-height:100%;min-height:0}
+.k9.quest18 .maze69layout{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:10px;width:100%;min-height:0}
+.k9.quest18 .maze69map.choices16{display:grid;grid-template-columns:repeat(var(--maze-n),minmax(0,1fr));grid-template-rows:repeat(var(--maze-n),minmax(0,1fr));gap:0;width:min(91vw,44dvh,440px);max-width:100%;aspect-ratio:1;min-height:0;padding:5px;box-sizing:border-box;margin:0;background:#1b827e;border:4px solid #fff;border-radius:19px;box-shadow:0 6px 0 #075c64,0 9px 20px #204b4e40;overflow:hidden;touch-action:none}
+.maze69cell{display:grid;place-items:center;position:relative;box-sizing:border-box;width:100%;height:100%;padding:0;background:linear-gradient(155deg,#fff8db,#f1e3b4);color:#13505d;border:0;border-radius:0;min-width:0;min-height:0;touch-action:none;cursor:pointer;overflow:hidden}
+.maze69map .wall69n{border-top:3px solid #168278}.maze69map .wall69e{border-right:3px solid #168278}.maze69map .wall69s{border-bottom:3px solid #168278}.maze69map .wall69w{border-left:3px solid #168278}
+.maze69cell.maze69here{background:radial-gradient(circle,#fff8d0 22%,#ffde79 90%)}
+.maze69cell.maze69goal{background:radial-gradient(circle,#fdffff,#98e4ac);box-shadow:inset 0 0 0 3px #54b77b}
+.maze69flag{font-size:clamp(24px,5dvh,42px);line-height:1;color:#de5144;text-shadow:1px 2px 0 #fff;pointer-events:none}
+.maze69avatar{position:absolute;inset:1px;display:grid;place-items:center;z-index:3;pointer-events:none}
+.maze69avatar .pic9{width:100%!important;height:100%!important;max-width:100%;max-height:100%;margin:0!important;filter:drop-shadow(0 3px 1px #58402b55)}
+.maze69step{animation:maze69bounce .23s ease-out}.maze69complete .maze69map{border-color:#ffdb57;animation:maze69win .4s ease-out}
+.maze69panel{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,28px);min-height:0}
+.maze69controls{display:grid;grid-template-columns:repeat(3,clamp(55px,10dvh,72px));grid-template-rows:repeat(2,clamp(50px,9dvh,65px));gap:5px;justify-items:stretch}
+.maze69move{display:grid;place-items:center;border:3px solid #fff;border-radius:17px;color:#fff;background:linear-gradient(#4f9caa,#21657b);box-shadow:0 4px 0 #164754;font-weight:900;font-size:clamp(28px,5dvh,38px);line-height:1;cursor:pointer;padding:0;min-width:0;touch-action:manipulation}
+.maze69move.maze69open{background:linear-gradient(#46b6a1,#168b7e);box-shadow:0 4px 0 #0c655d}
+.maze69dir0{grid-row:1;grid-column:2}.maze69dir1{grid-row:2;grid-column:3}.maze69dir2{grid-row:2;grid-column:2}.maze69dir3{grid-row:2;grid-column:1}
+.maze69listen{display:grid;place-items:center;width:54px;height:54px;background:#fff;border:3px solid #72c6c2;border-radius:50%;padding:10px;color:#17687e;box-shadow:0 4px 0 #94c5c5}
+.k9.quest18 .maze69listen svg{width:100%;height:100%}.maze69cell:focus-visible,.maze69move:focus-visible,.maze69listen:focus-visible{outline:3px solid #f6aa27;outline-offset:-2px}
+.maze69mini{display:grid;grid-template-columns:repeat(var(--maze-n),1fr);aspect-ratio:1;width:100px;background:#f5e5ad}
+.maze69mini i{border:0}.maze69mini .wall69n{border-top:1px solid #168278}.maze69mini .wall69e{border-right:1px solid #168278}.maze69mini .wall69s{border-bottom:1px solid #168278}.maze69mini .wall69w{border-left:1px solid #168278}.maze69ministart{background:#ffbd4c}.maze69minigoal{background:#40c878}
+@keyframes maze69bounce{50%{transform:translateY(-4px) scale(1.06)}}@keyframes maze69win{45%{transform:scale(1.025)}}
+@media(min-width:700px) and (min-height:660px){.k9.quest18 .maze69map.choices16{width:min(61vw,46dvh,480px)}.maze69controls{grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,65px)}}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .maze69layout{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:7px}.k9.quest18 .maze69map.choices16{width:min(47vw,58dvh,355px)}.maze69panel{gap:6px;flex-direction:row}.maze69controls{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,72px);gap:4px}.maze69listen{width:64px;height:64px;flex:none}}
+@media(prefers-reduced-motion:reduce){.maze69step,.maze69complete .maze69map{animation:none}}
+
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.maze69stage .meter16{margin:2px auto 4px;padding:3px 8px}.k9.quest18 .maze69layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3px}}
+
+/* Explicit wall boundaries must override the generic quiz-card styling. */
+.k9.quest18 .stage16.maze69stage .choices16.maze69map{gap:0!important;padding:5px!important;background:#155b52;border:4px solid white!important}
+.k9.quest18 .stage16.maze69stage .maze69map .maze69cell{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:linear-gradient(155deg,#fff9df,#f5e7b4)}
+.k9.quest18 .stage16.maze69stage .maze69map .wall69n{border-top:4px solid #176b59!important}
+.k9.quest18 .stage16.maze69stage .maze69map .wall69e{border-right:4px solid #176b59!important}
+.k9.quest18 .stage16.maze69stage .maze69map .wall69s{border-bottom:4px solid #176b59!important}
+.k9.quest18 .stage16.maze69stage .maze69map .wall69w{border-left:4px solid #176b59!important}
+.k9.quest18 .stage16.maze69stage .maze69map .maze69here{background:radial-gradient(circle,#fff9dc,#ffdc64)}
+.k9.quest18 .stage16.maze69stage .maze69map .maze69goal{background:radial-gradient(circle,#faffff,#83dca3)}
+.k9.quest18 .maze69stage button.maze69move{font-size:clamp(30px,8dvh,42px)!important;font-weight:900!important;color:white!important;line-height:1!important}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.maze69stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.maze69stage) .say9{font-size:clamp(18px,3vw,23px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.maze69stage) .host9{width:46px!important}
+ .k9.quest18 #board9:has(.maze69stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18 .stage16.maze69stage{grid-template-rows:auto auto;align-content:start;gap:2px;max-height:none}
+ .k9.quest18 .maze69layout{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:0}
+ .k9.quest18 .stage16.maze69stage .choices16.maze69map{width:min(43vw,calc(100dvh - 155px),290px)}
+ .k9.quest18 .maze69panel{align-self:center}
+}
+
+.k9.quest18 .stage16.maze69stage{grid-template-rows:auto auto;align-content:start;max-height:none;min-height:0}
+.k9.quest18 .stage16.maze69stage .meter16{margin:3px auto 4px;padding:3px 8px}
+.k9.quest18 .maze69layout{align-items:start;align-content:start}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.maze69stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;gap:2px 8px;align-items:center}
+ .k9.quest18 .maze69layout{display:contents}
+ .k9.quest18 .stage16.maze69stage .meter16{grid-column:2;grid-row:1;width:min(98%,470px);margin:0!important;font-size:15px;align-self:start}
+ .k9.quest18 .stage16.maze69stage .choices16.maze69map{grid-column:1;grid-row:1/3;align-self:start;width:min(44vw,calc(100dvh - 172px),330px)}
+ .k9.quest18 .maze69panel{grid-column:2;grid-row:2;align-self:center}
+ .maze69controls{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px)}
+}
