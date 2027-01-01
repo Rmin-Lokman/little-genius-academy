@@ -34,3 +34,18 @@
  .sense74words b{font-size:clamp(16px,2.8vw,22px)}
 }
 @media(prefers-reduced-motion:reduce){.sense74complete .sense74target{animation:none}}
+/* Explicit square sizing avoids percentage-height collapse in WebKit grids. */
+.k9.quest18 .stage16.sense74stage .sense74target{--sense-size:min(82vw,27dvh,320px);width:var(--sense-size);height:var(--sense-size);aspect-ratio:auto}
+.sense74target>.sense74art{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);aspect-ratio:auto}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18:has(.sense74stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.sense74stage) .host9{width:44px!important}
+ .k9.quest18:has(.sense74stage) .say9{font-size:clamp(16px,5.3vw,19px)!important;line-height:1.13!important;min-height:43px!important;padding:5px 7px!important}
+ .k9.quest18 .stage16.sense74stage .sense74target{--sense-size:min(76vw,21dvh,190px)}
+ .k9.quest18 .sense74board{gap:6px}
+ .k9.quest18 .stage16.sense74stage .answer16.sense74answer{height:108px}
+ .k9.quest18 .sense74stage .sense74listen{width:54px;height:54px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.sense74stage .sense74target{--sense-size:min(43vw,calc(100dvh - 172px),290px)}
+}
