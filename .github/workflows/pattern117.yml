@@ -1,0 +1,36 @@
+name: "Pattern117: meaningful age-graded pattern rules and tactile 3D artwork"
+on:
+  push:
+    branches: [prototype-pattern117]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/pattern117-build.cjs
+          node qa/pattern117-adapt.cjs
+          node --check pattern117.js
+          node qa/pattern117-check.cjs
+          node qa/release-integrity.cjs lga-v11-play117
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/pattern117-block.py >/tmp/pattern117-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/pattern117-offline.cjs ${{ matrix.engine }}

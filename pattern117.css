@@ -1,0 +1,69 @@
+/* A bright physical pattern workshop: full-size touch pieces, one visible solution rail. */
+.k9.quest18:has(.pattern117stage) .board9{justify-content:flex-start;min-height:0;zoom:1!important}
+.k9.quest18.fit29:has(.pattern117stage) .board9{height:auto;flex:0 0 auto;overflow:visible}
+.k9.quest18 .stage16.pattern117stage{display:grid;grid-template-rows:auto auto;align-content:start;justify-items:center;gap:8px;width:100%;max-width:890px;padding:0;transform:none!important}
+.k9.quest18 .pattern117stage .meter16{margin:2px auto!important;padding:3px 8px}
+.pattern117board{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:9px;width:100%;max-width:850px;min-width:0}
+.pattern117scene{display:grid;place-items:center;width:min(48vw,23dvh,250px);aspect-ratio:1;border:4px solid white;border-radius:25px;padding:3px;background:#fff7db;box-shadow:0 5px #95aea0}
+.pattern117sceneArt{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat;border-radius:17px}
+.pattern117content{width:100%;min-width:0;display:grid;justify-items:center;gap:13px}
+.pattern117strip{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));align-items:center;gap:6px;width:100%;max-width:760px;padding:7px;border:3px solid white;background:linear-gradient(180deg,#e9fcff,#cee8ef);border-radius:23px;box-shadow:0 5px #80aab0;box-sizing:border-box}
+.pattern117slot{display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;min-height:44px;padding:2px;border:2px solid #bed6d5;border-radius:14px;background:#fffdf5;box-sizing:border-box}
+.pattern117target{border:3px dashed #138491;color:#16657d;background:#ffefbf;touch-action:manipulation;box-shadow:inset 0 0 8px #f3d58c}
+.pattern117target.over9,.pattern117target:active{border-color:#f3a222;background:#fff9dd}
+.pattern117question{font-size:clamp(25px,7vw,48px);line-height:1}
+.pattern117face{position:relative;display:grid;place-items:center;width:100%;height:100%;aspect-ratio:1;min-width:0;min-height:0;overflow:hidden;border-radius:10px;pointer-events:none}
+.pattern117sprite{display:block;width:100%;aspect-ratio:1;background:url('./pattern117-tokens.webp') no-repeat;background-size:500% 500%;border-radius:10px}
+.pattern117rotate,.pattern117size{display:block;width:84%;aspect-ratio:1}
+.pattern117beads{display:grid;grid-template-columns:repeat(var(--dots),minmax(0,1fr));width:94%;max-width:102px;gap:3px;justify-content:center;align-content:center;justify-items:center}
+.pattern117beads i{width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 23%,#fff9df 0,#ffee82 18%,#fbbc33 48%,#d9801e 77%,#a34d1c 100%);box-shadow:0 2px 1px #94612a6b}
+.pattern117number{font-size:clamp(22px,5.8vw,50px);color:#23495e;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.k9.quest18 .pattern117stage .choices16.pattern117choices{display:grid;grid-template-columns:repeat(var(--choices),minmax(0,1fr));gap:9px;width:100%;max-width:660px;margin:0;padding:0}
+.pattern117tile{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:4px;min-width:0}
+.k9.quest18 .pattern117stage .answer16.pattern117answer{display:grid;place-items:center;width:100%;height:100%;min-width:44px;min-height:100px;padding:5px;border:3px solid white;border-radius:21px;background:linear-gradient(155deg,#fff,#e2f5ff);color:#214357;box-shadow:0 4px #93b4c7;touch-action:none;animation:none!important}
+.pattern117choice{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;width:100%;height:100%}
+.pattern117choice .pattern117face{width:min(100%,120px);height:auto;min-height:55px}
+.pattern117choice .pattern117number{font-size:clamp(35px,10vw,65px)}
+.pattern117choice>b{font:800 clamp(14px,3.7vw,21px)/1.08 system-ui;text-align:center;overflow-wrap:normal;word-break:normal}
+.pattern117hear{min-width:46px;min-height:46px;padding:7px;border:2px solid white;border-radius:16px;background:#dff9ee;color:#155567;box-shadow:0 3px #83b0a2;display:grid;place-items:center;touch-action:manipulation}
+.pattern117hear.speaking42{background:#ffec9e}
+.pattern117target.pattern117done{border:3px solid #19966e;background:#ddf6df;animation:pattern117pop .3s ease}
+.pattern117tick{position:absolute;right:-3px;bottom:-4px;display:grid;place-items:center;background:#16835b;color:white;border:2px solid white;border-radius:50%;font-size:18px;font-weight:900;width:27px;height:27px;line-height:1}
+@keyframes pattern117pop{45%{transform:scale(1.06)}}
+@media(max-width:400px) and (max-height:800px){
+ .k9.quest18 .stage16.pattern117stage{gap:5px}
+ .pattern117board{gap:6px}
+ .pattern117content{gap:9px}
+ .pattern117scene{width:min(38vw,19dvh,135px)}
+ .pattern117strip{gap:4px;padding:4px;border-width:2px;border-radius:17px}
+ .pattern117slot{border-radius:10px}
+ .k9.quest18 .pattern117stage .choices16.pattern117choices{gap:7px}
+ .k9.quest18 .pattern117stage .answer16.pattern117answer{min-height:84px;border-radius:15px;padding:3px}
+ .pattern117choice .pattern117face{width:min(100%,90px)}
+}
+@media(max-width:360px) and (orientation:portrait),(max-height:460px) and (orientation:landscape){
+ .k9.quest18:has(.pattern117stage) .bar9>b{display:none}
+ .k9.quest18:has(.pattern117stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.pattern117stage) .ask9 .host9{width:42px!important}
+ .k9.quest18:has(.pattern117stage) .say9,.k9.quest18:has(.pattern117stage) .say9 span{font-size:17px!important;line-height:1.1!important}
+ .k9.quest18:has(.pattern117stage) .say9{padding:4px 7px!important;min-height:44px!important}
+ .k9.quest18 .pattern117stage .meter16{font-size:15px;margin:1px auto!important;padding:2px 5px}
+ .pattern117scene{width:min(34vw,17dvh,115px);border-radius:18px}
+ .pattern117sceneArt{border-radius:11px}
+ .pattern117strip{gap:3px;padding:3px;border-width:2px}
+ .pattern117choice>b{font-size:14px}
+ .pattern117hear{min-width:44px;min-height:44px;padding:5px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.pattern117stage{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr);grid-template-rows:auto 1fr;gap:5px 8px;align-items:center}
+ .pattern117board{display:contents}
+ .k9.quest18 .pattern117stage .meter16{grid-column:1;grid-row:1;justify-self:center}
+ .pattern117scene{grid-column:1;grid-row:2;justify-self:center;width:min(25vw,34dvh,160px)}
+ .pattern117content{grid-column:2;grid-row:1/3;gap:8px;align-self:center}
+ .pattern117strip{gap:4px;padding:4px}
+ .pattern117slot{max-height:77px}
+ .pattern117choice .pattern117face{width:min(100%,78px)}
+ .k9.quest18 .pattern117stage .answer16.pattern117answer{min-height:83px;padding:4px}
+ .pattern117choice>b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.pattern117target.pattern117done{animation:none}}
