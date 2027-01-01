@@ -80,3 +80,14 @@
 @media(max-width:360px) and (orientation:portrait){
  .k9.quest18 .pattern117stage .pattern117choice:has(.pattern117-token[data-value="7"])>b{font-size:13px!important;letter-spacing:-.25px}
 }
+
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .pattern117stage .pattern117strip{gap:4px;padding:3px}
+ .k9.quest18 .pattern117stage .pattern117slot{height:64px;min-height:64px;max-height:64px;aspect-ratio:auto}
+ .k9.quest18 .pattern117stage .pattern117slot .pattern117face{width:min(100%,58px);height:100%;aspect-ratio:1}
+ .k9.quest18 .pattern117stage .pattern117tile{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto;align-items:center;gap:4px}
+ .k9.quest18 .pattern117stage .answer16.pattern117answer{height:auto!important;min-height:84px;aspect-ratio:auto!important;padding:3px}
+ .k9.quest18 .pattern117stage .pattern117choice .pattern117face{width:min(100%,74px)}
+ .k9.quest18 .pattern117stage .pattern117choice>b{font-size:14px;line-height:1.05}
+ .k9.quest18 .pattern117stage .pattern117choice:has(.pattern117-token[data-value="7"])>b{font-size:13px!important;letter-spacing:-.25px}
+}
