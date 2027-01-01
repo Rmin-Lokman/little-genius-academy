@@ -38,3 +38,10 @@
  .k9.quest18 .stage16.missing107stage .missing107choices{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .k9.quest18 .stage16.missing107stage .answer16.missing107answer{min-height:64px;font-size:clamp(18px,3.3vw,25px);border-width:3px;padding:2px}
 }
+
+/* Prevent the generic button rule from collapsing the central drop stone. */
+.missing107path{--stone-height:clamp(89px,20vw,180px);--stone-font:clamp(21px,4.7vw,46px)}
+.k9.quest18 .stage16.missing107stage .missing107stone{min-height:var(--stone-height)!important;height:var(--stone-height)!important;font-size:var(--stone-font)!important;line-height:1!important}
+.k9.quest18 .stage16.missing107stage .missing107gap{align-self:stretch!important;padding:2px!important}
+@media(orientation:portrait) and (max-width:400px){.missing107path{--stone-height:89px;--stone-font:clamp(16px,4.65vw,22px)}}
+@media(orientation:landscape) and (max-height:620px){.missing107path{--stone-height:74px;--stone-font:clamp(16px,3.2vw,24px)}}
