@@ -54,7 +54,8 @@ jobs:
       - run: node qa/colour61-check.cjs
       - run: node qa/shape62-check.cjs
       - run: node qa/body64-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play064
+      - run: node qa/science65-check.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play065
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

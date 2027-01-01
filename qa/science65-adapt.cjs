@@ -1,0 +1,7 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(file,old,next)=>{const s=fs.readFileSync(file,'utf8');assert.ok(s.includes(old),file+' missing hook');fs.writeFileSync(file,s.replace(old,next))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof science65English==="undefined"?[]:science65English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof science65English==='undefined'?[]:science65English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.science65){const row=science65rows.find(r=>r[0]===m.id&&r[3]===q.science65.tag);check(m,q,'science-reviewed-answer',!!row&&q.science65.source===row[2]&&a>=row[1]&&q.voice[0]===row[4]&&option17(q,q.right)[0]===row[5]&&q.science65.why===row[8]&&q.science65.side===row[7],row?.[5])}\n   if(q.young60)");
+add('qa/offline.cjs',"  await require('./young60-layout.cjs')(t);","  await require('./young60-layout.cjs')(t);\n  await require('./science65-layout.cjs')(t);");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const scienceMatch=result.match(/Science English (\\d+) \\/ (\\d+)/);assert.ok(scienceMatch&&+scienceMatch[1]===+scienceMatch[2]&&+scienceMatch[1]===await t.evaluate(()=>science65English.size));assert.match(result,/vehicles 500/);');
