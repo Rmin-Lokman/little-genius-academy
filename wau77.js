@@ -14,7 +14,7 @@ for(let step=1;step<=10;step++)for(let start=1;start+3*step<=100;start++){
  wau77tasks.push({start,step,end,min,down,sequence,gap,answer:sequence[gap]})
 }
 const wau77id=r=>'wau77:'+r.start+':'+r.step;
-function wau77opts(r){return [r.answer,...[r.answer-r.step,r.answer+r.step,r.answer-1,r.answer+1,r.answer+2].filter((v,i,a)=>v>=1&&v<=100&&v!==r.answer&&a.indexOf(v)===i).slice(0,2)]}
+function wau77opts(r){const cap=r.min===4?10:r.min===5?20:r.min===6?50:100;return [r.answer,...[r.answer-r.step,r.answer+r.step,r.answer-1,r.answer+1,r.answer-2,r.answer+2,1,cap].filter((v,i,a)=>v>=1&&v<=cap&&v!==r.answer&&a.indexOf(v)===i).slice(0,2)]}
 function wau77kite(n,colour=0,empty=false){
  const [a,b]=wau77pal[colour%wau77pal.length];
  return '<span class="wau77kite'+(empty?' wau77empty':'')+'" style="--kite:'+a+';--trim:'+b+'"><span class="wau77cloth"><i></i><b>'+ (empty?'?':n)+'</b></span><i class="wau77tail"></i></span>'
