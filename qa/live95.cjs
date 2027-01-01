@@ -1,7 +1,9 @@
-const assert=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs'),crypto=require('node:crypto');
+const assert=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs'),crypto=require('node:crypto'),http=require('node:http'),net=require('node:net');
+async function gateway(){let blocked=false;const sockets=new Set();const proxy=http.createServer((q,r)=>{r.writeHead(503);r.end()});proxy.on('connect',(req,client,head)=>{if(blocked||req.url.toLowerCase()!=='rmin-lokman.github.io:443'){client.end('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');return}const remote=net.connect(443,'rmin-lokman.github.io');sockets.add(client);sockets.add(remote);const clear=()=>{sockets.delete(client);sockets.delete(remote)};client.on('close',()=>{remote.destroy();clear()});remote.on('close',()=>{client.destroy();clear()});client.on('error',()=>remote.destroy());remote.on('error',()=>client.destroy());remote.on('connect',()=>{client.write('HTTP/1.1 200 Connection Established\r\n\r\n');if(head.length)remote.write(head);client.pipe(remote);remote.pipe(client)})});await new Promise(r=>proxy.listen(0,'127.0.0.1',r));const port=proxy.address().port;return {url:'http://127.0.0.1:'+port,async disconnect(){blocked=true;for(const s of sockets)s.destroy();const result=await new Promise((resolve,reject)=>{const c=net.connect(port,'127.0.0.1',()=>c.write('CONNECT rmin-lokman.github.io:443 HTTP/1.1\r\nHost: rmin-lokman.github.io:443\r\n\r\n'));c.on('data',b=>{resolve(String(b));c.destroy()});c.on('error',reject)});assert.match(result,/503 Service Unavailable/);console.log('Actual TLS proxy tunnel disconnected; new connections rejected')},close(){for(const s of sockets)s.destroy();proxy.close()}}}
 (async()=>{
  const url='https://rmin-lokman.github.io/little-genius-academy/',engine=process.argv[2],expected='lga-v11-play095';
- const browser=await pw[engine].launch({headless:true});
+ const gate=engine==='webkit'?await gateway():null;
+ const browser=await pw[engine].launch({headless:true,...(gate?{proxy:{server:gate.url}}:{})});
  try{
   const ctx=await browser.newContext({viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.abort('internetdisconnected'));
@@ -18,7 +20,7 @@ const assert=require('node:assert/strict'),pw=require('playwright'),fs=require('
   for(const f of files){const actual=await (await fetch(url+f+'?verify95='+Date.now(),{cache:'no-store'})).arrayBuffer();const sha=crypto.createHash('sha256').update(Buffer.from(actual)).digest('hex');assert.equal(sha,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),f)}
   console.log('PUBLIC six exact published files match candidate');
   // Block network in the isolated test browser. The cache continues to serve the HTTPS origin.
-  await ctx.setOffline(true);
+  if(gate){await gate.disconnect();await ctx.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>false}));}else await ctx.setOffline(true);
   await t.goto(url+'test22.html',{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>typeof win9==='function'&&win9.toString().includes('game.testPass=true')&&!!navigator.serviceWorker.controller,null,{timeout:90000});
   assert.equal((await t.evaluate(()=>unavailable21())).length,0);
   await t.evaluate(()=>{for(const el of [...document.querySelectorAll('body>section,body>aside'),...['diag','update','disk','step','info','versions'].map(x=>document.getElementById(x)).filter(Boolean)])el.style.display='none'});
@@ -29,5 +31,5 @@ const assert=require('node:assert/strict'),pw=require('playwright'),fs=require('
   assert.equal(await t.evaluate(()=>game.testPass),true);console.log('PUBLIC OFFLINE two real touch games passed',engine);
   await t.goto(url,{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>!!document.querySelector('.status11.ok'),null,{timeout:120000});assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.deepEqual(errors,[]);
   console.log('PUBLIC OFFLINE relaunch verified',engine)
- }finally{await browser.close()}
+ }finally{await browser.close();gate?.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
