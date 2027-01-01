@@ -42,3 +42,15 @@
  .k9.quest18:has(.animal95stage) .say9 span{font-size:17px;line-height:1.15}.k9.quest18:has(.animal95stage) .ask9 .host9{min-width:44px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.animal95speaking,.animal95complete .animal95radio{animation:none}}
+/* Definite image dimensions avoid cyclic intrinsic percentage sizing in grid tracks. */
+.animal95picture{width:min(34vw,17dvh,195px);height:min(34vw,17dvh,195px);max-width:100%;max-height:100%;aspect-ratio:auto}
+.animal95choices[data-num="3"] .animal95picture{width:min(25vw,16dvh,170px);height:min(25vw,16dvh,170px)}
+@media(max-width:360px) and (orientation:portrait){
+ .animal95picture{width:min(35vw,15dvh,120px);height:min(35vw,15dvh,120px)}
+ .animal95choices[data-num="3"] .animal95picture{width:min(24vw,13dvh,100px);height:min(24vw,13dvh,100px)}
+ .k9.quest18 .animal95stage .animal95listen{width:58px;height:58px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .animal95picture,.animal95choices[data-num="3"] .animal95picture{width:min(16vw,15dvh,105px);height:min(16vw,15dvh,105px)}
+ .k9.quest18 .animal95stage .animal95listen{width:58px;height:58px}
+}
