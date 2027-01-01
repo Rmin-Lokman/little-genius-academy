@@ -40,3 +40,9 @@
  .pay101actions{grid-column:2;grid-row:2;gap:5px}.k9.quest18 .pay101actions button,.k9.quest18 .stage16.pay101stage .answer16.pay101submit{min-height:58px}
  .k9.quest18:has(.pay101stage) .bar9>b{display:none}.k9.quest18:has(.pay101stage) .say9{font-size:17px!important;line-height:1.1!important;padding:4px 8px!important}
 }
+
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .pay101board{gap:5px}
+ .k9.quest18 .stage16.pay101stage .pay101units{gap:4px}
+ .k9.quest18 .pay101actions button,.k9.quest18 .stage16.pay101stage .answer16.pay101submit{min-height:66px}
+}
