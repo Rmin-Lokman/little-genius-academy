@@ -13,7 +13,11 @@ module.exports=async t=>{
      const controls=units.concat([confirm,undo,reset]),min=Math.min(...controls.map(e=>Math.min(rect(e).width,rect(e).height)));minTouch=Math.min(minTouch,min);
      const errors=controls.filter(e=>rect(e).bottom>innerHeight+4||rect(e).right>innerWidth+3||rect(e).left<0||overlap(rect(e),mr)||Math.min(rect(e).width,rect(e).height)<44);
      if(errors.length||document.documentElement.scrollWidth>innerWidth+3||rect(tray).bottom>innerHeight+4)fail.push([a,lang,r.tag,phase,'layout',min,errors.map(e=>[e.className,Math.round(rect(e).left),Math.round(rect(e).top),Math.round(rect(e).width),Math.round(rect(e).height)])]);
-     const art=root.querySelector('.pay101art');if(art){const ar=rect(art);minArt=Math.min(minArt,ar.width,ar.height);if(+art.dataset.art!==r.art||ar.width<44)fail.push([a,lang,r.tag,phase,'art',ar.width])}
+     const arts=[...root.querySelectorAll('.pay101art')],wanted=pay106items(r);
+     if(arts.map(e=>+e.dataset.art).join(',')!==wanted.join(','))fail.push([a,lang,r.tag,phase,'wrong visible quantity',arts.length,wanted.length]);
+     const receiptRect=rect(root.querySelector('.pay101receipt')),priceRect=rect(root.querySelector('.pay101price'));
+     for(const art of arts){const ar=rect(art);minArt=Math.min(minArt,ar.width,ar.height);if(ar.width<44||ar.height<44||overlap(ar,priceRect)||ar.left<receiptRect.left-1||ar.right>receiptRect.right+1||ar.bottom>receiptRect.bottom+1)fail.push([a,lang,r.tag,phase,'art',ar.width,ar.height])}
+     if(r.tag==='papaya-kilo'&&root.querySelector('.pay106weight b')?.textContent!=='2 kg')fail.push([a,lang,r.tag,phase,'weight label']);
      for(const el of [confirm,undo,reset]){const range=document.createRange();range.selectNodeContents(el);const b=range.getBoundingClientRect(),p=rect(el);if(b.left<p.left-1||b.right>p.right+1||b.top<p.top-1||b.bottom>p.bottom+1)fail.push([a,lang,r.tag,phase,'clipped action label',el.textContent,b.width,p.width])}
      for(const el of units){const b=rect(el.querySelector('.pay101token')),p=rect(el);if(b.left<p.left-1||b.right>p.right+1||b.top<p.top-1||b.bottom>p.bottom+1)fail.push([a,lang,r.tag,phase,'clipped money',el.dataset.v])}
     }

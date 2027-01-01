@@ -1,0 +1,1 @@
+const fs=require('node:fs');for(const p of ['qa/pay101-layout.cjs','qa/pay101-check.cjs'])fs.copyFileSync('qa/pay106-replacements/'+p.split('/').at(-1),p);

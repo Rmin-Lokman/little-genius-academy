@@ -58,3 +58,70 @@
  .pay101actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1.1fr)}
  .k9.quest18 .pay101actions button{font-size:15px;padding:4px 2px;line-height:1.1}
 }
+
+/* Countable quantities use discrete product cells, weight remains a labelled single product. */
+.pay101product:has(.pay106group){width:clamp(144px,37vw,282px);aspect-ratio:auto;margin:0}
+.pay106group{display:grid;grid-template-columns:repeat(var(--qtycols),minmax(0,1fr));gap:3px;width:100%;min-width:0;align-items:center}
+.pay106group .pay101art{min-width:0;width:100%;border-radius:7px}
+.pay106weight{display:grid;justify-items:center;width:100%;gap:3px}
+.pay106weight b{font-size:clamp(15px,3.8vw,22px);background:white;border-radius:12px;padding:1px 7px;color:#164c68}
+@media(orientation:portrait) and (max-width:400px){
+ .pay101product:has(.pay106group){width:144px}
+ .pay106group{gap:2px}
+ .pay101receipt:has(.pay106group){gap:6px}
+ .pay101receipt:has(.pay106weight) .pay101product{width:72px;aspect-ratio:auto}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .pay101product:has(.pay106group){width:142px}.pay106group{gap:2px}
+ .pay101receipt:has(.pay106group){gap:4px;padding:3px 5px}
+ .pay101receipt:has(.pay106group) .pay101price{font-size:18px}
+ .pay101receipt:has(.pay106weight) .pay101product{width:68px;aspect-ratio:auto}
+}
+
+/* A four-product basket needs two columns, not a square 144px block. */
+@media(orientation:portrait) and (max-width:400px){
+ .pay101product:has(.pay106group[data-qty="2"],.pay106group[data-qty="4"]){width:104px}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18:has(.pay106group) .ask9 .host9{width:42px!important}
+ .k9.quest18:has(.pay106group) .say9,.k9.quest18:has(.pay106group) .say9 span{font-size:17px!important;line-height:1.1!important}
+ .k9.quest18:has(.pay106group) .say9{min-height:44px!important;padding:4px 8px!important}
+ .k9.quest18:has(.pay106group) #board9{zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.pay106group) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.pay101stage:has(.pay106group){transform:none!important}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group){grid-template-rows:auto auto;gap:3px}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group) .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101board{gap:4px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101unit{min-height:52px;padding:2px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101tray{min-height:54px;padding:4px 7px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101actions button{min-height:50px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .pay101product:has(.pay106group[data-qty="2"],.pay106group[data-qty="4"]){width:100px}
+ .k9.quest18:has(.pay106group) .ask9 .host9{width:42px!important}
+ .k9.quest18:has(.pay106group) .say9,.k9.quest18:has(.pay106group) .say9 span{font-size:17px!important;line-height:1.1!important}
+ .k9.quest18:has(.pay106group) .say9{min-height:44px!important}
+ .k9.quest18:has(.pay106group) #board9{zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.pay106group) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.pay101stage:has(.pay106group){transform:none!important}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group) .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101board{gap:4px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101unit{min-height:54px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101actions button{min-height:55px}
+}
+
+/* Real landscape wallet: three columns, compact rows, no viewport clipping. */
+@media(orientation:landscape) and (max-height:430px){
+ .k9.quest18:has(.pay106group) .ask9{padding:0!important;margin:0!important}
+ .k9.quest18:has(.pay106group) .ask9 .host9{width:38px!important}
+ .k9.quest18:has(.pay106group) .say9{padding:2px 6px!important;min-height:44px!important}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group){gap:2px}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group) .meter16{padding:0 6px!important;margin:0 auto!important;min-height:0}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101board{gap:3px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101unit{min-height:48px;padding:1px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101note{min-height:35px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101coin{width:41px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101actions button,.k9.quest18 .stage16.pay101stage:has(.pay106group) .answer16.pay101submit{min-height:48px;height:48px;padding:3px 2px;line-height:1.05}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101tray{min-height:49px;padding:3px 6px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101receipt{padding:2px 4px;border-width:2px}
+}

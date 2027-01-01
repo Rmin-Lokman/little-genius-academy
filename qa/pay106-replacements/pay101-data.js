@@ -1,0 +1,272 @@
+const pay101rows=[
+  [
+    6,
+    0,
+    "nasi-lemak-single",
+    "single",
+    [
+      300
+    ],
+    "Nasi lemak RM3. Bayar jumlah tepat.|Nasi lemak costs RM3. Pay the exact amount."
+  ],
+  [
+    6,
+    1,
+    "roti-two",
+    "multiply",
+    [
+      100,
+      2
+    ],
+    "Dua roti canai, RM1 setiap satu. Bayar semuanya.|Two roti canai at RM1 each. Pay for both."
+  ],
+  [
+    6,
+    2,
+    "kuih-coin",
+    "single",
+    [
+      50
+    ],
+    "Kuih lapis berharga 50 sen. Bayar jumlah tepat.|Kuih lapis costs 50 sen. Pay the exact amount."
+  ],
+  [
+    6,
+    3,
+    "banana-bunch",
+    "single",
+    [
+      400
+    ],
+    "Setandan pisang berharga RM4. Bayar harga ini.|A bunch of bananas costs RM4. Pay this price."
+  ],
+  [
+    6,
+    4,
+    "fried-rice-note",
+    "single",
+    [
+      500
+    ],
+    "Semangkuk nasi goreng RM5. Bayar di kaunter.|A bowl of fried rice costs RM5. Pay at the counter."
+  ],
+  [
+    6,
+    5,
+    "drink-mixed",
+    "single",
+    [
+      150
+    ],
+    "Air kotak RM1 dan 50 sen. Bayar tepat.|The drink costs RM1 and 50 sen. Pay exactly."
+  ],
+  [
+    6,
+    6,
+    "pencil-three",
+    "multiply",
+    [
+      100,
+      3
+    ],
+    "Tiga pensel, RM1 setiap satu. Berapa perlu dibayar?|Three pencils at RM1 each. How much must you pay?"
+  ],
+  [
+    6,
+    7,
+    "exercise-two",
+    "multiply",
+    [
+      200,
+      2
+    ],
+    "Dua buku latihan, RM2 sebuah. Bayar untuk kedua-duanya.|Two exercise books at RM2 each. Pay for both."
+  ],
+  [
+    7,
+    8,
+    "ruler-value",
+    "single",
+    [
+      250
+    ],
+    "Pembaris berharga RM2.50. Sediakan wang tepat.|The ruler costs RM2.50. Prepare the exact payment."
+  ],
+  [
+    7,
+    9,
+    "erasers-two",
+    "multiply",
+    [
+      60,
+      2
+    ],
+    "Dua pemadam, 60 sen setiap satu. Bayar jumlahnya.|Two erasers at 60 sen each. Pay the total."
+  ],
+  [
+    7,
+    10,
+    "glue-with-pencil",
+    "add",
+    [
+      350,
+      100
+    ],
+    "Gam RM3.50 dan pensel RM1. Bayar kedua-duanya.|Glue costs RM3.50 and a pencil RM1. Pay for both."
+  ],
+  [
+    7,
+    11,
+    "lunchbox-voucher",
+    "subtract",
+    [
+      1200,
+      200
+    ],
+    "Bekas makanan RM12, baucar RM2. Bayar selepas potongan.|A lunch box costs RM12 with a RM2 voucher. Pay after the discount."
+  ],
+  [
+    7,
+    12,
+    "bottle-deposit",
+    "subtract",
+    [
+      1800,
+      500
+    ],
+    "Botol air RM18. Sudah bayar RM5. Bayar baki.|A water bottle costs RM18. RM5 is already paid. Pay the rest."
+  ],
+  [
+    7,
+    13,
+    "batik-discount",
+    "subtract",
+    [
+      2500,
+      500
+    ],
+    "Kain batik RM25, diskaun RM5. Bayar harga baharu.|Batik cloth costs RM25 with RM5 off. Pay the new price."
+  ],
+  [
+    7,
+    14,
+    "book-wrapping",
+    "add",
+    [
+      900,
+      300
+    ],
+    "Buku cerita RM9, pembalut hadiah RM3. Bayar jumlahnya.|A storybook costs RM9 and gift wrap RM3. Pay the total."
+  ],
+  [
+    8,
+    15,
+    "shuttle-six",
+    "multiply",
+    [
+      125,
+      6
+    ],
+    "Enam bulu tangkis, RM1.25 setiap satu. Bayar semuanya.|Six shuttlecocks at RM1.25 each. Pay for all."
+  ],
+  [
+    8,
+    16,
+    "ball-pump",
+    "add",
+    [
+      1450,
+      250
+    ],
+    "Bola RM14.50 dan upah mengepam RM2.50. Bayar jumlahnya.|A ball costs RM14.50 and pumping it up costs RM2.50. Pay the total."
+  ],
+  [
+    8,
+    17,
+    "case-discount",
+    "subtract",
+    [
+      1290,
+      150
+    ],
+    "Bekas pensel RM12.90, potongan RM1.50. Bayar baki harga.|A pencil case costs RM12.90 with RM1.50 off. Pay the reduced price."
+  ],
+  [
+    8,
+    18,
+    "brushes-two",
+    "multiply",
+    [
+      375,
+      2
+    ],
+    "Dua berus gigi, RM3.75 setiap satu. Bayar jumlahnya.|Two toothbrushes at RM3.75 each. Pay the total."
+  ],
+  [
+    8,
+    19,
+    "soap-four",
+    "multiply",
+    [
+      270,
+      4
+    ],
+    "Empat ketul sabun, RM2.70 setiap satu. Bayar semuanya.|Four bars of soap at RM2.70 each. Pay for all."
+  ],
+  [
+    9,
+    20,
+    "tissues-two",
+    "multiply",
+    [
+      345,
+      2
+    ],
+    "Dua pek tisu, RM3.45 setiap pek. Bayar kedua-duanya.|Two tissue packs at RM3.45 per pack. Pay for both."
+  ],
+  [
+    9,
+    21,
+    "mango-three",
+    "multiply",
+    [
+      280,
+      3
+    ],
+    "Tiga mangga, RM2.80 sebiji. Bayar semuanya.|Three mangoes at RM2.80 each. Pay for all."
+  ],
+  [
+    9,
+    22,
+    "papaya-kilo",
+    "multiply",
+    [
+      450,
+      2
+    ],
+    "Betik RM4.50 sekilogram. Beli dua kilogram. Bayar jumlahnya.|Papaya costs RM4.50 per kilogram. Buy two kilograms. Pay the total."
+  ],
+  [
+    9,
+    23,
+    "carrot-three",
+    "multiply",
+    [
+      235,
+      3
+    ],
+    "Tiga ikat lobak merah, RM2.35 seikat. Bayar jumlahnya.|Three bunches of carrots at RM2.35 each. Pay the total."
+  ],
+  [
+    10,
+    24,
+    "tomato-bundle-discount",
+    "mulsub",
+    [
+      215,
+      4,
+      60
+    ],
+    "Empat set tomato, RM2.15 satu set. Tolak diskaun 60 sen daripada jumlah.|Four tomato sets at RM2.15 each. Take 60 sen off the total."
+  ]
+];

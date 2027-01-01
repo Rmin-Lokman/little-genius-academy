@@ -1,4 +1,4 @@
-name: "Offline regression: Little Genius Academy v104"
+name: "Offline regression: Little Genius Academy v107"
 on:
   push:
     branches: [main]
@@ -22,7 +22,7 @@ jobs:
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play104
+          node qa/release-integrity.cjs lga-v11-play107
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -102,13 +102,15 @@ jobs:
       - run: node qa/pay101-check.cjs
       - run: node qa/train102-check.cjs
       - run: node qa/puzzle103-check.cjs
+      - run: node qa/help105-check.cjs
+      - run: node qa/missing107-check.cjs
       - run: node qa/voice104-check.cjs
       - run: node qa/tumbuh36.cjs
       - if: matrix.engine == 'chromium'
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node qa/wild88.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play104
+      - run: node qa/release-integrity.cjs lga-v11-play107
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - name: Isolated exhaustive offline game interaction suites
@@ -215,6 +217,18 @@ jobs:
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/puzzle103-offline.cjs ${{ matrix.engine }}
+      - name: Practical help with actual 3D art, drag, context and offline speech
+        run: |
+          python3 qa/help105-block.py >/tmp/help105-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/help105-offline.cjs ${{ matrix.engine }}
+      - name: Number sequences with tactile drop and actual offline speech
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/missing107-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/missing107-offline.cjs ${{ matrix.engine }}
       - name: Prewarming artwork in an actual offline family screen
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/warm92-http.log 2>&1 &
