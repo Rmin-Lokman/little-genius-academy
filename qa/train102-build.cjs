@@ -12,6 +12,7 @@ t=t.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||train102limite
 const match=t.match(/if\(at>=0[^)\n]*\)\{/);assert.ok(match);t=t.replace(match[0],match[0].replace('){','&&!game.bank16[at]?.train102){'));
 t=edit(t,'!young60English.has(t)','!young60English.has(t)&&!train102English.has(t)');
 t=edit(t,' engine.close();'," let train102Count=0;for(const phrase of train102English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent train ordering English '+phrase);train102Count++}log('Train102 English '+train102Count+' / '+train102English.size);\n engine.close();");
+t=t.replaceAll('pay101limited(m.id)?40:12','pay101limited(m.id)?40:train102limited(m.id)?24:12');
 t=edit(t,'...young60texts()','...young60texts(),...train102texts()');write('test22.js',t);
 sw=sw.replaceAll(prior,release).replaceAll(prior.slice(8),'play102').replace(/\/\/ Kampung Bijak release (?:99|100|101)[^\n]*/,'// Kampung Bijak release 102 — tactile number ordering train');
 sw=sw.replace(/^const OFFLINE_ASSETS=\[[^\n]+\];$/m,'const OFFLINE_ASSETS='+JSON.stringify(assets)+';');

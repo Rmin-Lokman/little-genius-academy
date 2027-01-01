@@ -61,3 +61,10 @@
  .k9.quest18 .stage16.train102stage{max-width:calc(100% - 8px)}
  .train102vehicle>b{font-size:15px}
 }
+
+/* Integrate with the common responsive fitter without importing its choice-grid sizing. */
+.k9.quest18 .stage16.train102stage{grid-template-rows:auto auto;align-content:start}
+.k9.quest18 .stage16.train102stage .train102yard.choices16{display:grid;grid-template-columns:repeat(var(--cars),minmax(0,1fr));gap:7px;width:100%;max-width:100%;min-width:0;margin:0;padding:7px 5px;align-items:center}
+@media(max-width:400px) and (orientation:portrait){.k9.quest18 .stage16.train102stage .train102yard.choices16{gap:5px;padding:5px 3px}}
+@media(max-width:360px) and (orientation:portrait){.k9.quest18 .stage16.train102stage .train102yard.choices16{gap:3px}}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.train102stage .train102yard.choices16{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px 2px}}
