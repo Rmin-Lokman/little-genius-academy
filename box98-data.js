@@ -12,7 +12,7 @@ const box98rows=[
   1,
   "total",
   0,
-  "Masukkan satu sandwic. Berapa sandwic di dalam bekas?|Pack one sandwich. How many are in the box?"
+  "Isi satu sandwic. Berapa sandwic di dalam?|Pack one sandwich. How many are inside?"
  ],
  [
   3,
@@ -27,7 +27,7 @@ const box98rows=[
   1,
   "total",
   0,
-  "Ada satu pisang. Masukkan satu lagi. Berapa semuanya?|There is one banana. Add one more. How many altogether?"
+  "Sebiji pisang sudah ada. Tambah satu. Berapa semuanya?|One banana is inside. Add one. How many altogether?"
  ],
  [
   3,
@@ -44,7 +44,7 @@ const box98rows=[
   2,
   "added",
   0,
-  "Setiap bekas perlukan satu epal. Berapa epal kamu masukkan?|Each box needs one apple. How many apples do you pack?"
+  "Isi sebiji epal setiap bekas. Berapa epal dimasukkan?|Pack one apple per box. How many apples do you pack?"
  ],
  [
   3,
@@ -59,7 +59,7 @@ const box98rows=[
   0,
   "total",
   0,
-  "Keluarkan sebiji oren daripada tiga. Berapa oren masih di dalam bekas?|Take one orange out of three. How many are left in the box?"
+  "Keluarkan satu daripada tiga oren. Berapa tinggal?|Take one of three oranges out. How many are left?"
  ],
  [
   3,
@@ -74,7 +74,7 @@ const box98rows=[
   0,
   "total",
   0,
-  "Lihat bekas kosong. Berapakah botol yang ada di dalam?|Look at the empty box. How many bottles are inside?"
+  "Bekas kosong. Berapa botol di dalam?|The box is empty. How many bottles are inside?"
  ],
  [
   4,
@@ -91,7 +91,7 @@ const box98rows=[
   3,
   "total",
   0,
-  "Isi satu bungkus nasi lemak di bekas pertama dan dua di bekas kedua. Berapa jumlahnya?|Pack one nasi lemak parcel in the first box and two in the second. What is the total?"
+  "Isi satu bungkus nasi lemak di bekas pertama, dua di kedua. Jumlah?|Pack one nasi lemak in the first box, two in the second. Total?"
  ],
  [
   4,
@@ -106,7 +106,7 @@ const box98rows=[
   2,
   "added",
   0,
-  "Bekas ada satu hiris timun. Cukupkan menjadi tiga. Berapa hiris ditambah?|One cucumber slice is in the box. Make it three. How many slices do you add?"
+  "Satu hiris timun sudah ada. Cukupkan tiga. Berapa ditambah?|One cucumber slice is inside. Make it three. How many more?"
  ],
  [
   4,
@@ -123,7 +123,7 @@ const box98rows=[
   4,
   "per",
   0,
-  "Bahagikan empat separuh telur sama rata ke dua bekas. Berapa separuh telur setiap bekas?|Share four egg halves equally into two boxes. How many halves per box?"
+  "Bahagi empat separuh telur sama rata ke dua bekas. Berapa sebekas?|Share four egg halves evenly into two boxes. How many per box?"
  ],
  [
   4,
@@ -144,7 +144,7 @@ const box98rows=[
   3,
   "short",
   4,
-  "Empat rakan perlukan satu pau setiap seorang. Ada tiga pau. Berapa lagi diperlukan?|Four friends need one bun each. There are three buns. How many more are needed?"
+  "Empat rakan mahu satu pau setiap seorang. Ada tiga. Berapa lagi?|Four friends need one bun each. There are three. How many more?"
  ],
  [
   4,
@@ -159,7 +159,7 @@ const box98rows=[
   0,
   "removed",
   0,
-  "Keluarkan dua ketul kuih lapis daripada lima. Berapa ketul dikeluarkan?|Take two of five pieces of layered cake out. How many pieces were taken out?"
+  "Keluarkan dua daripada lima kuih lapis. Berapa dikeluarkan?|Take two of five cake pieces out. How many were taken out?"
  ],
  [
   5,
@@ -178,7 +178,7 @@ const box98rows=[
   6,
   "per",
   0,
-  "Agihkan enam keping roti bakar kepada tiga bekas sama rata. Berapa keping sebekas?|Share six slices of toast equally among three boxes. How many slices in each?"
+  "Bahagi enam roti bakar sama rata ke tiga bekas. Berapa sebekas?|Share six toast slices equally among three boxes. How many per box?"
  ],
  [
   5,
@@ -195,7 +195,7 @@ const box98rows=[
   5,
   "difference",
   0,
-  "Isi dua biskut di bekas pertama dan tiga di bekas kedua. Berapa beza bilangannya?|Pack two biscuits in the first box and three in the second. What is the difference?"
+  "Isi dua biskut di bekas pertama, tiga di bekas kedua. Berapa beza?|Pack two biscuits in the first box, three in the second. Difference?"
  ],
  [
   5,
@@ -212,7 +212,7 @@ const box98rows=[
   5,
   "reserve",
   0,
-  "Ada lima limau mandarin. Isi dua biji setiap bekas dalam dua bekas. Berapa baki belum dibungkus?|There are five mandarins. Put two in each of two boxes. How many remain unpacked?"
+  "Ada lima limau mandarin. Isi dua sebekas ke dua bekas. Berapa baki?|Five mandarins. Pack two per box in two boxes. How many left?"
  ],
  [
   5,
@@ -231,7 +231,7 @@ const box98rows=[
   6,
   "boxes",
   0,
-  "Bungkus enam idli, dua setiap bekas. Berapa bekas penuh digunakan?|Pack six idlis, two per box. How many filled boxes are used?"
+  "Isi enam idli, dua sebekas. Berapa bekas penuh?|Pack six idlis, two per box. How many full boxes?"
  ],
  [
   5,
@@ -246,7 +246,7 @@ const box98rows=[
   2,
   "space",
   5,
-  "Bekas boleh memuatkan lima ketul betik. Dua sudah ada, tambah dua. Berapa ruang masih kosong?|The box holds five papaya cubes. Two are in it; add two. How many spaces remain?"
+  "Bekas muat lima ketul betik. Ada dua, tambah dua. Berapa ruang kosong?|The box holds five papaya cubes. Two inside; add two. Empty spaces?"
  ],
  [
   6,
@@ -265,7 +265,7 @@ const box98rows=[
   6,
   "total",
   0,
-  "Tiga beg bekal mendapat dua cawan yogurt setiap satu. Berapa cawan dibungkus semuanya?|Three lunch bags receive two cups of yogurt each. How many cups are packed in total?"
+  "Tiga bekas, dua cawan yogurt setiap bekas. Berapa jumlah?|Put two yogurt cups in each of three boxes. What is the total?"
  ],
  [
   6,
@@ -284,7 +284,7 @@ const box98rows=[
   8,
   "reserve",
   0,
-  "Ada lapan potong kek pandan. Isi dua potong ke setiap tiga bekas. Berapa potong berbaki?|There are eight pandan cake slices. Pack two in each of three boxes. How many slices remain?"
+  "Ada lapan kek pandan. Isi dua ke setiap tiga bekas. Berapa baki?|Eight pandan cakes. Pack two in each of three boxes. How many left?"
  ],
  [
   6,
@@ -303,7 +303,7 @@ const box98rows=[
   8,
   "short",
   9,
-  "Tiga bekas masing-masing perlukan tiga biji tomato. Ada lapan. Berapa biji lagi diperlukan?|Three boxes need three tomatoes each. There are eight. How many more are needed?"
+  "Tiga bekas perlukan tiga tomato setiap satu. Ada lapan. Berapa lagi?|Three boxes need three tomatoes each. There are eight. How many more?"
  ],
  [
   6,
@@ -320,7 +320,7 @@ const box98rows=[
   4,
   "scaled",
   3,
-  "Empat tangkai kecil anggur mempunyai tiga biji setiap tangkai. Berapa biji anggur semuanya?|Four small grape clusters have three grapes each. How many grapes altogether?"
+  "Empat tangkai anggur, tiga biji setangkai. Berapa biji semuanya?|Four grape clusters, three grapes each. How many grapes in total?"
  ],
  [
   6,
@@ -339,7 +339,7 @@ const box98rows=[
   10,
   "reserve",
   0,
-  "Sepuluh popia tersedia. Sediakan tiga bekas, dua popia setiap bekas. Berapa popia tidak dibungkus?|Ten spring rolls are ready. Prepare three boxes with two rolls each. How many are unpacked?"
+  "Sepuluh popia. Isi dua sebekas ke tiga bekas. Berapa baki?|Ten spring rolls. Pack two in each of three boxes. How many left?"
  ],
  [
   7,
@@ -360,7 +360,7 @@ const box98rows=[
   8,
   "total",
   0,
-  "Untuk hari sukan, isi dua ubi keledek kecil ke setiap empat bekas. Berapa ubi diperlukan?|For sports day, pack two small sweet potatoes into each of four boxes. How many are needed?"
+  "Isi dua ubi keledek ke setiap empat bekas hari sukan. Berapa ubi?|Pack two sweet potatoes in each of four sports-day boxes. How many?"
  ],
  [
   7,
@@ -381,7 +381,7 @@ const box98rows=[
   12,
   "per",
   0,
-  "Dua belas tongkol jagung kecil dikongsi sama rata. Ada empat bekas. Berapa tongkol sebekas?|Twelve mini corn cobs are shared equally among four boxes. How many cobs per box?"
+  "Bahagi 12 tongkol jagung sama rata ke empat bekas. Berapa sebekas?|Share 12 mini corn cobs equally into four boxes. How many per box?"
  ],
  [
   8,
@@ -400,7 +400,7 @@ const box98rows=[
   24,
   "reserve",
   0,
-  "Ada 24 pek susu. Masukkan enam pek ke setiap tiga bakul. Berapa pek belum dimasukkan?|There are 24 milk pouches. Put six in each of three baskets. How many pouches are left?"
+  "Ada 24 pek susu. Isi enam ke setiap tiga bakul. Berapa baki?|24 milk pouches. Put six in each of three baskets. How many left?"
  ],
  [
   8,
@@ -419,7 +419,7 @@ const box98rows=[
   12,
   "boxes",
   0,
-  "Susun 12 bekas makanan kosong, empat di setiap rak. Berapa rak diperlukan?|Arrange 12 empty lunch boxes, four on each shelf. How many shelves are needed?"
+  "Susun 12 bekas makanan kosong, empat setiap rak. Berapa rak perlu?|Arrange 12 empty lunch boxes, four per shelf. How many shelves?"
  ],
  [
   9,
@@ -438,7 +438,7 @@ const box98rows=[
   18,
   "reserve",
   0,
-  "Ada 18 beg bekal untuk lawatan. Susun tiga kumpulan yang mempunyai lima beg setiap satu. Berapa beg berbaki?|There are 18 lunch bags for a trip. Organise three groups of five. How many bags remain?"
+  "Ada 18 beg bekal. Susun tiga kumpulan lima beg. Berapa baki?|18 lunch bags. Make three groups of five. How many left?"
  ]
 ];
 const box98names=["Sandwic|Sandwich","Pisang|Banana","Epal|Apple","Oren|Orange","Botol|Bottle","Nasi lemak|Nasi lemak","Timun|Cucumber","Separuh telur|Egg half","Pau|Bun","Kuih lapis|Layered cake","Roti bakar|Toast","Biskut|Biscuit","Limau mandarin|Mandarin","Idli|Idli","Betik|Papaya","Yogurt|Yogurt","Kek pandan|Pandan cake","Tomato|Tomato","Tangkai anggur|Grape cluster","Popia|Spring roll","Ubi keledek|Sweet potato","Jagung|Corn","Pek susu|Milk pouch","Bekas makanan|Lunch box","Beg bekal|Lunch bag"];
