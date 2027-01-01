@@ -109,3 +109,19 @@
  .k9.quest18 .pay101stage:has(.pay106group) .pay101unit{min-height:54px}
  .k9.quest18 .pay101stage:has(.pay106group) .pay101actions button{min-height:55px}
 }
+
+/* Real landscape wallet: three columns, compact rows, no viewport clipping. */
+@media(orientation:landscape) and (max-height:430px){
+ .k9.quest18:has(.pay106group) .ask9{padding:0!important;margin:0!important}
+ .k9.quest18:has(.pay106group) .ask9 .host9{width:38px!important}
+ .k9.quest18:has(.pay106group) .say9{padding:2px 6px!important;min-height:44px!important}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group){gap:2px}
+ .k9.quest18 .stage16.pay101stage:has(.pay106group) .meter16{padding:0 6px!important;margin:0 auto!important;min-height:0}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101board{gap:3px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101unit{min-height:48px;padding:1px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101note{min-height:35px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101coin{width:41px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101actions button,.k9.quest18 .stage16.pay101stage:has(.pay106group) .answer16.pay101submit{min-height:48px;height:48px;padding:3px 2px;line-height:1.05}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101tray{min-height:49px;padding:3px 6px}
+ .k9.quest18 .pay101stage:has(.pay106group) .pay101receipt{padding:2px 4px;border-width:2px}
+}
