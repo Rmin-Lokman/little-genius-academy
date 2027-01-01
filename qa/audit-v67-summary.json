@@ -1,0 +1,1434 @@
+{
+  "release": "lga-v11-play067",
+  "commit": "8edd12a7c76f63cc51791d9d7786ef244dd1b1e9",
+  "stats": {
+    "banks": 1534,
+    "raw": 567919,
+    "shortRaw": 812,
+    "shortPrompts": 1084,
+    "shortSpoken": 893,
+    "historyVerified": 1534,
+    "historyFail": 0,
+    "exactCrossGameCandidates": 105445,
+    "answerAmbiguityBanks": 116
+  },
+  "shortGames": 80,
+  "exactPromptGames": 18,
+  "topCrossGameCandidates": [
+    [
+      "lazim- / tolak",
+      14640
+    ],
+    [
+      "abcKebun / abcTulis",
+      9606
+    ],
+    [
+      "abcKenal / abcTulis",
+      9487
+    ],
+    [
+      "abcKebun / abcKenal",
+      9245
+    ],
+    [
+      "abcCari / abcJambatan",
+      8157
+    ],
+    [
+      "tambah / tambahBaris",
+      7450
+    ],
+    [
+      "lazim+ / tambah",
+      7400
+    ],
+    [
+      "lazim+ / tambahBaris",
+      7400
+    ],
+    [
+      "calc / tolak",
+      4872
+    ],
+    [
+      "calc / lazim-",
+      4872
+    ],
+    [
+      "numTren / number15",
+      3480
+    ],
+    [
+      "calc / tambah",
+      2866
+    ],
+    [
+      "calc / tambahBaris",
+      2866
+    ],
+    [
+      "calc / lazim+",
+      2866
+    ],
+    [
+      "division / share10",
+      2044
+    ],
+    [
+      "sukuPadan / sukuSambung",
+      1624
+    ],
+    [
+      "sukuKenal / sukuPadan",
+      1619
+    ],
+    [
+      "kerjaCari / kerjaKenal",
+      576
+    ],
+    [
+      "kerjaKenal / shift14",
+      576
+    ],
+    [
+      "kerjaCari / shift14",
+      576
+    ],
+    [
+      "kerjaKenal / kerjaSiapa",
+      504
+    ],
+    [
+      "kerjaCari / kerjaSiapa",
+      504
+    ],
+    [
+      "kerjaSiapa / shift14",
+      504
+    ],
+    [
+      "kerjaKenal / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaCari / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaSiapa / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaTeka / shift14",
+      360
+    ],
+    [
+      "abcTren / post14",
+      203
+    ],
+    [
+      "bentukCari / bentukKenal",
+      18
+    ],
+    [
+      "blocks14 / jig",
+      18
+    ],
+    [
+      "blocks14 / faunaCantum",
+      16
+    ],
+    [
+      "faunaCantum / jig",
+      16
+    ]
+  ],
+  "limitations": "Exact records, prompts, answer labels and history simulation only; no semantic, KPM expert, individual artwork, or physical device certification.",
+  "games": [
+    {
+      "id": "pack10",
+      "title": "Kemas beg",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 31,
+      "minDistinctSpoken": 31,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "weather10",
+      "title": "Hujan atau panas?",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 24,
+      "minDistinctSpoken": 24,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "shop10",
+      "title": "Bakul pasar",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 567,
+      "minDistinctSpoken": 567,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "share10",
+      "title": "Kongsi sama rata",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 20,
+      "minDistinctSpoken": 20,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "plant14",
+      "title": "Kebun saya",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 26,
+      "minDistinctSpoken": 26,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "listen15",
+      "title": "Dengar dan cari",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 84,
+      "minDistinctSpoken": 84,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcKenal",
+      "title": "Kenal huruf",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 26,
+      "minDistinctSpoken": 26,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcCari",
+      "title": "Cari huruf",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 231,
+      "minDistinctSpoken": 231,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcKebun",
+      "title": "Kebun durian",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 231,
+      "minDistinctSpoken": 231,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcPadan",
+      "title": "Huruf besar dan kecil",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 628,
+      "minDistinctSpoken": 628,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcTren",
+      "title": "LRT huruf",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 627,
+      "minDistinctSpoken": 627,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcJambatan",
+      "title": "Titi ke kampung",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 627,
+      "minDistinctSpoken": 627,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "abcTulis",
+      "title": "Surih huruf",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 231,
+      "minDistinctSpoken": 231,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "eja",
+      "title": "Eja perkataan",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 602,
+      "minDistinctSpoken": 602,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "post14",
+      "title": "Pos huruf",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 602,
+      "minDistinctSpoken": 602,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sukuKenal",
+      "title": "Bunyi suku kata",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 503,
+      "minDistinctSpoken": 503,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sukuSambung",
+      "title": "Sambung suku kata",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 503,
+      "minDistinctSpoken": 503,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sukuPadan",
+      "title": "Padan perkataan",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 503,
+      "minDistinctSpoken": 503,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numKenal",
+      "title": "Kenal nombor",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 3,
+      "minDistinctSpoken": 3,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numCari",
+      "title": "Cari nombor",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 3,
+      "minDistinctSpoken": 3,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numKira",
+      "title": "Kira dan padan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 3,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numTren",
+      "title": "LRT nombor",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 61,
+      "minDistinctSpoken": 58,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numTulis",
+      "title": "Surih nombor",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 3,
+      "minDistinctSpoken": 3,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "tambah",
+      "title": "Tambah buah",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 6,
+      "minDistinctSpoken": 6,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "tolak",
+      "title": "Ambil buah",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 55,
+      "minDistinctSpoken": 55,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "tambahBaris",
+      "title": "Papan tambah",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 25,
+      "minDistinctSpoken": 25,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "lazim+",
+      "title": "Tambah bentuk lazim",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 100,
+      "minDistinctSpoken": 100,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "lazim-",
+      "title": "Tolak bentuk lazim",
+      "minAge": 7,
+      "banks": 8,
+      "minRecords": 1830,
+      "minDistinctSpoken": 1830,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "jam",
+      "title": "Pukul berapa?",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 540,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "numPair12",
+      "title": "Padan bilangan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 3,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "box14",
+      "title": "Bekal sekolah",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 3,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bus14",
+      "title": "Bas sekolah",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 330,
+      "minDistinctSpoken": 330,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "number15",
+      "title": "Nombor hilang",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 611,
+      "minDistinctSpoken": 603,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "faunaKenal",
+      "title": "Kenal haiwan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 64,
+      "minDistinctSpoken": 64,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "faunaCari",
+      "title": "Cari haiwan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 75,
+      "minDistinctSpoken": 61,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "faunaBunyi",
+      "title": "Teka bunyi haiwan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 24,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "faunaPadan",
+      "title": "Padan haiwan",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 81,
+      "minDistinctSpoken": 60,
+      "banksBelow500": 8,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "faunaCantum",
+      "title": "Cantum haiwan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 61,
+      "minDistinctSpoken": 61,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 16,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "animal14",
+      "title": "Penjaga haiwan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 75,
+      "minDistinctSpoken": 68,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "warnaKenal",
+      "title": "Kenal warna",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 38,
+      "minDistinctSpoken": 38,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "warnaCari",
+      "title": "Cari warna",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 54,
+      "minDistinctSpoken": 54,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "tanglung",
+      "title": "Petik tanglung",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 14,
+      "minDistinctSpoken": 14,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "selipar",
+      "title": "Pasangan selipar",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 14,
+      "minDistinctSpoken": 14,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "balang",
+      "title": "Air balang",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 14,
+      "minDistinctSpoken": 14,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "wau",
+      "title": "Susun wau",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 16,
+      "minDistinctSpoken": 16,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "warnaPadan",
+      "title": "Padan warna",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 18,
+      "minDistinctSpoken": 18,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "crayon12",
+      "title": "Kotak krayon",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 15,
+      "minDistinctSpoken": 15,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sock14",
+      "title": "Stoking di ampaian",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 16,
+      "minDistinctSpoken": 16,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "pop14",
+      "title": "Parti belon",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 13,
+      "minDistinctSpoken": 13,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "swap14",
+      "title": "Bengkel cat",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 13,
+      "minDistinctSpoken": 13,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bentukKenal",
+      "title": "Kenal bentuk",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 14,
+      "minDistinctSpoken": 13,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 18,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bentukCari",
+      "title": "Cari bentuk",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 14,
+      "minDistinctSpoken": 14,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 18,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bentukPadan",
+      "title": "Padan nama bentuk",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 17,
+      "minDistinctSpoken": 17,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bayang",
+      "title": "Padan bayang",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 9,
+      "minDistinctSpoken": 9,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bentukLukis",
+      "title": "Lukis bentuk",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 6,
+      "minDistinctSpoken": 6,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "blocks14",
+      "title": "Kotak bentuk",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 20,
+      "minDistinctSpoken": 20,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 18,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "badanKenal",
+      "title": "Kenal anggota badan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 22,
+      "minDistinctSpoken": 22,
+      "banksBelow500": 18,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "badanSentuh",
+      "title": "Sentuh anggota badan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 85,
+      "minDistinctSpoken": 85,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "badanLabel",
+      "title": "Namakan anggota badan",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 4,
+      "minDistinctSpoken": 4,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "bodyPair12",
+      "title": "Padan anggota badan",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 3,
+      "minDistinctSpoken": 3,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sense14",
+      "title": "Lima deria",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 4,
+      "minDistinctSpoken": 4,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "rideKenal",
+      "title": "Kenal kenderaan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 35,
+      "minDistinctSpoken": 35,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "rideCari",
+      "title": "Cari kenderaan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 22,
+      "minDistinctSpoken": 22,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "rideAsing",
+      "title": "Darat, udara, air",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 136,
+      "minDistinctSpoken": 136,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "rideTeka",
+      "title": "Baca dan pilih",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 128,
+      "minDistinctSpoken": 128,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "ridePadan",
+      "title": "Padan kenderaan",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 108,
+      "minDistinctSpoken": 108,
+      "banksBelow500": 8,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "trip14",
+      "title": "Tiket perjalanan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 83,
+      "minDistinctSpoken": 83,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "buahKenal",
+      "title": "Buah-buahan",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 22,
+      "minDistinctSpoken": 22,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sayurKenal",
+      "title": "Sayur-sayuran",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 23,
+      "minDistinctSpoken": 23,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "makanCari",
+      "title": "Cari di pasar",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 44,
+      "minDistinctSpoken": 44,
+      "banksBelow500": 2,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "makanAsing",
+      "title": "Buah atau sayur?",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 528,
+      "minDistinctSpoken": 528,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "recipe14",
+      "title": "Pesanan dapur",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 571,
+      "minDistinctSpoken": 571,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "kerjaKenal",
+      "title": "Kenal pekerjaan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 73,
+      "minDistinctSpoken": 73,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "kerjaCari",
+      "title": "Cari orangnya",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 73,
+      "minDistinctSpoken": 73,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "kerjaSiapa",
+      "title": "Siapa saya?",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 96,
+      "minDistinctSpoken": 96,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "kerjaTeka",
+      "title": "Baca dan pilih",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 232,
+      "minDistinctSpoken": 232,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "shift14",
+      "title": "Tempat kerja",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 73,
+      "minDistinctSpoken": 73,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "planetKenal",
+      "title": "Kenal planet",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 10,
+      "minDistinctSpoken": 10,
+      "banksBelow500": 16,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "planetSaiz",
+      "title": "Berapa besar?",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 40,
+      "minDistinctSpoken": 40,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "planetSusun",
+      "title": "Susun planet",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 21,
+      "minDistinctSpoken": 13,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "planetKuiz",
+      "title": "Kuiz angkasa",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 18,
+      "minDistinctSpoken": 18,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "old:orbit",
+      "title": "Planet berputar",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 22,
+      "minDistinctSpoken": 14,
+      "banksBelow500": 10,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "land14",
+      "title": "Misi mendarat",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 33,
+      "minDistinctSpoken": 25,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sos",
+      "title": "Siapa boleh bantu?",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 276,
+      "minDistinctSpoken": 276,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "duitKenal",
+      "title": "Kenal duit",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 7,
+      "minDistinctSpoken": 7,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "duitBayar",
+      "title": "Bayar di kaunter",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 625,
+      "minDistinctSpoken": 625,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "cashier12",
+      "title": "Gerai buah",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 661,
+      "minDistinctSpoken": 661,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "change12",
+      "title": "Pulangkan baki",
+      "minAge": 7,
+      "banks": 8,
+      "minRecords": 746,
+      "minDistinctSpoken": 746,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "save14",
+      "title": "Tabung saya",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 980,
+      "minDistinctSpoken": 980,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "old:jawi",
+      "title": "Kenal huruf Jawi",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 437,
+      "minDistinctSpoken": 437,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "world:doa",
+      "title": "Doa dan adab",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 403,
+      "minDistinctSpoken": 403,
+      "banksBelow500": 6,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "feed",
+      "title": "Beri makan",
+      "minAge": 3,
+      "banks": 16,
+      "minRecords": 560,
+      "minDistinctSpoken": 560,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "odd",
+      "title": "Mana berbeza?",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 31,
+      "minDistinctSpoken": 16,
+      "banksBelow500": 8,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "sense",
+      "title": "Deria saya",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 2,
+      "minDistinctSpoken": 2,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "solid",
+      "title": "Bentuk sepadan",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 554,
+      "minDistinctSpoken": 554,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 14,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "pattern",
+      "title": "Rentak rimba",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 42,
+      "minDistinctSpoken": 1,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "science",
+      "title": "Fikir sains",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 5,
+      "minDistinctSpoken": 5,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "float",
+      "title": "Terapung atau tenggelam?",
+      "minAge": 5,
+      "banks": 12,
+      "minRecords": 772,
+      "minDistinctSpoken": 772,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "blocks",
+      "title": "Menara 3D",
+      "minAge": 6,
+      "banks": 10,
+      "minRecords": 789,
+      "minDistinctSpoken": 781,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "times",
+      "title": "Kumpulan sama",
+      "minAge": 8,
+      "banks": 6,
+      "minRecords": 774,
+      "minDistinctSpoken": 774,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "division",
+      "title": "Kongsi sama rata",
+      "minAge": 9,
+      "banks": 4,
+      "minRecords": 828,
+      "minDistinctSpoken": 828,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "calc",
+      "title": "Cabaran kira",
+      "minAge": 7,
+      "banks": 8,
+      "minRecords": 950,
+      "minDistinctSpoken": 950,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "balance",
+      "title": "Kira baki",
+      "minAge": 8,
+      "banks": 6,
+      "minRecords": 661,
+      "minDistinctSpoken": 661,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "memory",
+      "title": "Ingat kad",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 43,
+      "minDistinctSpoken": 43,
+      "banksBelow500": 4,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "maze",
+      "title": "Jejak si Belang",
+      "minAge": 4,
+      "banks": 14,
+      "minRecords": 552,
+      "minDistinctSpoken": 552,
+      "banksBelow500": 0,
+      "banksWithDuplicateSpokenLabels": 14,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "same",
+      "title": "Kawan kembar",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 43,
+      "minDistinctSpoken": 43,
+      "banksBelow500": 12,
+      "banksWithDuplicateSpokenLabels": 0,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    },
+    {
+      "id": "jig",
+      "title": "Cantum gambar",
+      "minAge": 2,
+      "banks": 18,
+      "minRecords": 60,
+      "minDistinctSpoken": 60,
+      "banksBelow500": 14,
+      "banksWithDuplicateSpokenLabels": 18,
+      "allHistoryChecks": true,
+      "missingCorrect": 0
+    }
+  ]
+}

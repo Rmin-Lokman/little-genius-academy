@@ -26,3 +26,16 @@
 @media(prefers-reduced-motion:reduce){.puz68piece,.puz68snap,.puz68complete .puz68board{animation:none}}
 
 @media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.puz68stage .meter16{margin:2px auto 4px;padding:3px 8px}.k9.quest18 .puz68layout{gap:3px}.puz68tray{gap:12px}.puz68preview{width:clamp(80px,20dvh,110px)}}
+
+.k9.quest18 .stage16.puz68stage .puz68board.choices16 .puz68slot{border:2px dashed #8cc8d8!important;border-radius:9px}
+.k9.quest18 .stage16.puz68stage .puz68board.choices16 .puz68placed{border:0!important;border-radius:3px}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.puz68stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.puz68stage) .say9{font-size:clamp(18px,3vw,23px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.puz68stage) .host9{width:46px!important}
+ .k9.quest18 #board9:has(.puz68stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18 .stage16.puz68stage{grid-template-rows:auto auto;align-content:start;gap:2px;max-height:none}
+ .k9.quest18 .puz68layout{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+ .k9.quest18 .stage16.puz68stage .puz68board.choices16{width:min(44vw,calc(100dvh - 155px),300px)}
+ .k9.quest18 .puz68tray{align-self:center}
+}
