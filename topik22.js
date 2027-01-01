@@ -93,7 +93,7 @@ function jawiSet22(){
  }
  return out
 }
-const letterNames22={'ا':'alif','ب':'ba','ت':'ta','ث':'sa','ج':'jim','چ':'ca','ح':'ha','خ':'kha','د':'dal','ذ':'zal','ر':'ra','ز':'zai','س':'sin','ش':'syin','ص':'sad','ض':'dad','ط':'to','ظ':'zo','ع':'ain','غ':'ghain','ڠ':'nga','ف':'fa','ڤ':'pa','ق':'qaf','ک':'kaf','ك':'kaf','ݢ':'ga','ڬ':'ga','گ':'ga','ل':'lam','م':'mim','ن':'nun','و':'wau','ۏ':'va','ه':'ha','ء':'hamzah','ي':'ya','ڽ':'nya'};
+const letterNames22={'ا':'alif','ب':'ba','ت':'ta','ث':'sa','ج':'jim','چ':'ca','ح':'ha pedas','خ':'kha','د':'dal','ذ':'zal','ر':'ra','ز':'zai','س':'sin','ش':'syin','ص':'sad','ض':'dad','ط':'to','ظ':'zo','ع':'ain','غ':'ghain','ڠ':'nga','ف':'fa','ڤ':'pa','ق':'qaf','ک':'kaf','ك':'kaf','ݢ':'ga','ڬ':'ga','گ':'ga','ل':'lam','م':'mim','ن':'nun','و':'wau','ۏ':'va','ه':'ha simpul','ء':'hamzah','ي':'ya','ڽ':'nya'};
 const digits22=n=>{
  if(n<=100)return [num9(n)];
  const r=n%100,k=Math.floor(n/100);
