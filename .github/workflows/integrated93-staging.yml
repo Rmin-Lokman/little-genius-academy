@@ -1,4 +1,4 @@
-name: Integrated v93: practical science, clock, occupations and art prewarm (no new recording)
+name: "Integrated v93: practical science, clock, occupations and art prewarm (no new recording)"
 on:
   push:
     branches: [prototype-integrated93]
