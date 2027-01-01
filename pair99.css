@@ -1,0 +1,55 @@
+
+.k9.quest18 .stage16.pair99stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:8px;min-height:0;max-height:none}
+.k9.quest18 .pair99board{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,760px);margin:auto;justify-items:center}
+.k9.quest18 .stage16.pair99stage .pair99target{position:relative;display:grid;place-items:center;min-height:100px;height:auto;width:min(100%,430px);padding:7px;border:4px dashed #0b8190;border-radius:21px;background:linear-gradient(150deg,#fff5bf,#f9ffdb);box-shadow:0 5px #b7b079;margin:0;color:#153c58;touch-action:manipulation}
+.pair99numeral{font-size:clamp(54px,16vw,100px);font-weight:950;line-height:1.05;white-space:nowrap;}
+.pair99check{position:absolute;right:9px;top:8px;background:#0d8d65;color:#fff;border:3px solid white;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:30px;font-weight:900}.pair99check[hidden]{display:none}
+.pair99complete .pair99target{background:linear-gradient(150deg,#bbf5cc,#ebffdb);border-color:#258e62}
+.pair99combine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;width:100%;min-width:0}
+.pair99combine>b{font-size:clamp(23px,5vw,39px);line-height:1;color:#24556d}
+.pair99art{display:block;width:100%;height:auto;aspect-ratio:1;background-image:url('./pair99-atlas.webp');background-size:500% 500%;background-repeat:no-repeat;border-radius:8px;box-shadow:0 2px #a7adcd}
+.pair99objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;align-content:center;justify-content:center;justify-items:center;align-items:center}
+.pair99objects[data-size="1"]{grid-template-columns:minmax(0,85px)}.pair99objects[data-size="2"]{grid-template-columns:repeat(2,minmax(0,66px))}.pair99objects[data-size="3"]{grid-template-columns:repeat(3,minmax(0,54px))}
+.pair99objects .pair99art{max-width:77px}
+.pair99combine .pair99objects{padding:4px;border-radius:12px;border:2px dashed #92b4d0;background:#fff9;min-height:60px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair99combine .pair99objects[data-size="1"]{grid-template-columns:minmax(0,55px)}.pair99combine .pair99objects[data-size="2"]{grid-template-columns:repeat(2,minmax(0,55px))}
+.pair99model{display:grid;gap:4px;width:100%;align-content:center}
+.pair99row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;justify-items:center;width:100%;min-width:0;align-content:center;border:1px solid #a6cbd4;border-radius:9px;background:#f4fafa;padding:3px 2px}
+.pair99row>b{line-height:1.05;font-size:clamp(12px,2.6vw,17px);font-weight:850;color:#1d5366;white-space:nowrap;}
+.pair99blocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:center;justify-items:center;align-items:center;gap:3px;width:100%;min-width:0}
+.pair99block{display:block;max-width:100%;border:1px solid #407bac;box-shadow:1px 1px #32608c;border-radius:2px}
+.unit100 .pair99block{width:26px;aspect-ratio:1;background:repeating-linear-gradient(#fff9 0 1px,transparent 1px 10%),repeating-linear-gradient(90deg,#fff9 0 1px,#68a5e5 1px 10%)}
+.unit10 .pair99block{width:11px;height:29px;background:repeating-linear-gradient(#ffe4a3 0 1px,#eab75e 1px 10%);border-color:#ab7f33;box-shadow:1px 1px #a57b32}
+.unit1 .pair99block{width:18px;aspect-ratio:1;background:linear-gradient(145deg,#fff0aa 0 25%,#f2b550 26% 65%,#c38624 66%);border-color:#b18131;box-shadow:1px 1px #9a682e}
+.k9.quest18 .stage16.pair99stage .pair99choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:9px;width:min(100%,760px);margin:0}
+.pair99tile{display:grid;justify-items:center;gap:6px;min-width:0;align-content:start}
+.k9.quest18 .stage16.pair99stage .answer16.pair99answer{display:grid;place-items:center;height:clamp(125px,25dvh,240px);min-height:110px;width:100%;border:4px solid white;border-radius:18px;background:linear-gradient(150deg,#fff,#dcf5ff);color:#153d5a;box-shadow:0 4px #8aa8c1;padding:4px;touch-action:none;margin:0}
+.k9.quest18 .pair99listen{width:54px;height:54px;min-height:50px;display:grid;place-items:center;border:3px solid white;border-radius:50%;background:#c9f5ee;color:#14556a;padding:10px;box-shadow:0 3px #6daea9}
+.pair99listen svg{width:100%;height:100%}
+.pair99pulse{animation:pair99pulse .3s ease}@keyframes pair99pulse{50%{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){.pair99pulse{animation:none}}
+@media(max-width:400px) and (orientation:portrait){
+ .k9.quest18 .pair99board{gap:8px}.k9.quest18 .stage16.pair99stage .pair99target{min-height:75px;padding:4px}.pair99numeral{font-size:65px}
+ .pair99combine .pair99objects{min-height:50px;gap:2px;padding:2px}
+ .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:150px;min-height:110px;padding:3px;border-width:3px}
+ .pair99row{padding:2px;gap:1px}
+ .pair99blocks{gap:2px}.unit100 .pair99block{width:15px}.unit10 .pair99block{width:8px;height:18px}.unit1 .pair99block{width:12px}
+ .k9.quest18 .pair99listen{width:60px;height:60px}
+ .k9.quest18 .stage16.pair99stage .pair99choices{gap:6px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18:has(.pair99stage) .bar9>b{display:none}.k9.quest18:has(.pair99stage) .say9{font-size:17px!important;line-height:1.1!important;padding:5px 8px!important}
+ .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:137px}
+ .pair99combine .pair99objects .pair99art{max-width:36px}
+ .pair99combine .pair99objects{min-height:47px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .pair99board{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:9px;align-items:center}
+ .k9.quest18 .stage16.pair99stage .pair99target{min-height:105px;padding:5px}
+ .pair99numeral{font-size:65px}
+ .pair99combine{gap:3px}.pair99combine .pair99objects{padding:2px;min-height:60px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:125px;min-height:105px;border-width:3px;padding:3px}
+ .pair99blocks{gap:2px}.unit100 .pair99block{width:15px}.unit10 .pair99block{width:8px;height:18px}.unit1 .pair99block{width:12px}
+ .pair99row{padding:2px;gap:1px}.pair99row>b{font-size:12px}
+ .k9.quest18 .pair99listen{width:57px;height:57px}
+ .k9.quest18:has(.pair99stage) .bar9>b{display:none}.k9.quest18:has(.pair99stage) .say9{font-size:17px!important;line-height:1.1!important;padding:4px 8px!important}
+}
