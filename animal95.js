@@ -17,7 +17,10 @@ ENG9.quest16=function(b,c,g){
  const q=g.bank16[g.at16-g.base17];
  if(g.id!=='faunaBunyi'||q?.type!=='sound')return animal95oldEngine(b,c,g);
  if(five19)g.n=g.i+Math.min(5-g.i,g.total17-g.at16);
- const options=choices17(q,g),correct=options.indexOf(q.right),items=options.map(v=>hearing42.get(v));
+ let options=choices17(q,g);
+ // Two generous targets on very compact screens, while preserving the exact correct recording.
+ if(options.length>2&&typeof matchMedia==="function"&&matchMedia("(max-width:360px) and (orientation:portrait), (max-height:460px) and (orientation:landscape)").matches){const alt=options.find(v=>v!==q.right);options=options.filter(v=>v===q.right||v===alt)}
+ const correct=options.indexOf(q.right),items=options.map(v=>hearing42.get(v));
  if(items.some(x=>!x))return animal95oldEngine(b,c,g);
  let locked=false;
  g.current17=q;g.lastChoices17=options;b.dataset.kind='sound';
@@ -25,7 +28,7 @@ ENG9.quest16=function(b,c,g){
   const art=animal95index.get(x.k);
   const picture=art===undefined?options[i]:animal95art(art);
   return '<div class="animal95tile"><button class="answer16 animal95answer" type="button" data-v="'+i+'">'+
-   '<span class="animal95picture">'+picture+'</span><b class="name42">'+esc(tx9(x.label))+'</b></button>'+
+   '<span class="animal95picture">'+picture+'</span><b class="name42">'+esc(tx9(x.label).replace(/^Burung · /,''))+'</b></button>'+
    '<button class="animal95listen hear42" type="button" aria-label="'+esc(tx9(animal95listen)+': '+tx9(x.label))+'">'+vIcon9()+'</button></div>'
  }).join('');
  b.innerHTML='<div class="stage16 animal95stage"><div class="meter16">'+showCount17(g,q,{ids:[0],k:0})+'</div>'+

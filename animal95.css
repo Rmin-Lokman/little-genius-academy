@@ -54,3 +54,12 @@
  .animal95picture,.animal95choices[data-num="3"] .animal95picture{width:min(16vw,15dvh,105px);height:min(16vw,15dvh,105px)}
  .k9.quest18 .animal95stage .animal95listen{width:58px;height:58px}
 }
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .stage16.animal95stage .animal95answer{height:clamp(140px,28dvh,165px)}
+ .animal95picture{width:min(35vw,16dvh,120px);height:min(35vw,16dvh,120px)}
+ .k9.quest18 .stage16.animal95stage .animal95radio{--radio95:min(64vw,18dvh,190px)}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{height:clamp(116px,31dvh,156px)}
+ .animal95picture{width:min(16vw,16dvh,100px);height:min(16vw,16dvh,100px)}
+}
