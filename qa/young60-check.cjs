@@ -22,7 +22,7 @@ for(const enrich of [false,true])for(const lang of ['ms','en'])for(let a=2;a<=10
  assert.equal(qs.length,expected.length,id+' '+a+' '+lang);
  assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length,id+' '+a+' '+lang);
  if(young60games.has(id))assert.ok(bank.every(q=>!q.real27),id);
- if(a<=3&&id==='listen15')assert.ok(bank.every(q=>q.type==='listen'),id);
+ if(a<=3&&id==='listen15')assert.ok(bank.every(q=>q.type==='listen'||(q.type==='listen100'&&q.listen100?.min<=a&&q.opts.length===2&&q.opts.every(x=>String(x).includes('listen100art')))),id);
  if(a===2&&id==='abcKenal')assert.ok(bank.every(q=>q.type!=='first17'),id);
  if(a<=3&&id==='badanKenal')assert.ok(bank.every(q=>young60allowed(m,q,a)),id);
  for(const q of qs){
