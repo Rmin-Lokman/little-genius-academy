@@ -1,0 +1,81 @@
+name: "Puzzle103 original daily-life jigsaws and offline audio"
+on:
+  push:
+    branches: [prototype-puzzle103]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Optimize original scenes and verify every puzzle identity
+        run: |
+          cat qa/puzzle103-source/a.* > "$RUNNER_TEMP/puzzle103-home.png"
+          cat qa/puzzle103-source/b.* > "$RUNNER_TEMP/puzzle103-routines.png"
+          command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
+          cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/puzzle103-home.png" -o puzzle103-home.webp
+          # Normalize actual generated cell boundaries; no neighboring picture bleeds into a puzzle.
+          command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          mkdir -p "$RUNNER_TEMP/puz103cells"
+          xs=(0 253 493 727 971 1248)
+          ys=(0 251 502 752 1002 1260)
+          for r in $(seq 0 4); do
+            for c in $(seq 0 4); do
+              x=$((xs[c]+2)); y=$((ys[r]+2)); cw=$((xs[c+1]-xs[c]-4)); ch=$((ys[r+1]-ys[r]-4))
+              cell=$(printf '%02d' "$((r*5+c))")
+              convert "$RUNNER_TEMP/puzzle103-routines.png" -crop "${cw}x${ch}+${x}+${y}" +repage -resize '250x250!' "$RUNNER_TEMP/puz103cells/$cell.png"
+            done
+          done
+          montage "$RUNNER_TEMP"/puz103cells/*.png -tile 5x5 -geometry +0+0 -background white "$RUNNER_TEMP/puzzle103-routines-normalized.png"
+          test "$(identify -format '%wx%h' "$RUNNER_TEMP/puzzle103-routines-normalized.png")" = 1250x1250
+          cwebp -quiet -q 83 "$RUNNER_TEMP/puzzle103-routines-normalized.png" -o puzzle103-routines.webp
+          node --check puzzle103.js
+          node qa/puzzle103-build.cjs
+          node qa/puzzle103-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/release-integrity.cjs lga-v11-play103
+          node qa/puzzle68-check.cjs
+          node qa/puzzle103-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: All reviewed puzzles, layout, actual drag, history and offline voices
+        run: |
+          python3 qa/puzzle103-block.py >/tmp/puzzle103-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/puzzle103-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puzzle103-webp-${{ matrix.engine }}
+          path: |
+            puzzle103-home.webp
+            puzzle103-routines.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: puzzle103-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add puzzle103-home.webp puzzle103-routines.webp
+          git commit -m "Materialize exact tested original daily-life puzzle art"
+          git push origin "HEAD:refs/heads/candidate-puzzle103-${GITHUB_SHA:0:12}"
