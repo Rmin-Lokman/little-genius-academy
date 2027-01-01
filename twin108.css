@@ -68,3 +68,14 @@
 @media(orientation:landscape) and (max-height:620px){
  .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,114px)}
 }
+
+/* Compact landscape keeps all choices on one row rather than clipping a second row. */
+@media(orientation:landscape) and (max-height:430px){
+ .k9.quest18 .twin108board{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:6px;align-items:center}
+ .k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{min-height:94px!important;max-height:100px;height:100px!important}
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,85px)}
+ .k9.quest18 .twin108memory{min-height:44px;height:44px}
+ .k9.quest18 .stage16.twin108stage .twin108choices{grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:4px}
+ .k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:73px;padding:2px;border-width:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices .twin108art{max-width:77px}
+}
