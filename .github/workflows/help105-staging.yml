@@ -1,0 +1,79 @@
+name: "Help105 original real-life helper scenarios"
+on:
+  push:
+    branches: [prototype-help105]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Normalize 25 scenes and 25 helper portraits
+        run: |
+          command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
+          command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          for spec in "a scenes" "b roles"; do
+            read -r prefix name <<< "$spec"
+            cat qa/help105-source/$prefix.* | base64 -d > "$RUNNER_TEMP/help105-$name.png"
+            mkdir -p "$RUNNER_TEMP/help105-$name-cells"
+            read -r w h <<< "$(identify -format '%w %h' "$RUNNER_TEMP/help105-$name.png")"
+            for r in $(seq 0 4); do
+              for c in $(seq 0 4); do
+                x=$((w*c/5+3)); y=$((h*r/5+3))
+                cw=$((w*(c+1)/5-x-3)); ch=$((h*(r+1)/5-y-3))
+                cell=$(printf '%02d' "$((r*5+c))")
+                convert "$RUNNER_TEMP/help105-$name.png" -crop "${cw}x${ch}+${x}+${y}" +repage -resize '250x250!' "$RUNNER_TEMP/help105-$name-cells/$cell.png"
+              done
+            done
+            montage "$RUNNER_TEMP"/help105-$name-cells/*.png -tile 5x5 -geometry +0+0 -background white "$RUNNER_TEMP/help105-$name-normalized.png"
+            test "$(identify -format '%wx%h' "$RUNNER_TEMP/help105-$name-normalized.png")" = 1250x1250
+            cwebp -quiet -q 83 "$RUNNER_TEMP/help105-$name-normalized.png" -o help105-$name.webp
+          done
+          node --check help105.js
+          node qa/help105-build.cjs
+          node qa/help105-adapt.cjs
+          node --check test22.js
+          node qa/release-integrity.cjs lga-v11-play105
+          node qa/help105-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, all ages, real drag and local speech
+        run: |
+          python3 qa/help105-block.py >/tmp/help105-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/help105-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: help105-webp-${{ matrix.engine }}
+          path: |
+            help105-scenes.webp
+            help105-roles.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: help105-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add help105-scenes.webp help105-roles.webp
+          git commit -m "Materialize exact tested original help scenarios and roles"
+          git push origin "HEAD:refs/heads/candidate-help105-${GITHUB_SHA:0:12}"
