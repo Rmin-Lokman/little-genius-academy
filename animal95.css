@@ -75,3 +75,6 @@
  .k9.quest18 .stage16.animal95stage .answer16.animal95answer{grid-template-columns: minmax(46px,.66fr) minmax(0,1.34fr);height:clamp(120px,33dvh,156px);gap:4px}
  .k9.quest18 .stage16.animal95stage .answer16.animal95answer .name42{width:100%;min-width:0;max-width:none;font-size:14px!important;line-height:1.12!important;white-space:normal;word-break:normal;overflow-wrap:anywhere;text-wrap:wrap;margin:0;padding:0;letter-spacing:0}
 }
+
+/* The parent cue may override an embedded SVG's stroke. Keep an explicit, visible play marker. */
+.animal95play{z-index:2}.animal95play svg{display:none}.animal95play::before{content:"";display:block;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid #15586b;transform:translateX(2px)}
