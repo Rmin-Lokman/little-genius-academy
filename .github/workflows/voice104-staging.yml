@@ -1,0 +1,34 @@
+name: "Voice104 bounded local speech recovery and all animal recordings"
+on:
+  push:
+    branches: [prototype-voice104]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --check voice104.js
+          node qa/voice104-check.cjs
+          node qa/voice104-build.cjs
+          node qa/release-integrity.cjs lga-v11-play104
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: "Decode 524 recordings then synthesize both languages offline"
+        run: |
+          python3 qa/animal95-block.py >/tmp/voice104-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/voice104-offline.cjs ${{ matrix.engine }}
