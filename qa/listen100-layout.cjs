@@ -17,7 +17,7 @@ module.exports=async t=>{
     if(+right.querySelector('[data-art]').dataset.art!==r.i)fail.push([a,lang,r.tag,'incorrect right artwork']);
     for(let i=0;i<opts.length;i++){
      const el=opts[i],er=rect(el),art=el.querySelector('[data-art]'),label=el.querySelector('b'),ar=rect(art),lr=rect(label),j=+art.dataset.art;
-     minArt=Math.min(minArt,ar.width,ar.height);if(ar.width<45||ar.height<45||!r.ids.includes(j)||label.textContent!==tx9(listen100rows[j][2])||!getComputedStyle(art).backgroundImage.includes('listen100-atlas.webp'))fail.push([a,lang,r.tag,'art or label',j,ar.width,ar.height]);
+     minArt=Math.min(minArt,ar.width,ar.height);if(ar.width<45||ar.height<45||!r.ids.includes(j)||label.textContent!==tx9(listen100rows[j][2])||!getComputedStyle(art).backgroundImage.includes(j<25?'listen100-atlas.webp':'listen101-atlas.webp'))fail.push([a,lang,r.tag,'art or label',j,ar.width,ar.height]);
      for(const b of [ar,lr])if(b.left<er.left-1||b.right>er.right+1||b.top<er.top-1||b.bottom>er.bottom+1)fail.push([a,lang,r.tag,'clipped content',j,Math.round(b.bottom-er.bottom)]);
     }
     target.click();speakers[0].click();if(g.testPass||g.at16!==g.base17||ctx9.miss)fail.push([a,lang,r.tag,'listen scored']);
@@ -30,9 +30,9 @@ module.exports=async t=>{
  });
  try{
   for(const v of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){
-   await t.setViewportSize(v);const r=await test();console.log('Listen100 layouts',JSON.stringify({viewport:v,...r}));assert.equal(r.count,402);assert.equal(r.failureCount,0)
+   await t.setViewportSize(v);const r=await test();console.log('Listen100 layouts',JSON.stringify({viewport:v,...r}));assert.equal(r.count,750);assert.equal(r.failureCount,0)
   }
-  for(const [lang,a,tag,v] of [['ms',2,'cup',{width:390,height:844}],['en',3,'umbrella',{width:320,height:568}],['ms',5,'scissors',{width:667,height:375}],['en',10,'bin',{width:820,height:1080}]]){
+  for(const [lang,a,tag,v] of [['ms',2,'cup',{width:390,height:844}],['en',3,'umbrella',{width:320,height:568}],['ms',5,'scissors',{width:667,height:375}],['en',10,'magnifier',{width:820,height:1080}]]){
    await t.setViewportSize(v);await t.evaluate(({lang,a,tag})=>{state=defaults();state.lang=lang;p().age=a;keep20('listen15',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('listen15');game.bank16[0]=pool20(catalog16.find(x=>x.id==='listen15')).find(q=>q.listen100?.tag===tag);render()},{lang,a,tag});
    await t.locator('.listen100target').tap();await t.waitForTimeout(220);const jpg=(await t.screenshot({type:'jpeg',quality:60})).toString('base64');for(let j=0;j<jpg.length;j+=16000)console.log('LISTEN100_IMAGE '+a+'-'+v.width+' '+(j/16000)+' '+jpg.slice(j,j+16000));
    const i=await t.evaluate(()=>+ctx9.demo()[0].dataset.v),source=t.locator('.listen100answer').nth(i),target=t.locator('.listen100target');

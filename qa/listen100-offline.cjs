@@ -1,7 +1,7 @@
 // Actual origin disconnection, blocked image delivery, correct/wrong history, and local speech synthesis.
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),pw=require('playwright');
 (async()=>{
- const engine=process.argv[2],url='http://127.0.0.1:8123/',paths=['listen100-atlas.webp'];
+ const engine=process.argv[2],url='http://127.0.0.1:8123/',paths=['listen100-atlas.webp','listen101-atlas.webp'];
  for(let i=0;i<100;i++){try{await fetch(url);break}catch{await new Promise(r=>setTimeout(r,100))}}
  for(const p of paths)assert.equal((await fetch(url+p)).status,503,p);
  const browser=await pw[engine].launch({headless:true});

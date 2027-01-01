@@ -5,9 +5,9 @@ const listen100hear='Dengar pilihan|Listen to the choice';
 const listen100good='Tahniah! Kamu mendengar dengan baik.|Well done! You listened carefully.';
 const listen100retry='Bagus mencuba. Dengar semula dan cuba lagi.|Good try. Listen again and try again.';
 const listen100targetText='Dengar semula|Listen again';
-const listen100art=i=>'<span class="listen100art" aria-hidden="true" data-art="'+i+'" style="background-position:'+(i%5*25)+'% '+(Math.floor(i/5)*25)+'%"></span>';
+const listen100art=i=>'<span class="listen100art'+(i>=25?' listen101art':'')+'" aria-hidden="true" data-art="'+i+'" style="background-position:'+(i%5*25)+'% '+(Math.floor((i%25)/5)*25)+'%"></span>';
 const listen100choice=i=>'<span class="listen100choice">'+listen100art(i)+'<b>'+esc(tx9(listen100rows[i][2]))+'</b></span>';
-const listen100aliases={cap:['hat'],bag:['schoolbag','backpack','school bag'],flashlight:['flashlight','lampu suluh'],clock:['watch','wall clock'],bottle:['bottle','botol'],bin:['dustbin','bin','trash can'],storybook:['storybook','story book','buku cerita'],eraser:['rubber','getah pemadam'],key:['anak kunci']};
+const listen100aliases={cap:['hat'],bag:['schoolbag','backpack','school bag'],flashlight:['flashlight','lampu suluh'],clock:['watch','wall clock'],bottle:['bottle','botol'],bin:['dustbin','bin','trash can'],storybook:['storybook','story book','buku cerita'],eraser:['rubber','getah pemadam'],key:['anak kunci'],fan:['fan','kipas'],net:['mosquito netting'],helmet:['helmet'],signals:['traffic light','lampu trafik'],crossing:['zebra crossing'],scale:['scale','timbang'],mop:['mop'],peg:['clothes pin'],kettle:['kettle','cerek']};
 const listen100oldPool=pool20;pool20=function(m){
  if(!listen100limited(m.id))return listen100oldPool(m);const key=age()+'-'+state.lang;if(listen100memo.has(key))return listen100memo.get(key);
  const eligible=listen100rows.map((r,i)=>[r,i]).filter(([r])=>r[0]<=age());

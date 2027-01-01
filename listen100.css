@@ -29,3 +29,5 @@
  .k9.quest18 .stage16.listen100stage .answer16.listen100answer{min-height:110px;padding:3px;border-width:3px}.listen100art{width:min(100%,114px)}.listen100choice b{font-size:15px}.k9.quest18 .listen100hear{width:54px;height:54px}
  .k9.quest18:has(.listen100stage) .bar9>b{display:none}.k9.quest18:has(.listen100stage) .say9{font-size:17px!important;line-height:1.1!important;padding:4px 8px!important}
 }
+
+.listen100art.listen101art{background-image:url("./listen101-atlas.webp")}

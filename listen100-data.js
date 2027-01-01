@@ -248,5 +248,255 @@ const listen100rows=[
       21,
       16
     ]
+  ],
+  [
+    4,
+    "ladle",
+    "senduk|ladle",
+    "Apabila orang dewasa menghidang sup, pilih senduk yang berlekuk dalam.|When an adult serves soup, choose the deep ladle.",
+    [
+      26,
+      33
+    ]
+  ],
+  [
+    5,
+    "whisk",
+    "pemukul telur|whisk",
+    "Cikgu mahu mengacau telur sehingga sebati. Alat yang manakah sesuai?|The teacher wants to beat eggs until mixed. Which tool suits this task?",
+    [
+      27,
+      29
+    ]
+  ],
+  [
+    5,
+    "colander",
+    "penapis berlubang|colander",
+    "Orang dewasa mahu menoskan air daripada mi. Bekas manakah membenarkan air mengalir keluar?|An adult wants to drain noodles. Which container lets water flow out?",
+    [
+      25,
+      29
+    ]
+  ],
+  [
+    5,
+    "oven-mitt",
+    "sarung tangan ketuhar|oven mitt",
+    "Apabila mengendalikan dulang panas, orang dewasa memerlukan pelindung tangan yang manakah?|Which hand protection should an adult use for a hot tray?",
+    [
+      29,
+      34
+    ]
+  ],
+  [
+    5,
+    "rice-cooker",
+    "periuk nasi elektrik|rice cooker",
+    "Beras telah dibasuh. Pilih alat yang digunakan oleh orang dewasa untuk memasak nasi.|The rice has been washed. Choose the appliance an adult uses to cook it.",
+    [
+      30,
+      27
+    ]
+  ],
+  [
+    5,
+    "kettle",
+    "cerek elektrik|electric kettle",
+    "Orang dewasa hendak mendidihkan air. Alat manakah yang sesuai?|An adult wants to boil water. Which appliance is suitable?",
+    [
+      29,
+      35
+    ]
+  ],
+  [
+    3,
+    "mop",
+    "pengelap lantai|mop",
+    "Air tertumpah. Pilih pengelap yang digunakan untuk membersihkan lantai basah.|Water spilled. Pick the mop used to clean a wet floor.",
+    [
+      32,
+      36
+    ]
+  ],
+  [
+    4,
+    "dustpan",
+    "penyodok sampah|dustpan",
+    "Selepas menyapu, alat manakah digunakan untuk mengutip habuk yang terkumpul?|After sweeping, which tool gathers the pile of dust?",
+    [
+      33,
+      44
+    ]
+  ],
+  [
+    3,
+    "peg",
+    "penyepit baju|clothes peg",
+    "Sepit baju pada ampaian supaya tidak jatuh ditiup angin.|Clip clothes to the line so the wind cannot blow them off.",
+    [
+      34,
+      37
+    ]
+  ],
+  [
+    3,
+    "hanger",
+    "penyangkut baju|clothes hanger",
+    "Gantung baju di dalam almari supaya kemas.|Hang the shirt neatly in the wardrobe.",
+    [
+      33,
+      35
+    ]
+  ],
+  [
+    3,
+    "hamper",
+    "bakul pakaian|laundry basket",
+    "Kumpulkan pakaian kotor sebelum dibasuh.|Collect dirty clothes before washing.",
+    [
+      37,
+      44
+    ]
+  ],
+  [
+    3,
+    "fan",
+    "kipas tangan|hand fan",
+    "Cuaca panas. Pilih benda yang boleh dikibas untuk menghasilkan angin.|It is hot. Choose an object you can wave to make a breeze.",
+    [
+      38,
+      45
+    ]
+  ],
+  [
+    4,
+    "net",
+    "kelambu|mosquito net",
+    "Pilih jaring yang boleh melindungi ketika tidur daripada nyamuk.|Choose the net that can protect you from mosquitoes while sleeping.",
+    [
+      35,
+      34
+    ]
+  ],
+  [
+    4,
+    "seat-belt",
+    "tali pinggang keledar|seat belt",
+    "Di dalam kereta, pengikat manakah membantu memastikan penumpang kekal di tempat duduk?|In the car, which restraint helps keep a passenger in their seat?",
+    [
+      33,
+      39
+    ]
+  ],
+  [
+    3,
+    "helmet",
+    "topi keledar|helmet",
+    "Sebelum berbasikal, pilih pelindung kepala yang sesuai.|Before cycling, choose the proper head protection.",
+    [
+      38,
+      43
+    ]
+  ],
+  [
+    4,
+    "signals",
+    "lampu isyarat|traffic lights",
+    "Apabila menghampiri simpang, cari peralatan yang mengawal aliran kenderaan.|Near a junction, find the equipment that controls vehicle flow.",
+    [
+      41,
+      39
+    ]
+  ],
+  [
+    4,
+    "crossing",
+    "lintasan pejalan kaki|pedestrian crossing",
+    "Pilih tempat bertanda jalur putih untuk melintas bersama orang dewasa apabila selamat.|Find the crossing with white stripes where you can cross safely with an adult.",
+    [
+      40,
+      42
+    ]
+  ],
+  [
+    4,
+    "recycling",
+    "tong kitar semula|recycling bins",
+    "Kumpulkan bahan yang boleh dikitar semula di tempat yang disediakan.|Collect recyclable materials in the special bins provided.",
+    [
+      35,
+      32
+    ]
+  ],
+  [
+    3,
+    "watering-can",
+    "penyiram pokok|watering can",
+    "Pokok perlukan air. Pilih bekas yang boleh menyiram tanah dengan perlahan.|The plant needs water. Choose the container that gently waters the soil.",
+    [
+      30,
+      44
+    ]
+  ],
+  [
+    4,
+    "trowel",
+    "sudip berkebun|garden trowel",
+    "Untuk menanam anak pokok bersama orang dewasa, pilih alat untuk menggali lubang kecil di tanah.|To plant a seedling with an adult, choose a tool to dig a small hole.",
+    [
+      32,
+      43
+    ]
+  ],
+  [
+    4,
+    "magnifier",
+    "kanta pembesar|magnifying glass",
+    "Kamu mahu melihat urat daun dengan lebih jelas tanpa memetiknya. Pilih alat yang membesarkan imejnya.|You want to see the veins of a leaf more clearly without picking it. Choose the tool that enlarges its image.",
+    [
+      46,
+      47
+    ]
+  ],
+  [
+    5,
+    "tape",
+    "pita ukur|measuring tape",
+    "Tentukan panjang meja. Alat manakah yang boleh digunakan untuk mengukur panjang?|Find the length of the table. Which tool measures length?",
+    [
+      47,
+      48
+    ]
+  ],
+  [
+    5,
+    "scale",
+    "penimbang|weighing scale",
+    "Bandingkan berat dua buah epal. Alat manakah yang boleh menimbangnya?|Compare the weights of two apples. Which tool can weigh them?",
+    [
+      46,
+      48
+    ]
+  ],
+  [
+    5,
+    "thermometer",
+    "termometer|thermometer",
+    "Jika badan terasa panas, alat manakah digunakan oleh orang dewasa untuk memeriksa suhu badan?|If you feel hot, which tool does an adult use to check your temperature?",
+    [
+      45,
+      47
+    ]
+  ],
+  [
+    4,
+    "first-aid",
+    "peti pertolongan cemas|first-aid kit",
+    "Jika kamu terjatuh dan terluka, beritahu orang dewasa. Pilih peti yang menyimpan bahan pertolongan cemas.|If you fall and get hurt, tell an adult. Choose the case that holds first-aid supplies.",
+    [
+      35,
+      42
+    ]
   ]
 ];

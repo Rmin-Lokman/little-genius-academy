@@ -20,8 +20,10 @@ jobs:
       - name: Optimize original art and verify daily-life listening bank
         run: |
           cat qa/listen100-source/part-* > "$RUNNER_TEMP/listen100-atlas.png"
+          cat qa/listen101-source/part-* > "$RUNNER_TEMP/listen101-atlas.png"
           command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
           cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/listen100-atlas.png" -o listen100-atlas.webp
+          cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/listen101-atlas.png" -o listen101-atlas.webp
           node --check listen100.js
           node qa/listen100-build.cjs
           node qa/listen100-adapt.cjs
@@ -43,7 +45,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: listen100-webp-${{ matrix.engine }}
-          path: listen100-atlas.webp
+          path: |
+            listen100-atlas.webp
+            listen101-atlas.webp
           retention-days: 7
   candidate:
     needs: offline
@@ -57,6 +61,6 @@ jobs:
       - run: |
           git config user.name "Little Genius QA"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add listen100-atlas.webp
+          git add listen100-atlas.webp listen101-atlas.webp
           git commit -m "Materialize exact tested original listening art"
           git push origin "HEAD:refs/heads/candidate-listen100-${GITHUB_SHA:0:12}"
