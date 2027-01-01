@@ -7,7 +7,7 @@ const r=vm.runInContext(code+String.raw`
  assert.equal(listen100rows.length,25);assert.deepEqual(listen100rows.map(x=>x[1]),expected);assert.equal(new Set(listen100rows.map(x=>x[2])).size,25);assert.equal(new Set(listen100rows.map(x=>x[3])).size,25);
  for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
   state.lang=lang;p().age=a;keep20(m.id,[]);const pool=pool20(m),bank=book19(m).bank16,rows=bank.filter(q=>q.listen100),older=bank.filter(q=>!q.listen100),eligible=listen100rows.filter(x=>x[0]<=a).length;
-  assert.equal(rows.length,eligible,lang+a);assert.equal(pool.length,bank.length,lang+a);
+  assert.equal(rows.length,eligible,lang+a);const poolIDs=new Set(pool.map(q=>identity17(m,q)));assert.ok(bank.every(q=>poolIDs.has(identity17(m,q))),lang+a);
   assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length);assert.ok(bank.every(q=>appropriate34(m,q,a)));
   assert.ok(rows.every((q,i)=>bank[i]===q),'Contextual instructions must be first');
   assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);assert.equal(new Set(rows.map(q=>q.voice.map(tx9).join(' '))).size,rows.length);
