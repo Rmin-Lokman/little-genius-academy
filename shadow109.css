@@ -1,0 +1,53 @@
+
+.k9.quest18 .stage16.shadow109stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:11px;width:100%;max-width:780px;min-height:0;max-height:none}
+.k9.quest18 .shadow109board{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%;margin:auto;align-items:center}
+.shadow109art{display:block;width:100%;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;pointer-events:none}
+.shadow109atlas0{background-image:url('./shadow109-a.webp')}.shadow109atlas1{background-image:url('./shadow109-b.webp')}
+.shadow109silhouette{filter:brightness(0) saturate(0);opacity:.87}
+.k9.quest18 .stage16.shadow109stage .shadow109target{position:relative;display:grid;place-items:center;min-width:0;width:min(100%,240px);height:auto!important;aspect-ratio:1;min-height:120px!important;max-height:240px;border:4px dashed #257b84;border-radius:26px;margin:0 auto;padding:7px;background:linear-gradient(145deg,#e0fcff,#fff7e1);color:#226372;box-shadow:0 6px #75afbb;touch-action:manipulation}
+.k9.quest18 .shadow109target .shadow109art{max-width:min(100%,217px)}
+.shadow109speaker{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid white;background:#258e88;color:white;padding:6px;box-shadow:0 2px #759fa0;pointer-events:none}
+.shadow109speaker svg{width:100%;height:100%}
+.k9.quest18 .stage16.shadow109stage .shadow109choices{display:grid;grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:10px;width:100%;margin:0;align-items:stretch}
+.k9.quest18 .stage16.shadow109stage .shadow109choices[data-count="2"]{width:min(100%,500px);margin:auto}
+.k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{display:grid;place-items:center;min-height:94px;height:auto;width:100%;min-width:0;margin:0;padding:6px;border:4px solid white;border-radius:20px;background:linear-gradient(145deg,#fff9df,#ffd68f);box-shadow:0 6px #c39d57,0 9px 6px #ad90513d;touch-action:none}
+.k9.quest18 .stage16.shadow109stage .answer16.shadow109answer:nth-child(2n){background:linear-gradient(145deg,#e4f5ff,#b8def8);box-shadow:0 6px #8db4d4,0 9px 6px #698daa3d}
+.shadow109complete .shadow109target{animation:shadow109pop .36s ease both;background:#c4f7d3!important;border-color:white!important}
+@keyframes shadow109pop{50%{transform:scale(1.065);filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){.shadow109complete .shadow109target{animation:none}}
+@media(orientation:portrait) and (max-width:440px){
+ .k9.quest18 .shadow109board{gap:12px}
+ .k9.quest18 .stage16.shadow109stage .shadow109target{width:clamp(142px,44vw,200px);max-height:200px;padding:5px;border-width:3px}
+ .k9.quest18 .shadow109target .shadow109art{max-width:min(100%,180px)}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices{gap:7px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,304px);margin:auto}
+ .k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:88px;padding:4px;border-width:3px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices[data-count="4"] .shadow109art{max-width:101px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices[data-count="2"] .shadow109art{max-width:160px}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18:has(.shadow109stage) .bar9>b{display:none}.k9.quest18:has(.shadow109stage) .ask9 .host9{width:42px!important}.k9.quest18:has(.shadow109stage) .say9,.k9.quest18:has(.shadow109stage) .say9 span{font-size:17px!important;line-height:1.1!important}.k9.quest18:has(.shadow109stage) .say9{padding:4px 7px!important;min-height:44px!important}
+ .k9.quest18 #board9:has(.shadow109stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.shadow109stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.shadow109stage{transform:none!important}
+ .k9.quest18 .stage16.shadow109stage{gap:3px}.k9.quest18 .stage16.shadow109stage .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .shadow109board{gap:8px}.k9.quest18 .stage16.shadow109stage .shadow109target{width:136px;max-height:136px;min-height:124px!important}.k9.quest18 .shadow109target .shadow109art{max-width:119px}
+ .shadow109speaker{width:32px;height:32px}
+ .k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:84px;padding:3px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices[data-count="4"] .shadow109art{max-width:85px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.shadow109stage) .bar9>b{display:none}.k9.quest18:has(.shadow109stage) .ask9 .host9{width:42px!important}.k9.quest18:has(.shadow109stage) .say9,.k9.quest18:has(.shadow109stage) .say9 span{font-size:17px!important;line-height:1.1!important}.k9.quest18:has(.shadow109stage) .say9{padding:4px 8px!important;min-height:44px!important}
+ .k9.quest18 #board9:has(.shadow109stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.shadow109stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.shadow109stage{transform:none!important}
+ .k9.quest18 .stage16.shadow109stage{max-width:710px;gap:3px}.k9.quest18 .stage16.shadow109stage .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .shadow109board{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:9px;align-items:center}
+ .k9.quest18 .stage16.shadow109stage .shadow109target{width:min(100%,163px);max-height:163px;min-height:141px!important;padding:4px;border-width:3px}
+ .k9.quest18 .shadow109target .shadow109art{max-width:146px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:76px;padding:3px;border-width:3px}
+ .k9.quest18 .stage16.shadow109stage .shadow109choices .shadow109art{max-width:84px}
+}
+
+@media(orientation:landscape) and (max-height:430px){.k9.quest18 .stage16.shadow109stage .shadow109choices{grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:5px}.k9.quest18 .stage16.shadow109stage .shadow109target{width:141px;min-height:141px!important;max-height:141px}.k9.quest18 .shadow109target .shadow109art{max-width:122px}.k9.quest18 .stage16.shadow109stage .answer16.shadow109answer{min-height:84px;padding:2px}.k9.quest18 .stage16.shadow109stage .shadow109choices .shadow109art{max-width:77px}}

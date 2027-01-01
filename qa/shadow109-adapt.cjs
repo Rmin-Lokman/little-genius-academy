@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof shadow109English==="undefined"?[]:shadow109English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof shadow109English==='undefined'?[]:shadow109English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.shadow109){const r=q.shadow109;check(m,q,'shadow-reviewed-shape',shadow109limited(m.id)&&q.right===shadow109art(r.i)&&r.ids[0]===r.i&&new Set(q.opts).size===r.ids.length&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const shadow109Match=result.match(/Shadow109 English (\\d+) \\/ (\\d+)/);assert.ok(shadow109Match&&+shadow109Match[1]===+shadow109Match[2]&&+shadow109Match[1]===await t.evaluate(()=>shadow109English.size));assert.match(result,/vehicles 500/);');

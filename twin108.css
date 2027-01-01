@@ -1,0 +1,81 @@
+
+/* Raised original 3D picture cards and generous tactile drop targets. */
+.k9.quest18 .stage16.twin108stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:12px;width:100%;max-width:790px;min-height:0;max-height:none}
+.k9.quest18 .twin108board{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;margin:0 auto;align-items:center}
+.twin108pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center;align-items:center;width:min(100%,450px);padding:8px;border:3px solid white;border-radius:23px;background:linear-gradient(150deg,#edfff0,#c2ead1);box-shadow:0 4px #83be9a;margin:auto}
+.twin108art{display:block;width:100%;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;border-radius:12px;box-shadow:0 2px #95c6d6;pointer-events:none}
+.twin108atlas0{background-image:url('./twin108-a.webp')}.twin108atlas1{background-image:url('./twin108-b.webp')}
+.k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:1;height:auto!important;min-height:90px!important;max-height:200px;border:4px solid white;border-radius:19px;margin:0;padding:5px;background:linear-gradient(140deg,#ffffff,#d9effa);color:#176a65;box-shadow:0 5px #91b7c3;touch-action:manipulation}
+.k9.quest18 .stage16.twin108stage .twin108target{border:4px dashed #258c79;background:#f2ffea;box-shadow:0 4px #92c7a1}
+.twin108plus,.twin108covered{font-size:clamp(45px,11vw,90px);font-weight:900;color:#257b70;line-height:1}
+.twin108speaker{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid white;background:#218b82;color:white;padding:6px;box-shadow:0 2px #749fa4;pointer-events:none}
+.twin108speaker svg{width:100%;height:100%}
+.k9.quest18 .twin108memory{grid-column:1/-1;justify-self:center;width:auto;min-height:48px;height:48px;min-width:124px;margin:0;padding:6px 12px;border:2px solid white;border-radius:13px;background:#fff5c9;color:#1c5364;font-size:16px;font-weight:850;touch-action:manipulation}
+.twin108memory[aria-pressed=true]{background:#d7eaff}
+.twin108memory:disabled{opacity:.65}
+.k9.quest18 .stage16.twin108stage .twin108choices{display:grid;grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:11px;width:100%;margin:0;align-items:stretch}
+.k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:96px;height:auto;display:grid;place-items:center;width:100%;min-width:0;margin:0;padding:6px;border:4px solid white;border-radius:19px;background:linear-gradient(140deg,#fff8d4,#ffe5a7);box-shadow:0 6px #c6a163,0 9px 8px #ac8e5555;touch-action:none}
+.k9.quest18 .stage16.twin108stage .answer16.twin108answer:nth-child(2n){background:linear-gradient(140deg,#f8e8ff,#d5c5ff);box-shadow:0 6px #a493ca,0 9px 8px #9675bc44}
+.k9.quest18 .stage16.twin108stage .twin108choices[data-count="2"]{width:min(100%,510px);margin:auto}
+.twin108complete .twin108target{animation:twin108bounce .35s ease both;border-color:white!important;background:#b5f4bc!important}
+@keyframes twin108bounce{50%{transform:scale(1.06);filter:brightness(1.09)}}
+@media(prefers-reduced-motion:reduce){.twin108complete .twin108target{animation:none}}
+.twin108stage [hidden]{display:none!important}
+@media(orientation:portrait) and (max-width:440px){
+ .k9.quest18 .twin108board{gap:12px}.twin108pair{width:min(100%,320px);padding:5px;gap:6px}
+ .k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{padding:4px;border-width:3px;min-height:90px!important;max-height:143px}
+ .k9.quest18 .stage16.twin108stage .twin108choices{gap:7px}
+ .k9.quest18 .stage16.twin108stage .twin108choices[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,300px);margin:auto}
+ .k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:87px;padding:4px;border-width:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices[data-count="4"] .twin108art{max-width:99px}
+ .k9.quest18 .stage16.twin108stage .twin108choices[data-count="2"] .twin108art{max-width:160px}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18:has(.twin108stage) .bar9>b{display:none}.k9.quest18:has(.twin108stage) .ask9 .host9{width:42px!important}.k9.quest18:has(.twin108stage) .say9,.k9.quest18:has(.twin108stage) .say9 span{font-size:17px!important;line-height:1.1!important}.k9.quest18:has(.twin108stage) .say9{padding:4px 7px!important;min-height:44px!important}
+ .k9.quest18 #board9:has(.twin108stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.twin108stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.twin108stage{transform:none!important}
+ .k9.quest18 .stage16.twin108stage{gap:3px}.k9.quest18 .stage16.twin108stage .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .twin108board{gap:7px}.twin108pair{width:min(100%,245px);padding:4px;gap:5px}
+ .k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{max-height:104px;min-height:94px!important}
+ .k9.quest18 .twin108memory{height:44px;min-height:44px;padding:4px 10px}.twin108speaker{width:31px;height:31px}
+ .k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:82px;padding:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices[data-count="4"] .twin108art{max-width:82px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.twin108stage) .bar9>b{display:none}.k9.quest18:has(.twin108stage) .ask9 .host9{width:42px!important}.k9.quest18:has(.twin108stage) .say9,.k9.quest18:has(.twin108stage) .say9 span{font-size:17px!important;line-height:1.1!important}.k9.quest18:has(.twin108stage) .say9{padding:4px 8px!important;min-height:44px!important}
+ .k9.quest18 #board9:has(.twin108stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18.fit29:has(.twin108stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.twin108stage{transform:none!important}
+ .k9.quest18 .stage16.twin108stage{max-width:710px;gap:3px}.k9.quest18 .stage16.twin108stage .meter16{margin:2px auto!important;padding:3px 8px}
+ .k9.quest18 .twin108board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+ .twin108pair{gap:5px;padding:4px;width:100%}
+ .k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{max-height:130px;min-height:80px!important;padding:3px;border-width:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:75px;padding:3px;border-width:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices .twin108art{max-width:83px}
+ .k9.quest18 .twin108memory{height:47px;min-height:47px}
+}
+
+/* Keep sprite squares within the actual height of example and drop cards. */
+.k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,182px);width:100%;justify-self:center}
+@media(orientation:portrait) and (max-width:440px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,126px)}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,86px)}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,114px)}
+}
+
+/* Compact landscape keeps all choices on one row rather than clipping a second row. */
+@media(orientation:landscape) and (max-height:430px){
+ .k9.quest18 .twin108board{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:6px;align-items:center}
+ .k9.quest18 .stage16.twin108stage .twin108example,.k9.quest18 .stage16.twin108stage .twin108target{min-height:94px!important;max-height:100px;height:100px!important}
+ .k9.quest18 .twin108example .twin108art,.k9.quest18 .twin108target .twin108art{max-width:min(100%,85px)}
+ .k9.quest18 .twin108memory{min-height:44px;height:44px}
+ .k9.quest18 .stage16.twin108stage .twin108choices{grid-template-columns:repeat(var(--num),minmax(0,1fr));gap:4px}
+ .k9.quest18 .stage16.twin108stage .answer16.twin108answer{min-height:73px;padding:2px;border-width:3px}
+ .k9.quest18 .stage16.twin108stage .twin108choices .twin108art{max-width:77px}
+}
