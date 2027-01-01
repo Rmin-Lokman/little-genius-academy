@@ -1,0 +1,60 @@
+name: "Shadow109: original alpha cutouts, accurate silhouettes and offline touch"
+on:
+  push:
+    branches: [prototype-shadow109]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --no-fund --no-audit playwright@1.55.0 sharp@0.34.3
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Extract exactly 25 intact original 3D cutouts from each atlas and validate alpha
+        run: NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/shadow109-extract.cjs
+      - run: |
+          node qa/shadow109-build.cjs
+          node qa/shadow109-adapt.cjs
+          node --check shadow109.js
+          node qa/release-integrity.cjs lga-v11-play109
+          node qa/shadow109-check.cjs
+      - name: Genuine outline matching, real touch, correct art and offline speech
+        run: |
+          python3 qa/shadow109-block.py >/tmp/shadow109-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/shadow109-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow109-webp-${{ matrix.engine }}
+          path: |
+            shadow109-a.webp
+            shadow109-b.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow109-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shadow109-a.webp shadow109-b.webp
+          git commit -m "Materialize exactly tested original silhouette artwork"
+          git push origin "HEAD:refs/heads/candidate-shadow109-${GITHUB_SHA:0:12}"
