@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof weather96English==="undefined"?[]:weather96English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof weather96English==='undefined'?[]:weather96English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.weather96){const r=q.weather96;check(m,q,'weather-reviewed-fact',weather96limited(m.id)&&r.min<=a&&option17(q,q.right)[0]===r.answer&&new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const weather96Match=result.match(/Weather96 English (\\d+) \\/ (\\d+)/);assert.ok(weather96Match&&+weather96Match[1]===+weather96Match[2]&&+weather96Match[1]===await t.evaluate(()=>weather96English.size));assert.match(result,/vehicles 500/);');
