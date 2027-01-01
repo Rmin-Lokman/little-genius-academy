@@ -63,3 +63,11 @@
  .k9.quest18 .stage16.animal95stage .answer16.animal95answer{height:clamp(116px,31dvh,156px)}
  .animal95picture{width:min(16vw,16dvh,100px);height:min(16vw,16dvh,100px)}
 }
+/* Compact landscape: separate the picture and the label horizontally so a
+   long Malaysian/English species name cannot collapse the illustration. */
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.animal95stage{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:minmax(0,1fr);height:clamp(111px,30dvh,156px);padding:5px;gap:6px}
+ .animal95picture,.animal95choices[data-num="3"] .animal95picture{width:min(12vw,21dvh,100px);height:min(12vw,21dvh,100px)}
+ .animal95answer .name42{font-size:clamp(14px,2.15vw,17px);line-height:1.12;text-wrap:wrap;overflow-wrap:anywhere}
+}
