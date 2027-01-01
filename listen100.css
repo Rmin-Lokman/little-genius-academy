@@ -31,3 +31,7 @@
 }
 
 .listen100art.listen101art{background-image:url("./listen101-atlas.webp")}
+
+.listen100choice{grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0}
+.listen100choice b{display:block;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+@media(max-width:400px) and (orientation:portrait){.listen100choice b{font-size:15px;line-height:1.15}}
