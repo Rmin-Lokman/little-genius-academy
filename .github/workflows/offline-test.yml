@@ -1,4 +1,4 @@
-name: "Offline regression: Little Genius Academy v93"
+name: "Offline regression: Little Genius Academy v95"
 on:
   push:
     branches: [main]
@@ -22,7 +22,7 @@ jobs:
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play093
+          node qa/release-integrity.cjs lga-v11-play095
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -92,12 +92,14 @@ jobs:
       - run: node qa/clock91-check.cjs
       - run: node qa/warm92-check.cjs
       - run: node qa/kerja93-check.cjs
+      - run: node qa/eja94-check.cjs
+      - run: node qa/animal95-check.cjs
       - run: node qa/tumbuh36.cjs
       - if: matrix.engine == 'chromium'
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node qa/wild88.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play093
+      - run: node qa/release-integrity.cjs lga-v11-play095
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - name: Isolated exhaustive offline game interaction suites
@@ -144,6 +146,18 @@ jobs:
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/kerja93-offline.cjs ${{ matrix.engine }}
+      - name: Spelling and actual word audio after origin disconnect
+        run: |
+          python3 qa/eja94-block.py >/tmp/eja94-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/eja94-offline.cjs ${{ matrix.engine }}
+      - name: All animal recordings and touch interaction offline
+        run: |
+          python3 qa/animal95-block.py >/tmp/animal95-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/animal95-offline.cjs ${{ matrix.engine }}
       - name: Prewarming artwork in an actual offline family screen
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/warm92-http.log 2>&1 &

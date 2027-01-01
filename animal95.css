@@ -1,0 +1,80 @@
+.k9.quest18 .stage16.animal95stage{display:grid;grid-template-rows:auto auto;align-content:start;justify-items:center;gap:6px;min-height:0;max-height:none}
+.k9.quest18 .stage16.animal95stage .meter16{margin:2px auto;padding:3px 8px}
+.k9.quest18 .animal95board{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center;gap:8px;width:100%}
+.k9.quest18 .stage16.animal95stage .animal95radio{--radio95:min(68vw,23dvh,260px);position:relative;display:grid;place-items:center;width:var(--radio95);height:var(--radio95);min-width:0;min-height:0;max-width:100%;padding:5px;margin:0;background:#c6f4f0;border:4px solid white;border-radius:23px;box-shadow:0 5px #80aaa2;overflow:hidden;touch-action:manipulation}
+.animal95art{display:block;width:100%;height:100%;background-image:url('./animal95-scenes.webp');background-size:500% 500%;background-repeat:no-repeat;border-radius:12px}
+.animal95radio>.animal95art{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.animal95play{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:49px;height:49px;padding:8px;border:3px solid white;border-radius:50%;background:#fff6c2;color:#15586b;box-shadow:0 3px #8f9a7c}
+.animal95play svg,.animal95listen svg{width:100%;height:100%}
+.k9.quest18 .stage16.animal95stage .choices16.animal95choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;max-width:850px;margin:0;align-items:start}
+.k9.quest18 .stage16.animal95stage .choices16.animal95choices[data-num="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.animal95tile{width:100%;min-width:0;display:grid;justify-items:center;gap:6px}
+.k9.quest18 .stage16.animal95stage .answer16.animal95answer{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5px;justify-items:center;align-items:center;min-width:0;min-height:0;height:clamp(113px,24dvh,290px);width:100%;padding:5px;border:3px solid white;border-radius:20px;background:linear-gradient(150deg,#fff,#e2f5ff);box-shadow:0 5px #8caec9;touch-action:none}
+.animal95picture{position:relative;display:grid;place-items:center;min-width:0;min-height:0;width:min(100%,17dvh,195px);aspect-ratio:1}
+.animal95picture>.animal95art,.animal95picture>.pic9{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border-radius:12px;display:grid;place-items:center}
+.animal95picture>.photo22{background-size:contain!important;background-position:center!important;background-repeat:no-repeat}
+.animal95answer .name42{display:block;position:static;font-size:clamp(14px,3.7vw,24px);line-height:1.14;color:#153a54;font-weight:900;text-align:center;max-width:100%;overflow-wrap:anywhere;margin:0;padding:0;text-wrap:balance}
+.k9.quest18 .animal95stage .animal95listen{display:grid;place-items:center;width:54px;height:54px;padding:10px;border:3px solid white;border-radius:50%;background:#c9f2ee;color:#155569;box-shadow:0 3px #6daea9}
+.animal95check{position:absolute;right:5px;top:5px;background:#138a60;color:white;width:44px;height:44px;border-radius:50%;font-size:30px;font-weight:900}.animal95check:not([hidden]){display:grid;place-items:center}
+.animal95speaking{animation:animal95pulse .72s ease-in-out infinite alternate}
+.animal95complete .animal95radio{animation:animal95win .35s ease-in-out}
+@keyframes animal95pulse{to{box-shadow:0 0 0 5px #69dbba}}
+@keyframes animal95win{45%{transform:scale(1.04)}}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .stage16.animal95stage .animal95radio{--radio95:min(70vw,20dvh,205px)}
+ .k9.quest18 .stage16.animal95stage .animal95answer{height:clamp(108px,24dvh,165px)}
+ .animal95picture{width:min(100%,14dvh,120px)}.animal95answer .name42{font-size:clamp(13px,4.2vw,17px)}
+ .k9.quest18 .animal95board{gap:6px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.animal95stage{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr;align-items:center;gap:4px 8px}
+ .k9.quest18 .animal95board{display:contents}
+ .k9.quest18 .stage16.animal95stage .meter16{grid-column:2;grid-row:1;margin:0!important}
+ .k9.quest18 .stage16.animal95stage .animal95radio{grid-column:1;grid-row:1/3;--radio95:min(36vw,calc(100dvh - 195px),280px)}
+ .k9.quest18 .stage16.animal95stage .animal95choices{grid-column:2;grid-row:2}
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{height:clamp(98px,29dvh,166px)}
+ .animal95picture{width:min(100%,16dvh,110px)}
+ .animal95answer .name42{font-size:clamp(13px,2.6vw,20px)}
+ .k9.quest18:has(.animal95stage) .ask9{margin:0 0 3px!important}.k9.quest18:has(.animal95stage) .say9{font-size:clamp(16px,2.5vw,20px)!important;line-height:1.12!important;min-height:44px!important;padding:5px 7px!important}.k9.quest18:has(.animal95stage) .host9{width:44px!important}
+}
+@media(max-width:360px) and (orientation:portrait),(max-height:460px) and (orientation:landscape){
+ .k9.quest18:has(.animal95stage) .bar9{display:flex;justify-content:space-between;margin:0 auto 4px;gap:5px}.k9.quest18:has(.animal95stage) .bar9>b{display:none}
+ .k9.quest18:has(.animal95stage) .say9 span{font-size:17px;line-height:1.15}.k9.quest18:has(.animal95stage) .ask9 .host9{min-width:44px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.animal95speaking,.animal95complete .animal95radio{animation:none}}
+/* Definite image dimensions avoid cyclic intrinsic percentage sizing in grid tracks. */
+.animal95picture{width:min(34vw,17dvh,195px);height:min(34vw,17dvh,195px);max-width:100%;max-height:100%;aspect-ratio:auto}
+.animal95choices[data-num="3"] .animal95picture{width:min(25vw,16dvh,170px);height:min(25vw,16dvh,170px)}
+@media(max-width:360px) and (orientation:portrait){
+ .animal95picture{width:min(35vw,15dvh,120px);height:min(35vw,15dvh,120px)}
+ .animal95choices[data-num="3"] .animal95picture{width:min(24vw,13dvh,100px);height:min(24vw,13dvh,100px)}
+ .k9.quest18 .animal95stage .animal95listen{width:58px;height:58px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .animal95picture,.animal95choices[data-num="3"] .animal95picture{width:min(16vw,15dvh,105px);height:min(16vw,15dvh,105px)}
+ .k9.quest18 .animal95stage .animal95listen{width:58px;height:58px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .stage16.animal95stage .animal95answer{height:clamp(140px,28dvh,165px)}
+ .animal95picture{width:min(35vw,16dvh,120px);height:min(35vw,16dvh,120px)}
+ .k9.quest18 .stage16.animal95stage .animal95radio{--radio95:min(64vw,18dvh,190px)}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{height:clamp(116px,31dvh,156px)}
+ .animal95picture{width:min(16vw,16dvh,100px);height:min(16vw,16dvh,100px)}
+}
+/* Compact landscape: separate the picture and the label horizontally so a
+   long Malaysian/English species name cannot collapse the illustration. */
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.animal95stage{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:minmax(0,1fr);height:clamp(111px,30dvh,156px);padding:5px;gap:6px}
+ .animal95picture,.animal95choices[data-num="3"] .animal95picture{width:min(12vw,21dvh,100px);height:min(12vw,21dvh,100px)}
+ .animal95answer .name42{font-size:clamp(14px,2.15vw,17px);line-height:1.12;text-wrap:wrap;overflow-wrap:anywhere}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer{grid-template-columns: minmax(46px,.66fr) minmax(0,1.34fr);height:clamp(120px,33dvh,156px);gap:4px}
+ .k9.quest18 .stage16.animal95stage .answer16.animal95answer .name42{width:100%;min-width:0;max-width:none;font-size:14px!important;line-height:1.12!important;white-space:normal;word-break:normal;overflow-wrap:anywhere;text-wrap:wrap;margin:0;padding:0;letter-spacing:0}
+}
+
+/* The parent cue may override an embedded SVG's stroke. Keep an explicit, visible play marker. */
+.animal95play{z-index:2}.animal95play svg{display:none}.animal95play::before{content:"";display:block;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid #15586b;transform:translateX(2px)}
