@@ -14,6 +14,7 @@ module.exports=async t=>{
     const controls=opts.concat(speakers,[target]),min=Math.min(...controls.map(e=>Math.min(rect(e).width,rect(e).height)));minTouch=Math.min(minTouch,min);
     const errors=controls.filter(e=>rect(e).bottom>innerHeight+4||rect(e).right>innerWidth+3||rect(e).left<0||overlap(rect(e),mr)||Math.min(rect(e).width,rect(e).height)<44);
     if(errors.length||document.documentElement.scrollWidth>innerWidth+3)fail.push([a,lang,r.tag,'layout',min,errors.map(e=>[e.className,Math.round(rect(e).left),Math.round(rect(e).top),Math.round(rect(e).width),Math.round(rect(e).height)])]);
+    const speakerRect=rect(target.querySelector('.listen100speaker')),iconRect=rect(target.querySelector('.listen100speaker svg'));if(iconRect.left<speakerRect.left-1||iconRect.right>speakerRect.right+1||iconRect.top<speakerRect.top-1||iconRect.bottom>speakerRect.bottom+1||iconRect.width<16||iconRect.height<16)fail.push([a,lang,r.tag,'speaker icon clips',iconRect.width,iconRect.height,speakerRect.width,speakerRect.height]);
     if(+right.querySelector('[data-art]').dataset.art!==r.i)fail.push([a,lang,r.tag,'incorrect right artwork']);
     for(let i=0;i<opts.length;i++){
      const el=opts[i],er=rect(el),art=el.querySelector('[data-art]'),label=el.querySelector('b'),ar=rect(art),lr=rect(label),j=+art.dataset.art;
