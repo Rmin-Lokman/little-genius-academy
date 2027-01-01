@@ -1,0 +1,1 @@
+const share115fit=fitBoard29;fitBoard29=function(){const p=document.querySelector('.play9.quest18'),b=p?.querySelector('.board9'),s=b?.querySelector('.share47stage');if(!s||innerHeight>620)return share115fit();b.style.zoom='';p.classList.remove('fit29','compact29');s.style.removeProperty('--scale29');b.style.removeProperty('--height29')};
