@@ -62,7 +62,9 @@ jobs:
       - run: node qa/maze69-check.cjs
       - run: node qa/memory70-check.cjs
       - run: node qa/solid71-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play071
+      - run: node qa/shape72-check.cjs
+      - run: node qa/blocks73-check.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play073
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs

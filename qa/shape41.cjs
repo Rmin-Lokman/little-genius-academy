@@ -9,7 +9,8 @@ for(const i of [2,3,4])assert.equal(new Set(shape41rows.map(r=>r[i])).size,75);
 for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;
  for(const m of catalog16.filter(m=>shape41games.has(m.id)&&m.min<=a)){
-  const expected=shape41rows.filter(r=>r[0]===m.id&&r[1]<=a);
+  const retired=typeof shape72limited==='function'&&shape72limited(m.id);
+  const expected=retired?[]:shape41rows.filter(r=>r[0]===m.id&&r[1]<=a);
   const arr=book19(m).bank16,qnew=arr.filter(q=>q.shape41);
   assert.equal(qnew.length,expected.length,m.id+' '+a+' '+lang);
   assert.equal(new Set(arr.map(q=>identity17(m,q))).size,arr.length,m.id);
