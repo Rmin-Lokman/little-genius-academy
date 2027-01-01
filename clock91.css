@@ -107,3 +107,25 @@
  .k9.quest18 .c91stage .c91choices .c91confirm{min-height:48px;padding:4px}
  .c91stage[data-mode=set] .c91hands button{min-height:48px}
 }
+/* Very short landscape screens: keep a readable one-row navigation and
+   use the tactile dial plus four large hand/step controls instead of a tall keypad. */
+@media(max-height:460px) and (orientation:landscape){
+ .k9.quest18:has(.c91stage) .bar9{display:flex;margin:0 auto 4px;justify-content:space-between;gap:5px}
+ .k9.quest18:has(.c91stage) .bar9>b{display:none}
+ .k9.quest18:has(.c91stage) .ask9{margin:2px auto 0;gap:5px}
+ .k9.quest18:has(.c91stage) .ask9 .host9{width:44px;min-width:44px;min-height:44px}
+ .k9.quest18:has(.c91stage) .say9{font-size:17px;line-height:1.15;padding:4px 8px;min-height:44px}
+ .k9.quest18:has(.c91stage) .say9 span{font-size:17px;line-height:1.15}
+ .k9.quest18:has(.c91stage) .stage16.c91stage .meter16{margin:4px auto 6px;padding-block:3px;font-size:15px}
+ .c91stage .c91board{max-width:620px;gap:8px;padding:2px 4px}
+ .c91stage .c91clockbox{gap:3px}
+ .c91stage .c91dial,.c91stage[data-mode=set] .c91dial,.c91stage[data-mode=set] .c91modelPair .c91dial,.c91modelPair .c91dial{width:min(100%,120px,32vh)}
+ .c91stage .c91scene{width:84px;border-width:3px}
+ .c91stage .c91readout,.c91stage .c91ticket{font-size:16px;padding:3px 7px}
+ .c91stage[data-mode=set] .c91picker{display:none}
+ .c91stage[data-mode=set] .c91steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .c91stage .c91steps button{height:48px;min-width:44px;min-height:44px;background:#fffef0;color:#173854;font-size:27px;font-weight:900;border:2px solid #fff;border-radius:13px;box-shadow:0 3px 0 #81abb3;touch-action:manipulation}
+ .k9.quest18 .c91stage .c91choices .c91confirm{min-height:48px;padding:4px}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px;font-size:17px;line-height:1.15;padding:5px 8px}
+ .c91stage .c91hands button{min-height:48px}
+}
