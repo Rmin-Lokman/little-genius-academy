@@ -31,7 +31,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
   });
   assert.equal(voices.ms.count,await t.evaluate(()=>new Set(pack84texts().map(x=>x.split('|')[0])).size));assert.equal(voices.en.count,await t.evaluate(()=>pack84English.size));console.log('Pack84 real offline synthesized and decoded speech',JSON.stringify(voices));
   await t.goto(url);await t.waitForFunction(()=>!!document.querySelector('.status11.ok,.status11.failed'),null,{timeout:180000});
-  assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.match(await t.locator('.status11').innerText(),/sedia di luar talian.*v084/);assert.deepEqual(errors,[]);
+  assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.match(await t.locator('.status11').innerText(),new RegExp('sedia di luar talian.*v'+fs.readFileSync('assets9.js','utf8').match(/lga-v11-play(\d+)/)[1]));assert.deepEqual(errors,[]);
   console.log('Pack84 actual offline relaunch and interaction PASS',engine)
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
