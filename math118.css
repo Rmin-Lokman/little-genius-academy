@@ -50,3 +50,8 @@
  .k9.quest18 .math118stage .vertical34 .equation34{font-size:21px}
  .k9.quest18 .math118stage .column34{padding:3px 5px;gap:1px}
 }
+
+@media(orientation:landscape) and (max-height:460px){
+ /* Ten small manipulatives take three rows rather than four; the actual ten objects and scale are unchanged. */
+ .k9.quest18 .math118stage .tray34 .tokens34[data-value="10"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
