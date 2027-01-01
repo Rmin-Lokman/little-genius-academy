@@ -1,0 +1,62 @@
+name: "Listen100 contextual listening and offline audio"
+on:
+  push:
+    branches: [prototype-listen100]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Optimize original art and verify daily-life listening bank
+        run: |
+          cat qa/listen100-source/part-* > "$RUNNER_TEMP/listen100-atlas.png"
+          command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
+          cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/listen100-atlas.png" -o listen100-atlas.webp
+          node --check listen100.js
+          node qa/listen100-build.cjs
+          node qa/listen100-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/release-integrity.cjs lga-v11-play100
+          node qa/listen100-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Contextual listening, layout, drag, history and actual offline speech
+        run: |
+          python3 qa/listen100-block.py >/tmp/listen100-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/listen100-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: listen100-webp-${{ matrix.engine }}
+          path: listen100-atlas.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: listen100-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listen100-atlas.webp
+          git commit -m "Materialize exact tested original listening art"
+          git push origin "HEAD:refs/heads/candidate-listen100-${GITHUB_SHA:0:12}"
