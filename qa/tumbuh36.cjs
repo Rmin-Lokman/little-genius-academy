@@ -32,7 +32,9 @@ for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;
  for(const m of catalog16.filter(m=>m.min<=a&&(work23.has(m.id)||m.id==='world:doa'||m.id==='sos'))){
   for(const q of pool20(m).filter(q=>scenes36.has(q.fact20))){
-   assert.equal(q.art33,q.fact20);assert.ok(q.cue.includes(illustration33(q.fact20)));
+   if(q.kerja93){
+    assert.equal(q.kerja93.stable,q.fact20);assert.equal(q.kerja93.stable,kerja93Legacy[q.kerja93.tag]);assert.equal(q.cue,kerja93art(q.kerja93.i));assert.equal(option17(q,q.right)[0],q.kerja93.answer);
+   }else{assert.equal(q.art33,q.fact20);assert.ok(q.cue.includes(illustration33(q.fact20)));}
    assert.ok(prompt30(m,q).length>0);
    if(q.job23!==undefined)assert.equal(option17(q,q.right)[0],nm9(JOBS9[q.job23]));
    if(q.positive23!==undefined)assert.equal(option17(q,q.right)[0],'Selamat|Safe');
