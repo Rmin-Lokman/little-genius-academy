@@ -21,5 +21,7 @@
 .maze69mini i{border:0}.maze69mini .wall69n{border-top:1px solid #168278}.maze69mini .wall69e{border-right:1px solid #168278}.maze69mini .wall69s{border-bottom:1px solid #168278}.maze69mini .wall69w{border-left:1px solid #168278}.maze69ministart{background:#ffbd4c}.maze69minigoal{background:#40c878}
 @keyframes maze69bounce{50%{transform:translateY(-4px) scale(1.06)}}@keyframes maze69win{45%{transform:scale(1.025)}}
 @media(min-width:700px) and (min-height:660px){.k9.quest18 .maze69map.choices16{width:min(61vw,46dvh,480px)}.maze69controls{grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,65px)}}
-@media(orientation:landscape) and (max-height:620px){.k9.quest18 .maze69layout{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:7px}.k9.quest18 .maze69map.choices16{width:min(47vw,58dvh,355px)}.maze69panel{gap:7px;flex-direction:column}.maze69controls{grid-template-columns:repeat(3,55px);grid-template-rows:repeat(2,51px)}.maze69listen{width:48px;height:48px}}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .maze69layout{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:7px}.k9.quest18 .maze69map.choices16{width:min(47vw,58dvh,355px)}.maze69panel{gap:6px;flex-direction:row}.maze69controls{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,72px);gap:4px}.maze69listen{width:64px;height:64px;flex:none}}
 @media(prefers-reduced-motion:reduce){.maze69step,.maze69complete .maze69map{animation:none}}
+
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.maze69stage .meter16{margin:2px auto 4px;padding:3px 8px}.k9.quest18 .maze69layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3px}}
