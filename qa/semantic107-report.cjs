@@ -1,0 +1,19 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const r=JSON.parse(fs.readFileSync('goal-audit66.json','utf8')),release=fs.readFileSync('assets9.js','utf8').match(/lga-v11-play\d+/)[0];
+assert.equal(r.games.length,107);const rows=[],groups={};
+const q=x=>'"'+String(x).replaceAll('"','""')+'"';
+for (const g of r.games){for (const [age,langs] of Object.entries(g.ages)){for(const [lang,b] of Object.entries(langs)){
+const row={game:g.id,title:g.title,min:g.min,age:Number(age),lang,...b};
+rows.push(row);let k=groups[age]??={banks:0,rawShort:0,promptShort:0,spokenShort:0,historyFail:0,choiceIssues:0,missingSpeech:0};k.banks++;if(b.records<500)k.rawShort++;if(b.distinctPrompt<500)k.promptShort++;if(b.distinctSpokenQuestion<500)k.spokenShort++;if(!b.history500Check)k.historyFail++;if(b.missingCorrect||b.duplicateSpokenChoices)k.choiceIssues++;if(b.emptySpeech)k.missingSpeech++;
+}}}
+const cols=['game','title','min','age','lang','records','uniqueIds','distinctPrompt','distinctSpokenQuestion','distinctCueMarkup','nonrepeatingSessions','history500Check','missingCorrect','duplicateSpokenChoices','emptySpeech','semanticCertification'];
+const out=[cols.map(q).join(',')];for(const row of rows)out.push(cols.map(k=>q(k==='semanticCertification'?'not certified':row[k])).join(','));
+fs.mkdirSync('clone',{recursive:true});fs.writeFileSync('clone/game-bank-v107-audit.csv',out.join('\n')+'\n');
+const md=['# Current public v107 question-bank screening','','Runtime: '+release+'. Source tree tested: '+process.env.GITHUB_SHA+'.','',
+'**These are automated lower-level measurements, not semantic or KPM certification.** A record identity, exact prompt, spoken phrase or cue markup can still represent a reskinned question. A high count must not be advertised as unique meanings. This audit does not demonstrate that every question is correct, every actual image distinct, or every audio phrase correctly pronounced.','','| Age | Eligible BM/EN banks | Under 500 records | Under 500 exact prompts | Under 500 spoken prompt variants | History test failures | Banks with answer label issues |','|---:|---:|---:|---:|---:|---:|---:|'];
+for(const [age,k] of Object.entries(groups))md.push('| '+[age,k.banks,k.rawShort,k.promptShort,k.spokenShort,k.historyFail,k.choiceIssues].join(' | ')+' |');
+md.push('','## Per-game lower bounds','','| Game | Min age | Lowest record count in eligible ages/languages | Lowest exact text count | Lowest spoken question count | Semantic status |','|---|---:|---:|---:|---:|---|');
+for(const g of r.games){const a=Object.values(g.ages).flatMap(l=>Object.values(l));md.push('| '+[g.title+' ('+g.id+')',g.min,Math.min(...a.map(b=>b.records)),Math.min(...a.map(b=>b.distinctPrompt)),Math.min(...a.map(b=>b.distinctSpokenQuestion)),'Not certified'].join(' | ')+' |')}
+md.push('','All raw and exact-prompt shortfalls require further work; even banks above 500 require manual conceptual review. Distinct cue markup is not an image hash or image-content uniqueness test. The emptySpeech field in the CSV checks only the prompt override and per-card speech data; generic spoken instructions such as count/match can still be provided by the runtime. It is not evidence that the sound is missing. Nonrepeating sessions count ID removal in simulated five-question sessions, not the novelty of educational concepts. Physical iPhone/iPad and teacher review are still pending.','');
+fs.writeFileSync('clone/game-bank-v107-audit.md',md.join('\n'));fs.writeFileSync('clone/game-bank-v107-summary.json',JSON.stringify({release,source:process.env.GITHUB_SHA,stats:r.stats,shortGames:r.shortGames,exactPromptGames:r.exactPromptGames,byAge:groups,gameCount:r.games.length},null,2));
+console.log('V107 current screen',JSON.stringify({release,stats:r.stats,shortGames:r.shortGames,exactPromptGames:r.exactPromptGames,byAge:groups,gameCount:r.games.length}));
