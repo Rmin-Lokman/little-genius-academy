@@ -65,4 +65,4 @@
 /* On correct selection, the packed item becomes a visible token on the scene. */
 .shape85result{display:none;position:absolute;left:5px;bottom:5px;width:42%;height:42%;background:#fff;border:3px solid #fff;border-radius:13px;box-shadow:0 4px 9px #16375058;z-index:2}.shape85result:not([hidden]){display:block;animation:shape85drop .38s cubic-bezier(.21,.82,.36,1.2)}.shape85result>.shape85art{width:100%;height:100%;border-radius:9px}.shape85check{z-index:3}@keyframes shape85drop{0%{transform:translateY(25%) scale(.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.shape85result:not([hidden]){animation:none}}
 
-canvas.shape85proof{background:none;object-fit:contain}
+.shape85art.shape85diagram{background:none;position:relative;overflow:hidden}.shape85proof{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;border-radius:inherit}
