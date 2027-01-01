@@ -1,0 +1,6 @@
+# Picture jigsaw 68 candidate
+- Two original games: Cantum gambar (daily Malaysian scenes, age 2+) and Cantum haiwan (age 3+). Each has 25 different reviewed source compositions; this is NOT 500 semantic questions or 500 image variants.
+- 2×2 pieces ages 2–4; 3×3 ages 5–7 or compact screens; 4×4 ages 8+ when screen height and width allow. The puzzle accepts only the active piece's true position, with tap or pointer drag, adjustable preview, immediate feedback, and a single recorded history event on completion.
+- Atlas row 1 cell 5 depicts a spotted juvenile deer rather than a reliable lesser mousedeer, so it is correctly labelled anak rusa (fawn). Species names are broad where artistic details are stylized. These are illustrations, not wildlife photographs or an expert taxonomic certification.
+- 50 unique stable picture IDs, 734 age/language records, and 105 English phrases; age and language changes do not mint new IDs. No repeat until the bank is exhausted. 7 images for age 2 in daily game; 9 animal images for age 3. Exact bank counts remain well below 500 and will need genuine new art/puzzles.
+- Both generated atlas sources retained with a reproducible crop, 3px edge trims, 240×240 cells. No children’s personal information or proprietary characters used.
