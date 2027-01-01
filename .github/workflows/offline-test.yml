@@ -69,7 +69,7 @@ jobs:
       - run: node qa/jar76-check.cjs
       - run: node qa/wau77-check.cjs
       - run: node qa/foot78-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play078
+      - run: node qa/release-integrity.cjs lga-v11-play081
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: node qa/quota37.cjs
