@@ -15,7 +15,7 @@ const pair99art=i=>'<i class="pair99art" aria-hidden="true" data-art="'+i+'" sty
 const pair99objects=(n,art)=>'<span class="pair99objects" data-quantity="'+n+'" data-count="'+n+'" data-size="'+Math.min(n,5)+'">'+Array.from({length:n},()=>pair99art(art)).join('')+'</span>';
 function pair99model(n,art){
  if(n<=10)return pair99objects(n,art);
- return '<span class="pair99model" data-quantity="'+n+'">'+pair99parts(n).map(([u,k,label])=>'<span class="pair99row unit'+u+'" data-unit="'+u+'" data-count="'+k+'"><b>'+esc(tx9(label))+'</b><span class="pair99blocks">'+Array.from({length:k},()=>'<i class="pair99block"></i>').join('')+'</span></span>').join('')+'</span>'
+ return '<span class="pair99model" data-quantity="'+n+'">'+pair99parts(n).map(([u,k,label])=>'<span class="pair99row unit'+u+'" data-unit="'+u+'" data-count="'+k+'"><b>'+esc(tx9(label))+' <strong class="pair99groupCount">'+k+'</strong></b><span class="pair99blocks">'+Array.from({length:k},()=>'<i class="pair99block"></i>').join('')+'</span></span>').join('')+'</span>'
 }
 const pair99beforePool=pool20;
 pool20=function(m){

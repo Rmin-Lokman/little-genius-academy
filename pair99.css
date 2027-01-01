@@ -53,3 +53,13 @@
  .k9.quest18 .pair99listen{width:57px;height:57px}
  .k9.quest18:has(.pair99stage) .bar9>b{display:none}.k9.quest18:has(.pair99stage) .say9{font-size:17px!important;line-height:1.1!important;padding:4px 8px!important}
 }
+
+.pair99row>b{display:flex;justify-content:center;align-items:center;gap:4px;line-height:1.1}
+.pair99groupCount{display:grid;place-items:center;min-width:22px;height:22px;background:#e1eefd;border-radius:7px;color:#183e57;font-size:17px;font-weight:950}
+@media(max-width:400px) and (orientation:portrait),(orientation:landscape) and (max-height:620px){
+ .pair99model{gap:3px}.pair99row{padding:2px 1px;gap:2px}
+ .pair99groupCount{min-width:19px;height:19px;font-size:15px}
+ .pair99row>b{font-size:12px;gap:3px}
+ .pair99blocks{grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;align-items:end}
+ .unit100 .pair99block{width:11px}.unit10 .pair99block{width:7px;height:18px}.unit1 .pair99block{width:10px}
+}

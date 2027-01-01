@@ -20,7 +20,8 @@ module.exports=async t=>{
     if(actual(right)!==r.n)fail.push([a,lang,r.kind,r.n,'right quantity']);
     for(let i=0;i<opts.length;i++){
      const el=opts[i],er=rect(el),n=+g.lastChoices17[i];if(actual(el)!==n)fail.push([a,lang,r.kind,r.n,'incorrect visible count',n,actual(el)]);
-     for(const bit of el.querySelectorAll('.pair99art,.pair99block,.pair99row>b')){const b=rect(bit);if(bit.classList.contains('pair99art'))minArt=Math.min(minArt,b.width,b.height);if(b.left<er.left-1||b.right>er.right+1||b.top<er.top-1||b.bottom>er.bottom+1)fail.push([a,lang,r.kind,r.n,'clipped count',n,bit.className,Math.round(b.width),Math.round(b.height),Math.round(b.bottom-er.bottom)])}
+     for(const row of el.querySelectorAll('.pair99row'))if(+row.querySelector('.pair99groupCount').textContent!==row.querySelectorAll('.pair99block').length)fail.push([a,lang,r.kind,r.n,'incorrect group label',n]);
+     for(const bit of el.querySelectorAll('.pair99art,.pair99block,.pair99row>b,.pair99groupCount')){const b=rect(bit);if(bit.classList.contains('pair99art'))minArt=Math.min(minArt,b.width,b.height);if(b.left<er.left-1||b.right>er.right+1||b.top<er.top-1||b.bottom>er.bottom+1)fail.push([a,lang,r.kind,r.n,'clipped count',n,bit.className,Math.round(b.width),Math.round(b.height),Math.round(b.bottom-er.bottom)])}
     }
     target.click();speakers[0].click();if(g.testPass||g.at16!==g.base17||ctx9.miss)fail.push([a,lang,r.kind,r.n,'listen scored']);
     opts.find(e=>e!==right).click();if(ctx9.miss!==1||g.testPass||g.at16!==g.base17)fail.push([a,lang,r.kind,r.n,'wrong accepted']);
