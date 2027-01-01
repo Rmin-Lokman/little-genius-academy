@@ -97,3 +97,7 @@
 .k9.quest18 .weather96stage .weather96listen{width:62px;height:62px}
 @media(min-width:361px) and (max-width:430px) and (orientation:portrait){.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,23dvh,240px)}}
 @media(orientation:landscape) and (max-height:460px){.k9.quest18 .weather96stage .weather96listen{width:64px;height:64px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(43vw,calc(100dvh - 210px),280px)}}
+
+/* The numeral itself is the illustration: one large precise value, not duplicated text. */
+.weather96choice.weather96mathchoice{display:grid;grid-template-rows:1fr;align-items:stretch;justify-items:stretch}
+.weather96choice.weather96mathchoice>.weather96art{width:100%;height:100%;min-height:46px;max-width:none;max-height:none;aspect-ratio:auto;display:grid;place-items:center;font-size:clamp(23px,4.6vw,42px);white-space:nowrap;line-height:1.1;border:2px solid #e7fcff}

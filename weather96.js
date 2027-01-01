@@ -15,7 +15,8 @@ const weather96art=i=>{
  }
  return '<span class="weather96art '+(i>=50?'weather96wrongart':i>=25?'weather96optart':'')+'" aria-hidden="true" data-art="'+i+'" style="background-position:'+(n%5*25)+'% '+(Math.floor(n/5)*25)+'%"></span>';
 };
-const weather96choice=(t,i)=>'<span class="weather96choice '+(i===null?'weather96words':'')+'">'+(i===null?'':weather96art(i))+'<b>'+esc(tx9(t))+'</b></span>';
+const weather96numberLabels={35:'8 mm',60:'16 mm',36:'5°C',61:'61°C'};
+const weather96choice=(t,i)=>weather96numberLabels[i]?'<span class="weather96choice weather96mathchoice"><b class="weather96art weather96number" data-art="'+i+'">'+weather96numberLabels[i]+'</b></span>':'<span class="weather96choice '+(i===null?'weather96words':'')+'">'+(i===null?'':weather96art(i))+'<b>'+esc(tx9(t))+'</b></span>';
 const weather96oldPool=pool20;
 pool20=function(m){
  if(!weather96limited(m.id))return weather96oldPool(m);
