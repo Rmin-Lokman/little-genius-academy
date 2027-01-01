@@ -1,0 +1,12 @@
+# Kebun Saya v111 — Malaysian crop knowledge and garden decisions
+25 new original learning objectives, independently authored in Malaysian Malay and English. Three original 25-cell 3D atlases, with cue scene, correct result and distractor for each concept. Each cell was visually reviewed before staging; the sawdust label was corrected to wood shavings, and water lily is called telipuk (lili kolam) to avoid ambiguity with lotus. No actual botanical diagram or image-gen species verification by specialist is claimed. Retain earlier 50 reviewed plant43 tasks and their original history identities. The existing optional legacy/enrichment settings are preserved, so the raw total must not be described as semantically certified. Age 4: 8 new; age 5: 16; age 6: 23; age 7–10: 25. Not 500. Two conspicuous choices, standalone listening, real drag/tap to garden scene, animated outcome and narrated reason. Safety: plants of unknown identity not sampled/touched; adults handle tapping, pressing, and garden tasks; observe prickly Mimosa without handling.
+Curricular context: KPM preschool 2026 implementation, practical communication and curiosity; KPM year-1 implementation context from previous review, not an official mapping or approval for every question. Supporting local terminology and science references reviewed (original questions, no copied exercises):
+- https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/2026/SPI%20KPM%20Bilangan%201%20Tahun%202026%20Pelaksanaan%20Kurikulum%20Prasekolah%202026%20Dan%20Kurikulum%20Prasekolah%202026%20-%20Pendidikan%20Khas.pdf
+- https://www.doa.gov.my/doa/resources/aktiviti_sumber/sumber_awam/penerbitan/buku/100_spesis_herba_khasiat_penggunaan_v2.pdf (pandan and kantan botanical entries; no health claims used)
+- https://www.koko.gov.my/ ; https://ecocoa.koko.gov.my/panduan-kualiti-biji-koko/
+- https://palmoilis.mpob.gov.my/files/2020/03/Warta-Sawit-Bil.-65-2017.pdf (palm fruit)
+- https://prpm.dbp.gov.my/Cari1?d=243192&keyword=telipuk ; https://www.mybis.gov.my/sp/26841
+- https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2225 (Mimosa response and prickles)
+- https://www.nparks.gov.sg/florafaunaweb/flora/7/1/7188 (pitcher traps)
+- https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health (organic mulch)
+Physical iPhone/iPad, teacher review and exhaustive semantic novelty remain unverified.

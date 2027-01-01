@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof ride114English==="undefined"?[]:ride114English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof ride114English==='undefined'?[]:ride114English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.ride114){const r=q.ride114;check(m,q,'vehicle-reviewed-medium',ride114limited(m.id)&&q.right===q.opts[0]&&q.right.includes(ride114dest(r.medium,r.i))&&r.ids[0]===r.medium&&new Set(r.ids).size===r.ids.length&&new Set(q.opts).size===r.ids.length&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const ride114Match=result.match(/Ride114 English (\\d+) \\/ (\\d+)/);assert.ok(ride114Match&&+ride114Match[1]===+ride114Match[2]&&+ride114Match[1]===await t.evaluate(()=>ride114English.size));assert.match(result,/vehicles 500/);');
