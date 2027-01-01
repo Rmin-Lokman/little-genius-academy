@@ -73,3 +73,6 @@
  .shape72choice b{font-size:clamp(13px,2.3vw,19px)}
 }
 @media(prefers-reduced-motion:reduce){.shape72complete .shape72target{animation:none}}
+
+/* Fill the entire available cue without dependence on its child content size. */
+.k9.quest18 .shape72target>.shape72proof,.k9.quest18 .shape72target>.shape72art{position:absolute;inset:5px;width:auto;height:auto;max-width:none;max-height:none;aspect-ratio:auto}

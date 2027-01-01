@@ -26,6 +26,9 @@ jobs:
           node qa/solid71-adapt.cjs
           node qa/shape72-build.cjs
           node qa/shape72-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node --check qa/answers35.cjs
           node qa/audio69-timeout.cjs
           node qa/shape72-check.cjs
           node qa/worker48.cjs

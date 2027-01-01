@@ -4,5 +4,5 @@ add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young
 add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof shape72English==='undefined'?[]:shape72English)");
 add('qa/answers35.cjs','   if(q.young60)',"   if(q.shape72){const r=q.shape72;check(m,q,'shape-reviewed-fact',shape72limited(m.id)&&r.min<=a&&q.right.includes('data-shape=\"'+r.answer+'\"')&&new Set(q.opts.map(v=>option17(q,v).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
 add('qa/offline.cjs',"  await require('./young60-layout.cjs')(t);","  await require('./young60-layout.cjs')(t);\n  await require('./shape72-layout.cjs')(t);");
-add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const shapeMatch=result.match(/Shape English (\\d+) \\/ (\\d+)/);assert.ok(shapeMatch&&+shapeMatch[1]===+shapeMatch[2]&&+shapeMatch[1]===await t.evaluate(()=>shape72English.size));assert.match(result,/vehicles 500/);');
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const geo72Match=result.match(/Geometry72 English (\\d+) \\/ (\\d+)/);assert.ok(geo72Match&&+geo72Match[1]===+geo72Match[2]&&+geo72Match[1]===await t.evaluate(()=>shape72English.size));assert.match(result,/vehicles 500/);');
 

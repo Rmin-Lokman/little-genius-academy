@@ -11,7 +11,7 @@ const edit=(s,a,b)=>{assert.ok(s.includes(a),a);return s.replace(a,b)};let t=rea
 t=t.replaceAll('young60limited(m.id,a)','(young60limited(m.id,a)||shape72limited(m.id))');assert.equal((t.match(/shape72limited\(m.id\)/g)||[]).length,3);
 const match=t.match(/if\(at>=0[^)\n]*\)\{/);assert.ok(match);t=t.replace(match[0],match[0].replace('){','&&!game.bank16[at]?.shape72){'));
 t=edit(t,'!young60English.has(t)','!young60English.has(t)&&!shape72English.has(t)');
-t=edit(t,' engine.close();'," let shapeCount=0;for(const phrase of shape72English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent shape English '+phrase);shapeCount++}log('Shape English '+shapeCount+' / '+shape72English.size);\n engine.close();");
+t=edit(t,' engine.close();'," let geo72Count=0;for(const phrase of shape72English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent shape English '+phrase);geo72Count++}log('Geometry72 English '+geo72Count+' / '+shape72English.size);\n engine.close();");
 t=edit(t,'...young60texts()','...young60texts(),...shape72texts()');write('test22.js',t);
 sw=sw.replaceAll(prior,release).replace(/play071/g,'play072').replace(/\/\/ Kampung Bijak release 71[^\n]*/,'// Kampung Bijak release 72');
 sw=sw.replace(/^const OFFLINE_ASSETS=\[[^\n]+\];$/m,'const OFFLINE_ASSETS='+JSON.stringify(assets)+';');
