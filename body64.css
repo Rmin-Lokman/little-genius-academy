@@ -1,0 +1,16 @@
+.k9.quest18 .body64scene{background-image:url(./body64-scenes.webp);background-size:500% 500%;aspect-ratio:24/17}
+.k9.quest18 .body64item{background-image:url(./body64-items.webp);background-size:1000% 500%;background-repeat:no-repeat;aspect-ratio:3/2}
+.body64stage .spatial57result{width:40%}
+
+
+.body64stage .spatial57done .spatial57result{animation:body64fit .45s ease-out}
+@keyframes body64shadow{0%{opacity:0;transform:scaleX(.3) translateX(-15%)}100%{opacity:1;transform:none}}
+@keyframes body64fit{0%{opacity:.1;transform:translateY(30%) rotate(-5deg)}75%{transform:translateY(-3%)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.body64stage .spatial57done .spatial57result{animation:none}}
+@media(orientation:landscape) and (max-height:620px){.body64stage .spatial57choice{grid-template-columns:minmax(80px,1fr) minmax(0,1.1fr);gap:4px}.body64stage .spatial57choice .spatial57mini{min-width:80px;width:100%;max-width:110px;justify-self:center}.body64stage .spatial57choice b{font-size:15px;overflow-wrap:anywhere}}
+
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .body64stage .spatial57hear{height:58px;min-height:58px}.body64stage .spatial57tile{gap:3px}}
+
+@media(orientation:landscape) and (max-height:620px){.body64stage .spatial57hear{min-height:58px;height:58px}}
+
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .body64stage .spatial57hear{min-height:58px;height:58px}.k9.quest18 .body64stage .answer16{min-height:92px;padding:3px}.body64stage .spatial57tile{gap:3px}}

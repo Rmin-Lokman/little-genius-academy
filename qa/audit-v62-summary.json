@@ -1,0 +1,170 @@
+{
+  "release": "lga-v11-play062",
+  "stats": {
+    "banks": 1534,
+    "raw": 620757,
+    "shortRaw": 750,
+    "shortPrompts": 1084,
+    "shortSpoken": 847,
+    "historyVerified": 1534,
+    "historyFail": 0,
+    "exactCrossGameCandidates": 107443,
+    "answerAmbiguityBanks": 138
+  },
+  "shortGames": 79,
+  "exactPromptGames": 18,
+  "topCrossGameCandidates": [
+    [
+      "lazim- / tolak",
+      14640
+    ],
+    [
+      "abcKebun / abcTulis",
+      9606
+    ],
+    [
+      "abcKenal / abcTulis",
+      9487
+    ],
+    [
+      "abcKebun / abcKenal",
+      9245
+    ],
+    [
+      "abcCari / abcJambatan",
+      8157
+    ],
+    [
+      "tambah / tambahBaris",
+      7450
+    ],
+    [
+      "lazim+ / tambah",
+      7400
+    ],
+    [
+      "lazim+ / tambahBaris",
+      7400
+    ],
+    [
+      "calc / tolak",
+      4872
+    ],
+    [
+      "calc / lazim-",
+      4872
+    ],
+    [
+      "numTren / number15",
+      3480
+    ],
+    [
+      "calc / tambah",
+      2866
+    ],
+    [
+      "calc / tambahBaris",
+      2866
+    ],
+    [
+      "calc / lazim+",
+      2866
+    ],
+    [
+      "division / share10",
+      2044
+    ],
+    [
+      "sukuPadan / sukuSambung",
+      1624
+    ],
+    [
+      "sukuKenal / sukuPadan",
+      1619
+    ],
+    [
+      "kerjaCari / kerjaKenal",
+      576
+    ],
+    [
+      "kerjaKenal / shift14",
+      576
+    ],
+    [
+      "kerjaCari / shift14",
+      576
+    ],
+    [
+      "kerjaKenal / kerjaSiapa",
+      504
+    ],
+    [
+      "kerjaCari / kerjaSiapa",
+      504
+    ],
+    [
+      "kerjaSiapa / shift14",
+      504
+    ],
+    [
+      "badanKenal / badanSentuh",
+      398
+    ],
+    [
+      "kerjaKenal / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaCari / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaSiapa / kerjaTeka",
+      360
+    ],
+    [
+      "kerjaTeka / shift14",
+      360
+    ],
+    [
+      "badanKenal / bodyPair12",
+      350
+    ],
+    [
+      "badanSentuh / bodyPair12",
+      350
+    ],
+    [
+      "badanKenal / badanLabel",
+      300
+    ],
+    [
+      "badanLabel / badanSentuh",
+      300
+    ],
+    [
+      "badanLabel / bodyPair12",
+      300
+    ],
+    [
+      "abcTren / post14",
+      203
+    ],
+    [
+      "bentukCari / bentukKenal",
+      18
+    ],
+    [
+      "blocks14 / jig",
+      18
+    ],
+    [
+      "blocks14 / faunaCantum",
+      16
+    ],
+    [
+      "faunaCantum / jig",
+      16
+    ]
+  ]
+}
