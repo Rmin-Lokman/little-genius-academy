@@ -1,0 +1,5 @@
+# Animal95: listening station
+- Preserves 24 real familiar animal recordings and 500 distinct bird recordings (older banks). 24 original stylised animal renderings and one radio illustration, not new questions or recordings. Older birds retain genuine photographs for species identification (not all 3D).
+- Correct answer maps to the exact recorded animal identity; distractors continue to use compatibility/age rules in haiwan42.js. Sound replay/name listening do not score; correct taps or drops do, with encouragement after wrong choices.
+- No claim of 500 age-appropriate distinct species in age 2–7. The earlier curated bird age gates remain. Audio decoding does not certify pronunciation, species identification, or recording quality by ear.
+- KPM preschool 2026 communication and exploration context; practical listening/recognition enrichment, not KPM endorsement or a formal age-level assessment. Animal recordings retain existing source attribution. Original illustrations are not biological diagrams.
