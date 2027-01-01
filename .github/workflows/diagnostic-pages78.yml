@@ -1,0 +1,32 @@
+name: Verify actual release 78 public Pages bytes
+on:
+  push:
+    branches: [diagnostic-pages78]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import hashlib,pathlib,urllib.request,time
+          files=['index.html','sw.js','assets9.js','foot78-scene.webp','foot78-correct.webp','foot78-wrong.webp','jar76.js','wau77.js']
+          bad=[]
+          for file in files:
+              local=pathlib.Path(file).read_bytes()
+              ok=False
+              for suffix in ['', '?verified_release=78']:
+                  try:
+                      req=urllib.request.Request('https://rmin-lokman.github.io/little-genius-academy/'+file+suffix,headers={'Cache-Control':'no-cache','User-Agent':'Little Genius release verification'})
+                      with urllib.request.urlopen(req,timeout=45) as response:
+                          data=response.read()
+                          ok=data==local
+                          print(file,suffix,'http',response.status,'bytes',len(data),len(local),'hash',hashlib.sha256(data).hexdigest(),hashlib.sha256(local).hexdigest(),'match',ok, 'type',response.headers.get('Content-Type'),flush=True)
+                      if ok:break
+                  except Exception as e: print(file,suffix,repr(e),flush=True)
+              if not ok:bad.append(file)
+          if bad:raise SystemExit('Actual Pages mismatch: '+str(bad))
+          PY
