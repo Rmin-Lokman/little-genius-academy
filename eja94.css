@@ -55,3 +55,10 @@
 @media(max-width:360px) and (orientation:portrait){
  .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(59vw,17dvh,155px)}
 }
+@media(orientation:landscape) and (max-height:460px){
+ /* Keep all eight letters in one line; no two-row board shrink. */
+ .k9.quest18 .stage16.eja94stage{grid-template-columns:minmax(0,.51fr) minmax(0,1.49fr)}
+ .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(25vw,calc(100dvh - 195px),164px)}
+ .k9.quest18 .eja94stage .letters20.eja94slots,.k9.quest18 .eja94stage .choices16.eja94keys{gap:3px}
+ .k9.quest18 .eja94stage .letters20.eja94slots>span,.k9.quest18 .eja94stage .choices16.eja94keys>.answer16{width:49px;height:49px;min-width:49px;min-height:49px}
+}
