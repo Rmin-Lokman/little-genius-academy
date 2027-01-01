@@ -17,7 +17,7 @@ const count97numberVoice=n=>digits22(n);
 const count97placeVoice=n=>[count97part,...count97parts(n).flatMap(([u,k,label],i)=>[...(i?[count97and]:[]),num9(k),k===1?label.replace(/s$/,''):label]),count97total];
 const count97placeLine=n=>{
  const p=count97parts(n);
- return 'Berapakah nilai '+p.map(([u,k,label])=>k+' '+label.split('|')[0]).join(' dan ')+'?|What is the value of '+p.map(([u,k,label])=>k+' '+(k===1?label.split('|')[1].replace(/s$/,''):label.split('|')[1])).join(' and ')+'?'
+ return 'Berapakah nilai '+p.map(([u,k])=>k+' '+({100:'ratus',10:'puluh',1:'sa'}[u])).join(' dan ')+'?|Value of '+p.map(([u,k])=>k+' '+({100:k===1?'hundred':'hundreds',10:k===1?'ten':'tens',1:k===1?'one':'ones'}[u])).join(' and ')+'?'
 };
 const count97art=i=>'<i class="count97art" data-art="'+i+'" aria-hidden="true" style="background-position:'+i%5*25+'% '+Math.floor(i/5)*25+'%"></i>';
 const count97smallModel=(items)=>'<span class="count97audit" data-count="'+items.filter(v=>v.target).length+'">'+items.map(v=>'<i data-is-target="'+Number(v.target)+'" data-art="'+v.art+'"></i>').join('')+'</span>';

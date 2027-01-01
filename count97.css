@@ -49,3 +49,6 @@
  .k9.quest18:has(.count97stage) .bar9>b{display:none}.k9.quest18:has(.count97stage) .say9{font-size:17px!important;line-height:1.12!important;min-height:43px!important;padding:4px 8px!important}
 }
 @media(prefers-reduced-motion:reduce){.count97checked,.count97nudge{animation:none}}
+
+@media(max-width:360px) and (orientation:portrait){.k9.quest18 .count97reset{width:60px;height:60px}.count97tally,.k9.quest18 .stage16.count97stage .count97slot{height:60px}.k9.quest18 .count97listen{width:60px;height:60px}.unit10 .count97block{height:23px}.count97blocks{gap:3px}.k9.quest18 .count97group{min-height:98px}.count97tools{gap:8px}.k9.quest18 .stage16.count97stage .answer16.count97answer{height:67px}}
+@media(orientation:landscape) and (max-height:460px){.k9.quest18 .count97reset{width:58px;height:58px}.count97tally,.k9.quest18 .stage16.count97stage .count97slot{height:58px}.k9.quest18 .count97listen{width:62px;height:62px}.unit10 .count97block{height:22px}.count97blocks{gap:3px}}
