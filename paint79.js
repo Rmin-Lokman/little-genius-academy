@@ -1,6 +1,6 @@
 // Original virtual paint workshop. Recipe scaling is one mathematical task per ingredient pair and batch count.
 const paint79limited=id=>id==='swap14',paint79cache=new Map();
-const paint79blue='Cat biru|Blue paint',paint79white='Cat putih|White paint',paint79batches='Bekas|Batches',paint79recipe='Sukatan satu bekas|Recipe for one batch';
+const paint79blue='Cat biru|Blue paint',paint79white='Cat putih|White paint',paint79batches='Bekas|Batches',paint79batch='Bekas|Batch',paint79recipe='Sukatan satu bekas|Recipe for one batch';
 const paint79question={all:'Berapa jumlah cat?|How much paint altogether?',blue:'Berapa cat biru diperlukan?|How much blue paint is needed?',white:'Berapa cat putih diperlukan?|How much white paint is needed?'};
 const paint79short={all:'Jumlah cat|Total paint',blue:'Cat biru|Blue paint',white:'Cat putih|White paint'};
 const paint79hint='Sentuh atau seret bekas sukatan ke dinding.|Tap a measuring pot or drag it to the wall.';
@@ -28,8 +28,8 @@ function paint79pot(n,kind,u=false){
 }
 function paint79cue(r){return '<span class="paint79cue"><span class="paint79ingredients"><span class="paint79ing">'+paint79pot(r.blue,'blue')+'<b>'+esc(tx9(paint79blue))+'</b></span><strong>+</strong><span class="paint79ing">'+paint79pot(r.white,'white')+'<b>'+esc(tx9(paint79white))+'</b></span></span><span class="paint79scene"><span class="paint79canvas" style="--mix:'+paint79mix(r)+'"><span class="paint79stroke"></span><span class="paint79roller"><i></i></span><span class="paint79batch">× '+r.n+'</span></span><b>'+esc(tx9(paint79short[r.target]))+'</b></span></span>'}
 const paint79choice=(n,r)=>'<span class="paint79choice" data-paint="'+n+'">'+paint79pot(n,r.target==='all'?'mix':r.target)+'<b>'+esc(paint79display(n))+'</b></span>';
-function paint79prompt(r){return T('1 bekas: ','1 batch: ')+paint79display(r.blue)+T(' biru',' blue')+' + '+paint79display(r.white)+T(' putih',' white')+'. '+r.n+' '+T('bekas','batches')+'. '+tx9(paint79question[r.target])}
-function paint79voice(r){return [paint79recipe,num9(r.blue),paint79unit(r.blue),paint79blue,num9(r.white),paint79unit(r.white),paint79white,num9(r.n),paint79batches,paint79question[r.target]]}
+function paint79prompt(r){return T('1 bekas: ','1 batch: ')+paint79display(r.blue)+T(' biru',' blue')+' + '+paint79display(r.white)+T(' putih',' white')+'. '+r.n+' '+T('bekas',r.n===1?'batch':'batches')+'. '+tx9(paint79question[r.target])}
+function paint79voice(r){return [paint79recipe,num9(r.blue),paint79unit(r.blue),paint79blue,num9(r.white),paint79unit(r.white),paint79white,num9(r.n),r.n===1?paint79batch:paint79batches,paint79question[r.target]]}
 const paint79oldPool=pool20;
 pool20=function(m){if(!paint79limited(m.id))return paint79oldPool(m);const a=age(),k=a+'-'+state.lang;if(paint79cache.has(k))return paint79cache.get(k);
  const next=paint79tasks.filter(r=>r.min<=a).map(r=>{const vals=paint79opts(r),q=card24('paint79',paint79id(r),paint79cue(r),paint79voice(r),vals.map(v=>[paint79choice(v,r),paint79words(v)]),Math.max(0,r.min-2));q.paint79={...r,vals};return q});
@@ -37,7 +37,7 @@ pool20=function(m){if(!paint79limited(m.id))return paint79oldPool(m);const a=age
 };
 const paint79oldBook=book19;book19=function(m){const r=paint79oldBook(m);if(paint79limited(m.id))r.bank16.sort((a,b)=>Number(!!b.paint79)-Number(!!a.paint79));return r};
 const paint79oldPrompt=prompt30;prompt30=(m,q)=>q.paint79?paint79prompt(q.paint79):paint79oldPrompt(m,q);
-const paint79texts=()=>[...new Set([paint79blue,paint79white,paint79batches,paint79recipe,...Object.values(paint79question),...Object.values(paint79short),paint79hint,paint79good,paint79retry,'cawan|cup','cawan|cups'])];
+const paint79texts=()=>[...new Set([paint79blue,paint79white,paint79batches,paint79batch,paint79recipe,...Object.values(paint79question),...Object.values(paint79short),paint79hint,paint79good,paint79retry,'cawan|cup','cawan|cups'])];
 const paint79oldTexts=texts9;texts9=()=>[...paint79oldTexts(),...paint79texts()];const paint79English=new Set(paint79texts().map(x=>x.split('|')[1]));
 prompts16.paint79=paint79hint;const paint79priorStart=start9;start9=id=>paint79limited(id)?begin17(id):paint79priorStart(id);
 const paint79priorEngine=ENG9.quest16;
