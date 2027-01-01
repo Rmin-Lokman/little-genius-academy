@@ -163,7 +163,8 @@ jobs:
           node qa/quota37.cjs
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
-          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+          set -o pipefail
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | awk 'length($0)<10000 {print; fflush()}'
       - name: Collect exact tested files
         run: |
           cp "$RUNNER_TEMP/pristine-v93-sw.js" sw.js

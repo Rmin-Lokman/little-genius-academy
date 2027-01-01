@@ -236,7 +236,8 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   assert.deepEqual(corrected,['pasu tanaman|pot',3,'pasu tanaman',1,false]);
   const clockAudio=await t.evaluate(()=>{
    state=defaults();p().age=10;state.lang='en';
-   const m=catalog16.find(x=>x.id==='jam'),q=pool20(m).find(q=>q.type==='time'&&q.right==='2:05');
+   const m=catalog16.find(x=>x.id==='jam'),q=pool20(m).find(q=>q.clock91?.kind==='time'&&q.clock91.target===125);
+   if(!q)throw new Error('Clock time bank must include 2:05');
    return option17(q,q.right);
   });
   assert.deepEqual(clockAudio,['dua|two','|oh','lima|five']);
