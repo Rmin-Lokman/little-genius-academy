@@ -1,0 +1,163 @@
+name: Integrated v88 shape, senses, word history and wildlife
+on:
+  push:
+    branches: [prototype-integrated88]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize v85—v88 on tested v84
+        run: |
+          node qa/shape85-build.cjs
+          node qa/shape85-adapt.cjs
+          node qa/shape85-isolate.cjs
+          node qa/sense86-build.cjs
+          node qa/sense86-adapt.cjs
+          node qa/sense86-isolate.cjs
+          node qa/word87-build.cjs
+          node qa/wild88-build.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node --check qa/answers35.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/score36.mjs
+      - run: node qa/history38.mjs
+      - run: node qa/space39.cjs
+      - run: node qa/weather40.cjs
+      - run: node qa/shape41.cjs
+      - run: node qa/animal42.cjs
+      - run: node qa/plant43.cjs
+      - run: node qa/body44.cjs
+      - run: node qa/pack45.cjs
+      - run: node qa/quiz46.cjs
+      - run: node qa/share47.cjs
+      - run: node qa/worker48.cjs
+      - run: node qa/odd49.cjs
+      - run: node qa/storage50.cjs
+      - run: node qa/mission51.cjs
+      - run: node qa/produce52.cjs
+      - run: node qa/market53.cjs
+      - run: node qa/voice54.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: node qa/ride55.cjs
+      - run: node qa/spatial57.cjs
+      - run: node qa/colour58.cjs
+      - run: node qa/rescue58.cjs
+      - run: node qa/pack59.cjs
+      - run: node qa/young60-check.cjs
+      - run: node qa/compact61-migration.cjs
+      - run: node qa/colour61-check.cjs
+      - run: node qa/shape62-check.cjs
+      - run: node qa/body64-check.cjs
+      - run: node qa/science65-check.cjs
+      - run: node qa/draw63-check.cjs
+      - run: node qa/embedded67-check.cjs
+      - run: node qa/jawi67-check.cjs
+      - run: node qa/puzzle68-check.cjs
+      - run: node qa/maze69-check.cjs
+      - run: node qa/memory70-check.cjs
+      - run: node qa/solid71-check.cjs
+      - run: node qa/shape72-check.cjs
+      - run: node qa/blocks73-check.cjs
+      - run: node qa/sense74-check.cjs
+      - run: node qa/body75-check.cjs
+      - run: node qa/jar76-check.cjs
+      - run: node qa/wau77-check.cjs
+      - run: node qa/foot78-check.cjs
+      - run: node qa/paint79-check.cjs
+      - run: node qa/pop80-check.cjs
+      - run: node qa/science83-check.cjs
+      - run: node qa/pack84-check.cjs
+      - run: node qa/shape85-check.cjs
+      - run: node qa/sense86-check.cjs
+      - run: node qa/word87.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node qa/wild88.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play088
+      - if: matrix.engine == 'chromium'
+        run: node qa/audit38.cjs
+      - name: Verify embedded artwork despite blocked asset delivery
+        run: |
+          python3 qa/media83-block.py >/tmp/media83-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/media84-test.cjs ${{ matrix.engine }}
+      - name: Isolated exhaustive offline game interaction suites
+        run: |
+          for suite in jar76 wau77 paint79 pop80 science83; do
+            python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/isolated83-$suite.log 2>&1 &
+            PID=$!
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/isolated82.cjs ${{ matrix.engine }} "$suite"
+            wait "$PID" || true
+          done
+      - name: New daily-life scenes, audio and offline input
+        run: |
+          python3 qa/pack84-block.py >/tmp/pack84-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/pack84-offline.cjs ${{ matrix.engine }}
+      - name: Applied geometry isolated checks
+        run: |
+          python3 qa/shape85-block.py >/tmp/shape85-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/shape85-offline.cjs ${{ matrix.engine }}
+      - name: Five senses isolated checks including actual sound examples
+        run: |
+          python3 qa/sense86-block.py >/tmp/sense86-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/sense86-offline.cjs ${{ matrix.engine }}
+      - run: |
+          cp sw.js "$RUNNER_TEMP/pristine-v88-sw.js"
+          node qa/quota37.cjs
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - name: Collect exact tested files
+        run: |
+          cp "$RUNNER_TEMP/pristine-v88-sw.js" sw.js
+          node qa/worker48.cjs
+          tar -czf "$RUNNER_TEMP/v88-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js tumbuh36.js flock22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v88-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v88-exact.tar.gz
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v88-exact-webkit
+          path: ${{ runner.temp }}/deliver
+      - run: |
+          tar -xzf "$RUNNER_TEMP/deliver/v88-exact.tar.gz"
+          node qa/worker48.cjs
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js index.html test22.html test22.js tumbuh36.js flock22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git commit -m "Materialize release 88 exact tested candidate"
+          git push origin "HEAD:refs/heads/candidate-release88-${GITHUB_SHA:0:12}"
