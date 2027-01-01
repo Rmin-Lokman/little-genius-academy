@@ -7,7 +7,7 @@ state=defaults();sharedHistory36=false;
 const counts={},cross=new Map();let checked=0;
 for(const id of ['jig','faunaCantum']){
  const m=catalog16.find(x=>x.id===id),rows=puzzle68rows(id);
- assert.equal(rows.length,25);assert.equal(new Set(rows.map(r=>r[1])).size,25);assert.equal(new Set(rows.map(r=>r[3])).size,25);
+ const expectedLength=id==="jig"?25+puzzle103rows.length:25;assert.equal(rows.length,expectedLength);assert.equal(new Set(rows.map(r=>r[1])).size,expectedLength);assert.equal(new Set(rows.map(r=>r[3])).size,expectedLength);
  for(const lang of ['ms','en'])for(let a=m.min;a<=10;a++){
   state.lang=lang;p().age=a;keep20(id,[]);const bank=book19(m).bank16,expected=rows.filter(r=>r[0]<=a);
   assert.equal(bank.length,expected.length,id+lang+a);assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length);
