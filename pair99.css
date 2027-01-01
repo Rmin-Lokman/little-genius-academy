@@ -63,3 +63,9 @@
  .pair99blocks{grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;align-items:end}
  .unit100 .pair99block{width:11px}.unit10 .pair99block{width:7px;height:18px}.unit1 .pair99block{width:10px}
 }
+
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .pair99board{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}
+ .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:137px;min-height:125px}
+ .pair99model{gap:2px}.pair99row{padding:1px;gap:1px}.pair99groupCount{height:17px;min-width:19px;font-size:15px}.unit10 .pair99block{height:15px}
+}
