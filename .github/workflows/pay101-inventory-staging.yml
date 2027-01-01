@@ -1,0 +1,19 @@
+name: Pay101 existing money task inventory
+on:
+  push:
+    branches: [audit-pay101]
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/pay101-inventory.cjs
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clone/pay-inventory-v98.json
+          git commit -m "Record existing payment bank inventory"
+          git push origin "HEAD:refs/heads/audit-result-pay101-${GITHUB_SHA:0:12}"
