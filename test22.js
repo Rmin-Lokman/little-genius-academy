@@ -5,7 +5,7 @@ save=flushTime=award=ding9=ding5=wait9=boom9=tune9=preFoto9=()=>{};
 let timings=[];let wide=new Set,high=new Set,missed=new Set,spoken=new Set;
 say9=async list=>{for(let v of [].concat(list||[])){
  if(typeof v!=='string')continue;
- let t=v.split('|')[1];if(state.lang==='en'&&t){spoken.add(t);if(!bundle23[t]&&!voiceMap22[t]&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t]&&!spatial57English.has(t)&&!colour58English.has(t)&&!pack59English.has(t)&&!young60English.has(t)&&!draw63English.has(t)&&!science65English.has(t)&&!body64English.has(t)&&!shape62English.has(t)&&!colour61English.has(t))missed.add(t)}
+ let t=v.split('|')[1];if(state.lang==='en'&&t){spoken.add(t);if(!bundle23[t]&&!voiceMap22[t]&&!CLIPS9.en[t]&&!dailyClips[t]&&!readingMap13[t]&&!spatial57English.has(t)&&!colour58English.has(t)&&!pack59English.has(t)&&!young60English.has(t)&&!maze69English.has(t)&&!draw63English.has(t)&&!science65English.has(t)&&!body64English.has(t)&&!shape62English.has(t)&&!colour61English.has(t))missed.add(t)}
 }return true};
 win9=(c,v)=>{say9(v);game.testPass=true};
 function point(el,x,y){let v=new DOMPoint(x,y).matrixTransform(el.getScreenCTM());return {clientX:v.x,clientY:v.y}}
@@ -49,7 +49,7 @@ $('run').onclick=async()=>{
     if(word!==tx9(q.voice[0]).toUpperCase())throw Error('spelling '+word);
    }
   }
-  for(let t=0;t<12&&!game.testPass;t++){
+  for(let t=0;t<(m.id==="maze"?26:12)&&!game.testPass;t++){
    let el=ctx9.demo()[0];if(!el)throw Error('no choice');
    if(t===0){let wrong=[...document.querySelectorAll('.answer16')].find(x=>x!==el&&(m.id!=='eja'||x.textContent!==el.textContent));if(wrong){wrong.click();if(ctx9.miss!==1||game.testPass)throw Error('wrong accepted')}}
    if(document.documentElement.scrollWidth>innerWidth+2){wide.add(m.id);if(m.id==='bentukLukis')(window.draw63Wide??=[]).push(JSON.stringify({lang,a,w:innerWidth,sw:document.documentElement.scrollWidth,boxes:[...document.querySelectorAll('.draw63stage,.draw63layout,.draw63picture,.draw63board,.draw63dot,.play9,.k9,.ask9')].map(e=>{const r=e.getBoundingClientRect();return [e.className,r.left,r.right,r.width,e.scrollWidth,e.clientWidth]})}))}
@@ -65,7 +65,7 @@ $('run').onclick=async()=>{
   if(m.id==='pack10'&&game.bank16.some(q=>q.type==='pack1028'))throw Error('old list permutations');
   const artwork33=game.bank16.some(q=>q.art33&&q.extra21);
   const at=game.bank16.findIndex(q=>artwork33?q.art33&&q.extra21:modes26[m.id]?.startsWith('colour')?q.art32!==undefined:m.id==='numTulis'&&a===10?q.trace24===358:organGames30.has(m.id)?q.observation30>=500&&q.observation30<600:field29.has(m.id)?q.logic26?.kind==='field29':q.play28||q.real27||q.rule27||q.geom27||q.motor27||q.logic26||q.job23!==undefined||(!modes26[m.id]&&q.extra21));
-  if(at>=0&&!game.bank16[at]?.draw63){
+  if(at>=0&&!game.bank16[at]?.draw63&&!game.bank16[at]?.maze69){
    let target=game.bank16.splice(at,1)[0];game.bank16.unshift(target);game.part16=null;render();
    if(document.documentElement.scrollWidth>innerWidth+2)wide.add(m.id+'-new');
    if(ctx9.b.querySelector('.choices16').getBoundingClientRect().bottom-document.querySelector('.play9').getBoundingClientRect().top>innerHeight+10)high.add(m.id+'-new');
@@ -103,7 +103,7 @@ $('run').onclick=async()=>{
   if(!q||!ctx9.voice.length)throw Error('voice');
   if(!Array.from(ctx9.b.querySelectorAll('.answer16')).every(el=>el.hear17?.length))throw Error('option audio');
   let key=signature17(m,q);
-  for(let i=0;i<12&&!game.testPass;i++){const pair=ctx9.demo();if(game.current17?.share47){for(const e of pair)if(e?.isConnected&&!game.testPass)e.click()}else pair[0].click()}
+  for(let i=0;i<(m.id==="maze"?26:12)&&!game.testPass;i++){const pair=ctx9.demo();if(game.current17?.share47){for(const e of pair)if(e?.isConnected&&!game.testPass)e.click()}else pair[0].click()}
   if(!game.testPass)throw Error('pass');
   let d=initDeck17(m,true);if(d.bank16.some(x=>signature17(m,x)===key))throw Error('repeat');
  });
@@ -190,6 +190,7 @@ $('testaudio').onclick=async()=>{
  let bodyCount=0;for(const phrase of body64English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent body English '+phrase);bodyCount++}log('Body English '+bodyCount+' / '+body64English.size);
  let scienceCount=0;for(const phrase of science65English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent science English '+phrase);scienceCount++}log('Science English '+scienceCount+' / '+science65English.size);
  let drawCount=0;for(const phrase of draw63English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent draw English '+phrase);drawCount++}log('Draw English '+drawCount+' / '+draw63English.size);
+ let mazeCount=0;for(const phrase of maze69English){const r=await engine.speak(phrase),a=await A.decodeAudioData(r.data);if(!a.duration||!a.getChannelData(0).some(v=>Math.abs(v)>.001))throw Error('silent maze English '+phrase);mazeCount++}log('Maze English '+mazeCount+' / '+maze69English.size);
  engine.close();
  log('English '+kept+' preserved / '+generated+' generated');
  for(let file of OFFLINE_ASSETS.filter(f=>/\.mp3$/.test(f)&&!f.includes('music'))){try{await A.decodeAudioData(await cached(file));count++}catch{log('error '+file)}}
@@ -203,7 +204,7 @@ $('testaudio').onclick=async()=>{
  }
  let cars23=0;for(const [id,,,p,o,n] of angkut23){let d=await raw23(p);let im=new Image(),url=URL.createObjectURL(new Blob([d.slice(o,o+n)],{type:'image/webp'}));im.src=url;await im.decode();URL.revokeObjectURL(url);cars23++}
  log('Decoded '+count+' / photos '+photoCount+' / vehicles '+cars23);
- let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','ha pedas','ha simpul','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);for (const line of [...ride55rows.flatMap(row=>row.slice(3)),prompts16.ride55,'Hantar kenderaan|Send the vehicle','Bagus, jom jalan!|Great, off it goes!'])words.add(line.split('|')[0]);for(const text of [...spatial57texts(),...colour58texts(),...pack59texts(),...young60texts(),...draw63texts(),...science65texts(),...body64texts(),...shape62texts(),...colour61texts()])words.add(text.split('|')[0]);let samples=0;
+ let words=new Set([...Object.values(U9).filter(t=>typeof t==='string'&&t.includes('|')).map(t=>t.split('|')[0]).filter(Boolean),...Object.values(lines17).concat(itemWords17).map(t=>t.split('|')[0]),...Object.values(prompts16).concat(RETRY9).map(t=>t.split('|')[0]),...PRAISE9.map(t=>t.split('|')[0]),...MODS9.flatMap(m=>(m.games||[]).filter(g=>g[3]==='adventure14').map(g=>g[1])),...JOBS9.map(x=>x.ms),'Selamat pagi.','Alif','ba','ha pedas','ha simpul','Kemas beg ikut gambar.',...MODS9.map(m=>m.hi.split('|')[0]),...SUKU9.flatMap(x=>[x.a,x.b]),...D.jawi.items.map(x=>x[1]),...D.doa.items.map(x=>x[1])]);for(const group of [little27,real27,moves27])for(const row of group.filter((_,i)=>i%33===0))words.add(row[1].split('|')[0]);for(const [,t] of places28)words.add(t.split('|')[0]);for(const [,s] of cases30)words.add(s.split('|')[0]);for(const s of Object.values(say30))words.add(s.split('|')[0]);for(const s of courtesy30)words.add(s.slice(1).split('|')[0]);for(const s of Object.values(cue31))words.add(s.split('|')[0]);for (const line of [...ride55rows.flatMap(row=>row.slice(3)),prompts16.ride55,'Hantar kenderaan|Send the vehicle','Bagus, jom jalan!|Great, off it goes!'])words.add(line.split('|')[0]);for(const text of [...spatial57texts(),...colour58texts(),...pack59texts(),...young60texts(),...maze69texts(),...draw63texts(),...science65texts(),...body64texts(),...shape62texts(),...colour61texts()])words.add(text.split('|')[0]);let samples=0;
  for(let word of words){let x=await worker.speak(normalizeMalay18(word));let a=await A.decodeAudioData(await x.blob.arrayBuffer());if(a.duration<.17||!a.getChannelData(0).some(n=>Math.abs(n)>.001))throw Error('silent '+word);samples++;if(samples%10===0)log(samples+' BM');if(samples===words.size)log('BM '+samples+' / '+words.size)}
  }catch(e){log('Error '+e.message)}finally{worker?.close();release27();await A.close();log('END')}
 };
