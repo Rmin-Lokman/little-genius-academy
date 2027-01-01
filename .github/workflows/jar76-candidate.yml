@@ -1,0 +1,47 @@
+name: Water measurement 76 focused candidate
+on:
+  push:
+    branches: [prototype-jar76]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/jar76-build.cjs
+          node qa/jar76-adapt.cjs
+          node qa/jar76-check.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node --check qa/answers35.cjs
+          node qa/puzzle68-check.cjs
+          node qa/memory70-generator.cjs
+          node qa/memory70-check.cjs
+          node qa/solid71-check.cjs
+          node qa/worker48.cjs
+          node qa/maze69-generator.cjs
+          node qa/maze69-check.cjs
+          node qa/release-integrity.cjs lga-v11-play076
+          node qa/semantic57-report.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/maze69"; cd "$RUNNER_TEMP/maze69"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Focused water measurement before offline publication
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 > /tmp/maze69-fast-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/jar76-fast.cjs ${{ matrix.engine }}
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
