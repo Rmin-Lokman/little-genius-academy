@@ -66,12 +66,7 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
   await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=4;keep20('sos',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('sos');game.bank16[0]=pool20(catalog16.find(x=>x.id==='sos')).find(q=>q.help105);render()});
   assert.equal(+(await t.locator('.help105target [data-art]').getAttribute('data-art')),await t.evaluate(()=>game.current17.help105.i));const helper=await t.evaluate(()=>+ctx9.demo()[0].dataset.v);await t.locator('.help105answer').nth(helper).tap();assert.equal(await t.evaluate(()=>game.testPass),true);console.log('PUBLIC OFFLINE practical community help passed',engine);
   await t.evaluate(()=>{state=defaults();state.lang='en';p().age=8;keep20('number15',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('number15');render()});
-  const mid=await t.evaluate(()=>game.current17.missing107.mid);await t.locator('.missing107answer').filter({hasText:new RegExp('^'+mid+',JSON.stringify(await t.evaluate(()=>voice104stats)));
-  await t.goto(url,{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>!!document.querySelector('.status11.ok'),null,{timeout:120000});assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.deepEqual(errors,[]);
-  console.log('PUBLIC OFFLINE relaunch verified',engine)
- }finally{await browser.close();gate?.close()}
-})().catch(e=>{console.error(e);process.exitCode=1});
-)}).tap();assert.equal(await t.evaluate(()=>game.testPass),true);assert.equal(+(await t.locator('.missing107gap').innerText()),mid);console.log('PUBLIC OFFLINE actual missing-number placement passed',engine);
+  const mid=await t.evaluate(()=>game.current17.missing107.mid);await t.locator('.missing107answer').filter({hasText:new RegExp('^'+mid+'$')}).tap();assert.equal(await t.evaluate(()=>game.testPass),true);assert.equal(+(await t.locator('.missing107gap').innerText()),mid);console.log('PUBLIC OFFLINE actual missing-number placement passed',engine);
   console.log('PUBLIC voice recovery counters',JSON.stringify(await t.evaluate(()=>voice104stats)));
   await t.goto(url,{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>!!document.querySelector('.status11.ok'),null,{timeout:120000});assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.deepEqual(errors,[]);
   console.log('PUBLIC OFFLINE relaunch verified',engine)
