@@ -1,0 +1,4 @@
+const pw=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const browser=await pw[process.argv[2]].launch({headless:true});try{const ctx=await browser.newContext({viewport:process.argv[2]==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});await ctx.route('https://**/*',r=>r.abort('internetdisconnected'));const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.error('blocks73 browser error',e.message)});await t.goto('http://127.0.0.1:8124/test22.html');await t.waitForFunction(()=>typeof blocks73rows!=='undefined'&&typeof ctx9!=='undefined');assert.equal(await t.evaluate(()=>win9.toString().includes('game.testPass=true')),true,'test harness failed to load');await require('./blocks73-layout.cjs')(t);assert.deepEqual(errors,[])}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+
+
