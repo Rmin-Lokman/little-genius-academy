@@ -5,7 +5,7 @@ const pop80good='Hebat! Kamu pilih warna yang betul.|Great! You chose the right 
 const pop80retry='Tidak mengapa. Lihat warna dan cuba lagi.|That is okay. Look at the colours and try again.';
 const pop80hear='Dengar warna|Listen to the colour';
 const pop80art=i=>'<span class="pop80art" aria-hidden="true" data-art="'+i+'" style="background-position:'+(i%5*25)+'% '+(Math.floor(i/5)*25)+'%"></span>';
-const pop80bubble=(key,i)=>'<span class="pop80choice" data-colour="'+key+'"><span class="pop80bubble" style="--balloon:'+pop80col[key][1]+';--tilt:'+([-5,4,-2,5][(i+key.length)%4])+'deg"><i></i><em></em></span><b>'+esc(tx9(pop80col[key][0]))+'</b><span class="pop80burst" aria-hidden="true">✓</span></span>';
+const pop80bubble=(key,i)=>'<span class="pop80choice" data-colour="'+key+'"><span class="pop80bubble" style="--balloon:'+pop80col[key][1]+';--tilt:'+([-5,4,-2,5][(i+key.length)%4])+'deg"><i></i><em></em></span><b>'+esc(key==='amber'?T('Ambar','Amber'):tx9(pop80col[key][0]))+'</b><span class="pop80burst" aria-hidden="true">✓</span></span>';
 const pop80oldPool=pool20;
 pool20=function(m){
  if(!pop80limited(m.id))return pop80oldPool(m);
