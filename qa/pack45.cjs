@@ -13,7 +13,8 @@ for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;const m=catalog16.find(x=>x.id==='pack10');
  keep20(m.id,[]);store17('enrich36.'+active,false);
  const bank=book19(m).bank16,wanted=pack45rows.filter(r=>r[0]<=a),qs=bank.filter(q=>q.pack45);
- assert.equal(qs.length,wanted.length);assert.ok(bank.filter(q=>!q.pack59).slice(0,qs.length).every(q=>q.pack45));
+ assert.equal(qs.length,wanted.length);assert.ok(bank.filter(q=>!q.pack59&&!q.pack84).slice(0,qs.length).every(q=>q.pack45)); // Newer reviewed packs have priority, verify legacy ordering among remaining records.
+ const newest=bank.filter(q=>q.pack84);assert.ok(bank.slice(0,newest.length).every(q=>q.pack84));
  assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length);
  assert.equal(new Set(qs.map(q=>prompt30(m,q))).size,qs.length);
  for(const q of qs){
