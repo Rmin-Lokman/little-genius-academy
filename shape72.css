@@ -76,3 +76,34 @@
 
 /* Fill the entire available cue without dependence on its child content size. */
 .k9.quest18 .shape72target>.shape72proof,.k9.quest18 .shape72target>.shape72art{position:absolute;inset:5px;width:auto;height:auto;max-width:none;max-height:none;aspect-ratio:auto}
+
+/* Compact portrait: preserve the whole prompt, large touch targets and clear labels. */
+@media(orientation:portrait) and (max-width:420px) and (max-height:760px){
+ .k9.quest18:has(.shape72stage) .ask9{margin:0 0 3px!important;gap:4px!important}
+ .k9.quest18:has(.shape72stage) .host9{width:43px!important;flex-shrink:0}
+ .k9.quest18:has(.shape72stage) .say9{font-size:clamp(16px,4.6vw,19px)!important;line-height:1.12!important;min-height:46px!important;padding:6px 7px!important}
+ .k9.quest18 .stage16.shape72stage{gap:3px}
+ .k9.quest18 .stage16.shape72stage .meter16{margin:2px auto!important;padding:2px 6px;font-size:14px}
+ .k9.quest18 .shape72board{gap:8px}
+ .k9.quest18 .stage16.shape72stage .shape72target{width:min(70vw,26dvh,220px);border-width:3px}
+ .k9.quest18 .stage16.shape72stage .answer16.shape72answer{height:clamp(104px,16dvh,128px);padding:3px 2px;border-width:2px}
+ .shape72choice{gap:2px}
+ .shape72choice b{font-size:clamp(13px,3.65vw,15px);line-height:1.05}
+ .shape72symbol,.shape72solid{width:min(90%,10dvh,68px)}
+ .shape72tile{gap:4px}
+ .k9.quest18 .shape72stage .shape72listen{width:48px;height:48px;min-width:44px;min-height:44px}
+ .shape72proof{padding:5px;gap:3px}
+ .shape72token{width:17px;height:17px}
+ .shape72tokens{gap:4px}
+ .shape72token.stick{width:25px;height:6px}
+ .shape72token.corner{width:12px;height:12px}
+ .shape72digit{font-size:36px}
+}
+@media(orientation:portrait) and (max-width:360px) and (max-height:620px){
+ .k9.quest18 .stage16.shape72stage .shape72target{width:min(65vw,23dvh,165px)}
+ .k9.quest18 .stage16.shape72stage .answer16.shape72answer{height:105px}
+ .shape72symbol,.shape72solid{width:min(88%,9dvh,53px)}
+ .shape72choice b{font-size:13px;line-height:1.04}
+ .shape72proof .shape72net{width:85%}
+ .shape72token.longface{width:23px;height:13px}
+}
