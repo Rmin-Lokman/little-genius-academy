@@ -64,3 +64,9 @@
 .c91threeQuarter i{width:75%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ecad40 0deg 270deg,#e0eceb 270deg 360deg);box-shadow:0 3px 0 #a6b3aa,inset 0 0 0 2px #fff}
 @media(max-width:600px) and (orientation:portrait){.c91modelPair .c91dial{width:min(61%,205px,29vh)}.c91stage[data-mode=set] .c91modelPair .c91dial{width:min(61%,190px,26vh)}.c91scene{width:min(37%,132px)}}
 @media(max-height:460px) and (orientation:landscape){.c91modelPair .c91dial,.c91stage[data-mode=set] .c91modelPair .c91dial{width:min(62%,148px,37vh)}.c91scene{width:min(35%,93px)}}
+/* Override inherited generic game button limits: audio and number pads must
+   remain full touch targets even when a compact global game mode is active. */
+.c91stage .c91choices .c91listen{width:48px;min-width:44px;max-width:none;height:48px;min-height:44px;padding:0;flex:none;align-self:center}
+.c91stage .c91choices .c91picker button{min-width:44px;min-height:44px;max-width:none}
+.c91stage .c91choices .c91hands button,.c91stage .c91choices .c91confirm,.c91stage .c91choices .c91answer{min-width:44px;min-height:44px}
+@media(max-width:340px) and (orientation:portrait){.c91stage .c91board{padding-inline:0}.c91picker{gap:3px}}

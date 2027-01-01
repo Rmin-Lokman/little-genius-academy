@@ -13,7 +13,7 @@ module.exports=async t=>{
     const bounds=[dial,...buttons,...root.querySelectorAll('.c91scene,.c91readout,.c91ticket')];
     const bad=bounds.filter(e=>{const r=rect(e);return r.bottom>innerHeight+4||r.left<-2||r.right>innerWidth+2||r.top<rect(meter).bottom-2});
     const touch=Math.min(...buttons.map(e=>Math.min(rect(e).width,rect(e).height)));min=Math.min(min,touch);
-    if(bad.length||touch<43||document.documentElement.scrollWidth>innerWidth+3)fails.push([lang,a,q.clock91.tag,'layout',touch,bad.map(e=>[e.className,Math.round(rect(e).bottom),Math.round(rect(e).width)]),innerHeight]);
+    if(bad.length||touch<43||document.documentElement.scrollWidth>innerWidth+3)fails.push([lang,a,q.clock91.tag,'layout',touch,buttons.filter(e=>Math.min(rect(e).width,rect(e).height)<43).map(e=>[e.className,Math.round(rect(e).width),Math.round(rect(e).height)]),bad.map(e=>[e.className,Math.round(rect(e).bottom),Math.round(rect(e).width)]),innerHeight]);
     if(q.clock91.kind==='applied'){const pic=root.querySelector('.c91scene');if(!pic||rect(pic).width<75||rect(pic).height<75)fails.push([lang,a,q.clock91.tag,'scene',pic&&rect(pic).width])}
     const r=q.clock91,hist=identity17(m,q);
     if(r.mode==='set'){
