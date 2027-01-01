@@ -28,9 +28,9 @@ module.exports=async t=>{
   return {count,minOption,minListen,fail:fail.slice(0,30),failureCount:fail.length};
  },all);
  try{
-  let r=await test(true);console.log('Wau77 full layouts',JSON.stringify(r));assert.equal(r.failureCount,0);assert.ok(r.count>2500);
+  let r=await test(true);console.log('Wau77 full layouts',JSON.stringify(r));assert.equal(r.failureCount,0);assert.ok(r.count>1600);
   for(const viewport of [{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){await t.setViewportSize(viewport);r=await test(false);console.log('Wau77 compact layouts',JSON.stringify({viewport,...r}));assert.equal(r.failureCount,0)}
-  for(const [a,start,step,v] of [[4,2,1,{width:390,height:844}],[5,4,2,{width:390,height:844}],[7,54,7,{width:820,height:1080}],[9,100,10,{width:667,height:375}]]){
+  for(const [a,start,step,v] of [[4,2,1,{width:390,height:844}],[5,4,2,{width:390,height:844}],[7,54,7,{width:820,height:1080}],[9,70,10,{width:667,height:375}]]){
    await t.setViewportSize(v);await t.evaluate(({a,start,step})=>{state=defaults();state.lang='ms';p().age=a;keep20('wau',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('wau');game.bank16[0]=pool20(catalog16.find(x=>x.id==='wau')).find(q=>q.wau77?.start===start&&q.wau77.step===step);render()},{a,start,step});
    await t.waitForTimeout(150);let jpg=(await t.screenshot({type:'jpeg',quality:60})).toString('base64');for(let j=0;j<jpg.length;j+=16000)console.log('WAU77_IMAGE '+start+'-'+a+'-'+v.width+' '+(j/16000)+' '+jpg.slice(j,j+16000));
    const idx=await t.evaluate(()=>+ctx9.demo()[0].dataset.v),source=t.locator('.wau77answer').nth(idx),target=t.locator('.wau77target');

@@ -4,9 +4,9 @@ const wau77rules={up:'Nombor menaik|Ascending numbers',down:'Nombor menurun|Desc
 const wau77ask='Cari nombor yang hilang.|Find the missing number.',wau77blank='Kosong|Blank',wau77hint='Sentuh wau jawapan atau seret ke petak kosong.|Tap the right kite or drag it into the gap.',wau77good='Syabas! Susunan kamu betul.|Well done! Your sequence is correct.',wau77bad='Cuba lagi. Lihat perubahan nombor.|Try again. Look at how the numbers change.';
 const wau77plus='Tambah|Add',wau77minus='Tolak|Subtract';
 const wau77tasks=[],wau77pal=[['#e76341','#ffd165'],['#008daf','#73edcf'],['#7952b0','#eecbff'],['#ca435f','#ffc6d4'],['#237c53','#b8e886']];
-for(let step=1;step<=10;step++)for(let start=1;start+3*step<=150;start++){
+for(let step=1;step<=10;step++)for(let start=1;start+3*step<=100;start++){
  const end=start+3*step;
- const min=end<=10&&step===1?4:end<=20&&step<=2?5:end<=50&&step<=5?6:end<=100?7:8;
+ const min=end<=10&&step===1?4:end<=20&&step<=2?5:end<=50&&step<=5?6:7;
  // Each progression appears once; reversal and blank location do not create more question credits.
  const down=min>=5&&(start+step)%3===0;
  const sequence=Array.from({length:4},(_,i)=>down?end-i*step:start+i*step);
@@ -14,7 +14,7 @@ for(let step=1;step<=10;step++)for(let start=1;start+3*step<=150;start++){
  wau77tasks.push({start,step,end,min,down,sequence,gap,answer:sequence[gap]})
 }
 const wau77id=r=>'wau77:'+r.start+':'+r.step;
-function wau77opts(r){return [r.answer,...[r.answer-r.step,r.answer+r.step,r.answer-1,r.answer+1,r.answer+2].filter((v,i,a)=>v>=1&&v<=150&&v!==r.answer&&a.indexOf(v)===i).slice(0,2)]}
+function wau77opts(r){return [r.answer,...[r.answer-r.step,r.answer+r.step,r.answer-1,r.answer+1,r.answer+2].filter((v,i,a)=>v>=1&&v<=100&&v!==r.answer&&a.indexOf(v)===i).slice(0,2)]}
 function wau77kite(n,colour=0,empty=false){
  const [a,b]=wau77pal[colour%wau77pal.length];
  return '<span class="wau77kite'+(empty?' wau77empty':'')+'" style="--kite:'+a+';--trim:'+b+'"><span class="wau77cloth"><i></i><b>'+ (empty?'?':n)+'</b></span><i class="wau77tail"></i></span>'

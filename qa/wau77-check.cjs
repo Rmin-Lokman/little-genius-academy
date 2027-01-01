@@ -8,8 +8,8 @@ const r=vm.runInContext(code+String.raw`
  for(const r of wau77tasks){const {start,step,end,sequence,gap,down,min,answer}=r;assert.ok(!taskKeys.has(wau77id(r)));taskKeys.add(wau77id(r));
   const key=[...sequence].sort((a,b)=>a-b).join(',');assert.ok(!canonical.has(key));canonical.add(key);
   assert.equal(end,start+3*step);assert.ok(sequence.every((v,i)=>i===0||v-sequence[i-1]===(down?-step:step)));
-  assert.equal(answer,sequence[gap]);assert.ok(gap>=1&&gap<=3&&min>=4&&min<=8);assert.ok(min>4||end<=10&&step===1);
-  const v=wau77opts(r);assert.equal(v.length,3);assert.equal(v[0],answer);assert.equal(new Set(v).size,3);assert.ok(v.every(n=>n>=1&&n<=150));
+  assert.equal(answer,sequence[gap]);assert.ok(gap>=1&&gap<=3&&min>=4&&min<=7);assert.ok(min>4||end<=10&&step===1);
+  const v=wau77opts(r);assert.equal(v.length,3);assert.equal(v[0],answer);assert.equal(new Set(v).size,3);assert.ok(v.every(n=>n>=1&&n<=100));
  }
  state=defaults();sharedHistory36=false;const m=catalog16.find(x=>x.id==='wau');
  for(const lang of ['ms','en'])for(let a=4;a<=10;a++){
