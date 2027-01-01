@@ -107,3 +107,5 @@
  .shape72proof .shape72net{width:85%}
  .shape72token.longface{width:23px;height:13px}
 }
+
+@media(orientation:portrait) and (max-width:360px) and (max-height:620px){.k9.quest18 .shape72stage .shape72listen{width:54px;height:54px;min-width:48px;min-height:48px}}
