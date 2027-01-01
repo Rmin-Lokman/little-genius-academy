@@ -42,3 +42,9 @@
  .k9.quest18 .stage16.odd110stage .odd110hear{height:44px;min-height:44px}
  .k9.quest18 .stage16.odd110stage .odd110tray{flex-direction:column;min-height:110px;width:100%;font-size:18px;padding:6px;gap:5px}
 }
+
+/* Constrain the label's min-content size to its actual tile; long words may wrap,
+   but must never push the picture or label into the adjacent choice. */
+.k9.quest18 .stage16.odd110stage .odd110choice{min-width:0;width:100%;grid-template-columns:minmax(0,1fr);justify-items:center}
+.k9.quest18 .stage16.odd110stage .odd110choice b{display:block;min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere;white-space:normal}
+.k9.quest18 .stage16.odd110stage .odd110choice .odd110art{min-width:0;max-width:100%}
