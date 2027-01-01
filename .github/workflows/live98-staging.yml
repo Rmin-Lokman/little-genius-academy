@@ -1,0 +1,31 @@
+name: Verify actual public GitHub Pages v98 on WebKit and Chromium
+on:
+  push:
+    branches: [verify-public98]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          for i in $(seq 1 24); do
+            curl -fsSL "https://rmin-lokman.github.io/little-genius-academy/assets9.js?verify98=$i" -o "$RUNNER_TEMP/assets-live.js" && cmp -s "$RUNNER_TEMP/assets-live.js" assets9.js && break
+            sleep 10
+          done
+          cmp "$RUNNER_TEMP/assets-live.js" assets9.js
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/live98.cjs ${{ matrix.engine }}
+

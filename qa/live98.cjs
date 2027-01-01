@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs'),crypto=require('node:crypto'),http=require('node:http'),net=require('node:net');
+async function gateway(){let blocked=false;const sockets=new Set();const proxy=http.createServer((q,r)=>{r.writeHead(503);r.end()});proxy.on('connect',(req,client,head)=>{if(blocked||req.url.toLowerCase()!=='rmin-lokman.github.io:443'){client.end('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');return}const remote=net.connect(443,'rmin-lokman.github.io');sockets.add(client);sockets.add(remote);const clear=()=>{sockets.delete(client);sockets.delete(remote)};client.on('close',()=>{remote.destroy();clear()});remote.on('close',()=>{client.destroy();clear()});client.on('error',()=>remote.destroy());remote.on('error',()=>client.destroy());remote.on('connect',()=>{client.write('HTTP/1.1 200 Connection Established\r\n\r\n');if(head.length)remote.write(head);client.pipe(remote);remote.pipe(client)})});await new Promise(r=>proxy.listen(0,'127.0.0.1',r));const port=proxy.address().port;return {url:'http://127.0.0.1:'+port,async disconnect(){blocked=true;for(const s of sockets)s.destroy();const result=await new Promise((resolve,reject)=>{const c=net.connect(port,'127.0.0.1',()=>c.write('CONNECT rmin-lokman.github.io:443 HTTP/1.1\r\nHost: rmin-lokman.github.io:443\r\n\r\n'));c.on('data',b=>{resolve(String(b));c.destroy()});c.on('error',reject)});assert.match(result,/503 Service Unavailable/);console.log('Actual TLS proxy tunnel disconnected; new connections rejected')},close(){for(const s of sockets)s.destroy();proxy.close()}}}
+(async()=>{
+ const url='https://rmin-lokman.github.io/little-genius-academy/',engine=process.argv[2],expected='lga-v11-play098';
+ const gate=engine==='webkit'?await gateway():null;
+ const browser=await pw[engine].launch({headless:true,...(gate?{proxy:{server:gate.url}}:{})});
+ try{
+  const ctx=await browser.newContext({viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});
+  let blockedSync=0;
+  await ctx.route('**/*',r=>{
+   const u=new URL(r.request().url());
+   if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){blockedSync++;return r.fulfill({status:503,headers:{'access-control-allow-origin':'*','content-type':'application/json','cache-control':'no-store'},body:'{"error":"simulated offline-sync outage"}'})}
+   return u.origin===new URL(url).origin?r.continue():r.abort('internetdisconnected')
+  });
+  const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.log('Page error',e.message)});
+  const response=await t.goto(url,{waitUntil:'domcontentloaded'});assert.ok(response.ok(),response.status());
+  await t.waitForFunction(()=>typeof OFFLINE_CACHE!=='undefined'&&!!document.querySelector('.status11'),null,{timeout:120000});
+  const rel=await t.evaluate(()=>OFFLINE_CACHE);assert.equal(rel,expected,'live deploy did not match candidate');
+  await t.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
+  await t.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:180000});
+  await t.waitForFunction(async()=>!(await unavailable21()).length,null,{timeout:180000});
+  const inventory=await t.evaluate(()=>({release:OFFLINE_CACHE,count:OFFLINE_ASSETS.length,controller:!!navigator.serviceWorker.controller}));
+  console.log('PUBLIC ONLINE AND CACHE READY',JSON.stringify(inventory));assert.ok(inventory.count>=700);
+  await t.waitForFunction(()=>phase8==='retry',null,{timeout:30000});assert.ok(blockedSync>0);assert.deepEqual(await t.evaluate(()=>sync8.mine),[0,0,0]);console.log('PUBLIC sync outage handled without changing locally stored stars');
+  const files=['index.html','assets9.js','sw.js','weather96-scene.webp','weather96-correct.webp','count97-atlas.webp','box98-atlas.webp'];
+  for(const f of files){const actual=await (await fetch(url+f+'?verify98='+Date.now(),{cache:'no-store'})).arrayBuffer();const sha=crypto.createHash('sha256').update(Buffer.from(actual)).digest('hex');assert.equal(sha,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),f)}
+  console.log('PUBLIC seven exact published files match candidate');
+  // Block network in the isolated test browser. The cache continues to serve the HTTPS origin.
+  if(gate){await gate.disconnect();await ctx.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>false}));}else await ctx.setOffline(true);
+  await t.goto(url+'test22.html',{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>typeof win9==='function'&&win9.toString().includes('game.testPass=true')&&!!navigator.serviceWorker.controller,null,{timeout:90000});
+  assert.equal((await t.evaluate(()=>unavailable21())).length,0);
+  await t.evaluate(()=>{for(const el of [...document.querySelectorAll('body>section,body>aside'),...['diag','update','disk','step','info','versions'].map(x=>document.getElementById(x)).filter(Boolean)])el.style.display='none'});
+  await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=6;keep20('weather10',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('weather10');game.bank16[0]=pool20(catalog16.find(x=>x.id==='weather10')).find(q=>q.weather96);render()});
+  const i=await t.evaluate(()=>+ctx9.demo()[0].dataset.v);await t.locator('.weather96answer').nth(i).tap();assert.equal(await t.evaluate(()=>game.testPass),true);
+  await t.evaluate(()=>{state=defaults();state.lang='en';p().age=8;keep20('numKira',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('numKira');game.bank16[0]=pool20(catalog16.find(x=>x.id==='numKira')).find(q=>q.fact20==='quantity:698');render()});
+  for(const el of await t.locator('.count97stage [data-count-value]').all())await el.tap();
+  assert.equal(await t.locator('.count97tally').innerText(),'698');
+  const k=await t.evaluate(()=>+ctx9.demo()[0].dataset.v);await t.locator('.count97answer').nth(k).tap();assert.equal(await t.evaluate(()=>game.testPass),true);console.log('PUBLIC OFFLINE two real touch games passed',engine);
+
+  await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=3;keep20('box14',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('box14');game.bank16[0]=pool20(catalog16.find(x=>x.id==='box14')).find(q=>q.box98?.tag==='apple-each');render()});
+  const src=t.locator('.box98source');await src.tap();await src.tap();
+  assert.equal(await t.locator('.box98stage').getAttribute('data-ready'),'true');
+  const answer=await t.evaluate(()=>game.lastChoices17.indexOf(game.current17.right));await t.locator('.box98answer').nth(answer).tap();assert.equal(await t.evaluate(()=>game.testPass),true);console.log('PUBLIC OFFLINE practical lunch packing passed',engine);
+  await t.goto(url,{waitUntil:'domcontentloaded'});await t.waitForFunction(()=>!!document.querySelector('.status11.ok'),null,{timeout:120000});assert.equal((await t.evaluate(()=>unavailable21())).length,0);assert.deepEqual(errors,[]);
+  console.log('PUBLIC OFFLINE relaunch verified',engine)
+ }finally{await browser.close();gate?.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
