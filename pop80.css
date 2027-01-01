@@ -73,3 +73,9 @@
 @media(max-width:360px) and (orientation:portrait){.k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:108px}.pop80choice b{font-size:13px}.pop80bubble{height:calc(100% - 16px)}}
 @media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:clamp(94px,27dvh,155px)}.pop80bubble{max-height:95px}.pop80choice b{font-size:clamp(12px,2.2vw,17px)}}
 @media(prefers-reduced-motion:reduce){.pop80popped .pop80bubble{animation:none;opacity:0}.pop80popped .pop80burst{animation:none}}
+/* Preserve two-line Malaysian colour names and still show a large balloon in landscape. */
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:clamp(104px,30dvh,165px)}
+ .pop80bubble{height:calc(100% - 7px);min-height:42px;max-height:95px}
+ .pop80bubble em{height:6px}
+}
