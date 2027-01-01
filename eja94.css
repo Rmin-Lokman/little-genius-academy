@@ -29,3 +29,22 @@
  .k9.quest18:has(.eja94stage) .say9 span{font-size:17px;line-height:1.15}.k9.quest18:has(.eja94stage) .ask9 .host9{min-width:44px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.eja94complete .eja94scene,.k9.quest18 .eja94stage .letters20.eja94slots>span.in20{animation:none}}
+/* Reflow rather than shrink touch targets. The generic stage zoom is not used for this board. */
+.k9.quest18 .board9:has(.eja94stage){zoom:1!important}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .stage16.eja94stage{gap:4px}
+ .k9.quest18 .stage16.eja94stage .meter16{margin:0 auto;padding:2px 5px;font-size:15px}
+ .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(59vw,18dvh,155px)}
+ .k9.quest18 .eja94stage .letters20.eja94slots>span,.k9.quest18 .eja94stage .choices16.eja94keys>.answer16{width:46px;height:46px;min-width:46px;min-height:46px;font-size:26px}
+ .k9.quest18 .eja94stage .letters20.eja94slots,.k9.quest18 .eja94stage .choices16.eja94keys{gap:4px}
+ .eja94work{gap:5px}
+ .k9.quest18:has(.eja94stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.eja94stage) .say9{min-height:43px!important;padding:5px 7px!important;line-height:1.12!important}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.eja94stage{gap:4px 5px}
+ .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(34vw,calc(100dvh - 195px),220px)}
+ .k9.quest18 .eja94stage .letters20.eja94slots>span,.k9.quest18 .eja94stage .choices16.eja94keys>.answer16{width:46px;height:46px;min-width:46px;min-height:46px;font-size:26px}
+ .k9.quest18 .eja94stage .letters20.eja94slots,.k9.quest18 .eja94stage .choices16.eja94keys{gap:4px}
+ .k9.quest18 .eja94work{gap:5px}
+}
