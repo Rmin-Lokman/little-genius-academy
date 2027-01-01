@@ -48,3 +48,9 @@
 .k9.quest18 .stage16.odd110stage .odd110choice{min-width:0;width:100%;grid-template-columns:minmax(0,1fr);justify-items:center}
 .k9.quest18 .stage16.odd110stage .odd110choice b{display:block;min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere;white-space:normal}
 .k9.quest18 .stage16.odd110stage .odd110choice .odd110art{min-width:0;max-width:100%}
+
+@media(orientation:landscape) and (max-height:430px){
+ .k9.quest18 .stage16.odd110stage .odd49tile{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto;gap:3px;align-items:center}
+ .k9.quest18 .stage16.odd110stage .odd110answer{width:100%;min-width:0;align-self:stretch}
+ .k9.quest18 .stage16.odd110stage .odd110hear{width:44px;min-width:44px;height:44px;min-height:44px}
+}
