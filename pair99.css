@@ -69,3 +69,8 @@
  .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:137px;min-height:125px}
  .pair99model{gap:2px}.pair99row{padding:1px;gap:1px}.pair99groupCount{height:17px;min-width:19px;font-size:15px}.unit10 .pair99block{height:15px}
 }
+
+@media(min-width:401px) and (min-height:621px){
+ .pair99blocks{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+ .k9.quest18 .stage16.pair99stage .answer16.pair99answer{height:clamp(205px,28dvh,285px)}
+}
