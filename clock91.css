@@ -92,3 +92,18 @@
  .c91stage:not([data-mode=set]) .c91answer{font-size:16px;padding:5px;min-height:44px}
  .c91stage:not([data-mode=set]) .c91listen{justify-self:center}
 }
+/* The title repeats the chosen game; on compact phones use that space for
+   an unscaled play area. Preserve every actual navigation/audio control. */
+@media(max-height:680px) and (orientation:portrait){
+ .k9.quest18:has(.c91stage) .bar9{display:flex;margin:0 auto 5px;justify-content:space-between;gap:5px}
+ .k9.quest18:has(.c91stage) .bar9>b{display:none}
+ .k9.quest18:has(.c91stage) .ask9{margin:3px auto 0;gap:5px}
+ .k9.quest18:has(.c91stage) .ask9 .host9{width:44px;min-width:44px;min-height:44px}
+ .k9.quest18:has(.c91stage) .ask9 .say9{font-size:17px;line-height:1.18;padding:5px 7px;min-height:44px}
+ .k9.quest18:has(.c91stage) .ask9 .say9 span{font-size:17px;line-height:1.18}
+ .k9.quest18:has(.c91stage) .stage16.c91stage .meter16{margin:5px auto 7px;padding-block:3px;font-size:16px}
+ .c91stage .c91ticket{white-space:normal;max-width:100%;box-sizing:border-box;font-size:16px;text-align:center;padding:4px 6px;overflow-wrap:anywhere}
+ .k9.quest18 .c91stage .c91choices .c91answer{min-height:48px;font-size:16px;line-height:1.18;padding:5px}
+ .k9.quest18 .c91stage .c91choices .c91confirm{min-height:48px;padding:4px}
+ .c91stage[data-mode=set] .c91hands button{min-height:48px}
+}
