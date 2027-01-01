@@ -92,3 +92,8 @@
 .weather96art[data-art="11"] .weather96measurement i+ i{height:78%;background:linear-gradient(#ffefd9 22%,#f6b66a 23%)}
 
 @media(max-width:360px) and (orientation:portrait){.k9.quest18 .weather96stage .weather96listen{width:60px;height:60px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,19dvh,175px)}}
+
+/* Generous speaker controls for compact portrait and landscape widths. */
+.k9.quest18 .weather96stage .weather96listen{width:62px;height:62px}
+@media(min-width:361px) and (max-width:430px) and (orientation:portrait){.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,23dvh,240px)}}
+@media(orientation:landscape) and (max-height:460px){.k9.quest18 .weather96stage .weather96listen{width:64px;height:64px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(43vw,calc(100dvh - 210px),280px)}}
