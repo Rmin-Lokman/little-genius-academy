@@ -1,0 +1,19 @@
+name: Word 87 100-round uniqueness and cross-language history
+on:
+  push:
+    branches: [prototype-word87]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/word87-build.cjs
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play087
+          node qa/word87.cjs
+          node qa/history38.mjs
+          node qa/score36.mjs
