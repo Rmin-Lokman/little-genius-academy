@@ -1,0 +1,101 @@
+{
+  "release": "lga-v11-play088",
+  "source": "5ba53d81f5383d170e18efe04b811ff4524c7e16",
+  "stats": {
+    "banks": 1534,
+    "raw": 612600,
+    "shortRaw": 800,
+    "shortPrompts": 1076,
+    "shortSpoken": 885,
+    "historyVerified": 1534,
+    "historyFail": 0,
+    "exactCrossGameCandidates": 105377,
+    "answerAmbiguityBanks": 0
+  },
+  "shortGames": 81,
+  "exactPromptGames": 16,
+  "byAge": {
+    "2": {
+      "banks": 42,
+      "rawShort": 42,
+      "promptShort": 42,
+      "spokenShort": 42,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 3
+    },
+    "3": {
+      "banks": 106,
+      "rawShort": 98,
+      "promptShort": 98,
+      "spokenShort": 98,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 11
+    },
+    "4": {
+      "banks": 152,
+      "rawShort": 116,
+      "promptShort": 120,
+      "spokenShort": 118,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 17
+    },
+    "5": {
+      "banks": 184,
+      "rawShort": 136,
+      "promptShort": 146,
+      "spokenShort": 138,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 17
+    },
+    "6": {
+      "banks": 202,
+      "rawShort": 122,
+      "promptShort": 144,
+      "spokenShort": 130,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 21
+    },
+    "7": {
+      "banks": 208,
+      "rawShort": 106,
+      "promptShort": 144,
+      "spokenShort": 114,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 21
+    },
+    "8": {
+      "banks": 212,
+      "rawShort": 68,
+      "promptShort": 128,
+      "spokenShort": 89,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 22
+    },
+    "9": {
+      "banks": 214,
+      "rawShort": 56,
+      "promptShort": 126,
+      "spokenShort": 77,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 22
+    },
+    "10": {
+      "banks": 214,
+      "rawShort": 56,
+      "promptShort": 128,
+      "spokenShort": 79,
+      "historyFail": 0,
+      "choiceIssues": 0,
+      "missingSpeech": 22
+    }
+  },
+  "gameCount": 107
+}
