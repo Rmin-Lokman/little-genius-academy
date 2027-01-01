@@ -1,0 +1,27 @@
+name: Semantic screening of active v109
+on:
+  push:
+    branches: [audit-semantic109]
+    paths:
+      - .github/workflows/semantic109-audit.yml
+      - qa/semantic109-report.cjs
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure all eligible age and language banks without enrichment
+        run: |
+          node qa/release-integrity.cjs lga-v11-play109
+          node qa/goal-audit66.cjs > "$RUNNER_TEMP/semantic109.log"
+          node qa/semantic109-report.cjs
+      - name: Preserve audit ledger on separate audit branch
+        run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clone/game-bank-v109-audit.csv clone/game-bank-v109-audit.md clone/game-bank-v109-summary.json
+          git commit -m "Record v109 actual age and bilingual inventory; semantic certification pending"
+          git push origin HEAD:refs/heads/audit-result-v109-${GITHUB_SHA:0:12}
