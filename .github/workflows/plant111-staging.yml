@@ -1,0 +1,38 @@
+name: "Plant111: Malaysian crop-use and plant-care scenes with 75 original illustrations"
+on:
+  push:
+    branches: [prototype-plant111]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/plant111-build.cjs
+          node qa/plant111-adapt.cjs
+          node --check plant111.js
+          node --check test22.js
+          node qa/release-integrity.cjs lga-v11-play111
+          node qa/plant43.cjs
+          node qa/plant111-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real touch, exact images, non-scoring hearing and offline speech
+        run: |
+          python3 qa/plant111-block.py >/tmp/plant111-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/plant111-offline.cjs ${{ matrix.engine }}
