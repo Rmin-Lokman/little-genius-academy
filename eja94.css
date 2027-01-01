@@ -48,3 +48,10 @@
  .k9.quest18 .eja94stage .letters20.eja94slots,.k9.quest18 .eja94stage .choices16.eja94keys{gap:4px}
  .k9.quest18 .eja94work{gap:5px}
 }
+
+@media(max-width:400px) and (max-height:700px) and (orientation:portrait){
+ .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(70vw,26dvh,225px)}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .eja94stage .sayWord20.eja94scene{--eja-size:min(59vw,17dvh,155px)}
+}

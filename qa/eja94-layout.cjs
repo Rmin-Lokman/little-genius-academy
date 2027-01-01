@@ -13,7 +13,7 @@ module.exports=async t=>{
     const root=ctx9.b.querySelector('.eja94stage'),scene=root.querySelector('.eja94scene'),slots=[...root.querySelectorAll('[data-t]')],keys=[...root.querySelectorAll('[data-v]')],key=identity17(m,q),g=game;
     const min=Math.min(...keys.concat(slots).map(e=>Math.min(rect(e).width,rect(e).height)));minTouch=Math.min(minTouch,min);minScene=Math.min(minScene,rect(scene).width);
     const clipped=[scene,...slots,...keys].filter(e=>rect(e).bottom>innerHeight+3||rect(e).right>innerWidth+3||rect(e).left<0);
-    if(clipped.length||min<44||rect(scene).width<75||document.documentElement.scrollWidth>innerWidth+3)fail.push([a,lang,q.word20,'layout',min,Math.round(rect(scene).width),Math.max(...clipped.map(e=>Math.round(rect(e).bottom))),innerHeight]);
+    if(clipped.length||min<44||rect(scene).width<75||document.documentElement.scrollWidth>innerWidth+3)fail.push([a,lang,q.word20,'layout',min,Math.round(rect(scene).width),Math.max(...clipped.map(e=>Math.round(rect(e).bottom))),innerHeight,Array.from((function*(e){while(e){yield [e.className,getComputedStyle(e).zoom,getComputedStyle(e).transform,e.clientHeight];e=e.parentElement}})(keys[0])).slice(0,9)]);
     if(q.eja94.art!==null&&scene.querySelector('[data-art]')?.dataset.art!==String(q.eja94.art))fail.push([a,lang,q.word20,'art']);
     if(a>=7&&voiceOn9()&&slots.some(x=>x.textContent))fail.push([a,lang,q.word20,'answer revealed']);
     scene.click();if(g.testPass||g.at16!==g.base17||ctx9.miss)fail.push([a,lang,q.word20,'listen scored']);
