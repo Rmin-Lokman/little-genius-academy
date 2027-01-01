@@ -1,0 +1,94 @@
+name: Integrated senses and body parts 75 candidate
+on:
+  push:
+    branches: [prototype-integrated75]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node qa/sense74-build.cjs
+          node qa/sense74-adapt.cjs
+          node qa/body75-build.cjs
+          node qa/body75-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node --check qa/answers35.cjs
+          node qa/shape72-check.cjs
+          node qa/blocks73-check.cjs
+          node qa/sense74-check.cjs
+          node qa/body75-check.cjs
+          node qa/puzzle68-check.cjs
+          node qa/memory70-generator.cjs
+          node qa/memory70-check.cjs
+          node qa/solid71-check.cjs
+          node qa/worker48.cjs
+          node qa/maze69-generator.cjs
+          node qa/maze69-check.cjs
+          node qa/release-integrity.cjs lga-v11-play075
+          node qa/semantic57-report.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/maze69"; cd "$RUNNER_TEMP/maze69"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Focused senses and body parts before the full offline suite
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 > /tmp/maze69-fast-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/sense74-fast.cjs ${{ matrix.engine }}
+          NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/body75-fast.cjs ${{ matrix.engine }}
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - name: Full offline checks
+        run: |
+          cp sw.js "$RUNNER_TEMP/maze69-pristine-sw.js"
+          node qa/quota37.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/maze69-http.log 2>&1 &
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/maze69/node_modules" node qa/offline.cjs ${{ matrix.engine }}
+      - name: Package materialized exact tested files
+        run: |
+          cp "$RUNNER_TEMP/maze69-pristine-sw.js" sw.js
+          node qa/worker48.cjs
+          tar -czf "$RUNNER_TEMP/maze69-materialized.tar.gz" assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maze69-material-${{ matrix.engine }}
+          path: ${{ runner.temp }}/maze69-materialized.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maze69-${{ matrix.engine }}
+          path: |
+            semantic57-report.json
+            lean56-speech-report.json
+          retention-days: 5
+  candidate:
+    needs: layout
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: maze69-material-webkit
+          path: ${{ runner.temp }}/deliver
+      - run: |
+          tar -xzf "$RUNNER_TEMP/deliver/maze69-materialized.tar.gz"
+          node qa/worker48.cjs
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js index.html test22.html test22.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git commit -m "Materialize release 75 exact tested candidate"
+          git push origin "HEAD:refs/heads/candidate-release75-${GITHUB_SHA:0:12}"

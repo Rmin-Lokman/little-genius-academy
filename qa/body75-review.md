@@ -1,0 +1,6 @@
+# Review: body labels and body parts working together
+25 original questions and 25 separate illustrated scenes. Distinct learning targets, single intended correct answer, Malaysian everyday contexts. Age 4–6: familiar actions and external body parts. Ages 7–10: internal anatomy and more complex functions. Some older questions use large choice text and speech rather than an anatomical distractor illustration.
+
+Reference checks: digestive anatomy and functions (https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works), kidney/bladder function (https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works), cartilage and tendons (https://medlineplus.gov/jointdisorders.html), diaphragm (https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing). Teaching models are stylised and not clinical diagrams. All activities should be played digitally; no requirement to perform a physical task.
+
+Curriculum: KPM KP2027 is beginning its transition in Year 1, including integrated Alam dan Manusia. Older or more advanced facts are enrichment, not asserted to be syllabus requirements. A Malaysian educator still needs to validate age-to-standard alignment. No claims of 500 unique questions in these two banks.
