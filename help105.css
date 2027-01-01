@@ -41,3 +41,13 @@
  .k9.quest18 .stage16.help105stage .help105choices{gap:5px}
  .help105tile{gap:3px}.help105choice{gap:3px}.help105choice b{font-size:14px;line-height:1.1}
 }
+
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18.fit29:has(.help105stage) #board9{flex:0 0 auto;height:auto;overflow:visible}
+ .k9.quest18.fit29 .board9 .stage16.help105stage{transform:none!important}
+ .k9.quest18 .stage16.help105stage .help105target{width:min(100%,140px)}
+ .help105roleart{width:min(100%,76px)}
+ .k9.quest18 .stage16.help105stage .answer16.help105answer{min-height:102px;padding:2px}
+ .k9.quest18 .help105hear{width:48px;height:48px;min-width:48px;min-height:48px}
+ .help105tile{gap:3px}.help105choice{gap:2px}.help105choice b{font-size:14px;line-height:1.05}
+}
