@@ -47,6 +47,7 @@ function clock91face(n,interactive=false){
 const clock91art=i=>i===14?'<span class="c91scene c91threeQuarter" data-art="14" aria-hidden="true"><i></i></span>':'<span class="c91scene" data-art="'+i+'" aria-hidden="true" style="background-image:url(./clock91-scenes-'+(i<16?'a':'b')+'.webp);background-position:'+((i%16)%4*100/3)+'% '+(Math.floor((i%16)/4)*100/3)+'%"></span>';
 let clock91Preload=null;
 function clock91warm(){
+ if(typeof warm92Start==='function'){warm92Start('jam');return}
  if(quality15||clock91Preload||typeof Image==='undefined')return;
  clock91Preload=['./clock91-scenes-a.webp','./clock91-scenes-b.webp'].map(src=>{const img=new Image();img.src=src;img.decode?.().catch(()=>{});return img})
 }
