@@ -46,3 +46,10 @@
  .k9.quest18 .stage16.pay101stage .pay101units{gap:4px}
  .k9.quest18 .pay101actions button,.k9.quest18 .stage16.pay101stage .answer16.pay101submit{min-height:66px}
 }
+
+/* Keep the complete BM label readable even on compact landscape displays. */
+@media(orientation:landscape) and (max-height:620px){
+ .pay101actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr)}
+ .k9.quest18 .pay101actions button{font-size:clamp(14px,2.15vw,18px);padding:4px 2px;white-space:normal;overflow-wrap:normal;line-height:1.05}
+ .k9.quest18 .stage16.pay101stage .answer16.pay101submit{font-size:clamp(17px,2.7vw,24px)}
+}
