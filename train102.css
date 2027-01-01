@@ -43,3 +43,21 @@
  .train102art{width:100%;max-width:60px}.train102vehicle>b,.train102rail[data-cars="3"] .train102vehicle>b,.train102yard[data-cars="3"] .train102vehicle>b{font-size:18px;line-height:1.1}
  .k9.quest18 .train102slot,.k9.quest18 .stage16.train102stage .train102choice{min-height:63px;padding:2px;height:auto}
 }
+
+/* Fit the whole train into compact screens in Safari as well as Chromium. */
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.train102stage){min-width:0;max-width:100%;overflow-x:clip}
+ .k9.quest18:has(.train102stage) .board9{min-width:0;width:100%;max-width:100%;gap:2px}
+ .k9.quest18:has(.train102stage) .say9{min-height:44px!important}
+ .k9.quest18 .stage16.train102stage{width:100%;max-width:570px;margin:0 auto;gap:3px}
+ .k9.quest18 .stage16.train102stage .meter16{margin:2px auto!important;padding:3px 8px;max-width:100%}
+ .k9.quest18 .train102board{width:100%;max-width:100%;gap:3px}
+ .train102direction{padding:2px 8px;font-size:14px;line-height:1}
+ .train102rail,.train102yard{gap:3px;padding:3px 2px}
+ .k9.quest18 .train102slot,.k9.quest18 .stage16.train102stage .train102choice{min-height:60px}
+ .train102art{max-width:53px}.train102vehicle{grid-template-columns:minmax(0,53px) auto}
+}
+@media(orientation:landscape) and (max-width:620px){
+ .k9.quest18 .stage16.train102stage{max-width:calc(100% - 8px)}
+ .train102vehicle>b{font-size:15px}
+}
