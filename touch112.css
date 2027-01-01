@@ -21,3 +21,16 @@
  .k9.quest18 .stage16.hot44stage .choices16.hot44board{grid-column:2;grid-row:1/3;align-self:start;margin:3px auto 12px}
 }
 @media(max-width:360px) and (orientation:portrait){.k9.quest18 .stage16.hot44stage .cue16 :is(.body44art,.art33,.pic9){width:73px!important;height:73px!important;max-height:73px}}
+
+/* Preserve 44px targets from the first painted frame. Keep essential navigation
+   and language/sound controls but remove the redundant game title on tight screens. */
+.k9.quest18 .stage16.hot44stage .choices16.hot44board .answer16.hot44point{animation:none!important;transform:none!important}
+@media(orientation:portrait) and (max-height:620px),(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.hot44stage) .bar9>b{display:none}
+ .k9.quest18:has(.hot44stage) .say9,.k9.quest18:has(.hot44stage) .say9 span{font-size:17px!important;line-height:1.1!important}
+ .k9.quest18:has(.hot44stage) .ask9 .host9{width:42px!important}
+ .k9.quest18 .stage16.hot44stage .meter16{font-size:15px;line-height:1.1;gap:4px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.hot44stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 9px}
+}

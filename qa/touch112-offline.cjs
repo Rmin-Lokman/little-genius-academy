@@ -36,7 +36,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),pw=require('pla
   await t.setViewportSize({width:320,height:568});
   for(const lang of ['ms','en']){
    const q=await t.evaluate(lang=>{state=defaults();state.lang=lang;p().age=3;keep20('badanSentuh',[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17('badanSentuh',true);const q=game.current17;return {key:identity17(catalog16.find(m=>m.id==='badanSentuh'),q),right:ctx9.demo()[0].getAttribute('data-v'),at:game.at16}},lang);
-   const bad=t.locator('.hot44point').filter({hasNot:t.locator('[data-v="'+q.right+'"]')});const opts=await t.locator('.hot44point').count();assert.ok(opts>=2);await t.locator('.hot44point:not([data-v="'+q.right+'"])').first().tap();assert.equal(await t.evaluate(()=>ctx9.miss),1);assert.equal(await t.evaluate(()=>game.at16),q.at);
+   const opts=await t.locator('.hot44point').count();assert.ok(opts>=2);await t.locator('.hot44point:not([data-v="'+q.right+'"])').first().tap();assert.equal(await t.evaluate(()=>ctx9.miss),1);assert.equal(await t.evaluate(()=>game.at16),q.at);
    await t.locator('.hot44point[data-v="'+q.right+'"]').tap();assert.equal(await t.evaluate(()=>game.at16),q.at+1);assert.ok(await t.evaluate(key=>reads20('badanSentuh').includes(key),q.key));
   }
   console.log('TOUCH112 realistic offline touch and history PASS',engine);
