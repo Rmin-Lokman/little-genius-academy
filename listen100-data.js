@@ -493,7 +493,7 @@ const listen100rows=[
     4,
     "first-aid",
     "peti pertolongan cemas|first-aid kit",
-    "Jika kamu terjatuh dan terluka, beritahu orang dewasa. Pilih peti yang menyimpan bahan pertolongan cemas.|If you fall and get hurt, tell an adult. Choose the case that holds first-aid supplies.",
+    "Terjatuh dan terluka? Minta orang dewasa ambil peti berisi pembalut luka.|Got hurt? Ask an adult for the kit with bandages.",
     [
       35,
       42
