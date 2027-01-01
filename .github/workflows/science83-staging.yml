@@ -1,0 +1,38 @@
+name: Fikir Sains original 3D questions
+on:
+  push:
+    branches: [prototype-science83]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/science83-build.cjs
+          node qa/science83-adapt.cjs
+          node qa/science65-check.cjs
+          node qa/science83-check.cjs
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play083
+          node --check test22.js
+          node --check qa/offline.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/science83"
+          cd "$RUNNER_TEMP/science83"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Check every new question on iPhone and iPad viewports
+        run: |
+          python3 -m http.server 8124 --bind 127.0.0.1 >/tmp/science83-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          NODE_PATH="$RUNNER_TEMP/science83/node_modules" node qa/science83-fast.cjs ${{ matrix.engine }}
