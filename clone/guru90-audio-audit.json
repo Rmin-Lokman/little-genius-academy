@@ -1,0 +1,91 @@
+{
+  "source": "user-approved generated teacher voice, seven requested lines; speech content/accent not listening-verified",
+  "bytes": 168692,
+  "sha256": "03fdd8001e994675c0482fd291a3293143134273780b9f44c2baa07b65b2d1a1",
+  "cues": [
+    {
+      "phrase": "Syabas! Kamu bijak.",
+      "start": 0.35,
+      "end": 2.65,
+      "ms": 2300,
+      "gain": 3.9957,
+      "peak": 0.70938,
+      "rms": 0.10634,
+      "active": 0.51288,
+      "mp3_sha256": "0f2fdf5d6a82cc25fe37156af4e0f6f1d6ef1c097d2a715a3bc62c1c3eb59517",
+      "pcm_sha256": "4d84948797c88755b1810c329cdfd5af5a6fc799bc4874601283152225580ea4"
+    },
+    {
+      "phrase": "Bagus mencuba. Lihat dan cuba lagi.",
+      "start": 5.02,
+      "end": 8.78,
+      "ms": 3760,
+      "gain": 4.0872,
+      "peak": 0.78543,
+      "rms": 0.10615,
+      "active": 0.6254,
+      "mp3_sha256": "aafdea0540e0f1562675c000485154432cbb6d4d430584dd9b3010eac2ce1ea2",
+      "pcm_sha256": "a27be00dd2c661db82a48fd7c353f0d3efa74556fcb449f51cf90e721ac87352"
+    },
+    {
+      "phrase": "Hampir betul! Cuba lagi.",
+      "start": 10.36,
+      "end": 13.08,
+      "ms": 2720,
+      "gain": 3.8265,
+      "peak": 0.56299,
+      "rms": 0.10604,
+      "active": 0.60241,
+      "mp3_sha256": "d74e98f85143814eeea3da2f30f8ca9cea610b0b576d385245c39f2b444451a4",
+      "pcm_sha256": "c35a024ccccc76a189d3070a5743a1095e49a9aa9ffd39887508e2384c30078e"
+    },
+    {
+      "phrase": "Tahniah! Awak sudah berjaya!",
+      "start": 14.95,
+      "end": 18.07,
+      "ms": 3120,
+      "gain": 3.87,
+      "peak": 0.6918,
+      "rms": 0.10608,
+      "active": 0.62078,
+      "mp3_sha256": "71417c49298d42ba30824b23d47f01d964a52cca9f351f065cd983c12be00cd4",
+      "pcm_sha256": "4cb6c9f9cecb355b9d50c147a38b6b4534b85d5c0c66aeabfa9eb19cf85245f9"
+    },
+    {
+      "phrase": "Hebatnya! Awak memang juara!",
+      "start": 20.05,
+      "end": 23.11,
+      "ms": 3060,
+      "gain": 4.2711,
+      "peak": 0.69025,
+      "rms": 0.10598,
+      "active": 0.64318,
+      "mp3_sha256": "a744b554df5e34821fbe6dfc48c26c8393e53c77bc0517524e44896a1a1746cd",
+      "pcm_sha256": "2a0d9aa297422a9317d4931f0b39d4bab1cf602d7255c27ffb4896d7b7153304"
+    },
+    {
+      "phrase": "Tahniah, anda bijak.",
+      "start": 24.92,
+      "end": 27.5,
+      "ms": 2580,
+      "gain": 4.0323,
+      "peak": 0.61646,
+      "rms": 0.10609,
+      "active": 0.56455,
+      "mp3_sha256": "769220a10f06d50ac6dabe6620a9c120df160cb0dc3e6d5c9561a773e59d4d47",
+      "pcm_sha256": "e91d7ebe48d8a1a882f46b4948146de53221862ddc2a0caf5b364ae676cac578"
+    },
+    {
+      "phrase": "Bagus! Teruskan usaha!",
+      "start": 29.5,
+      "end": 32.44,
+      "ms": 2940,
+      "gain": 2.8334,
+      "peak": 0.74881,
+      "rms": 0.10603,
+      "active": 0.62046,
+      "mp3_sha256": "cd8c820cecc84c3367f22512a08d9f44fa88da4612e4758ae7d6ccc4af2323c2",
+      "pcm_sha256": "dce72112dce5e4b6b8b4c863fcb104fdb036420612359432dd87f2665afc9f91"
+    }
+  ]
+}
