@@ -19,7 +19,7 @@ for(const enrich of [false,true])for(const lang of ['ms','en'])for(let a=2;a<=10
  const prior=science65prior(m),bank=book19(m).bank16,qs=bank.filter(q=>q.science65),expected=science65rows.filter(r=>r[0]===id&&r[1]<=a);
  assert.equal(qs.length,expected.length,id+' '+a+' '+lang);
  assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length,id+' '+a+' '+lang);
- assert.ok(bank.every(q=>q.science65),id);
+ assert.ok(bank.every(q=>q.science65||q.science83),id);
  for(const q of qs){
  const r=expected.find(x=>x[3]===q.science65.tag);assert.ok(r);assert.equal(q.science65.min,r[1]);assert.equal(q.science65.source,r[2]);assert.equal(q.voice[0],r[4]);assert.equal(prompt30(m,q),tx9(r[4]));
  assert.equal(option17(q,q.right)[0],r[5]);assert.equal(q.science65.why,r[8]);assert.equal(q.science65.side,r[7]);assert.equal(new Set(q.opts).size,2);

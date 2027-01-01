@@ -1,0 +1,81 @@
+.k9.quest18 .stage16.pop80stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:5px;min-height:0;max-height:none}
+.k9.quest18 .stage16.pop80stage .meter16{margin:3px auto;padding:3px 8px}
+.k9.quest18 .pop80board{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center;gap:9px;width:100%}
+.k9.quest18 .stage16.pop80stage .pop80target{display:grid;place-items:center;position:relative;padding:4px;margin:0;min-height:0;width:min(82vw,27dvh,320px);max-width:100%;aspect-ratio:1;border:4px solid #fff;border-radius:24px;background:#fff6df;box-shadow:0 5px #8aafad;overflow:hidden}
+.pop80art{display:block;width:100%;height:100%;aspect-ratio:1;background-image:url('./pop80-scene.webp');background-size:500% 500%;background-repeat:no-repeat;border-radius:16px}
+.k9.quest18 .stage16.pop80stage .choices16.pop80choices{display:grid;grid-template-columns:repeat(var(--pop-options),minmax(0,1fr));gap:8px;width:100%;max-width:760px;margin:0}
+.pop80tile{min-width:0;display:grid;justify-items:center;gap:5px;width:100%}
+.k9.quest18 .stage16.pop80stage .answer16.pop80answer{min-height:0;height:clamp(112px,20dvh,225px);width:100%;padding:4px 5px 6px;background:linear-gradient(145deg,#fff,#e8f8ff);border:3px solid #fff;border-radius:20px;box-shadow:0 5px #8caec9;color:#123d54;touch-action:none}
+.pop80choice{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;width:100%;height:100%;gap:3px}
+.pop80choice .pop80art{width:auto;height:auto;max-height:100%;max-width:100%;aspect-ratio:1;min-width:0;min-height:0;width:min(100%,12dvh,140px);border-radius:12px}
+.pop80choice b{font-size:clamp(14px,3.7vw,23px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center;color:#133c53;max-width:100%;overflow-wrap:break-word}
+.pop80words{grid-template-rows:1fr}
+.pop80words b{font-size:clamp(17px,4.6vw,30px);line-height:1.18}
+.k9.quest18 .pop80stage .pop80listen{display:grid;place-items:center;width:48px;height:48px;padding:10px;border:3px solid #fff;border-radius:50%;background:#c9f3ee;color:#155569;box-shadow:0 3px #6daea9}
+.k9.quest18 .pop80stage .pop80listen svg{width:100%;height:100%}
+.pop80check{position:absolute;right:5px;top:5px;background:#148d65;color:white;width:43px;height:43px;border-radius:50%;font-size:30px;font-weight:900;place-items:center}.pop80check:not([hidden]){display:grid}
+.pop80complete .pop80target{animation:pop80win .35s ease}
+@keyframes pop80win{45%{transform:scale(1.035)}}
+@media(max-width:360px){.pop80choice b{font-size:clamp(13px,3.6vw,17px)}.pop80words b{font-size:17px}.pop80choice .pop80art{width:min(100%,11dvh,110px)}.k9.quest18 .stage16.pop80stage .pop80target{width:min(78vw,24dvh,210px)}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.pop80stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.pop80stage) .say9{font-size:clamp(17px,2.9vw,22px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.pop80stage) .host9{width:46px!important}
+ .k9.quest18 .stage16.pop80stage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:3px 7px;align-items:center}
+ .k9.quest18 .pop80board{display:contents}
+ .k9.quest18 .stage16.pop80stage .meter16{grid-column:2;grid-row:1;width:min(98%,470px);margin:0!important;font-size:15px;align-self:start}
+ .k9.quest18 .stage16.pop80stage .pop80target{grid-column:1;grid-row:1/3;align-self:center;width:min(43vw,calc(100dvh - 173px),290px)}
+ .k9.quest18 .stage16.pop80stage .pop80choices{grid-column:2;grid-row:2;align-self:center}
+ .k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:clamp(100px,31dvh,165px)}
+ .k9.quest18 .pop80stage .pop80listen{width:48px;height:48px}
+ .pop80choice .pop80art{width:min(100%,16dvh,125px)}
+ .pop80choice b{font-size:clamp(13px,2.3vw,18px)}
+ .pop80words b{font-size:clamp(16px,2.8vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){.pop80complete .pop80target{animation:none}}
+/* Explicit square sizing avoids percentage-height collapse in WebKit grids. */
+.k9.quest18 .stage16.pop80stage .pop80target{--sense-size:min(82vw,27dvh,320px);width:var(--sense-size);height:var(--sense-size);aspect-ratio:auto}
+.pop80target>.pop80art{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);aspect-ratio:auto}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18:has(.pop80stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.pop80stage) .host9{width:44px!important}
+ .k9.quest18:has(.pop80stage) .say9{font-size:clamp(16px,5.3vw,19px)!important;line-height:1.13!important;min-height:43px!important;padding:5px 7px!important}
+ .k9.quest18 .stage16.pop80stage .pop80target{--sense-size:min(76vw,21dvh,190px)}
+ .k9.quest18 .pop80board{gap:6px}
+ .k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:108px}
+ .k9.quest18 .pop80stage .pop80listen{width:54px;height:54px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.pop80stage .pop80target{--sense-size:min(43vw,calc(100dvh - 172px),290px)}
+}
+/* Let a longer answer occupy its own row; shrink its picture, never cover text. */
+.pop80choice .pop80art{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:1}
+@media(max-width:360px) and (orientation:portrait){.pop80choice .pop80art{height:min(100%,61px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){.pop80choice .pop80art{height:min(100%,67px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.pop80stage) .say9{font-size:clamp(16px,2.5vw,20px)!important;line-height:1.1!important}
+ .k9.quest18 .stage16.pop80stage .pop80target{--sense-size:min(43vw,calc(100dvh - 198px),290px);--body-size:min(43vw,calc(100dvh - 198px),290px)}
+ .k9.quest18 .stage16.pop80stage .pop80answer{height:clamp(94px,27dvh,155px)}
+ .k9.quest18 .pop80stage .pop80listen{width:58px;height:58px}
+ .pop80choice .pop80art{height:min(100%,60px);width:auto}
+}
+.k9.quest18 .stage16.pop80stage .answer16.pop80answer{touch-action:manipulation;position:relative;height:clamp(116px,22dvh,245px)}
+.pop80choice{position:relative;grid-template-rows:minmax(0,1fr) auto}
+.pop80bubble{position:relative;display:block;height:calc(100% - 19px);max-width:78%;aspect-ratio:.88;min-height:37px;max-height:155px;transform:rotate(var(--tilt));border-radius:52% 52% 48% 48% / 44% 44% 57% 57%;background:radial-gradient(ellipse at 32% 25%,#fff9 0%,#fff3 22%,transparent 50%),linear-gradient(115deg,#ffffff2b,transparent 45%,#0003),var(--balloon);box-shadow:inset -3px -5px 8px #21303c32,0 4px 5px #28516c29;border:1px solid #38566a4a}
+.pop80bubble:before{content:'';position:absolute;width:13%;height:17%;left:14%;top:16%;border-radius:60%;background:#ffffffc8;transform:rotate(28deg)}
+.pop80bubble i{position:absolute;top:98%;left:42%;width:16%;height:10%;background:var(--balloon);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pop80bubble em{position:absolute;top:106%;left:49%;width:9%;height:18px;border-left:2px solid #557783;border-radius:0 0 0 7px;transform:rotate(12deg)}
+.pop80burst{display:none;position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);font-size:clamp(38px,8vw,64px);line-height:1;color:white;background:#128c5c;border:4px solid white;border-radius:50%;width:1.25em;height:1.25em;place-items:center;box-shadow:0 5px #74bda3}
+.pop80popped .pop80bubble{animation:pop80burst .37s ease-in forwards}.pop80popped .pop80burst{display:grid;animation:pop80check .4s ease both}
+@keyframes pop80burst{35%{transform:rotate(var(--tilt)) scale(1.18)}100%{transform:scale(.1);opacity:0}}
+@keyframes pop80check{0%,45%{opacity:0;transform:translate(-50%,-50%) scale(.45)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.pop80tick{position:absolute;right:5px;top:5px;background:#148d65;color:white;width:43px;height:43px;border-radius:50%;font-size:30px;font-weight:900;place-items:center}.pop80tick:not([hidden]){display:grid}
+@media(max-width:360px) and (orientation:portrait){.k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:108px}.pop80choice b{font-size:13px}.pop80bubble{height:calc(100% - 16px)}}
+@media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:clamp(94px,27dvh,155px)}.pop80bubble{max-height:95px}.pop80choice b{font-size:clamp(12px,2.2vw,17px)}}
+@media(prefers-reduced-motion:reduce){.pop80popped .pop80bubble{animation:none;opacity:0}.pop80popped .pop80burst{animation:none}}
+/* Preserve two-line Malaysian colour names and still show a large balloon in landscape. */
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.pop80stage .answer16.pop80answer{height:clamp(104px,30dvh,165px)}
+ .pop80bubble{height:calc(100% - 7px);min-height:42px;max-height:95px}
+ .pop80bubble em{height:6px}
+}

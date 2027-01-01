@@ -69,9 +69,26 @@ jobs:
       - run: node qa/jar76-check.cjs
       - run: node qa/wau77-check.cjs
       - run: node qa/foot78-check.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play081
+      - run: node qa/paint79-check.cjs
+      - run: node qa/pop80-check.cjs
+      - run: node qa/science83-check.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play083
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
+      - name: Verify embedded artwork despite blocked asset delivery
+        run: |
+          python3 qa/media83-block.py >/tmp/media83-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/media83-test.cjs ${{ matrix.engine }}
+      - name: Isolated exhaustive offline game interaction suites
+        run: |
+          for suite in jar76 wau77 paint79 pop80 science83; do
+            python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/isolated83-$suite.log 2>&1 &
+            PID=$!
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/isolated82.cjs ${{ matrix.engine }} "$suite"
+            wait "$PID" || true
+          done
       - run: node qa/quota37.cjs
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
