@@ -24,3 +24,18 @@
 @media(min-width:700px) and (min-height:660px){.k9.quest18 .stage16 .choices16.memory70board{width:min(72vw,56dvh,560px)}}
 @media(orientation:landscape) and (max-height:620px){.k9.quest18 .stage16.memory70stage{grid-template-columns:minmax(110px,.6fr) minmax(0,1.4fr);grid-template-rows:auto minmax(0,1fr);gap:4px}.k9.quest18 .stage16.memory70stage .meter16{grid-column:1/-1;margin:1px auto 3px}.memory70toolbar{grid-column:1;grid-row:2;flex-direction:column}.k9.quest18 .stage16 .choices16.memory70board{grid-column:2;grid-row:2;width:min(58vw,calc(65dvh * var(--memory-w) / var(--memory-h)),550px);gap:4px;padding:2px}.memory70listen{width:68px;height:68px}.memory70count{font-size:23px}.memory70card{border-radius:13px;border-width:2px}}
 @media(prefers-reduced-motion:reduce){.memory70back,.memory70front{transition:none}.memory70complete .memory70board{animation:none}}
+.k9.quest18 .stage16.memory70stage .memory70board .memory70card{border:3px solid white;border-radius:clamp(12px,3.2vw,26px);padding:0!important;box-shadow:0 4px #126073,0 7px 12px #1a536533;color:white;background:linear-gradient(155deg,#42b6b3,#177d91)}
+.k9.quest18 .stage16.memory70stage .memory70board .memory70open{background:#fff6de;box-shadow:0 4px #d59a49,0 7px 12px #1a536533}
+.k9.quest18 .stage16.memory70stage .memory70board .memory70matched{border-color:#60bc81;background:#e4ffe6;box-shadow:0 4px #449969}
+.k9.quest18 .stage16.memory70stage .memory70back{font-size:clamp(26px,7vw,52px);font-weight:900;color:#fff1a6}
+
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.memory70stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.memory70stage) .say9{font-size:clamp(18px,3vw,23px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.memory70stage) .host9{width:46px!important}
+ .k9.quest18 #board9:has(.memory70stage){zoom:1!important;justify-content:flex-start}
+ .k9.quest18 .stage16.memory70stage{grid-template-rows:auto auto;align-content:start;gap:2px;max-height:none}
+ .k9.quest18 .stage16.memory70stage .choices16.memory70board{width:min(58vw,calc((100dvh - 155px) * var(--memory-w) / var(--memory-h)),550px)}
+ .k9.quest18 .stage16.memory70stage .memory70board .memory70card{border-radius:13px;border-width:2px}
+ .memory70toolbar{align-self:center}
+}
