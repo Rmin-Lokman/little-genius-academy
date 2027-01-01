@@ -1,0 +1,9 @@
+# Release 65 — Fikir Sains candidate
+26 distinct original science activities, grouped by age 5–10. Reviewed first 25-card atlas manually; five cards were rejected because images did not match the question or portrayed unsuitable details. A six-card repair sheet replaced those five and added a temperature measurement question. Rephrased other questions to precisely match the actual pictures. 26 correct answer side positions compared visually; correct answer and explanation are bilingual. 
+The original large bank repeats a generic question stem, including shared senses templates. Retired those records for science, not counting them toward 500 unique questions. A short finite bank is intentional and honest; more distinct questions still needed. 
+Curriculum reference (KSSR Sains Semakan 2017, documents mirrored from KPM): 
+- https://asiemodel.net/wp-content/uploads/2022/08/08-DSKP-KSSR-Tahun-1-Sains-06122016.pdf (basic observation, classification, inference, measurements)
+- https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-3.pdf (themes, inquiry skills)
+- https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf (scientific process and inquiry)
+Age 5–6 introductory visual observations are enrichment; 7–10 draw on inquiry, materials, energy and measurement themes. No claim of official KPM approval or exhaustive current DSKP coverage. Design employs adult-supervised illustrated activities; no requirement to perform experiments with actual hazards. 
+QA: exact right alternatives, separate stems, unique question identity, two language packs, speech rationale, exhaustion, compact and landscape touch targets, actual drag tests. Physical iPhone/iPad testing pending.
