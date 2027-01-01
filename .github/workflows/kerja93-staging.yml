@@ -1,0 +1,36 @@
+name: Kerja93 Malaysian community role experiences
+on:
+  push:
+    branches: [prototype-kerja93]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize and validate
+        run: |
+          node qa/kerja93-build.cjs
+          node qa/kerja93-adapt.cjs
+          node --check test22.js
+          node --check kerja93.js
+          node qa/kerja93-check.cjs
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play093
+      - name: Install browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/check"; cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Test blocked artwork, offline role game, audio and real interaction
+        run: |
+          python3 qa/kerja93-block.py >/tmp/kerja93-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/kerja93-offline.cjs ${{ matrix.engine }}
