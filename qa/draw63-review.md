@@ -1,0 +1,3 @@
+# Draw 63 non-production prototype
+
+25 independent motor/geometry objectives for ages 3–10, each with an original 3D reference image, exact vector trace guide and individual persistent question identity. No generic hundreds of contour variants counted. The original image sheet was reviewed cell by cell; direction of triangular flag, lightning, leaf and fish outline reflected in the guide. Guides are stylized mathematical representations rather than traced proprietary art. Touch tracing and accessible sequential keyboard/tap completion are separate from choice-button selection. Pending visual browser, genuine pointer tracking, offline synthesis, layout and history QA. Do not publish until these pass.
