@@ -1,0 +1,62 @@
+name: "Count97 exact counting manipulatives and offline audio"
+on:
+  push:
+    branches: [prototype-count97]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Optimize original art and verify exact count bank
+        run: |
+          cat qa/count97-source/part-* > "$RUNNER_TEMP/count97-atlas.png"
+          command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
+          cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/count97-atlas.png" -o count97-atlas.webp
+          node --check count97.js
+          node qa/count97-build.cjs
+          node qa/count97-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/release-integrity.cjs lga-v11-play097
+          node qa/count97-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact manipulatives, layout, drag, history and actual offline speech
+        run: |
+          python3 qa/count97-block.py >/tmp/count97-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/count97-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: count97-webp-${{ matrix.engine }}
+          path: count97-atlas.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: count97-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add count97-atlas.webp
+          git commit -m "Materialize exact tested original counting art"
+          git push origin "HEAD:refs/heads/candidate-count97-${GITHUB_SHA:0:12}"
