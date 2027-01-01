@@ -1,0 +1,62 @@
+name: "Train102 number train ordering and offline audio"
+on:
+  push:
+    branches: [prototype-train102]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Optimize original train art and verify ordering bank
+        run: |
+          cat qa/train102-source/art.* > "$RUNNER_TEMP/train102-atlas.png"
+          command -v cwebp || (sudo apt-get update && sudo apt-get install -y webp)
+          cwebp -quiet -resize 1250 1250 -q 83 "$RUNNER_TEMP/train102-atlas.png" -o train102-atlas.webp
+          node --check train102.js
+          node qa/train102-build.cjs
+          node qa/train102-adapt.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/release-integrity.cjs lga-v11-play102
+          node qa/train102-check.cjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual train ordering, layout, drag, history and offline speech
+        run: |
+          python3 qa/train102-block.py >/tmp/train102-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/train102-offline.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: train102-webp-${{ matrix.engine }}
+          path: train102-atlas.webp
+          retention-days: 7
+  candidate:
+    needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: train102-webp-webkit
+          path: .
+      - run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add train102-atlas.webp
+          git commit -m "Materialize exact tested original train art"
+          git push origin "HEAD:refs/heads/candidate-train102-${GITHUB_SHA:0:12}"
