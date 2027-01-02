@@ -1,0 +1,16 @@
+name: Kitchen122 static question and order review
+on:
+  push:
+    branches: [checkpoint-kitchen122-code]
+permissions:
+  contents: read
+jobs:
+  content:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check kitchen122-data.js
+          node --check kitchen122.js
+          node qa/kitchen122-check.cjs
