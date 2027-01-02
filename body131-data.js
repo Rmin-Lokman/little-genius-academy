@@ -245,8 +245,8 @@ const body131rows=[
     "min": 10,
     "tag": "opposing-muscles",
     "display": "Bagaimana dua otot lengan bekerjasama?|How do two arm muscles work together?",
-    "prompt": "Dalam model siku yang dibengkokkan perlahan, apakah perubahan panjang yang berlaku pada dua otot utama lengan atas?|In this model of a slowly bending elbow, how do the two main upper-arm muscles change length?",
-    "answer": "Otot pembengkok memendek, otot pelurus memanjang|Flexor shortens and extensor lengthens",
+    "prompt": "Dalam model siku yang dibengkokkan, otot pembengkok berwarna merah dan otot pelurus berwarna biru. Bagaimana panjang kedua-dua otot berubah?|In the bending-elbow model, the flexor is red and the extensor is blue. How do the lengths of the two muscles change?",
+    "answer": "Merah memendek, biru memanjang|Red shortens, blue lengthens",
     "wrong": "Kedua-dua otot memendek|Both muscles shorten",
     "why": "Dua otot bekerja pada sisi berlainan sendi. Apabila siku membengkok, otot pembengkok memendek dan otot pelurus memanjang.|Two muscles act on opposite sides of the joint. During elbow flexion, the flexor shortens and the extensor lengthens."
   }
