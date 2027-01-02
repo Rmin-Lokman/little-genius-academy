@@ -1,4 +1,4 @@
-name: "Offline regression: Little Genius Academy v121"
+name: "Offline regression: Little Genius Academy v123"
 on:
   push:
     branches: [main]
@@ -22,11 +22,13 @@ jobs:
           node qa/pattern117-check.cjs
           node qa/route119-check.cjs
           node qa/work121-check.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
           node qa/voice104-check.cjs
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play121
+          node qa/release-integrity.cjs lga-v11-play123
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -112,11 +114,11 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node qa/wild88.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play121
+      - run: node qa/release-integrity.cjs lga-v11-play123
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: |
-          cp sw.js "$RUNNER_TEMP/pristine-v121-sw.js"
+          cp sw.js "$RUNNER_TEMP/pristine-v123-sw.js"
           node qa/quota37.cjs
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
@@ -124,7 +126,7 @@ jobs:
           TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | awk 'length($0)<4000 && $0 !~ /IMAGE_[A-Z0-9_]+ / {print; fflush()}'
       - name: Restore and verify exact service worker
         run: |
-          cp "$RUNNER_TEMP/pristine-v121-sw.js" sw.js
+          cp "$RUNNER_TEMP/pristine-v123-sw.js" sw.js
           node qa/worker48.cjs
           node qa/worker89-external.cjs
   new_focus:
@@ -143,11 +145,13 @@ jobs:
           node qa/pattern117-check.cjs
           node qa/route119-check.cjs
           node qa/work121-check.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
           node qa/voice104-check.cjs
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play121
+          node qa/release-integrity.cjs lga-v11-play123
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -171,6 +175,15 @@ jobs:
             TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
             wait "$PID" || true
           done
+      - name: Practical kitchen preparation, savings and actual offline voice
+        run: |
+          for suite in kitchen122 save123; do
+            python3 qa/$suite-block.py >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
   prior_focus:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -187,11 +200,13 @@ jobs:
           node qa/pattern117-check.cjs
           node qa/route119-check.cjs
           node qa/work121-check.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
           node qa/voice104-check.cjs
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play121
+          node qa/release-integrity.cjs lga-v11-play123
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
