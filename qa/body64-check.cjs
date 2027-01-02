@@ -19,7 +19,7 @@ for(const enrich of [false,true])for(const lang of ['ms','en'])for(let a=2;a<=10
  const prior=body64prior(m),bank=book19(m).bank16,qs=bank.filter(q=>q.body64),expected=body64rows.filter(r=>r[0]===id&&r[1]<=a);
  assert.equal(qs.length,expected.length,id+' '+a+' '+lang);
  assert.equal(new Set(bank.map(q=>identity17(m,q))).size,bank.length,id+' '+a+' '+lang);
- assert.ok(bank.every(q=>q.body64||(q.sense74&&q.sense74.min<=a&&sense74limited(m.id))||(q.sense86&&q.sense86.min<=a&&sense86limited(m.id))||(q.body75&&q.body75.min<=a&&body75limited(m.id))||body64allowed(m,q,a)),id);
+ assert.ok(bank.every(q=>q.body64||(q.sense74&&q.sense74.min<=a&&sense74limited(m.id))||(q.sense86&&q.sense86.min<=a&&sense86limited(m.id))||(q.sense124&&q.sense124.min<=a&&sense124limited(m.id))||(q.body75&&q.body75.min<=a&&body75limited(m.id))||body64allowed(m,q,a)),id);
  for(const q of qs){
  const r=expected.find(x=>x[3]===q.body64.tag);assert.ok(r);assert.equal(q.body64.min,r[1]);assert.equal(q.body64.source,r[2]);assert.equal(q.voice[0],r[4]);assert.equal(prompt30(m,q),tx9(r[4]));
  assert.equal(option17(q,q.right)[0],r[5]);assert.equal(q.body64.why,r[8]);assert.equal(q.body64.side,r[7]);assert.equal(new Set(q.opts).size,2);

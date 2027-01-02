@@ -1,0 +1,85 @@
+/* Large original discovery-board interactions. No external artwork or audio dependency. */
+.k9.quest18:has(.sense124stage) .board9{min-height:0;justify-content:flex-start;zoom:1!important}
+.k9.quest18.fit29:has(.sense124stage) .board9{height:auto;flex:0 0 auto;overflow:visible}
+.k9.quest18 .stage16.sense124stage{display:grid;grid-template-rows:auto auto;align-content:start;justify-items:center;gap:8px;width:100%;max-width:960px;min-width:0;padding:0;transform:none!important}
+.k9.quest18 .sense124stage .meter16{margin:2px auto!important;padding:3px 8px}
+.sense124board{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:12px;width:100%;max-width:900px;min-width:0}
+.k9.quest18 .sense124stage .sense124target{display:grid;position:relative;align-content:center;justify-items:center;width:min(100%,440px);min-width:0;min-height:0;gap:7px;padding:9px;border:4px solid #fff;border-radius:25px;background:linear-gradient(150deg,#eef4ff,#c5defa);color:#243f64;box-shadow:0 5px #829fcb;touch-action:manipulation;overflow:hidden}
+.sense124art{display:block;position:relative;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat;border-radius:14px;overflow:hidden}
+.sense124-scene{background-image:url(./sense124-cue.webp)}
+.sense124-right{background-image:url(./sense124-right.webp)}
+.sense124-wrong{background-image:url(./sense124-wrong.webp)}
+.sense124target>.sense124art{width:min(100%,190px,24dvh)}
+.sense124replay{position:absolute;right:7px;bottom:7px;display:grid;place-items:center;background:#fff;border-radius:12px;width:36px;height:36px;padding:5px;color:#176479}
+.k9.quest18 .sense124stage .choices16.sense124choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:680px;gap:10px;min-width:0;margin:0;padding:0}
+.sense124tile{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 48px;justify-items:center;gap:5px;min-width:0}
+.k9.quest18 .sense124stage .answer16.sense124answer{display:grid;place-items:center;min-width:0;width:100%;height:auto!important;min-height:110px;max-height:none;aspect-ratio:auto!important;margin:0;padding:6px;border:3px solid white;border-radius:18px;background:linear-gradient(145deg,#fff,#f1e5fc);color:#263953;box-shadow:0 4px #b7a2cd;touch-action:none;animation:none!important}
+.sense124face{display:grid;grid-template-rows:auto auto;justify-items:center;align-content:center;gap:6px;min-width:0;width:100%}
+.sense124face>.sense124art{width:min(100%,155px,20dvh)}
+.sense124face>b{font:850 clamp(15px,3.5vw,22px)/1.13 system-ui;max-width:100%;overflow-wrap:break-word;text-align:center}
+.k9.quest18 .sense124stage .choices16.sense124choices .sense124hear{display:grid;place-items:center;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;aspect-ratio:1!important;padding:8px;border:2px solid white;border-radius:14px;background:#d7f5fc;color:#205868;box-shadow:0 3px #86b6c8;touch-action:manipulation;margin:0}
+.sense124result{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;padding:10px;background:#e2f7ebed;border-radius:20px;z-index:2;color:#155f48;pointer-events:none}
+.sense124result[hidden]{display:none}
+.sense124result>.sense124art{width:min(70%,140px,19dvh)}
+.sense124result>b{font:900 clamp(24px,6vw,38px)/1.12 system-ui;text-align:center}
+.sense124result>span:not(.sense124art){font:850 clamp(18px,4.4vw,25px)/1.15 system-ui;text-align:center}
+.sense124complete .sense124target{animation:sense124pop .32s ease-out}@keyframes sense124pop{40%{transform:scale(1.035)}}
+@media(min-width:700px) and (orientation:portrait){
+ .sense124board{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+ .sense124target>.sense124art{width:min(100%,230px)}
+ .sense124face>.sense124art{width:min(100%,200px)}
+ .k9.quest18 .sense124stage .answer16.sense124answer{min-height:170px}
+}
+@media(max-width:400px) and (max-height:740px),(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.sense124stage) .bar9>b{display:none}
+ .k9.quest18:has(.sense124stage) .ask9{margin:0 0 2px!important}
+ .k9.quest18:has(.sense124stage) .ask9 .host9{width:42px!important}
+ .k9.quest18:has(.sense124stage) .say9,.k9.quest18:has(.sense124stage) .say9 span{font-size:17px!important;line-height:1.1!important}
+ .k9.quest18:has(.sense124stage) .say9{padding:4px 6px!important;min-height:44px!important}
+ .k9.quest18 .stage16.sense124stage{gap:5px}
+ .k9.quest18 .sense124stage .meter16{font-size:15px;margin:1px auto!important;padding:2px 5px;line-height:1.1}
+ .sense124board{gap:7px}
+ .k9.quest18 .sense124stage .sense124target{padding:5px;gap:4px;border-radius:16px}
+ .sense124target>.sense124art{width:min(100%,110px,20dvh)}
+ .sense124tile{grid-template-rows:minmax(0,1fr) 46px;gap:3px}
+ .k9.quest18 .sense124stage .answer16.sense124answer{min-height:95px;padding:4px;border-radius:14px}
+ .sense124face{gap:3px}.sense124face>.sense124art{width:min(100%,98px,18dvh);border-radius:9px}
+ .sense124face>b{font-size:15px;line-height:1.13}
+ .k9.quest18 .sense124stage .choices16.sense124choices .sense124hear{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.sense124stage{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto;align-items:center;gap:4px 10px}
+ .sense124board{display:contents}
+ .k9.quest18 .sense124stage .meter16{grid-column:1;grid-row:1;max-width:100%;width:max-content;display:flex;flex-wrap:wrap;gap:4px}
+ .k9.quest18 .sense124stage .meter16 .track18{display:none!important}
+ .k9.quest18 .sense124stage .sense124target{grid-column:1;grid-row:2;max-width:300px}
+ .sense124target>.sense124art{width:min(100%,135px,36dvh)}
+ .k9.quest18 .sense124stage .choices16.sense124choices{grid-column:2;grid-row:1/3;gap:6px}
+ .sense124face>.sense124art{width:min(100%,110px,28dvh)}
+ .sense124face>b{font-size:15px}
+}
+
+
+.sense124target:has(.sense124replay b){padding-bottom:43px}
+.sense124target:has(.sense124replay b) .sense124replay{left:8px;right:8px;width:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:7px;background:#165b88;color:#fff;border:2px solid white}
+.sense124replay b{font:850 15px/1 system-ui}
+.sense124replay svg{width:23px;height:23px}
+.sense124badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:50px;height:50px;padding:6px 12px;border:3px solid #fff;border-radius:16px;background:#1d557d;color:white;box-shadow:0 3px 7px #0b253c50;font:900 clamp(24px,6vw,42px)/1 system-ui;font-style:normal}
+.sense124target.sense124pulse{box-shadow:0 0 0 6px #fff4bd,0 5px #829fcb}
+.sense124playing .sense124replay{background:#247b68!important}
+.sense124complete .sense124replay{display:none}
+.sense124check{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:40px;height:40px;border:2px solid white;border-radius:50%;background:#177f61;font:900 29px/1 system-ui;color:white;z-index:3}
+.sense124check[hidden]{display:none}
+.sense124result{inset:auto auto 6px 6px;width:42%;aspect-ratio:1;padding:3px;border-radius:13px;background:white;box-shadow:0 3px 10px #123b6850}
+.sense124result>.sense124art{width:100%;height:100%;border-radius:10px}
+@media(orientation:landscape) and (max-height:620px){
+ .sense124target:has(.sense124replay b){padding-bottom:42px}
+ .sense124target:has(.sense124replay b)>.sense124art{width:min(100%,115px,30dvh)}
+ .sense124face>b{font-size:14px;line-height:1.12}
+}
+@media(prefers-reduced-motion:reduce){.sense124complete .sense124target{animation:none}}
+
+/* Three reviewed replacements correct a misleading window, speaking mouth, and food in the scene. */
+.sense124-scene[data-art="12"]{background-image:url(./sense124-correction.webp);background-size:200% 200%;background-position:0 0!important}
+.sense124-scene[data-art="15"]{background-image:url(./sense124-correction.webp);background-size:200% 200%;background-position:100% 0!important}
+.sense124-right[data-art="10"]{background-image:url(./sense124-correction.webp);background-size:200% 200%;background-position:0 100%!important}
