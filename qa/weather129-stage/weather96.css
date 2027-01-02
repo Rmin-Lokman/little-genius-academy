@@ -1,0 +1,112 @@
+.k9.quest18 .stage16.weather96stage{display:grid;grid-template-rows:auto auto;align-content:start;gap:5px;min-height:0;max-height:none}
+.k9.quest18 .stage16.weather96stage .meter16{margin:3px auto;padding:3px 8px}
+.k9.quest18 .weather96board{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center;gap:9px;width:100%}
+.k9.quest18 .stage16.weather96stage .weather96target{display:grid;place-items:center;position:relative;padding:4px;margin:0;min-height:0;width:min(82vw,27dvh,320px);max-width:100%;aspect-ratio:1;border:4px solid #fff;border-radius:24px;background:#fff6df;box-shadow:0 5px #8aafad;overflow:hidden}
+.weather96art{display:block;width:100%;height:100%;aspect-ratio:1;background-image:url('./weather96-scene.webp');background-size:500% 500%;background-repeat:no-repeat;border-radius:16px}
+.weather96optart{background-image:url('./weather96-correct.webp')}
+.weather96wrongart{background-image:url('./weather96-wrong.webp')}
+.k9.quest18 .stage16.weather96stage .choices16.weather96choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:760px;margin:0}
+.weather96tile{min-width:0;display:grid;justify-items:center;gap:5px;width:100%}
+.k9.quest18 .stage16.weather96stage .answer16.weather96answer{min-height:0;height:clamp(112px,20dvh,225px);width:100%;padding:4px 5px 6px;background:linear-gradient(145deg,#fff,#e8f8ff);border:3px solid #fff;border-radius:20px;box-shadow:0 5px #8caec9;color:#123d54;touch-action:none}
+.weather96choice{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;width:100%;height:100%;gap:3px}
+.weather96choice .weather96art{width:auto;height:auto;max-height:100%;max-width:100%;aspect-ratio:1;min-width:0;min-height:0;width:min(100%,12dvh,140px);border-radius:12px}
+.weather96choice b{font-size:clamp(14px,3.7vw,23px);font-weight:900;line-height:1.12;text-wrap:balance;text-align:center;color:#133c53;max-width:100%;overflow-wrap:break-word}
+.weather96words{grid-template-rows:1fr}
+.weather96words b{font-size:clamp(17px,4.6vw,30px);line-height:1.18}
+.k9.quest18 .weather96stage .weather96listen{display:grid;place-items:center;width:48px;height:48px;padding:10px;border:3px solid #fff;border-radius:50%;background:#c9f3ee;color:#155569;box-shadow:0 3px #6daea9}
+.k9.quest18 .weather96stage .weather96listen svg{width:100%;height:100%}
+.weather96check{position:absolute;right:5px;top:5px;background:#148d65;color:white;width:43px;height:43px;border-radius:50%;font-size:30px;font-weight:900;place-items:center}.weather96check:not([hidden]){display:grid}
+.weather96complete .weather96target{animation:weather96win .35s ease}
+@keyframes weather96win{45%{transform:scale(1.035)}}
+@media(max-width:360px){.weather96choice b{font-size:clamp(13px,3.6vw,17px)}.weather96words b{font-size:17px}.weather96choice .weather96art{width:min(100%,11dvh,110px)}.k9.quest18 .stage16.weather96stage .weather96target{width:min(78vw,24dvh,210px)}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.weather96stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.weather96stage) .say9{font-size:clamp(17px,2.9vw,22px)!important;line-height:1.1!important;min-height:46px!important;padding:4px 9px!important}
+ .k9.quest18:has(.weather96stage) .host9{width:46px!important}
+ .k9.quest18 .stage16.weather96stage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:3px 7px;align-items:center}
+ .k9.quest18 .weather96board{display:contents}
+ .k9.quest18 .stage16.weather96stage .meter16{grid-column:2;grid-row:1;width:min(98%,470px);margin:0!important;font-size:15px;align-self:start}
+ .k9.quest18 .stage16.weather96stage .weather96target{grid-column:1;grid-row:1/3;align-self:center;width:min(43vw,calc(100dvh - 173px),290px)}
+ .k9.quest18 .stage16.weather96stage .weather96choices{grid-column:2;grid-row:2;align-self:center}
+ .k9.quest18 .stage16.weather96stage .answer16.weather96answer{height:clamp(100px,31dvh,165px)}
+ .k9.quest18 .weather96stage .weather96listen{width:48px;height:48px}
+ .weather96choice .weather96art{width:min(100%,16dvh,125px)}
+ .weather96choice b{font-size:clamp(13px,2.3vw,18px)}
+ .weather96words b{font-size:clamp(16px,2.8vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){.weather96complete .weather96target{animation:none}}
+/* Explicit square sizing avoids percentage-height collapse in WebKit grids. */
+.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(82vw,27dvh,320px);width:var(--sense-size);height:var(--sense-size);aspect-ratio:auto}
+.weather96target>.weather96art{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);aspect-ratio:auto}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18:has(.weather96stage) .ask9{margin:0 0 3px!important}
+ .k9.quest18:has(.weather96stage) .host9{width:44px!important}
+ .k9.quest18:has(.weather96stage) .say9{font-size:clamp(16px,5.3vw,19px)!important;line-height:1.13!important;min-height:43px!important;padding:5px 7px!important}
+ .k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,21dvh,190px)}
+ .k9.quest18 .weather96board{gap:6px}
+ .k9.quest18 .stage16.weather96stage .answer16.weather96answer{height:108px}
+ .k9.quest18 .weather96stage .weather96listen{width:54px;height:54px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(43vw,calc(100dvh - 172px),290px)}
+}
+/* Let a longer answer occupy its own row; shrink its picture, never cover text. */
+.weather96choice .weather96art{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:1}
+@media(max-width:360px) and (orientation:portrait){.weather96choice .weather96art{height:min(100%,61px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){.weather96choice .weather96art{height:min(100%,67px);width:auto;max-width:100%}}
+@media(orientation:landscape) and (max-height:620px){
+ .k9.quest18:has(.weather96stage) .say9{font-size:clamp(16px,2.5vw,20px)!important;line-height:1.1!important}
+ .k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(43vw,calc(100dvh - 198px),290px);--body-size:min(43vw,calc(100dvh - 198px),290px)}
+ .k9.quest18 .stage16.weather96stage .weather96answer{height:clamp(94px,27dvh,155px)}
+ .k9.quest18 .weather96stage .weather96listen{width:58px;height:58px}
+ .weather96choice .weather96art{height:min(100%,60px);width:auto}
+}
+
+/* On correct selection, the packed item becomes a visible token on the scene. */
+.weather96result{display:none;position:absolute;left:5px;bottom:5px;width:42%;height:42%;background:#fff;border:3px solid #fff;border-radius:13px;box-shadow:0 4px 9px #16375058;z-index:2}.weather96result:not([hidden]){display:block;animation:weather96drop .38s cubic-bezier(.21,.82,.36,1.2)}.weather96result>.weather96art{width:100%;height:100%;border-radius:9px}.weather96check{z-index:3}@keyframes weather96drop{0%{transform:translateY(25%) scale(.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.weather96result:not([hidden]){animation:none}}
+
+@media(max-width:360px) and (orientation:portrait),(max-height:460px) and (orientation:landscape){
+ .k9.quest18:has(.weather96stage) .bar9{display:flex;justify-content:space-between;margin:0 auto 4px;gap:5px}
+ .k9.quest18:has(.weather96stage) .bar9>b{display:none}
+ .k9.quest18:has(.weather96stage) .say9 span{font-size:17px;line-height:1.15}
+ .k9.quest18:has(.weather96stage) .ask9 .host9{min-width:44px;min-height:44px}
+}
+
+/* Exact instrument comparisons and compass indicators; never use invented gauge labels. */
+.weather96measure,.weather96number,.weather96direction{display:grid;place-items:center;background:linear-gradient(150deg,#ddf9ff,#7ccfdb);position:relative}
+.weather96measurement{display:flex;align-items:end;justify-content:center;gap:9px;width:100%;height:100%;padding:9px}
+.weather96measurement i{display:grid;place-items:center;height:75%;width:45%;border:3px solid white;border-radius:12px;background:linear-gradient(#e4f9ff 38%,#62bad0 39%);box-shadow:0 4px #4b9aaf;color:#113c5b;font-size:clamp(15px,3.5vw,22px);font-weight:900;font-style:normal}
+.weather96measurement i+ i{height:48%;background:linear-gradient(#e4f9ff 30%,#62bad0 31%)}
+.weather96number strong{font-size:clamp(19px,5vw,34px);font-weight:900;color:#153c54;line-height:1;text-shadow:0 2px white}
+.weather96compass{width:100%;height:100%;display:flex;align-items:center;justify-content:space-around;position:relative;background:linear-gradient(#84dbf9 50%,#92c879 51%);border-radius:12px}
+.weather96compass b{z-index:1;color:#153c54;background:#fffce0;border-radius:8px;padding:2px;font-size:15px}
+.weather96compass i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#14526c;font-size:38px;font-weight:900}
+.weather96compass .sunEast::before,.weather96compass .sunWest::before{content:'';position:absolute;top:14%;width:30%;aspect-ratio:1;background:#ffcf4f;border:2px solid #fff5bc;border-radius:50%;box-shadow:0 0 9px #ffd86b}
+.weather96compass .sunEast::before{right:12%}.weather96compass .sunWest::before{left:12%}
+.weather96target.weather96preview{animation:weather96observe .65s ease}
+.weather96target.weather96preview[data-observation="gutter"]::after,.weather96target.weather96preview[data-observation="drizzle"]::after,.weather96target.weather96preview[data-observation="soil-erosion"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 20px,#dbfbff99 21px 23px,transparent 24px 39px);animation:weather96rain .45s linear 2}
+@keyframes weather96observe{50%{box-shadow:0 5px #8aafad,0 0 0 5px #90e8cc}}
+@keyframes weather96rain{to{transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.weather96target.weather96preview,.weather96target.weather96preview::after{animation:none!important}}
+.weather96art[data-art="11"] .weather96measurement i:first-child{height:57%;background:linear-gradient(#ffefd9 30%,#f6b66a 31%)}
+.weather96art[data-art="11"] .weather96measurement i+ i{height:78%;background:linear-gradient(#ffefd9 22%,#f6b66a 23%)}
+
+@media(max-width:360px) and (orientation:portrait){.k9.quest18 .weather96stage .weather96listen{width:60px;height:60px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,19dvh,175px)}}
+
+/* Generous speaker controls for compact portrait and landscape widths. */
+.k9.quest18 .weather96stage .weather96listen{width:62px;height:62px}
+@media(min-width:361px) and (max-width:430px) and (orientation:portrait){.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(76vw,23dvh,240px)}}
+@media(orientation:landscape) and (max-height:460px){.k9.quest18 .weather96stage .weather96listen{width:64px;height:64px}.k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(43vw,calc(100dvh - 210px),280px)}}
+
+/* The numeral itself is the illustration: one large precise value, not duplicated text. */
+.weather96choice.weather96mathchoice{display:grid;grid-template-rows:1fr;align-items:stretch;justify-items:stretch}
+.weather96choice.weather96mathchoice>.weather96art{width:100%;height:100%;min-height:46px;max-width:none;max-height:none;aspect-ratio:auto;display:grid;place-items:center;font-size:clamp(23px,4.6vw,42px);white-space:nowrap;line-height:1.1;border:2px solid #e7fcff}
+
+/* Equal optical crop removes accidental atlas gutters from BOTH answer sets. */
+.weather96optart,.weather96wrongart{background-size:600% 600%;}
+@media(min-width:700px) and (min-height:700px){
+ .k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(36vw,29dvh,315px)}
+ .k9.quest18 .stage16.weather96stage .answer16.weather96answer{height:clamp(180px,24dvh,255px)}
+ .k9.quest18 .stage16.weather96stage .weather96choices{gap:14px}
+ .weather96choice b{font-size:clamp(18px,2.8vw,25px)}
+}

@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof lantern127English==="undefined"?[]:lantern127English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof lantern127English==='undefined'?[]:lantern127English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.lantern127){const r=q.lantern127;check(m,q,'new-lantern-reviewed-rule',lantern127limited(m.id)&&q.right===q.opts[0]&&option17(q,q.right)[0]===r.answer&&q.right.includes('data-art=\"'+r.i+'\"')&&new Set(q.opts).size===2&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const lantern127Match=result.match(/Lantern127 English (\\d+) \\/ (\\d+)/);assert.ok(lantern127Match&&+lantern127Match[1]===+lantern127Match[2]&&+lantern127Match[1]===await t.evaluate(()=>lantern127English.size));assert.match(result,/vehicles 500/);');

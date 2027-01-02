@@ -1,0 +1,76 @@
+name: "Integrated v129: verified lanterns, colour workshop, sensory, and weather UI"
+on:
+  push:
+    branches: [prototype-integrated129]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrated_focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize all exact reviewed modules
+        run: |
+          node qa/kitchen122-build.cjs
+          node qa/kitchen122-adapt.cjs
+          node qa/save123-build.cjs
+          node qa/save123-adapt.cjs
+          node qa/sense124-build.cjs
+          node qa/sense124-adapt.cjs
+          node qa/layout125-build.cjs
+          node qa/lantern127-build.cjs
+          node qa/lantern127-adapt.cjs
+          node qa/match128-build.cjs
+          node qa/match128-adapt.cjs
+          cp qa/weather129-stage/weather96.js weather96.js
+          cp qa/weather129-stage/weather96.css weather96.css
+          node qa/weather129-build.cjs
+          node qa/lantern127-check.cjs
+          node qa/match128-check.cjs
+          node qa/weather96-check.cjs
+          node qa/colour61-check.cjs
+          node qa/colour58.cjs
+          node qa/sense124-check.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
+          node qa/visual33.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play129
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify all changed game families together, in actual offline relaunch
+        run: |
+          for suite in lantern127 match128 weather96; do
+            python3 qa/$suite-block.py >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
+      - name: Verify exact runtime and QA sources
+        run: |
+          node qa/worker48.cjs
+          node qa/release-integrity.cjs lga-v11-play129
+          tar -czf "$RUNNER_TEMP/v129-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js worker-media124.js worker-media127.js worker-media128.js weather96.js weather96.css qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v129-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v129-exact.tar.gz
+          retention-days: 7
