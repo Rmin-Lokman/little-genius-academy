@@ -101,3 +101,12 @@
 /* The numeral itself is the illustration: one large precise value, not duplicated text. */
 .weather96choice.weather96mathchoice{display:grid;grid-template-rows:1fr;align-items:stretch;justify-items:stretch}
 .weather96choice.weather96mathchoice>.weather96art{width:100%;height:100%;min-height:46px;max-width:none;max-height:none;aspect-ratio:auto;display:grid;place-items:center;font-size:clamp(23px,4.6vw,42px);white-space:nowrap;line-height:1.1;border:2px solid #e7fcff}
+
+/* Equal optical crop removes accidental atlas gutters from BOTH answer sets. */
+.weather96optart,.weather96wrongart{background-size:600% 600%;}
+@media(min-width:700px) and (min-height:700px){
+ .k9.quest18 .stage16.weather96stage .weather96target{--sense-size:min(36vw,29dvh,315px)}
+ .k9.quest18 .stage16.weather96stage .answer16.weather96answer{height:clamp(180px,24dvh,255px)}
+ .k9.quest18 .stage16.weather96stage .weather96choices{gap:14px}
+ .weather96choice b{font-size:clamp(18px,2.8vw,25px)}
+}

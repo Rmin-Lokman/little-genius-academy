@@ -1,0 +1,35 @@
+name: "Weather129: eliminate accidental answer framing and verify tablet layout"
+on:
+  push:
+    branches: [prototype-weather129]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/weather129-build.cjs
+          node --check weather96.js
+          node qa/weather96-check.cjs
+          node qa/release-integrity.cjs lga-v11-play129
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/weather96-block.py >/tmp/weather129-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/weather96-offline.cjs ${{ matrix.engine }}
