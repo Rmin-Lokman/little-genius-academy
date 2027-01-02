@@ -13,7 +13,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "school-need",
-  "display": "Utamakan keperluan sekolah.|Put school needs first.",
+  "display": "Pensel Aina sudah pendek. Apa yang dia perlukan?|Aina's pencil is too short. What does she need?",
   "prompt": "Pensel Aina sudah terlalu pendek untuk digunakan. Dia hanya boleh membeli satu barang. Pilih yang diperlukan untuk menulis di sekolah.|Aina's pencil is too short to use. She can buy just one item. Choose what she needs for writing at school.",
   "answer": "Pensel baharu|New pencil",
   "wrong": "Mainan kereta|Toy car",
@@ -23,7 +23,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "found-money",
-  "display": "Wang yang dijumpai bukan milik kita.|Found money is not ours.",
+  "display": "Jumpa wang di sekolah. Apa perlu dibuat?|Found money at school. What should you do?",
   "prompt": "Kamu menjumpai duit di bawah meja sekolah dan tidak tahu pemiliknya. Apakah tindakan yang patut dibuat?|You find money under a school desk and do not know the owner. What should you do?",
   "answer": "Serahkan kepada guru|Hand it to a teacher",
   "wrong": "Masukkan ke tabung sendiri|Put it in your own jar",
@@ -33,7 +33,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "wait-goal",
-  "display": "Cukupkan simpanan dahulu.|Save until you have enough.",
+  "display": "Tabung Umar belum cukup. Apa rancangannya?|Umar has not saved enough. What should he plan?",
   "prompt": "Tabung Umar belum cukup untuk membeli buku cerita yang diingini. Dia tidak perlu membelinya hari ini. Apakah rancangan yang sesuai?|Umar has not saved enough for the storybook he wants. He does not need to buy it today. What is a suitable plan?",
   "answer": "Simpan lagi dan tunggu|Save more and wait",
   "wrong": "Ambil wang orang lain|Take someone else's money",
@@ -43,7 +43,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "ask-first",
-  "display": "Minta izin sebelum membeli.|Ask permission before buying.",
+  "display": "Penjaja tidak dikenali menawarkan mainan. Apa langkah selamat?|A stranger offers a toy. What's a safe step?",
   "prompt": "Seorang penjaja yang tidak dikenali menawarkan mainan kepada kamu di luar sekolah. Kamu ada wang simpanan. Apakah langkah selamat?|An unfamiliar seller offers you a toy outside school. You have savings. What is the safe step?",
   "answer": "Tanya penjaga dahulu|Ask your caregiver first",
   "wrong": "Berikan wang terus|Hand over money immediately",
@@ -53,7 +53,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "price-sign",
-  "display": "Cari tanda harga.|Find the price sign.",
+  "display": "Bagaimana tahu harga pembaris?|How can you find the ruler's price?",
   "prompt": "Di koperasi sekolah, kamu mahu tahu harga pembaris sebelum membeli. Apakah yang perlu dilihat?|At the school shop, you want to know a ruler's price before buying. What should you look at?",
   "answer": "Tanda harga|Price tag",
   "wrong": "Hiasan kedai|Shop decoration",
@@ -63,7 +63,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "saving-log",
-  "display": "Catat simpanan hari ini.|Record today's savings.",
+  "display": "Bagaimana ingat simpanan hari ini?|How can you remember today's savings?",
   "prompt": "Ayah membantu kamu memasukkan satu ringgit ke tabung. Apakah yang membantu kamu ingat bahawa kamu sudah menyimpan hari ini?|Dad helps you put one ringgit into the jar. What helps you remember that you saved today?",
   "answer": "Tanda pada carta simpanan|Mark the savings chart",
   "wrong": "Biarkan tanpa catatan|Leave it unrecorded",
@@ -73,7 +73,7 @@ const save123rows=[
  {
   "min": 6,
   "tag": "separate-wallet",
-  "display": "Asingkan duit belanja dan simpanan.|Separate spending money and savings.",
+  "display": "Bagaimana asingkan belanja dan simpanan?|How can you keep spending and savings separate?",
   "prompt": "Kamu mempunyai duit belanja sekolah dan duit yang mahu disimpan. Pilih cara supaya kedua-duanya tidak bercampur.|You have school spending money and money to save. Choose a way to keep them separate.",
   "answer": "Dua bekas berasingan|Two separate containers",
   "wrong": "Campur semuanya|Mix it all together",
@@ -83,7 +83,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "compare-price",
-  "display": "Bandingkan harga pembaris.|Compare ruler prices.",
+  "display": "Pembaris RM4 atau RM6. Mana lebih murah?|RM4 or RM6 ruler. Which costs less?",
   "prompt": "Dua pembaris sama saiz dan kualiti berharga empat ringgit dan enam ringgit. Yang manakah menggunakan wang kurang?|Two rulers of the same size and quality cost four ringgit and six ringgit. Which uses less money?",
   "answer": "RM4|RM4",
   "wrong": "RM6|RM6",
@@ -93,7 +93,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "afford-exact",
-  "display": "Semak sama ada wang mencukupi.|Check whether there is enough money.",
+  "display": "Ada RM5, buku RM5. Cukupkah?|You have RM5. Book RM5. Enough?",
   "prompt": "Kamu ada lima ringgit. Buku latihan berharga lima ringgit. Bolehkah kamu membayarnya dengan jumlah yang tepat?|You have five ringgit. An exercise book costs five ringgit. Can you pay with exactly that amount?",
   "answer": "Ya, cukup tepat|Yes, exactly enough",
   "wrong": "Tidak, masih kurang|No, not enough",
@@ -103,7 +103,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "two-item-budget",
-  "display": "Pilih barang dalam bajet.|Choose items within the budget.",
+  "display": "Bajet RM7: buku RM4, pemadam RM2, pelekat RM3. Pilih.|Budget RM7: book RM4, eraser RM2, stickers RM3. Choose.",
   "prompt": "Wang belanja ialah tujuh ringgit. Buku berharga empat ringgit dan pemadam dua ringgit. Pelekat tambahan berharga tiga ringgit. Pilih barang yang boleh dibeli tanpa melebihi bajet.|Your budget is seven ringgit. A book costs four ringgit and an eraser costs two. Extra stickers cost three. Choose the items you can buy without going over budget.",
   "answer": "Buku dan pemadam|Book and eraser",
   "wrong": "Buku, pemadam dan pelekat|Book, eraser and stickers",
@@ -113,7 +113,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "source-money",
-  "display": "Kenal sumber wang izin keluarga.|Recognise allowed sources of money.",
+  "display": "Wang manakah boleh kamu simpan?|Which money may you save?",
   "prompt": "Ibu memberikan wang saku yang dibenarkan. Kamu mahu mula menyimpan. Wang manakah boleh dimasukkan ke tabung sendiri?|Mum gives you permitted pocket money. You want to start saving. Which money can go into your own jar?",
   "answer": "Wang saku sendiri|Your own pocket money",
   "wrong": "Duit dari dompet rakan|Money from a friend's wallet",
@@ -123,7 +123,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "three-days",
-  "display": "Kira jumlah simpanan tiga hari.|Add three days of savings.",
+  "display": "Isnin RM2, Selasa RM1, Rabu RM2. Jumlah?|Mon RM2, Tue RM1, Wed RM2. Total?",
   "prompt": "Pada Isnin kamu simpan dua ringgit, Selasa satu ringgit dan Rabu dua ringgit. Berapakah jumlahnya?|On Monday you save two ringgit, Tuesday one ringgit and Wednesday two ringgit. How much have you saved?",
   "answer": "RM5|RM5",
   "wrong": "RM3|RM3",
@@ -133,7 +133,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "correct-receipt",
-  "display": "Semak jumlah pada resit.|Check the receipt total.",
+  "display": "Pemadam RM2, pensel RM3. Jumlah resit?|Eraser RM2, pencil RM3. Receipt total?",
   "prompt": "Kamu dan penjaga membeli pemadam dua ringgit dan pensel tiga ringgit. Resit yang manakah mempunyai jumlah betul?|You and your caregiver buy a two-ringgit eraser and a three-ringgit pencil. Which receipt has the correct total?",
   "answer": "RM5|RM5",
   "wrong": "RM6|RM6",
@@ -143,7 +143,7 @@ const save123rows=[
  {
   "min": 7,
   "tag": "save-part",
-  "display": "Simpan sebahagian, guna sebahagian.|Save some, spend some.",
+  "display": "Ada RM6, belanja RM3. Simpan berapa?|Have RM6, spend RM3. Save how much?",
   "prompt": "Kamu ada enam ringgit. Penjaga benarkan tiga ringgit untuk membeli makanan. Kamu mahu menyimpan baki. Berapakah wang yang masuk ke tabung?|You have six ringgit. Your caregiver allows three ringgit for food. You want to save the rest. How much goes into the jar?",
   "answer": "RM3|RM3",
   "wrong": "RM6|RM6",
@@ -153,7 +153,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "recheck-item",
-  "display": "Semak barang pada resit.|Check the items on the receipt.",
+  "display": "Resit ada mainan yang tidak dibeli. Apa perlu dibuat?|Receipt lists an unbought toy. What should you do?",
   "prompt": "Kamu hanya membeli sebuah buku, tetapi resit menyenaraikan buku dan mainan. Apakah langkah yang sesuai bersama penjaga?|You bought only a book, but the receipt lists a book and a toy. What should you do with your caregiver?",
   "answer": "Minta juruwang semak resit|Ask the cashier to check",
   "wrong": "Bayar tanpa menyemak|Pay without checking",
@@ -163,7 +163,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "compare-offer",
-  "display": "Bandingkan harga sebenar.|Compare actual prices.",
+  "display": "Kedai A RM8, B RM7. Mana lebih murah?|Shop A RM8, B RM7. Which costs less?",
   "prompt": "Dua kedai menjual botol air yang sama. Kedai A berharga lapan ringgit selepas diskaun; Kedai B tujuh ringgit tanpa diskaun. Di mana harga lebih rendah?|Two shops sell the same water bottle. Shop A costs eight ringgit after discount; Shop B seven with no discount. Which price is lower?",
   "answer": "Kedai B, RM7|Shop B, RM7",
   "wrong": "Kedai A, RM8|Shop A, RM8",
@@ -173,7 +173,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "repair-or-buy",
-  "display": "Gunakan semula barang yang masih baik.|Reuse an item that is still good.",
+  "display": "Rantai beg rosak, beg masih elok. Apa pilihanmu?|Bag zip is broken, bag is fine. What should you choose?",
   "prompt": "Beg sekolah masih elok, hanya rantainya perlu dibetulkan oleh orang dewasa. Kamu mahu mengurangkan pembaziran dan menyimpan wang. Apakah pilihan yang sesuai?|Your school bag is still good; only its zip needs an adult's help to repair. You want to reduce waste and save money. What is a suitable choice?",
   "answer": "Baiki beg jika boleh|Repair the bag if possible",
   "wrong": "Buang dan beli baharu|Throw it away and buy new",
@@ -183,7 +183,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "reserve-fare",
-  "display": "Asingkan wang tambang dahulu.|Set aside fare money first.",
+  "display": "Ada RM12, tambang RM4. Apa dahulu?|Have RM12, fare RM4. What comes first?",
   "prompt": "Kamu ada dua belas ringgit. Penjaga meminta kamu menyimpan empat ringgit untuk tambang pulang. Apakah yang perlu dibuat sebelum memilih barang lain?|You have twelve ringgit. Your caregiver asks you to reserve four ringgit for the journey home. What should you do before choosing other items?",
   "answer": "Asingkan RM4 untuk tambang|Set aside RM4 for fare",
   "wrong": "Belanja semua RM12|Spend all RM12",
@@ -193,7 +193,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "verified-donation",
-  "display": "Pilih saluran derma yang diketahui.|Choose a known donation channel.",
+  "display": "Derma sekolah atau permintaan orang asing. Mana selamat?|School charity or stranger's request. Which is safer?",
   "prompt": "Kamu mahu membantu tabung kebajikan sekolah. Seorang yang tidak dikenali juga meminta wang dalam talian. Apakah pilihan yang lebih selamat bersama penjaga?|You want to help the school charity fund. A stranger also asks for money online. What is the safer option with your caregiver?",
   "answer": "Semak tabung sekolah bersama penjaga|Check the school fund with a caregiver",
   "wrong": "Hantar wang kepada orang tidak dikenali|Send money to the stranger",
@@ -203,7 +203,7 @@ const save123rows=[
  {
   "min": 8,
   "tag": "compare-saving-rate",
-  "display": "Rancang masa mencapai matlamat.|Plan when to reach a goal.",
+  "display": "4 minggu: RM3 atau RM2 seminggu. Mana cukup RM12?|4 weeks: RM3 or RM2 weekly. Which reaches RM12?",
   "prompt": "Matlamat simpanan ialah dua belas ringgit. Rancangan A menyimpan tiga ringgit seminggu selama empat minggu. Rancangan B menyimpan dua ringgit seminggu selama empat minggu. Rancangan manakah cukup?|Your savings goal is twelve ringgit. Plan A saves three ringgit a week for four weeks. Plan B saves two ringgit a week for four weeks. Which plan reaches the goal?",
   "answer": "Rancangan A, RM12|Plan A, RM12",
   "wrong": "Rancangan B, RM8|Plan B, RM8",
@@ -213,7 +213,7 @@ const save123rows=[
  {
   "min": 9,
   "tag": "log-discrepancy",
-  "display": "Betulkan rekod tabung.|Correct the savings record.",
+  "display": "Rekod RM15, wang sebenar RM14. Mana betul?|Record RM15, actual RM14. Which is right?",
   "prompt": "Carta menyatakan lima belas ringgit, tetapi selepas dikira bersama penjaga jumlah sebenar empat belas ringgit. Rekod yang manakah perlu disimpan?|The chart shows fifteen ringgit, but counting with your caregiver gives an actual total of fourteen ringgit. Which record should you keep?",
   "answer": "Betulkan kepada RM14|Correct it to RM14",
   "wrong": "Kekalkan RM15 walaupun salah|Keep RM15 despite the error",
@@ -223,7 +223,7 @@ const save123rows=[
  {
   "min": 9,
   "tag": "sen-equivalent",
-  "display": "Tukar ringgit kepada sen.|Exchange ringgit into sen.",
+  "display": "Set syiling manakah bernilai RM1?|Which coin set equals RM1?",
   "prompt": "Kamu perlu mengasingkan satu ringgit ke dalam tabung duit syiling. Antara dua set ini, yang manakah mempunyai nilai yang sama dengan satu ringgit?|You need to set aside one ringgit in your coin jar. Which of these sets has the same value as one ringgit?",
   "answer": "Dua syiling 50 sen|Two 50-sen coins",
   "wrong": "Tiga syiling 20 sen|Three 20-sen coins",
@@ -233,7 +233,7 @@ const save123rows=[
  {
   "min": 9,
   "tag": "impulse",
-  "display": "Berhenti dan fikir sebelum membeli.|Pause and think before buying.",
+  "display": "Mainan atau matlamat alat sekolah. Apa pilihanmu?|Toy or school supplies goal. What should you choose?",
   "prompt": "Kamu telah menyimpan untuk alat sekolah. Sebuah mainan yang tidak diperlukan tiba-tiba menarik perhatian. Jika membelinya, wang untuk alat sekolah tidak cukup. Apakah pilihan yang mengekalkan matlamat?|You have saved for school supplies. An unnecessary toy suddenly catches your eye. Buying it would leave too little for school supplies. Which choice protects your goal?",
   "answer": "Tangguh pembelian mainan|Delay buying the toy",
   "wrong": "Gunakan wang matlamat sekarang|Spend the goal money now",
@@ -243,7 +243,7 @@ const save123rows=[
  {
   "min": 10,
   "tag": "balanced-budget",
-  "display": "Bahagikan wang secara terancang.|Allocate money with a plan.",
+  "display": "RM30: simpan RM10, sekolah RM15. Baki?|RM30: save RM10, school RM15. Remaining?",
   "prompt": "Kamu mempunyai tiga puluh ringgit. Matlamat: sepuluh ringgit simpanan, lima belas ringgit untuk alat sekolah, dan baki untuk kehendak. Berapakah baki kehendak?|You have thirty ringgit. Your plan: ten ringgit savings, fifteen for school supplies, and the remainder for wants. How much remains for wants?",
   "answer": "RM5|RM5",
   "wrong": "RM15|RM15",

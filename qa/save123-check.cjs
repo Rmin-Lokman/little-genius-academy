@@ -9,12 +9,12 @@ const r=vm.runInContext(code+String.raw`
  ['safe-box','Tabung bertutup'],['school-need','Pensel baharu'],['found-money','Serahkan kepada guru'],['wait-goal','Simpan lagi dan tunggu'],['ask-first','Tanya penjaga dahulu'],['price-sign','Tanda harga'],['saving-log','Tanda pada carta simpanan'],['separate-wallet','Dua bekas berasingan'],['compare-price','RM4'],['afford-exact','Ya, cukup tepat'],['two-item-budget','Buku dan pemadam'],['source-money','Wang saku sendiri'],['three-days','RM5'],['correct-receipt','RM5'],['save-part','RM3'],['recheck-item','Minta juruwang semak resit'],['compare-offer','Kedai B, RM7'],['repair-or-buy','Baiki beg jika boleh'],['reserve-fare','Asingkan RM4 untuk tambang'],['verified-donation','Semak tabung sekolah bersama penjaga'],['compare-saving-rate','Rancangan A, RM12'],['log-discrepancy','Betulkan kepada RM14'],['sen-equivalent','Dua syiling 50 sen'],['impulse','Tangguh pembelian mainan'],['balanced-budget','RM5']
  ];
  assert.deepEqual(save123rows.map(r=>[r.tag,r.answer.split('|')[0]]),expectedConcepts);
- const counts={6:[8,15,23],7:[15,99,114],8:[21,674,695],9:[24,1319,1343],10:[25,1874,1899]},ageCounts={},prompts={ms:new Set(),en:new Set()},arts=new Set(),ids=new Map(),previous=new Map();
+ const counts={6:[8,15,23],7:[15,99,114],8:[21,674,695],9:[24,1319,1343],10:[25,1874,1899]},ageCounts={},prompts={ms:new Set(),en:new Set()},displays={ms:new Set(),en:new Set()},arts=new Set(),ids=new Map(),previous=new Map();
  for(const [i,r] of save123rows.entries()){
   assert.equal(r.i,i);assert.ok(r.min>=6&&r.min<=10);
   for(const k of ['scene','right','wrong']){const id=k+':'+i;assert.ok(!arts.has(id));arts.add(id);assert.ok(save123art(i,k).includes('data-art="'+i+'"'))}
   assert.notEqual(r.answer,r.wrong);
-  for(const [j,lang] of ['ms','en'].entries()){const t=r.prompt.split('|')[j];assert.ok(t&&!prompts[lang].has(t));prompts[lang].add(t);for(const f of ['display','answer','wrong','why'])assert.ok(r[f].split('|')[j]);}
+  for(const [j,lang] of ['ms','en'].entries()){const t=r.prompt.split('|')[j];assert.ok(t&&!prompts[lang].has(t));prompts[lang].add(t);const v=r.display.split('|')[j];assert.ok(v&&!displays[lang].has(v));displays[lang].add(v);for(const f of ['display','answer','wrong','why'])assert.ok(r[f].split('|')[j]);}
  }
  assert.equal(arts.size,75);
  state=defaults();sharedHistory36=false;const id='save14',m=catalog16.find(x=>x.id===id);assert.equal(m.min,6);let records=0,math=0,lessons=0,matchedHistory=0;

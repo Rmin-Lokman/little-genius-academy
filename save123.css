@@ -78,3 +78,7 @@
  .save123face>b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.save123target.save123pop{animation:none}.save123progress>i{transition:none}}
+
+.save123number .save123replay{bottom:29px}
+
+.save123-scene[data-art="20"]{background-image:url(./save123-rate.webp);background-size:100% 100%;background-position:center!important}
