@@ -1,0 +1,16 @@
+name: Save123 static content and arithmetic review
+on:
+  push:
+    branches: [checkpoint-save123-code]
+permissions:
+  contents: read
+jobs:
+  content:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check save123-data.js
+          node --check save123.js
+          node qa/save123-check.cjs
