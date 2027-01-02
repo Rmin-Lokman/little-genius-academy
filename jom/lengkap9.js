@@ -274,4 +274,4 @@ const baseInit9=init;init=async function(){try{if(!localStorage.getItem('jom-mul
  window.awal9=lama}}catch{}
  await baseInit9();
  try{if(window.awal9&&!localStorage.getItem('jom-mula')){awal9.profiles.slice(0,3).forEach((a,i)=>{let q=state.profiles[i];if(typeof a.name==='string'&&a.name.trim())q.name=a.name.trim().slice(0,20);if(Number(a.age)>=2)q.age=Math.min(12,Number(a.age));if(typeof a.avatar==='string'&&a.avatar.length<9)q.avatar=a.avatar});save();render()}localStorage.setItem('jom-mula','1')}catch{}};
-const baseNotis9=notice;notice=function(){return baseNotis9()+'<p style="text-align:center"><a class="utama9" href="../">🏠 '+T('Laman utama Little Genius','Little Genius main site')+'</a></p>'};
+const baseNotis9=notice;notice=function(){let n=document.createElement('div');n.innerHTML=baseNotis9();let d=n.querySelector('.notice');d.style.flexWrap='wrap';d.insertAdjacentHTML('beforeend','<p style="text-align:center;width:100%"><a class="utama9" href="../">🏠 '+T('Laman utama Little Genius','Little Genius main site')+'</a></p>');return n.innerHTML};
