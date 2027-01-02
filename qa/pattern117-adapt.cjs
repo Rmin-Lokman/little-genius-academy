@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof pattern117English==="undefined"?[]:pattern117English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof pattern117English==='undefined'?[]:pattern117English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.pattern117){const r=q.pattern117;check(m,q,'pattern-reviewed-rule',pattern117limited(m.id)&&q.right===q.opts[0]&&q.right.includes('data-value=\"'+r.choices[0]+'\"')&&new Set(q.opts).size===3&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const pattern117Match=result.match(/Pattern117 English (\\d+) \\/ (\\d+)/);assert.ok(pattern117Match&&+pattern117Match[1]===+pattern117Match[2]&&+pattern117Match[1]===await t.evaluate(()=>pattern117English.size));assert.match(result,/vehicles 500/);');

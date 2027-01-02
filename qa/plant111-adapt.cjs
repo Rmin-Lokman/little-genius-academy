@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof plant111English==="undefined"?[]:plant111English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof plant111English==='undefined'?[]:plant111English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.plant111){const r=q.plant111;check(m,q,'plant-reviewed-practical-use',plant111limited(m.id)&&q.right===q.opts[0]&&q.right.includes(plant111art(r.i,'right'))&&new Set(q.opts).size===2&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const plant111Match=result.match(/Plant111 English (\\d+) \\/ (\\d+)/);assert.ok(plant111Match&&+plant111Match[1]===+plant111Match[2]&&+plant111Match[1]===await t.evaluate(()=>plant111English.size));assert.match(result,/vehicles 500/);');

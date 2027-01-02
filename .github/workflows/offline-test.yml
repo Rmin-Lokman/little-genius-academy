@@ -1,4 +1,4 @@
-name: "Offline regression: Little Genius Academy v109"
+name: "Offline regression: Little Genius Academy v121"
 on:
   push:
     branches: [main]
@@ -6,9 +6,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  offline:
+  regression:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -17,23 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check exact published artifacts
+      - name: Check exact published artifacts and new question banks
         run: |
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play109
+          node qa/release-integrity.cjs lga-v11-play121
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
           npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
           npx playwright install --with-deps ${{ matrix.engine }}
-      - name: Verify embedded artwork despite blocked asset delivery
-        run: |
-          python3 qa/media83-block.py >/tmp/media83-http.log 2>&1 &
-          PID=$!
-          trap 'kill "$PID" 2>/dev/null || true' EXIT
-          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/media84-test.cjs ${{ matrix.engine }}
       - run: node qa/score36.mjs
       - run: node qa/history38.mjs
       - run: node qa/space39.cjs
@@ -106,15 +104,120 @@ jobs:
       - run: node qa/missing107-check.cjs
       - run: node qa/twin108-check.cjs
       - run: node qa/shadow109-check.cjs
-      - run: node qa/voice104-check.cjs
+      - run: node qa/odd110-check.cjs
+      - run: node qa/plant111-check.cjs
+      - run: node qa/ride114-check.cjs
       - run: node qa/tumbuh36.cjs
       - if: matrix.engine == 'chromium'
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node qa/wild88.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play109
+      - run: node qa/release-integrity.cjs lga-v11-play121
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
+      - run: |
+          cp sw.js "$RUNNER_TEMP/pristine-v121-sw.js"
+          node qa/quota37.cjs
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
+          set -o pipefail
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | awk 'length($0)<4000 && $0 !~ /IMAGE_[A-Z0-9_]+ / {print; fflush()}'
+      - name: Restore and verify exact service worker
+        run: |
+          cp "$RUNNER_TEMP/pristine-v121-sw.js" sw.js
+          node qa/worker48.cjs
+          node qa/worker89-external.cjs
+  new_focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact published artifacts and new question banks
+        run: |
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play121
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Full-size spelling, numeric manipulatives and guided drawing
+        run: |
+          for suite in spell116 math118 draw120; do
+            python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
+      - name: Meaningful pattern, route and workplace questions, exact 3D artwork and local voices
+        run: |
+          for suite in pattern117 route119 work121; do
+            python3 qa/$suite-block.py >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
+  prior_focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact published artifacts and new question banks
+        run: |
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play121
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run new full-size body, space and sharing geometry first
+        run: |
+          for suite in touch112 layout113 share115; do
+            python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
+      - name: Vehicle classification with exact images, realistic touch and speech
+        run: |
+          python3 qa/ride114-block.py >/tmp/ride114-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/ride114-offline.cjs ${{ matrix.engine }}
+      - name: Verify embedded artwork despite blocked asset delivery
+        run: |
+          python3 qa/media83-block.py >/tmp/media83-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/media84-test.cjs ${{ matrix.engine }}
       - name: Isolated exhaustive offline game interaction suites
         run: |
           for suite in jar76 wau77 paint79 pop80 science83; do
@@ -207,13 +310,13 @@ jobs:
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/pay101-offline.cjs ${{ matrix.engine }}
-      - name: Tactile train ordering, drag and offline speech
+      - name: Actual train ordering, layout, drag and offline speech
         run: |
           python3 qa/train102-block.py >/tmp/train102-http.log 2>&1 &
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/train102-offline.cjs ${{ matrix.engine }}
-      - name: Daily-life picture puzzle with actual offline drag and touch
+      - name: Original 3D daily-life puzzles and actual offline touch
         run: |
           python3 qa/puzzle103-block.py >/tmp/puzzle103-http.log 2>&1 &
           PID=$!
@@ -243,15 +346,21 @@ jobs:
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/shadow109-offline.cjs ${{ matrix.engine }}
+      - name: Original meaningful odd-one-out decisions, touch and offline speech
+        run: |
+          python3 qa/odd110-block.py >/tmp/odd110-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/odd110-offline.cjs ${{ matrix.engine }}
+      - name: Malaysian plant-use and care scenes, touch and offline speech
+        run: |
+          python3 qa/plant111-block.py >/tmp/plant111-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/plant111-offline.cjs ${{ matrix.engine }}
       - name: Prewarming artwork in an actual offline family screen
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/warm92-http.log 2>&1 &
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/warm92-offline.cjs ${{ matrix.engine }}
-      - run: |
-          node qa/quota37.cjs
-      - run: |
-          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
-          set -o pipefail
-          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | awk 'length($0)<10000 {print; fflush()}'

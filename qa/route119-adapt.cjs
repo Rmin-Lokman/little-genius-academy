@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof route119English==="undefined"?[]:route119English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof route119English==='undefined'?[]:route119English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.route119){const r=q.route119;check(m,q,'route-reviewed-rule',route119limited(m.id)&&q.right===q.opts[0]&&q.right.includes('data-code=\"'+r.choices[0].code+'\"')&&new Set(q.opts).size===3&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const route119Match=result.match(/Route119 English (\\d+) \\/ (\\d+)/);assert.ok(route119Match&&+route119Match[1]===+route119Match[2]&&+route119Match[1]===await t.evaluate(()=>route119English.size));assert.match(result,/vehicles 500/);');

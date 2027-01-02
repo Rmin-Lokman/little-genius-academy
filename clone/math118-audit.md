@@ -1,0 +1,2 @@
+# Numeracy reflow review
+11 flagged generic numeric boards get a scoped, unscaled landscape layout, with a large model on the left and full-size stacked answers on the right. Narrow portrait uses compact spacing instead of shrinking. Existing models, answer choices, identity, audio and history are not changed. The diagnostic samples each eligible age/language bank, question type and numerical magnitude; it is not an exhaustive certification of every mathematical fact or a physical iOS benchmark.

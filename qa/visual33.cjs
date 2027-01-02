@@ -6,10 +6,17 @@ let marks=new Map(),ctx=vm.createContext({console,assert,localStorage:{getItem:k
 vm.runInContext(code+`
 state=defaults();assert.equal(scenes33.size,98);
 const ids=['kerjaKenal','kerjaCari','kerjaSiapa','kerjaTeka','shift14','world:doa','sos','badanKenal','badanSentuh','badanLabel','bodyPair12'];
-const seen=new Set();let total=0,banks=0;
+const seen=new Set(),newWork=new Set();let total=0,banks=0;
 for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
  state.lang=lang;p().age=a;
  for(const m of catalog16.filter(x=>ids.includes(x.id)&&x.min<=a)){
+  if(typeof work121limited==='function'&&work121limited(m.id)){
+   const rows=pool20(m);assert.equal(rows.length,work121rows.filter(r=>r[0]<=a).length,m.id+' '+a);
+   assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);
+   assert.equal(new Set(rows.map(q=>q.work121.i)).size,rows.length);
+   for(const q of rows){assert.equal(q.cue,work121art(q.work121.i));assert.equal(option17(q,q.right)[0],q.work121.answer);assert.equal(q.right,q.opts[0]);newWork.add(q.work121.tag)}
+   total+=rows.length;banks++;continue
+  }
   if(typeof kerja93limited==='function'&&kerja93limited(m.id)){
    const rows=pool20(m).filter(q=>q.kerja93);assert.equal(rows.length,kerja93rows.filter(r=>r[0]<=a).length,m.id+' '+a);
    assert.equal(new Set(rows.map(q=>prompt30(m,q))).size,rows.length);assert.equal(new Set(rows.map(q=>q.kerja93.i)).size,rows.length);
@@ -33,6 +40,6 @@ for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
   total+=rows.length;banks++;
  }
 }
-assert.equal(seen.size,98);
+if(typeof work121limited==='function'){assert.deepEqual([...seen].sort(),[...scenes33.keys()].sort());assert.equal(newWork.size,25)}else assert.equal(seen.size,98);
 console.log('Visual33',banks,'banks',total,'illustrated card appearances')
 `,ctx);

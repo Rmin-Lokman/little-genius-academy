@@ -1,0 +1,19 @@
+/* A legacy spelling word uses the same generous, tactile board as contextual spelling. */
+.k9.quest18:has(.spell116stage) .board9{height:auto;justify-content:flex-start;min-height:0;zoom:1!important;overflow:visible;flex:0 0 auto}
+.k9.quest18 .stage16.spell116stage{transform:none!important;max-width:850px;padding:0}
+.k9.quest18 .spell116stage .answer16,.k9.quest18 .spell116stage [data-t]{animation:none!important}
+.k9.quest18 .spell116stage .sayWord20.eja94scene{animation:none!important;min-width:80px;min-height:80px}
+.k9.quest18 .spell116stage .eja94scene .play18{min-width:46px;min-height:46px}
+.k9.quest18 .spell116stage .eja94work{max-width:770px}
+@media(max-width:360px) and (orientation:portrait){
+ .k9.quest18 .spell116stage .sayWord20.eja94scene{--eja-size:min(45vw,17dvh,110px)}
+ .k9.quest18 .spell116stage .letters20.eja94slots>span,.k9.quest18 .spell116stage .choices16.eja94keys>.answer16{width:44px;height:44px;min-width:44px;min-height:44px;font-size:23px}
+ .k9.quest18 .spell116stage .letters20.eja94slots,.k9.quest18 .spell116stage .choices16.eja94keys{gap:3px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .k9.quest18 .stage16.spell116stage{grid-template-columns:minmax(0,.47fr) minmax(0,1.53fr);grid-template-rows:auto minmax(0,1fr);gap:4px 8px;align-items:center}
+ .k9.quest18 .stage16.spell116stage .meter16{grid-column:1;grid-row:1;align-self:center;font-size:15px}
+ .k9.quest18 .spell116stage .sayWord20.eja94scene{grid-column:1;grid-row:2;--eja-size:min(23vw,36dvh,150px)}
+ .k9.quest18 .spell116stage .eja94work{grid-column:2;grid-row:1/3;gap:5px}
+ .k9.quest18 .spell116stage .letters20.eja94slots>span,.k9.quest18 .spell116stage .choices16.eja94keys>.answer16{width:46px;height:46px;min-width:46px;min-height:46px;font-size:25px}
+}
