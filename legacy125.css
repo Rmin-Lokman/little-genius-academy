@@ -106,8 +106,8 @@
  .k9.quest18.fit29 .board9 .stage16:has(.plant43audio){transform:none!important}
  .k9.quest18 .stage16:has(.plant43audio){display:grid;gap:5px;align-content:start}
  .k9.quest18 .stage16:has(.plant43audio) .meter16{margin:0 auto!important;padding:3px 8px}
- .k9.quest18 .stage16:has(.plant43audio) .cue16{width:100%;min-height:115px;margin:0!important;padding:5px;border-radius:18px}
- .k9.quest18 .stage16:has(.plant43audio) .space39scene .plant43art{width:112px}
+ .k9.quest18 .stage16:has(.plant43audio) .cue16{width:100%;min-height:96px;margin:0!important;padding:4px;border-radius:18px}
+ .k9.quest18 .stage16:has(.plant43audio) .space39scene .plant43art{width:90px}
  .k9.quest18 .stage16:has(.plant43audio) .plant43audio{width:100%;max-width:100%;margin:0;gap:7px}
  .k9.quest18 .stage16:has(.plant43audio) .plant43audio .hear43{width:100%;height:44px;min-width:44px;min-height:44px;padding:3px}
  .k9.quest18 .stage16:has(.plant43audio) .choices16{display:flex;flex-direction:row;gap:6px;width:100%;max-width:none;margin:0}
