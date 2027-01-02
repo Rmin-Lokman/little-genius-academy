@@ -1,0 +1,49 @@
+{
+  "release": "lga-v11-play130",
+  "originalBytes": 6611744,
+  "reducedBytes": 4817991,
+  "movedBase64Bytes": 1794648,
+  "shards": [
+    {
+      "file": "worker-media130-1.js",
+      "keys": [
+        "pack84-scene.webp",
+        "foot78-scene.webp"
+      ],
+      "bytes": 807716
+    },
+    {
+      "file": "worker-media130-2.js",
+      "keys": [
+        "sense86-scene.webp",
+        "shape85-scene.webp"
+      ],
+      "bytes": 688346
+    },
+    {
+      "file": "worker-media130-3.js",
+      "keys": [
+        "science83-scene.webp"
+      ],
+      "bytes": 298772
+    }
+  ],
+  "beforeKeys": [
+    "foot78-scene.webp",
+    "foot78-correct.webp",
+    "foot78-wrong.webp",
+    "pop80-scene.webp",
+    "science83-scene.webp",
+    "science83-correct.webp",
+    "science83-wrong.webp",
+    "pack84-scene.webp",
+    "pack84-correct.webp",
+    "pack84-wrong.webp",
+    "shape85-scene.webp",
+    "shape85-correct.webp",
+    "shape85-wrong.webp",
+    "sense86-scene.webp",
+    "sense86-correct.webp",
+    "sense86-wrong.webp"
+  ]
+}

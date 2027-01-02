@@ -13,7 +13,7 @@ const weather96art=i=>{
   const east=state.lang==='ms'?'T':'E',west=state.lang==='ms'?'B':'W',sun=i===45||i===70;
   return shell('<span class="weather96compass"><b>'+west+'</b><i class="'+(sun?(i===45?'sunEast':'sunWest'):'windArrow')+'">'+(sun?'':i===47?'←':'→')+'</i><b>'+east+'</b></span>','weather96direction');
  }
- return '<span class="weather96art '+(i>=50?'weather96wrongart':i>=25?'weather96optart':'')+'" aria-hidden="true" data-art="'+i+'" style="background-position:'+(n%5*25)+'% '+(Math.floor(n/5)*25)+'%"></span>';
+ return '<span class="weather96art '+(i>=50?'weather96wrongart':i>=25?'weather96optart':'')+'" aria-hidden="true" data-art="'+i+'" style="background-position:'+(i>=25?2+n%5*24:n%5*25)+'% '+(i>=25?2+Math.floor(n/5)*24:Math.floor(n/5)*25)+'%"></span>';
 };
 const weather96numberLabels={35:'8 mm',60:'16 mm',36:'5°C',61:'61°C'};
 const weather96choice=(t,i)=>weather96numberLabels[i]?'<span class="weather96choice weather96mathchoice"><b class="weather96art weather96number" data-art="'+i+'">'+weather96numberLabels[i]+'</b></span>':'<span class="weather96choice '+(i===null?'weather96words':'')+'">'+(i===null?'':weather96art(i))+'<b>'+esc(tx9(t))+'</b></span>';
