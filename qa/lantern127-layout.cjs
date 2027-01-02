@@ -29,7 +29,7 @@ module.exports=async t=>{
   return {count,wrong,complete,tones,minTouch,minArt,failureCount:fail.length,fail:fail.slice(0,20),types:Object.fromEntries([...new Set(fail.map(x=>x[3]))].map(k=>[k,{count:fail.filter(x=>x[3]===k).length,examples:fail.filter(x=>x[3]===k).slice(0,3)}]))};
  });
  try{
-  for(const viewport of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:844,height:390},{width:820,height:1080}]){
+  for(const viewport of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:844,height:390},{width:820,height:1080},{width:1180,height:820},{width:1024,height:768}]){
    await t.setViewportSize(viewport);const r=await test();console.log('Lantern127 full layouts',JSON.stringify({viewport,...r}));assert.equal(r.failureCount,0);assert.equal(r.count,340);assert.equal(r.wrong,340);assert.equal(r.complete,340);assert.equal(r.tones,0)
   }
   for(const [a,tag,v] of [[2,'identify-lantern',{width:390,height:844}],[2,'one-for-each',{width:320,height:568}],[3,'high-shelf',{width:667,height:375}],[7,'measure-around',{width:820,height:1080}],[8,'cultural-respect',{width:844,height:390}]]){
