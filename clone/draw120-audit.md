@@ -1,0 +1,3 @@
+# Full-size guided tracing
+
+Existing 25 distinct vector pathways, original artwork, bilingual instructions, correct ordered points, age grading 3–10, exact stable history and spoken feedback are unchanged. Reflow to remove stage zoom, keep every dot 48 CSS px, larger guide and reference, compact landscape two-column layout, no forced scrolling. Automated checks for full 316 bilingual age/card combinations across five screen sizes, all 25 real pointer paths on narrow portrait and landscape, no early credit and offline cache. Not a new 500-question bank or physical iOS certification.
