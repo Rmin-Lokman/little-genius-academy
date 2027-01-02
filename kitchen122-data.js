@@ -175,9 +175,9 @@ const kitchen122rows=[
   "display": "Asingkan makanan masak.|Keep cooked food separate.",
   "prompt": "Orang dewasa mengurus ayam mentah. Pilih pinggan bersih berasingan untuk ayam yang telah dimasak.|An adult handles raw chicken. Choose a separate clean plate for the cooked chicken.",
   "steps": [
-   "Ayam masak di pinggan berasingan|Cooked chicken on a separate plate"
+   "Ayam masak berasingan|Cooked chicken separately"
   ],
-  "wrong": "Ayam mentah bersama makanan masak|Raw and cooked food together",
+  "wrong": "Campur mentah dan masak|Raw and cooked together",
   "why": "Makanan mentah dan makanan masak perlu diasingkan.|Raw food and cooked food need to be kept separate.",
   "i": 14
  },
