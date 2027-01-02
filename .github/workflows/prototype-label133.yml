@@ -1,0 +1,70 @@
+name: "Label133: interactive anatomy body map with exact local images and speech"
+on:
+  push:
+    branches: [prototype-label133]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v132-exact-chromium
+          path: ${{ runner.temp }}/exact
+          run-id: 53241019241
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v132-exact-webkit
+          path: ${{ runner.temp }}/independent
+          run-id: 53241019241
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          tar -xzf "$RUNNER_TEMP/independent/v132-exact.tar.gz" -C "$RUNNER_TEMP/w"
+          tar -xzf "$RUNNER_TEMP/exact/v132-exact.tar.gz" -C "$RUNNER_TEMP/c"
+          diff -qr "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          cp -a "$RUNNER_TEMP/w/." .
+          node qa/release-integrity.cjs lga-v11-play132
+          node qa/label133-build.cjs
+          node qa/label133-adapt.cjs
+          node --check label133.js
+          node --check test22.js
+          node --check qa/label133-layout.cjs
+          node qa/label133-check.cjs
+          node qa/body131-check.cjs
+          node qa/crayon132-check.cjs
+          node qa/body64-check.cjs
+          node qa/body75-check.cjs
+          node qa/worker130-check.cjs
+          node qa/release-integrity.cjs lga-v11-play133
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, touch map, label drag, durable history, both languages offline
+        run: |
+          python3 qa/label133-block.py >/tmp/label133-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/label133-offline.cjs ${{ matrix.engine }}
+      - name: Retain exact independently tested production runtime
+        run: |
+          node qa/release-integrity.cjs lga-v11-play133
+          tar -czf "$RUNNER_TEMP/v133-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media*.js body131*.js body131*.css body131*.webp crayon132*.js crayon132*.css crayon132*.webp label133*.js label133*.css label133*.webp weather96.js weather96.css qa/worker130-moved.json qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/body75-check.cjs qa/body131-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v133-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v133-exact.tar.gz
+          retention-days: 7
