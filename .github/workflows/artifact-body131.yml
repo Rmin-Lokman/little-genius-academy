@@ -1,0 +1,67 @@
+name: "Body131: reviewed body coordination, movement and life skills with exact artwork and audio"
+on:
+  push:
+    branches: [artifact-body131]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-chromium
+          path: ${{ runner.temp }}/exact
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-webkit
+          path: ${{ runner.temp }}/independent
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          tar -xzf "$RUNNER_TEMP/independent/v130-exact.tar.gz" -C "$RUNNER_TEMP/w"
+          tar -xzf "$RUNNER_TEMP/exact/v130-exact.tar.gz" -C "$RUNNER_TEMP/c"
+          diff -qr "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          cp -a "$RUNNER_TEMP/w/." .
+          node qa/release-integrity.cjs lga-v11-play130
+          node qa/body131-build.cjs
+          node qa/body131-adapt.cjs
+          node --check body131.js
+          node --check test22.js
+          node --check qa/body131-layout.cjs
+          node qa/body131-check.cjs
+          node qa/body64-check.cjs
+          node qa/body75-check.cjs
+          node qa/release-integrity.cjs lga-v11-play131
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/body131-block.py >/tmp/body131-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/body131-offline.cjs ${{ matrix.engine }}
+      - name: Retain exact tested production runtime
+        run: |
+          node qa/release-integrity.cjs lga-v11-play131
+          tar -czf "$RUNNER_TEMP/v131-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media*.js body131*.js body131*.css body131*.webp weather96.js weather96.css qa/worker130-moved.json qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/body75-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v131-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v131-exact.tar.gz
+          retention-days: 7
