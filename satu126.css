@@ -9,3 +9,5 @@ body.kunci126{overflow:hidden}
 
 .ik126{display:block;width:100%;aspect-ratio:1;background-image:url(./ikon126.webp);background-repeat:no-repeat}
 .medal12{display:none!important}.skor126{font-size:36px;font-weight:900;color:#17365c;margin:0 0 12px;text-align:center}
+
+@media(min-width:561px){.player-card .avatar{height:auto!important;aspect-ratio:auto!important;margin-bottom:8px!important}}
