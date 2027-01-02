@@ -1,0 +1,23 @@
+name: Check live score and history endpoint without family records
+on:
+  push:
+    branches: [verify-score-live]
+permissions:
+  contents: read
+jobs:
+  public-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://lga-stars-sync.info399405.chatgpt.site',origin='https://rmin-lokman.github.io';
+          for(const path of ['/stars','/history']){
+            let opt=await fetch(base+path,{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'},redirect:'manual',signal:AbortSignal.timeout(20000)});
+            console.log('PUBLIC SCORE CORS',path,opt.status,opt.headers.get('access-control-allow-origin'));assert.equal(opt.status,204);assert.equal(opt.headers.get('access-control-allow-origin'),origin);
+            const invalid=await fetch(base+path,{method:'POST',headers:{Origin:origin,'Content-Type':'text/plain'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});
+            console.log('PUBLIC SCORE invalid request rejected',path,invalid.status,invalid.headers.get('access-control-allow-origin'));assert.equal(invalid.status,400);assert.equal(invalid.headers.get('access-control-allow-origin'),origin);
+          }
+          console.log('Endpoint reachable, CORS valid, invalid no-record requests rejected. No real family codes or records used. Actual live successful write is unverified.')
+          JS
