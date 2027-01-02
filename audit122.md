@@ -1,0 +1,9 @@
+# Kitchen122 — Malaysian pretend kitchen service (staged, not yet approved)
+Replaces repetitive paired recipe records in `recipe14` with 25 authored kitchen-service decisions for ages 3–10. This is a deliberately small honestly counted bank: no claim of 500.
+- Age 3: 8; age 4: 14; age 5: 20; age 6: 23; age 7: 24; ages 8–10: 25 each. No game at age 2.
+- Two complete language versions; the same semantic ID across languages. Four orders require two different items. Explicit Send is required after preparation; a mistake or replay does not mark an order complete.
+- Malaysian examples: nasi lemak, kuih lapis, karipap, food cover (tudung saji), café/canteen service. Pretend play only: an adult handles food, heat, raw poultry, knives and equipment. No real cooking required.
+- Original generated 3D scenes: 25 context scenes, 25 correct initial items, 25 wrong items, four second items; a separate new bread plate avoids a near-identical distractor illustration. Each image has been inspected in the initial sheet except the final replacement whose file still needs visual inspection after executor reconnect. No copied KIDDORA art or characters.
+- Content reviewed against general early-childhood hygiene/learning goals and MOH food hygiene principles, not certified by a KPM teacher. No guarantee of device performance or Malaysian voice accent.
+- Automated manual-rule bank test, six viewport geometry at each intermediate step, actual pointer drag/tap, wrong-answer rejection, explicit submit/history, blocked image origin plus disconnected network test, and decoded Malaysian/English speech test are prepared. These have NOT yet been executed for this prototype.
+- This is a source-only checkpoint; binary WebP source assets must be uploaded before running the dedicated QA workflow or integrating. Not a public release.

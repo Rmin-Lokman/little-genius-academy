@@ -1,0 +1,6 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const add=(f,a,b)=>{const s=fs.readFileSync(f,'utf8');assert.ok(s.includes(a),f+' missing hook');fs.writeFileSync(f,s.replace(a,b))};
+add('qa/voice56-inventory.cjs','...(typeof young60English==="undefined"?[]:young60English)','...(typeof young60English==="undefined"?[]:young60English),...(typeof kitchen122English==="undefined"?[]:kitchen122English)');
+add('qa/answers35.cjs',"...(typeof young60English==='undefined'?[]:young60English)","...(typeof young60English==='undefined'?[]:young60English),...(typeof kitchen122English==='undefined'?[]:kitchen122English)");
+add('qa/answers35.cjs','   if(q.young60)',"   if(q.kitchen122){const r=q.kitchen122;check(m,q,'kitchen-order-reviewed-rule',kitchen122limited(m.id)&&q.right===q.opts[0]&&JSON.stringify(option17(q,q.right))===JSON.stringify(r.steps)&&q.right.includes('data-order=\"complete\"')&&new Set(q.opts).size===2&&new Set(q.opts.map(x=>option17(q,x).map(tx9).join(' '))).size===q.opts.length,r.tag)}\n   if(q.young60)");
+add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const kitchen122Match=result.match(/Kitchen122 English (\\d+) \\/ (\\d+)/);assert.ok(kitchen122Match&&+kitchen122Match[1]===+kitchen122Match[2]&&+kitchen122Match[1]===await t.evaluate(()=>kitchen122English.size));assert.match(result,/vehicles 500/);');

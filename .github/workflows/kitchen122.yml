@@ -1,0 +1,38 @@
+name: "Kitchen122: real Malaysian pretend kitchen service and original 3D assets"
+on:
+  push:
+    branches: [prototype-kitchen122]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/kitchen122-build.cjs
+          node qa/kitchen122-adapt.cjs
+          node --check kitchen122.js
+          node --check test22.js
+          node --check qa/kitchen122-layout.cjs
+          node qa/kitchen122-check.cjs
+          node qa/release-integrity.cjs lga-v11-play122
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/kitchen122-block.py >/tmp/kitchen122-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/kitchen122-offline.cjs ${{ matrix.engine }}
