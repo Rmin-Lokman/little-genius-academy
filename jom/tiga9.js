@@ -1,5 +1,5 @@
 // Gambar 3D sendiri (dimodelkan dalam Blender). Warna dicampur pada peranti supaya setiap warna tajam.
-const P3=/*PETA*/{"b_circle":{"d":0,"s":1},"b_crescent":{"d":2,"s":3},"b_diamond":{"d":4,"s":5},"b_heart":{"d":6,"s":7},"b_hexagon":{"d":8,"s":9},"b_heptagon":{"d":10,"s":11},"b_octagon":{"d":12,"s":13},"b_oval":{"d":14,"s":15},"b_pentagon":{"d":16,"s":17},"b_rect":{"d":18,"s":19},"b_selari":{"d":20,"s":21},"b_square":{"d":22,"s":23},"b_star":{"d":24,"s":25},"b_tambah":{"d":26,"s":27},"b_trapezium":{"d":28,"s":29},"b_triangle":{"d":30,"s":31},"titik":{"d":32,"s":33},"belon":{"d":34,"s":35,"f":36},"tiub":{"d":37,"s":38,"f":39},"baldi":{"d":40,"s":41,"f":42},"balang":{"d":43,"s":44,"f":45},"minum":{"d":46,"s":47,"f":48},"krayon":{"d":49,"s":50,"f":51},"gerabak":{"d":52,"s":53,"f":54},"stoking":{"d":55},"stoking0":{"m":56},"stoking1":{"m":57},"stoking2":{"m":58},"stoking3":{"m":59},"stoking4":{"m":60},"stoking5":{"m":61},"stoking6":{"m":62},"stoking7":{"m":63},"stoking8":{"m":64},"_":10}/*PETA*/;
+const P3=/*PETA*/{"b_circle":{"d":0,"s":1},"b_crescent":{"d":2,"s":3},"b_diamond":{"d":4,"s":5},"b_heart":{"d":6,"s":7},"b_hexagon":{"d":8,"s":9},"b_heptagon":{"d":10,"s":11},"b_octagon":{"d":12,"s":13},"b_nonagon":{"d":14,"s":15},"b_oval":{"d":16,"s":17},"b_pentagon":{"d":18,"s":19},"b_rect":{"d":20,"s":21},"b_selari":{"d":22,"s":23},"b_square":{"d":24,"s":25},"b_star":{"d":26,"s":27},"b_tambah":{"d":28,"s":29},"b_trapezium":{"d":30,"s":31},"b_triangle":{"d":32,"s":33},"titik":{"d":34,"s":35},"belon":{"d":36,"s":37,"f":38},"tiub":{"d":39,"s":40,"f":41},"baldi":{"d":42,"s":43,"f":44},"balang":{"d":45,"s":46,"f":47},"minum":{"d":48,"s":49,"f":50},"krayon":{"d":51,"s":52,"f":53},"gerabak":{"d":54,"s":55,"f":56},"stoking":{"d":57},"stoking0":{"m":58},"stoking1":{"m":59},"stoking2":{"m":60},"stoking3":{"m":61},"stoking4":{"m":62},"stoking5":{"m":63},"stoking6":{"m":64},"stoking7":{"m":65},"stoking8":{"m":66},"_":10}/*PETA*/;
 let helai3=null,sedia3=false;const nama3=new Map(),ingat3=new Map(),K3=320;
 const muat3=new Promise(ok=>{if(typeof Image==='undefined')return ok(false);let m=new Image;m.onload=()=>{helai3=m;sedia3=true;ok(true)};m.onerror=()=>ok(false);m.src='./g3.webp'});
 function cat3(n,c){let k=n+c,v=ingat3.get(k);if(v)return v;let p=P3[n],kv=()=>{let e=document.createElement('canvas');e.width=e.height=K3;return e},a=kv(),x=a.getContext('2d'),L=(q,i)=>q.drawImage(helai3,i%P3._*K3,Math.floor(i/P3._)*K3,K3,K3,0,0,K3,K3),
@@ -59,10 +59,10 @@ const TETAP9=new Set(Object.values(U9).flatMap(x=>typeof x==='string'?x.split('|
 function tanda9(b,c,g,baru){let ask=document.querySelector('#ask9')?.textContent||'',khas=ask&&!TETAP9.has(ask)&&!['kaunter','spell'].includes(g.eng);
  const isi=q=>[...q.querySelectorAll('*')].filter(e=>!e.children.length||e.matches('image')).map(e=>{let h=e.getAttribute('href')||e.getAttribute('src')||'';h=nama3.get(h)||h;return e.textContent.trim()+(e.style?.backgroundPosition||'')+(e.style?.backgroundImage||'')+(e.style?.backgroundColor||'')+(h?cap3(h):'')+(e.getAttribute('transform')||'')+(e.getAttribute('d')||'')+(e.getAttribute('aria-label')||'')}).filter(Boolean).join('~');
  let penuh=ask+'#'+isi(b)+baru,t;
- if(g.eng==='spell')t=baru;else if(khas||baru&&['pick','pop'].includes(g.eng))t=ask+baru;
+ if(g.eng==='spell'||g.eng==='jig')t=baru;else if(khas||baru&&['pick','pop'].includes(g.eng))t=ask+baru;
  else{let q=b.cloneNode(true);q.querySelectorAll('.opts9,.brt9,.alat9,.nombor9,button[id]').forEach(e=>e.remove());if(!['krayon','pairs','half','sort','jars','swap','train'].includes(g.eng))q.querySelectorAll('.tray9').forEach(e=>e.remove());t=ask+'#'+isi(q)}
  return [cap3(t),cap3(penuh)]}
-function bina9(b){const g=game,lari=e=>{ENG9[g.eng](e,ctx9,g);return e};if(BEBAS9.has(g.eng)||['jig','bodylabel'].includes(g.eng))return lari(b);
+function bina9(b){const g=game,lari=e=>{ENG9[g.eng](e,ctx9,g);return e};if(BEBAS9.has(g.eng)||g.eng==='bodylabel')return lari(b);
  if(!window.mula126a)anak9=String(active);const asal=[...g.used||[]],kunci=`unik9.${anak9}.${g.id}.${state.lang}.${Math.min(6,th9())}`;let S;try{S=JSON.parse(localStorage.getItem(kunci))}catch{}
  if(!S?.t)S={t:[],p:[]};let elak=new Set(S.t),papan=new Set(S.p),tunggu,sig,mula=performance.now();
  const cuba=()=>{let nb=b.cloneNode(false);nb.innerHTML='';b.replaceWith(nb);b=nb;ctx9.b=nb;ctx9.voice=[];ctx9.demo=null;ctx9.miss=0;g.used=[...asal];senyap9=[];try{lari(nb)}finally{tunggu=senyap9;senyap9=null}
@@ -75,7 +75,7 @@ function bina9(b){const g=game,lari=e=>{ENG9[g.eng](e,ctx9,g);return e};if(BEBAS
  tunggu.forEach(([l,o,ok],i)=>{if(i===tunggu.length-1)say9(l,o).then(ok);else ok(false)});return b}
 
 // ---------- pilih bilangan soalan dahulu: 5, 10, 15 atau 20 ----------
-const TETAPN9={bodylabel:()=>1,pairs:()=>3,bridge:()=>3};
+const TETAPN9={bodylabel:()=>1,pairs:()=>3,bridge:()=>5};
 let pilihN9=false;
 {const m0=start9;start9=function(id,n){let e=findGame9(id)[1][3];v9.cat=null;
   if(BEBAS9.has(e))return m0(id);
