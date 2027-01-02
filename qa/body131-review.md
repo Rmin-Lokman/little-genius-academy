@@ -1,0 +1,6 @@
+# Body131 reviewed original body-coordination questions
+25 new learning targets for Padan anggota badan, age 4–10. No question is created by reskinning an existing scenario. Existing validated counts by age 4–10 were 9,16,19,19,19,19,19; new counts 7,12,16,19,21,24,25; candidate totals 16,28,35,38,40,43,44. These are still far fewer than 500 distinct meanings. Older organ/team-function material is enrichment, not certification of KPM requirements.
+
+The three original 3D atlases were manually inspected cell-by-cell. Corrected paired crossing and walking movements (same-side colour bands); opposite pedals; single strap; closed lips and teeth; diaphragm illustration; distinct palm distractor and flexor/extensor teaching model. All corrections were separately inspected and mapped in CSS; neutral backgrounds and identical optical cropping avoid systematic answer cues. Anatomy is stylized educational toy art, not medical advice, and no physical task is required.
+
+Reference: KPM 2026 circular on coordination/physical development; NIH/NIDCR teaching guide for mouth speech/swallowing; NEI tear film; NHLBI breathing/circulation; NIDCD balance; MedlinePlus ligaments vs tendons. Human curriculum expert, physical iOS device and listening validation remain pending. Full runtime and browser tests required.
