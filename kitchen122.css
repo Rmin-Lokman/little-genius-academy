@@ -79,3 +79,11 @@
 
 /* Individually illustrated alternate bread plate, distinct from the plain soup plate. */
 .kitchen122-wrong[data-art="2"]{background-image:url(./kitchen122-plate.webp);background-size:100% 100%;background-position:center!important}
+
+/* Keep the separate speech control alongside its answer on short landscape screens. */
+@media(orientation:landscape) and (max-height:620px){
+ .kitchen122tile{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr);align-items:center;gap:3px}
+ .k9.quest18 .kitchen122stage .choices16.kitchen122choices .kitchen122hear{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;padding:6px}
+ .kitchen122face>.kitchen122art{width:min(100%,100px,24dvh)}
+ .kitchen122face>b{font-size:14px;line-height:1.12}
+}
