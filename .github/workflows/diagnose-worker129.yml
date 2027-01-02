@@ -1,0 +1,34 @@
+name: Diagnose Chromium worker storage on exact integrated v129
+on:
+  push:
+    branches: [diagnose-worker129]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v129-exact-webkit
+          path: ${{ runner.temp }}/exact
+          run-id: 53236696251
+          github-token: ${{ github.token }}
+      - run: |
+          tar -xzf "$RUNNER_TEMP/exact/v129-exact.tar.gz"
+          node qa/release-integrity.cjs lga-v11-play129
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Compare exact runtime in independent storage contexts
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/worker129-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; tail -n 50 /tmp/worker129-http.log' EXIT
+          NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/worker129-diagnose.cjs
