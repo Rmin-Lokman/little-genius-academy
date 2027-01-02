@@ -141,7 +141,7 @@ jobs:
         run: |
           cp "$RUNNER_TEMP/pristine-v125-sw.js" sw.js
           node qa/worker48.cjs
-          tar -czf "$RUNNER_TEMP/v125-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js worker-media124.js qa/sense74-check.cjs qa/sense86-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          tar -czf "$RUNNER_TEMP/v125-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js worker-media124.js qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: v125-exact-${{ matrix.engine }}

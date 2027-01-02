@@ -7,3 +7,5 @@ add('qa/offline.cjs','assert.match(result,/vehicles 500/);','const sense124Match
 for(const f of ['qa/sense74-check.cjs','qa/sense86-check.cjs']){
  let s=fs.readFileSync(f,'utf8');if(f.includes('sense74'))s=s.replaceAll('!q.sense86','!q.sense86&&!q.sense124');else s=s.replace('book19(m).bank16,previous','book19(m).bank16.filter(q=>!q.sense124),previous').replace('const remaining=book19(m).bank16;','const remaining=book19(m).bank16.filter(q=>!q.sense124);');fs.writeFileSync(f,s)
 }
+
+add('qa/body64-check.cjs','||(q.sense86&&q.sense86.min<=a&&sense86limited(m.id))','||(q.sense86&&q.sense86.min<=a&&sense86limited(m.id))||(q.sense124&&q.sense124.min<=a&&sense124limited(m.id))');
