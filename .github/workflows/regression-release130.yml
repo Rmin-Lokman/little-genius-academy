@@ -1,0 +1,197 @@
+name: "Exact v130 full regression and candidate assembly"
+on:
+  push:
+    branches: [regression-release130]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-webkit
+          path: ${{ runner.temp }}/webkit
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-chromium
+          path: ${{ runner.temp }}/chromium
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - name: Compare independently tested exact artifacts
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          tar -xzf "$RUNNER_TEMP/webkit/v130-exact.tar.gz" -C "$RUNNER_TEMP/w"
+          tar -xzf "$RUNNER_TEMP/chromium/v130-exact.tar.gz" -C "$RUNNER_TEMP/c"
+          diff -qr "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          cp -a "$RUNNER_TEMP/w/." .
+      - name: Check exact published artifacts and new question banks
+        run: |
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
+          node qa/sense124-check.cjs
+          node qa/lantern127-check.cjs
+          node qa/match128-check.cjs
+          node qa/weather96-check.cjs
+          node qa/worker130-check.cjs
+          node qa/voice104-check.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/worker130-check.cjs
+          node qa/release-integrity.cjs lga-v11-play130
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/score36.mjs
+      - run: node qa/history38.mjs
+      - run: node qa/space39.cjs
+      - run: node qa/weather40.cjs
+      - run: node qa/shape41.cjs
+      - run: node qa/animal42.cjs
+      - run: node qa/plant43.cjs
+      - run: node qa/body44.cjs
+      - run: node qa/pack45.cjs
+      - run: node qa/quiz46.cjs
+      - run: node qa/share47.cjs
+      - run: node qa/worker48.cjs
+      - run: node qa/odd49.cjs
+      - run: node qa/storage50.cjs
+      - run: node qa/mission51.cjs
+      - run: node qa/produce52.cjs
+      - run: node qa/market53.cjs
+      - run: node qa/voice54.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: node qa/ride55.cjs
+      - run: node qa/spatial57.cjs
+      - run: node qa/colour58.cjs
+      - run: node qa/rescue58.cjs
+      - run: node qa/pack59.cjs
+      - run: node qa/young60-check.cjs
+      - run: node qa/compact61-migration.cjs
+      - run: node qa/colour61-check.cjs
+      - run: node qa/shape62-check.cjs
+      - run: node qa/body64-check.cjs
+      - run: node qa/science65-check.cjs
+      - run: node qa/draw63-check.cjs
+      - run: node qa/embedded67-check.cjs
+      - run: node qa/jawi67-check.cjs
+      - run: node qa/puzzle68-check.cjs
+      - run: node qa/maze69-check.cjs
+      - run: node qa/memory70-check.cjs
+      - run: node qa/solid71-check.cjs
+      - run: node qa/shape72-check.cjs
+      - run: node qa/blocks73-check.cjs
+      - run: node qa/sense74-check.cjs
+      - run: node qa/body75-check.cjs
+      - run: node qa/jar76-check.cjs
+      - run: node qa/wau77-check.cjs
+      - run: node qa/foot78-check.cjs
+      - run: node qa/paint79-check.cjs
+      - run: node qa/pop80-check.cjs
+      - run: node qa/science83-check.cjs
+      - run: node qa/pack84-check.cjs
+      - run: node qa/shape85-check.cjs
+      - run: node qa/sense86-check.cjs
+      - run: node qa/word87.cjs
+      - run: node qa/float89-check.cjs
+      - run: node qa/clock91-check.cjs
+      - run: node qa/warm92-check.cjs
+      - run: node qa/kerja93-check.cjs
+      - run: node qa/eja94-check.cjs
+      - run: node qa/animal95-check.cjs
+      - run: node qa/weather96-check.cjs
+      - run: node qa/count97-check.cjs
+      - run: node qa/box98-check.cjs
+      - run: node qa/pair99-check.cjs
+      - run: node qa/listen100-check.cjs
+      - run: node qa/pay101-check.cjs
+      - run: node qa/train102-check.cjs
+      - run: node qa/puzzle103-check.cjs
+      - run: node qa/help105-check.cjs
+      - run: node qa/missing107-check.cjs
+      - run: node qa/twin108-check.cjs
+      - run: node qa/shadow109-check.cjs
+      - run: node qa/odd110-check.cjs
+      - run: node qa/plant111-check.cjs
+      - run: node qa/ride114-check.cjs
+      - run: node qa/tumbuh36.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node qa/wild88.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play130
+      - if: matrix.engine == 'chromium'
+        run: node qa/audit38.cjs
+      - run: |
+          cp sw.js "$RUNNER_TEMP/pristine-v130-sw.js"
+          node qa/quota37.cjs
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
+          set -o pipefail
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | tee "$RUNNER_TEMP/offline130-full.log" | awk 'length($0)<4000 && $0 !~ /IMAGE_[A-Z0-9_]+ / {print; fflush()}'
+      - name: Print bounded failure diagnostics
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/offline130-full.log" ]; then tail -n 65 "$RUNNER_TEMP/offline130-full.log" | cut -c1-1800; fi
+      - name: Restore and verify exact service worker
+        run: |
+          cp "$RUNNER_TEMP/pristine-v130-sw.js" sw.js
+          node qa/worker48.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play130
+  candidate:
+    needs: regression
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-webkit
+          path: ${{ runner.temp }}/webkit
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v130-exact-chromium
+          path: ${{ runner.temp }}/chromium
+          run-id: 53238871742
+          github-token: ${{ github.token }}
+      - name: Compare independently tested exact artifacts
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          tar -xzf "$RUNNER_TEMP/webkit/v130-exact.tar.gz" -C "$RUNNER_TEMP/w"
+          tar -xzf "$RUNNER_TEMP/chromium/v130-exact.tar.gz" -C "$RUNNER_TEMP/c"
+          diff -qr "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          cp -a "$RUNNER_TEMP/w/." .
+      - name: Materialize validated candidate without publishing
+        run: |
+          node qa/release-integrity.cjs lga-v11-play130
+          node qa/worker130-check.cjs
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js index.html test22.html test22.js worker-media*.js weather96.js weather96.css qa/worker130-moved.json qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git commit -m "Materialize exact v130 independently passed full regression artifacts"
+          git push origin "HEAD:refs/heads/candidate-release130-${GITHUB_SHA:0:12}"
