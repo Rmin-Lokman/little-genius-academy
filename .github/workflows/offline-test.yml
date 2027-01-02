@@ -1,4 +1,4 @@
-name: "Offline regression: Little Genius Academy v130"
+name: "Offline regression: Little Genius Academy v131"
 on:
   push:
     branches: [main]
@@ -29,7 +29,7 @@ jobs:
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play130
+          node qa/release-integrity.cjs lga-v11-play131
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -115,7 +115,7 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node qa/wild88.cjs
-      - run: node qa/release-integrity.cjs lga-v11-play130
+      - run: node qa/release-integrity.cjs lga-v11-play131
       - if: matrix.engine == 'chromium'
         run: node qa/audit38.cjs
       - run: |
@@ -153,7 +153,7 @@ jobs:
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play130
+          node qa/release-integrity.cjs lga-v11-play131
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
@@ -215,7 +215,7 @@ jobs:
           node --check test22.js
           node --check qa/offline.cjs
           node qa/worker89-external.cjs
-          node qa/release-integrity.cjs lga-v11-play130
+          node qa/release-integrity.cjs lga-v11-play131
       - run: |
           mkdir -p "$RUNNER_TEMP/check"
           cd "$RUNNER_TEMP/check"
