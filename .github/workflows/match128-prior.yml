@@ -1,0 +1,15 @@
+name: Inspect existing age-specific colour-matching activities before authoring new ones
+on:
+  push:
+    branches: [audit-match128-prior]
+permissions:
+  contents: read
+jobs:
+  prior:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node qa/match128-prior.cjs
