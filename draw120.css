@@ -29,5 +29,10 @@
  .k9.quest18 .draw63layout{display:contents}
  .k9.quest18 .draw63stage .meter16{grid-column:1;grid-row:1;justify-self:center;max-width:100%}
  .k9.quest18 .draw63picture{grid-column:1;grid-row:2;width:min(100%,156px,34dvh);align-self:start;justify-self:center}
- .k9.quest18 .draw63board.choices16{grid-column:2;grid-row:1/3;width:min(100%,270px,62dvh);justify-self:center;align-self:center}
+ .k9.quest18 .draw63board.choices16{grid-column:2;grid-row:1/3;width:min(100%,270px,59dvh);justify-self:center;align-self:center}
 }
+
+/* Avoid inherited card shadows on the transparent finger hit areas. */
+.k9.quest18 .draw63board .draw63dot{background:transparent!important;box-shadow:none!important;border:0!important;filter:none!important;outline-offset:-2px}
+.k9.quest18 .draw63board .draw63dot::before,.k9.quest18 .draw63board .draw63dot::after{display:none!important}
+@media(orientation:landscape) and (max-height:460px){.k9.quest18 .draw63stage .meter16 .track18{display:none!important}.k9.quest18 .draw63stage .meter16{display:flex!important;justify-content:center;flex-wrap:wrap;gap:4px;max-width:100%;width:max-content;line-height:1.1;padding:3px 7px}}
