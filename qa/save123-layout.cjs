@@ -41,7 +41,7 @@ module.exports=async t=>{
   for(const [a,tag,v] of [[6,'school-need',{width:390,height:844}],[7,'g90-h30',{width:320,height:568}],[8,'g3500-h1200',{width:844,height:390}],[10,'balanced-budget',{width:820,height:1080}]]){
    const id='save14';await t.setViewportSize(v);await t.evaluate(({a,tag,id})=>{state=defaults();p().age=a;state.lang='ms';keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id);game.bank16[0]=pool20(catalog16.find(x=>x.id===id)).find(q=>q.save123.tag===tag);render()},{a,tag,id});
    await t.waitForTimeout(180);const jpg=(await t.screenshot({type:'jpeg',quality:55})).toString('base64');for(let j=0;j<jpg.length;j+=12000)console.log('SAVE123_IMAGE '+tag+'-'+v.width+' '+(j/12000)+' '+jpg.slice(j,j+12000));
-   const i=await t.evaluate(()=>+ctx9.demo()[0].dataset.v),source=t.locator('.save123answer').nth(i),target=t.locator('.save123target');await t.locator('.save123hear').first().tap();assert.equal(await t.evaluate(()=>game.testPass),false);
+   const i=await t.evaluate(()=>+ctx9.demo()[0].dataset.v),source=t.locator('.save123answer').nth(i),target=t.locator('.save123target');await t.locator('.save123hear').first().tap();assert.equal(await t.evaluate(()=>!!game.testPass||game.at16!==game.base17||reads20(game.id).includes(identity17(game.meta16||{id:game.id},game.current17))),false);
    if(a===7||a===8){const p=await source.boundingBox(),q=await target.boundingBox();await t.mouse.move(p.x+p.width/2,p.y+p.height/2);await t.mouse.down();await t.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:10});await t.mouse.up()}else await source.tap();
    assert.equal(await t.evaluate(()=>game.testPass),true)
   }
