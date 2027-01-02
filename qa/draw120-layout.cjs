@@ -37,7 +37,7 @@ module.exports=async function(t){
   const q=pool20(catalog16.find(m=>m.id===id)).find(q=>q.draw63?.art===i);game.bank16[0]=q;game.part16=null;render()
  },{lang,a,i});
  try{
-  for(const v of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){await t.setViewportSize(v);const r=await run(true);console.log('Draw120 layouts',JSON.stringify({v,n:r.n,minTouch:r.minTouch,minBoard:r.minBoard,errors:r.errors.slice(0,8),total:r.errors.length}));assert.equal(r.n,316);assert.equal(r.errors.length,0)}
+  for(const v of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:844,height:390},{width:820,height:1080}]){await t.setViewportSize(v);const r=await run(true);console.log('Draw120 layouts',JSON.stringify({v,n:r.n,minTouch:r.minTouch,minBoard:r.minBoard,errors:r.errors.slice(0,8),total:r.errors.length}));assert.equal(r.n,316);assert.equal(r.errors.length,0)}
   await t.setViewportSize(original);
   const art=await t.evaluate(async()=>{const im=new Image();im.src='./draw63-scenes.webp';await im.decode();return [im.naturalWidth,im.naturalHeight]});assert.deepEqual(art,[1200,1200]);
   for(const [lang,a,i,v] of [['ms',3,0,{width:320,height:568}],['en',3,5,{width:390,height:844}],['ms',6,20,{width:667,height:375}],['en',8,24,{width:820,height:1080}]]){
@@ -46,8 +46,8 @@ module.exports=async function(t){
   }
   // Real pointer input for all 25 artworks. Sample the actual vector path closely,
   // including independent pen strokes for the cross.
-  for(const width of [320,667])for(let i=0;i<25;i++){
-   await t.setViewportSize(width===320?{width,height:568}:{width,height:375});await select(i%2?'en':'ms',10,i);
+  for(const width of [320,667,844])for(let i=0;i<25;i++){
+   await t.setViewportSize(width===320?{width,height:568}:{width,height:width===844?390:375});await select(i%2?'en':'ms',10,i);
    const strokes=await t.evaluate(()=>{
     const svg=ctx9.b.querySelector('.draw63svg'),r=svg.getBoundingClientRect();
     return [...svg.querySelectorAll('.draw63guide')].map(path=>{const l=path.getTotalLength(),n=Math.max(12,Math.ceil(l/2));return Array.from({length:n+1},(_,j)=>{const p=path.getPointAtLength(l*j/n);return [r.left+r.width*p.x/100,r.top+r.height*p.y/100]})})
@@ -56,6 +56,6 @@ module.exports=async function(t){
    assert.ok(await t.evaluate(()=>game.testPass&&!!ctx9.b.querySelector('.draw63done')),'real pointer trace '+width+' '+i);
   }
   const exhausted=await t.evaluate(()=>{state=defaults();state.lang='ms';p().age=3;const id='bentukLukis',m=catalog16.find(x=>x.id===id);keep20(id,[]);const bank=book19(m).bank16;keep20(id,bank.map(q=>identity17(m,q)));game=null;screen='hub';begin17(id,true);const result=[game===null,book19(m).bank16.length];keep20(id,[]);return result});assert.deepEqual(exhausted,[true,0]);
-  console.log('Draw120: 50 real compact pointer traces, 1580 bilingual age render cases, audio, wrong answer, persistent history and exhaustion PASS')
+  console.log('Draw120: 75 real compact pointer traces, 1896 bilingual age render cases, audio, wrong answer, persistent history and exhaustion PASS')
  }finally{await t.setViewportSize(original);await t.evaluate(()=>{for(const [e,d] of draw120Hidden||[])e.style.display=d;delete window.draw120Hidden})}
 };
