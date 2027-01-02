@@ -8,6 +8,7 @@ const BUANG126=new Set(['old:orbit','calc','numPair12','sock14']);
 // Permainan asas versi 125 yang terlalu mudah untuk anak lebih besar: umur tertinggi yang dipaparkan.
 const MAKS126={saiz:7,feed:6,same:6,listen15:7,pop14:7,post14:8,bus14:8,balance:8,share10:8,odd:8};
 const BAHARU126=[{id:'pecahan',cat:'num',min:8,ms:'Pecahan',en:'Fractions',pic:()=>'<span class="ic9">'+svg9('<circle cx="50" cy="50" r="42" fill="#fff6d8" stroke="#8a3b12" stroke-width="4"/><path d="M50 50V8A42 42 0 1 1 8 50z" fill="#ff5a6e" stroke="#8a3b12" stroke-width="4" stroke-linejoin="round"/><path d="M50 8V92M8 50H92" stroke="#8a3b12" stroke-width="4"/>')+'</span>'},
+ {id:'harian',cat:'num',min:3,ms:'Cerita harian',en:'Everyday stories',pic:()=>'<span class="ic9">'+pic9(px('basket'))+'<i class="mag9">💬</i></span>'},{id:'permata',cat:'num',min:5,ms:'Padan tiga buah',en:'Fruit match three',pic:()=>'<span class="ic9">'+pic9(px('strawberry'))+'<i class="mag9">✨</i></span>'},{id:'habitat',cat:'fauna',min:3,ms:'Di mana haiwan tinggal?',en:'Where do animals live?',pic:()=>'<span class="ic9">'+pic9(48)+'<i class="mag9">🏡</i></span>'},{id:'robot',cat:'bentuk',min:4,ms:'Kod roket',en:'Code the rocket',pic:()=>'<span class="ic9">'+pic9(42)+'<i class="mag9">⬆️</i></span>'},{id:'rentak',cat:'warna',min:3,ms:'Ikut rentak',en:'Follow the tune',pic:()=>'<span class="ic9">'+pic9(px('drum'))+'</span>'},
  {id:'saiz',cat:'num',min:2,ms:'Susun ikut saiz',en:'Order by size',pic:()=>'<span class="ic9"></span>'},{id:'arahan',cat:'warna',min:3,ms:'Ikut arahan',en:'Follow the instructions',pic:()=>'<span class="ic9"></span>'},{id:'rasa',cat:'badan',min:3,ms:'Teka perasaan',en:'How do they feel?',pic:()=>'<span class="ic9"></span>'},
  {id:'badanCari',cat:'badan',min:3,ms:'Pilih anggota badan',en:'Choose the body part',pic:()=>'<span class="ic9">'+pic9(85)+'<i class="mag9">🔍</i></span>'}];
 const MIN126={'lazim-':6,rideTeka:4,ridePadan:3,kerjaTeka:4,bentukPadan:4,planetSaiz:4,warnaPadan:3,crayon12:2,duitBayar:4,duitKenal:3,times:8,division:8};
@@ -86,6 +87,7 @@ const kira126=id=>{let n=get17('main126.'+active+'.'+id,0)||0;return n?'★ '+n:
 /*IKON*/const IKON126=["warnaKenal", "warnaCari", "tanglung", "selipar", "balang", "wau", "warnaPadan", "crayon12", "bentukKenal", "bentukCari", "bentukPadan", "bayang", "badanKenal", "badanLabel", "bodyPair12", "badanCari", "jam", "pecahan", "duitKenal", "duitBayar", "abcTren", "numTren", "saiz", "arahan", "rasa"];const gaya126=i=>`background-position:${i%6*100/5}% ${Math.floor(i/6)*100/4}%;background-size:600% 500%`;/*IKON*/
 const halaman125=hubPage;hubPage=function(){
  let h=halaman125(),kat=menu16&&menu16!==true?menu16:v9.mod;
+ if(!kat&&!selecting17&&!limitHit()){let b=document.createElement('div');b.innerHTML=h;kad126(b);return b.innerHTML}
  if(!kat||selecting17||limitHit())return h;
  let box=document.createElement('div');box.innerHTML=h;
  if(kat==='cerita'){box.querySelector('.booktabs13')?.insertAdjacentHTML('beforeend','<button onclick="main126(\'cerita\')">📚 '+T('40 cerita lagi','40 more stories')+'</button>');return box.innerHTML}
@@ -96,9 +98,19 @@ const halaman125=hubPage;hubPage=function(){
  if(g)for(let x of BAHARU126)if(x.cat===kat&&age()>=x.min&&age()<=(MAKS126[x.id]||99))g.insertAdjacentHTML('beforeend',jubin126(x,mod9(kat).c));
  // ikon 3D yang sama dengan gambar di dalam permainan
  box.querySelectorAll('button.game9').forEach(b=>{let id=/\('([^']+)'/.exec(b.getAttribute('onclick')||'')?.[1],i=IKON126.indexOf(id);if(i<0)return;let a=b.firstElementChild,m=a.querySelector('.mag9');a.outerHTML='<span class="ic9"><i class="ik126" style="'+gaya126(i)+'"></i>'+(m?m.outerHTML:'')+'</span>'});
- return box.innerHTML
+ kad126(box,kat);return box.innerHTML
 };
+// Kad dunia: pemandangan 3D di belakang setiap ikon
+const LAT126={daily:'home',abc:'abc',suku:'suku',num:'num',fauna:'ladang',warna:'warna',bentuk:'bentuk',badan:'badan',ride:'stesen',makan:'makan',kerja:'kerja',warnai:'warna',angkasa:'angkasa',puzzle:'bentuk',sos:'sos',duit:'duit',cerita:'cerita',jawi:'suku',lagi:'abc'};
+function kad126(box,kat){box.querySelectorAll('.mod9').forEach((b,i)=>{let id=(b.getAttribute('onclick')||'').match(/'([\w:+-]+)'/)?.[1],l=kat?LAT126[kat]:LAT126[id];if(!l)return;b.classList.add('dunia126');b.style.setProperty('--bg','url(./latar/'+l+'.webp)');b.style.setProperty('--i',i%8)})}
 // Status luar talian merangkumi kedua-dua bahagian.
 async function periksa126(){try{let r=await navigator.serviceWorker.getRegistration('./jom/');let s=!!(r&&r.scope.endsWith('/jom/')&&r.active);if(s!==sedia126){sedia126=s;if(screen==='profiles')render()}}catch{}}
 const notis125=notice;notice=function(){return notis125()+(sedia126===null?'':'<div class="score8" role="status">'+(sedia126?T('Permainan seret dan padan: sedia tanpa internet.','Drag and match games: ready offline.'):T('Permainan seret dan padan: sedang disimpan. Kekalkan internet.','Drag and match games: saving. Stay online.'))+'</div>')};
 if('serviceWorker' in navigator&&typeof window.addEventListener==='function')window.addEventListener('load',()=>{setTimeout(()=>{pasang126();periksa126()},9000);setInterval(()=>{if(!sedia126&&!document.hidden)periksa126()},6000)});
+// Latar hidup dan percikan jari, sama seperti enjin baharu
+const HIDUP9={abc:['balloon','books','glowing-star'],suku:['balloon','cloud','books'],num:['balloon','glowing-star','cloud'],fauna:[15,34,'cloud'],warna:['balloon','rainbow',15],bentuk:['balloon','glowing-star','gem-stone'],badan:['soccer-ball','balloon','glowing-star'],ride:['cloud',41,'cloud'],makan:[17,'strawberry',15],kerja:['cloud','balloon','glowing-star'],angkasa:['glowing-star',42,'glowing-star'],sos:['cloud',31,'cloud'],duit:['balloon','glowing-star','cloud'],cerita:['glowing-star',15,'cloud'],lagi:['balloon','glowing-star',15],home:['balloon','cloud',15]};
+const tenang3=()=>matchMedia?.('(prefers-reduced-motion:reduce)').matches;
+function hidup3(){if(tenang3())return;let m=document.body.classList.contains('kampung9')?document.body.dataset.t9||'home':'',e=document.getElementById('hidup3');if(!m){e?.remove();return}if(e?.dataset.m===m)return;e?.remove();e=document.createElement('div');e.id='hidup3';e.dataset.m=m;e.setAttribute('aria-hidden','true');let h=HIDUP9[m]||HIDUP9.home;e.innerHTML=Array.from({length:6},(_,i)=>{let n=h[i%h.length],naik=['balloon','glowing-star','gem-stone'].includes(n)||[17,42].includes(n)||n==='strawberry';return `<i class="${naik?'naik':'lalu'}" style="--x:${(i*37+8)%92}%;--y:${6+i*14}%;--t:${14+i*4}s;--d:${-i*5}s;--z:${30+i%3*13}px">${pic9(px(n))}</i>`}).join('');document.body.prepend(e)}
+{const r0=render;render=function(){let x=r0.apply(this,arguments);try{hidup3()}catch{}return x}}
+document.addEventListener('pointerdown',e=>{if(tenang3()||!document.body.classList.contains('kampung9'))return;let d=document.createElement('div');d.className='percik3';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML=Array.from({length:7},(_,i)=>`<i style="--r:${i*51+Math.random()*20}deg;--k:${SHCOL9[i%8]}"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),600);let h=e.target.closest('.host9');if(h){h.classList.remove('lompat3');void h.offsetWidth;h.classList.add('lompat3')}},{passive:true});
+

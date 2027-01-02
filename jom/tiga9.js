@@ -60,7 +60,7 @@ function tanda9(b,c,g,baru){let ask=document.querySelector('#ask9')?.textContent
  const isi=q=>[...q.querySelectorAll('*')].filter(e=>!e.children.length||e.matches('image')).map(e=>{let h=e.getAttribute('href')||e.getAttribute('src')||'';h=nama3.get(h)||h;return e.textContent.trim()+(e.style?.backgroundPosition||'')+(e.style?.backgroundImage||'')+(e.style?.backgroundColor||'')+(h?cap3(h):'')+(e.getAttribute('transform')||'')+(e.getAttribute('d')||'')+(e.getAttribute('aria-label')||'')}).filter(Boolean).join('~');
  let penuh=ask+'#'+isi(b)+baru,t;
  if(g.eng==='spell'||g.eng==='jig')t=baru;else if(khas||baru&&['pick','pop'].includes(g.eng))t=ask+baru;
- else{let q=b.cloneNode(true);q.querySelectorAll('.opts9,.brt9,.alat9,.nombor9,button[id]').forEach(e=>e.remove());if(!['krayon','pairs','half','sort','jars','swap','train'].includes(g.eng))q.querySelectorAll('.tray9').forEach(e=>e.remove());t=ask+'#'+isi(q)}
+ else{let q=b.cloneNode(true);q.querySelectorAll('.opts9,.brt9,.alat9,.nombor9,button[id]').forEach(e=>e.remove());if(!['habitat','krayon','pairs','half','sort','jars','swap','train'].includes(g.eng))q.querySelectorAll('.tray9').forEach(e=>e.remove());t=ask+'#'+isi(q)}
  return [cap3(t),cap3(penuh)]}
 function bina9(b){const g=game,lari=e=>{ENG9[g.eng](e,ctx9,g);return e};if(BEBAS9.has(g.eng)||g.eng==='bodylabel')return lari(b);
  if(!window.mula126a)anak9=String(active);const asal=[...g.used||[]],kunci=`unik9.${anak9}.${g.id}.${state.lang}.${Math.min(6,th9())}`;let S;try{S=JSON.parse(localStorage.getItem(kunci))}catch{}
