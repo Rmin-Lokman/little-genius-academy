@@ -1,0 +1,57 @@
+name: "Worker130 exact split: constrained browser storage and integrated game QA"
+on:
+  push:
+    branches: [prototype-worker130]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compact_worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v129-exact-webkit
+          path: ${{ runner.temp }}/exact
+          run-id: 53236696251
+          github-token: ${{ github.token }}
+      - name: Materialize exact compact runtime, preserving all offline bytes
+        run: |
+          tar -xzf "$RUNNER_TEMP/exact/v129-exact.tar.gz"
+          node qa/release-integrity.cjs lga-v11-play129
+          node qa/worker130-build.cjs
+          node qa/worker130-check.cjs
+          node qa/worker48.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play130
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Default profile registration and direct byte-reconstruction test; then all three integrated games
+        run: |
+          for suite in worker130 lantern127 match128 weather96; do
+            python3 qa/$suite-block.py >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
+      - name: Retain exact tested production runtime
+        run: |
+          node qa/release-integrity.cjs lga-v11-play130
+          tar -czf "$RUNNER_TEMP/v130-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js worker-media124.js worker-media127.js worker-media128.js worker-media130-*.js weather96.js weather96.css qa/worker130-moved.json qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v130-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v130-exact.tar.gz
+          retention-days: 7
