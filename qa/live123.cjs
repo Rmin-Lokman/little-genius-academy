@@ -6,15 +6,21 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
  const browser=await pw[engine].launch({headless:true,...(gate?{proxy:{server:gate.url}}:{})});
  try{
   const ctx=await browser.newContext({viewport:engine==='webkit'?{width:390,height:844}:{width:820,height:1080},hasTouch:true,isMobile:true});
-  let blockedSync=0;
-  await ctx.route('**/*',r=>{
-   const u=new URL(r.request().url());
-   if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){
-    const headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type','cache-control':'no-store'};
-    if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers,body:''});
-    blockedSync++;return r.fulfill({status:503,headers:{...headers,'content-type':'application/json'},body:'{"error":"simulated offline-sync outage"}'})
+  // A controlled service-unavailable response injected at the page's fetch boundary
+  // tests the application retry/ledger path without browser-specific proxy CORS errors.
+  // Real score API transport has a separate two-device roundtrip test.
+  await ctx.addInitScript(()=>{
+   window.__scoreProbeCount=0;const original=window.fetch.bind(window);
+   window.fetch=(input,init)=>{
+    const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);
+    if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){
+     window.__scoreProbeCount++;return Promise.resolve(new Response('{"error":"simulated offline-sync outage"}',{status:503,headers:{'content-type':'application/json'}}))
+    }
+    return original(input,init)
    }
-   return u.origin===new URL(url).origin?r.continue():r.abort('internetdisconnected')
+  });
+  await ctx.route('**/*',r=>{
+   const u=new URL(r.request().url());return u.origin===new URL(url).origin?r.continue():r.abort('internetdisconnected')
   });
   const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.log('Page error',e.message)});
   const response=await t.goto(url,{waitUntil:'domcontentloaded'});assert.ok(response.ok(),response.status());
@@ -25,7 +31,7 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
   await t.waitForFunction(async()=>!(await unavailable21()).length,null,{timeout:180000});
   const inventory=await t.evaluate(()=>({release:OFFLINE_CACHE,count:OFFLINE_ASSETS.length,controller:!!navigator.serviceWorker.controller}));
   console.log('PUBLIC ONLINE AND CACHE READY',JSON.stringify(inventory));assert.equal(inventory.count,860);
-  await t.waitForFunction(()=>phase8==='retry',null,{timeout:30000});assert.ok(blockedSync>0);assert.deepEqual(await t.evaluate(()=>sync8.mine),[0,0,0]);console.log('PUBLIC sync outage handled without changing locally stored stars');
+  await t.waitForFunction(()=>phase8==='retry',null,{timeout:30000});assert.ok(await t.evaluate(()=>window.__scoreProbeCount>0));assert.deepEqual(await t.evaluate(()=>sync8.mine),[0,0,0]);console.log('PUBLIC sync outage handled without changing locally stored stars');
   const files=['index.html','assets9.js','sw.js','weather96-scene.webp','weather96-correct.webp','count97-atlas.webp','box98-atlas.webp','pair99-atlas.webp','listen100-atlas.webp','pay101-atlas.webp','train102-atlas.webp','train102.js','puzzle103-home.webp','puzzle103-routines.webp','voice104.js','help105-scenes.webp','help105-roles.webp','missing107.js','missing107.css','pay101.js','pay101.css','twin108-a.webp','twin108-b.webp','twin108-data.js','twin108.js','twin108.css','shadow109-a.webp','shadow109-b.webp','shadow109-data.js','shadow109.js','shadow109.css','odd110-a.webp','odd110-b.webp','odd110-c.webp','odd110-data.js','odd110-goat.webp','odd110.css','odd110.js','plant111-data.js','plant111-right.webp','plant111-scene.webp','plant111-wrong.webp','plant111.css','plant111.js','ride114-data.js','ride114-destinations.webp','ride114-rail.webp','ride114-vehicles.webp','ride114.css','ride114.js','share115.css','share115.js','touch112.css','touch112.js','layout113.css','layout113.js','worker-media110.js','worker-media111.js','worker-media114.js','spell116.css','spell116.js','pattern117-data.js','pattern117.js','pattern117.css','pattern117-scenes.webp','pattern117-tokens.webp','pattern117-count.webp','worker-media117.js','math118.css','math118.js','route119-data.js','route119.js','route119.css','route119-scenes.webp','route119-extra.webp','worker-media119.js','draw120.css','work121-data.js','work121.js','work121.css','work121-cue.webp','work121-right.webp','work121-wrong.webp','worker-media121.js','kitchen122-data.js','kitchen122.js','kitchen122.css','kitchen122-cue.webp','kitchen122-right.webp','kitchen122-wrong.webp','kitchen122-extra.webp','kitchen122-plate.webp','worker-media122.js','save123-data.js','save123.js','save123.css','save123-cue.webp','save123-right.webp','save123-wrong.webp','save123-jar.webp','save123-rate.webp','worker-media123.js'];
   for(const f of files){const actual=await (await fetch(url+f+'?verify123='+Date.now(),{cache:'no-store'})).arrayBuffer();const sha=crypto.createHash('sha256').update(Buffer.from(actual)).digest('hex');assert.equal(sha,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),f)}
   console.log('PUBLIC '+files.length+' exact published files match candidate');
