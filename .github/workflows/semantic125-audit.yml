@@ -1,0 +1,27 @@
+name: Semantic screening of active v125
+on:
+  push:
+    branches: [audit-semantic125]
+    paths:
+      - .github/workflows/semantic125-audit.yml
+      - qa/semantic125-report.cjs
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure all eligible age and language banks without enrichment
+        run: |
+          node qa/release-integrity.cjs lga-v11-play125
+          node qa/goal-audit66.cjs > "$RUNNER_TEMP/semantic125.log"
+          node qa/semantic125-report.cjs
+      - name: Preserve audit ledger on separate audit branch
+        run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clone/game-bank-v125-audit.csv clone/game-bank-v125-audit.md clone/game-bank-v125-summary.json
+          git commit -m "Record v125 actual age and bilingual inventory; semantic certification pending"
+          git push origin HEAD:refs/heads/audit-result-v125-${GITHUB_SHA:0:12}
