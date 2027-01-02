@@ -9,7 +9,11 @@ async function gateway(){let blocked=false;const sockets=new Set();const proxy=h
   let blockedSync=0;
   await ctx.route('**/*',r=>{
    const u=new URL(r.request().url());
-   if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){blockedSync++;return r.fulfill({status:503,headers:{'access-control-allow-origin':'*','content-type':'application/json','cache-control':'no-store'},body:'{"error":"simulated offline-sync outage"}'})}
+   if(u.hostname==='lga-stars-sync.info399405.chatgpt.site'){
+    const headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type','cache-control':'no-store'};
+    if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers,body:''});
+    blockedSync++;return r.fulfill({status:503,headers:{...headers,'content-type':'application/json'},body:'{"error":"simulated offline-sync outage"}'})
+   }
    return u.origin===new URL(url).origin?r.continue():r.abort('internetdisconnected')
   });
   const t=await ctx.newPage(),errors=[];t.on('pageerror',e=>{errors.push(e.message);console.log('Page error',e.message)});
