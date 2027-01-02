@@ -1,0 +1,39 @@
+name: Isolated synthetic public score and history roundtrip
+on:
+  push:
+    branches: [verify-score-roundtrip]
+permissions:
+  contents: read
+jobs:
+  public-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {randomBytes} from 'node:crypto';
+          const base='https://lga-stars-sync.info399405.chatgpt.site',origin='https://rmin-lokman.github.io',key=()=>randomBytes(16).toString('hex');
+          // One isolated automatically generated synthetic family, two imaginary devices;
+          // never print IDs, use no names/ages, never read or change real family data.
+          const code=key(),A=key(),B=key();
+          async function send(path,body){
+            const r=await fetch(base+path,{method:'POST',headers:{Origin:origin,'Content-Type':'text/plain'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+            assert.equal(r.status,200,path);assert.equal(r.headers.get('access-control-allow-origin'),origin);return r.json()
+          }
+          const stars=(id,counts,join=false)=>send('/stars',{code,id,counts,join});
+          let a=await stars(A,[7,3,5]);assert.deepEqual(a,{ack:[7,3,5],total:[7,3,5]});
+          let b=await stars(B,[2,0,1],true);assert.deepEqual(b,{ack:[2,0,1],total:[9,3,6]});
+          a=await stars(A,[7,3,5]);assert.deepEqual(a.total,[9,3,6]);
+          a=await stars(A,[11,3,5]);assert.deepEqual(a.total,[13,3,6]);
+          a=await stars(A,[11,3,5]);assert.deepEqual(a.total,[13,3,6]);
+          await Promise.all([stars(A,[11,9,5]),stars(B,[2,0,3])]);
+          a=await stars(A,[11,9,5]);b=await stars(B,[2,0,3]);assert.deepEqual(a.total,[13,9,8]);assert.deepEqual(b.total,[13,9,8]);
+          const x=String.fromCharCode(256,256,256,256),y=String.fromCharCode(257,256,256,257);
+          const history=(id,profile,marks)=>send('/history',{code,id,profile,marks});
+          const rec=await history(A,0,{'ms.eja':x});assert.equal(rec.marks['ms.eja'],x);
+          let merged=await history(B,0,{'ms.eja':y});assert.equal(merged.marks['ms.eja'],x+y);
+          merged=await history(A,0,{'ms.eja':x});assert.equal(merged.marks['ms.eja'],x+y);
+          const isolated=await history(A,1,{});assert.equal(isolated.marks['ms.eja'],undefined);
+          console.log('PUBLIC synthetic score: 3 profiles, two devices, idempotent retries, concurrent changes and history union all passed. No real family data used; one synthetic record retained.')
+          JS
