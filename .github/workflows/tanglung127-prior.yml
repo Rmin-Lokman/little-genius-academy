@@ -1,0 +1,15 @@
+name: Inspect existing age-specific lantern activities before authoring new ones
+on:
+  push:
+    branches: [audit-tanglung127-prior]
+permissions:
+  contents: read
+jobs:
+  prior:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node qa/tanglung127-prior.cjs
