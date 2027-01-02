@@ -1,0 +1,47 @@
+name: Semantic screening of staged v121
+on:
+  push:
+    branches: [audit-staged121]
+    paths:
+      - .github/workflows/semantic121-staged.yml
+      - qa/semantic121-report.cjs
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize exact staged release
+        run: |
+          node qa/odd110-build.cjs
+          node qa/odd110-adapt.cjs
+          node qa/plant111-build.cjs
+          node qa/plant111-adapt.cjs
+          node qa/touch112-build.cjs
+          node qa/layout113-build.cjs
+          node qa/ride114-build.cjs
+          node qa/ride114-adapt.cjs
+          node qa/share115-build.cjs
+          node qa/spell116-build.cjs
+          node qa/pattern117-build.cjs
+          node qa/pattern117-adapt.cjs
+          node qa/math118-build.cjs
+          node qa/route119-build.cjs
+          node qa/route119-adapt.cjs
+          node qa/draw120-build.cjs
+          node qa/work121-build.cjs
+          node qa/work121-adapt.cjs
+      - name: Measure all eligible age and language banks without enrichment
+        run: |
+          node qa/release-integrity.cjs lga-v11-play121
+          node qa/goal-audit66.cjs > "$RUNNER_TEMP/semantic121.log"
+          node qa/semantic121-report.cjs
+      - name: Preserve audit ledger on separate audit branch
+        run: |
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clone/game-bank-v121-audit.csv clone/game-bank-v121-audit.md clone/game-bank-v121-summary.json
+          git commit -m "Record v121 actual age and bilingual inventory; semantic certification pending"
+          git push origin HEAD:refs/heads/audit-staged-result-v121-${GITHUB_SHA:0:12}
