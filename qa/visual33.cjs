@@ -40,6 +40,6 @@ for(const lang of ['ms','en'])for(let a=2;a<=10;a++){
   total+=rows.length;banks++;
  }
 }
-if(typeof work121limited==='function'){assert.deepEqual([...seen].sort(),[...scenes33.keys()].filter(k=>!k.startsWith('work:')).sort());assert.equal(newWork.size,25)}else assert.equal(seen.size,98);
+if(typeof work121limited==='function'){assert.deepEqual([...seen].sort(),[...scenes33.keys()].sort());assert.equal(newWork.size,25)}else assert.equal(seen.size,98);
 console.log('Visual33',banks,'banks',total,'illustrated card appearances')
 `,ctx);

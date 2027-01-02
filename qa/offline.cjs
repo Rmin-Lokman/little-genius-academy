@@ -250,10 +250,11 @@ if(engine==='chromium'){require('./numbers25.cjs');require('./visual32.cjs');req
   await t.click('.photos26 [data-x]');
   console.log('Offline photo album ok');
   await t.click('#testaudio');
-  let result='',lastAudio='',audioDeadline=Date.now()+24*60*1000;
+  let result='',lastAudio='',audioDeadline=Date.now()+60*60*1000,lastAudioProgress=Date.now();
   while(Date.now()<audioDeadline){
     result=await t.locator('#result').innerText();
-    if(result!==lastAudio){console.log('Offline audio progress',result.slice(-320));lastAudio=result}
+    if(result!==lastAudio){console.log('Offline audio progress',result.slice(-320));lastAudio=result;lastAudioProgress=Date.now()}
+    if(Date.now()-lastAudioProgress>5*60*1000)throw Error('Offline audio stalled for five minutes: '+result.slice(-1600));
     if(result.includes('END'))break;
     await new Promise(r=>setTimeout(r,10000));
   }
