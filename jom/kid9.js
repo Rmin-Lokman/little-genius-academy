@@ -87,9 +87,16 @@ function play9(src,ms,opt,tok,max=9000){return new Promise(done=>{let end=()=>{c
 let bunyiMem9={};
 async function bunyi9(k,tok){let u=bunyiUrl9(k);if(!u)return;if(!bunyiMem9[k]){try{let r=await fetch(u);if(!r.ok)throw 0;bunyiMem9[k]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch{return}}
  if(tok===voiceTok9)await play9(bunyiMem9[k],0,{},tok,4200)}
-function clip9(l,t,buf,opt,tok){let c=typeof CLIPS9!=='undefined'&&CLIPS9[l][t];if(!c||!buf)return null;
- return new Promise(done=>{let end=()=>{clearTimeout(tm);done(true)},tm=setTimeout(end,9000);
-  unlock9();if(url9)URL.revokeObjectURL(url9);url9=URL.createObjectURL(new Blob([buf.slice(c[0],c[0]+c[1])],{type:'audio/mpeg'}));
+// Ayat bernombor disambung daripada rakaman pendek (contoh: "Find number" + "three thousand" + "fifty-one")
+let kata9=null;const kataS9=s=>s.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9'\- ]/g,'').split(' ').filter(Boolean);
+const SEN9='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),sebut9=n=>n<20?SEN9[n]:'twenty thirty forty fifty'.split(' ')[(n/10|0)-2]+(n%10?'-'+SEN9[n%10]:'');
+function susun9(l,t){t=t.replace(/\b(\d\d?):(\d\d)\b/g,(_,h,m)=>sebut9(+h)+' '+(+m?(+m<10?'oh ':'')+sebut9(+m):"o'clock"));let w=kataS9(t);if(!/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|\w+ty|hundred|thousand|million)\b/i.test(t))return null;
+ if(!kata9){kata9=new Map();for(let k in CLIPS9[l]){let n=kataS9(k).join(' ');if(n&&!kata9.has(n))kata9.set(n,CLIPS9[l][k])}}
+ let o=[];for(let i=0;i<w.length;){let n=Math.min(12,w.length-i);while(n&&!kata9.has(w.slice(i,i+n).join(' ')))n--;if(!n)return null;o.push(kata9.get(w.slice(i,i+n).join(' ')));i+=n}
+ return o.length>14?null:o}
+function clip9(l,t,buf,opt,tok){if(typeof CLIPS9==='undefined'||!buf)return null;let q=CLIPS9[l][t]?[CLIPS9[l][t]]:susun9(l,t);if(!q)return null;let c=[0,0,q.reduce((a,x)=>a+x[2],0)];
+ return new Promise(done=>{let end=()=>{clearTimeout(tm);done(true)},tm=setTimeout(end,Math.max(9000,c[2]+2500));
+  unlock9();if(url9)URL.revokeObjectURL(url9);url9=URL.createObjectURL(new Blob(q.map(x=>buf.slice(x[0],x[0]+x[1])),{type:'audio/mpeg'}));
   audio9.onended=end;audio9.onerror=end;audio9.onpause=()=>{if(tok!==voiceTok9)end()};audio9.src=url9;opt.start?.(c[2]);audio9.play().catch(end)})}
 function tts9(l,t,v,opt){return new Promise(done=>{t=t.replace('~','');let on=false,fin=false;
   let end=ok=>{if(fin)return;fin=true;clearTimeout(t1);clearTimeout(t2);done(ok)};
