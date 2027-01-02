@@ -36,3 +36,6 @@
 .k9.quest18 .draw63board .draw63dot{background:transparent!important;box-shadow:none!important;border:0!important;filter:none!important;outline-offset:-2px}
 .k9.quest18 .draw63board .draw63dot::before,.k9.quest18 .draw63board .draw63dot::after{display:none!important}
 @media(orientation:landscape) and (max-height:460px){.k9.quest18 .draw63stage .meter16 .track18{display:none!important}.k9.quest18 .draw63stage .meter16{display:flex!important;justify-content:center;flex-wrap:wrap;gap:4px;max-width:100%;width:max-content;line-height:1.1;padding:3px 7px}}
+
+/* Landscape with the wider handset shell may contain a taller instruction bar. */
+@media(orientation:landscape) and (min-width:800px) and (max-height:460px){.k9.quest18 .draw63board.choices16{width:min(100%,270px,54dvh)}}
