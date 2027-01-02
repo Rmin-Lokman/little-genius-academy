@@ -10,6 +10,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),pw=require('pla
   const pid=Number(process.env.TEST_HTTP_PID);assert.ok(pid>1);process.kill(pid,'SIGTERM');for(let i=0;i<30;i++){try{await fetch(url);await new Promise(r=>setTimeout(r,100))}catch{break}}await assert.rejects(fetch(url));if(engine==='chromium')await ctx.setOffline(true);else await ctx.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>false}));
   await t.goto(url+'test22.html');await t.waitForFunction(()=>win9.toString().includes('game.testPass=true')&&!!navigator.serviceWorker.controller,null,{timeout:60000});
   await t.evaluate(()=>{for(const e of [...document.querySelectorAll('body>section,body>aside'),...['diag','update','disk','step','info','versions'].map(id=>document.getElementById(id)).filter(Boolean)])e.style.display='none';window.scrollTo(0,0)});
+  const moved=await t.evaluate(()=>typeof save123limited==='function'&&save123limited('save14'));
+  const legacyIds=['numKenal','tambah','tolak','tambahBaris','bus14','lazim+','change12','calc','times','division',...(!moved?['save14']:[])].sort();
   const all=[];
   for(const v of [{width:390,height:844},{width:320,height:568},{width:375,height:667},{width:667,height:375},{width:820,height:1080}]){
    await t.setViewportSize(v);const r=await t.evaluate(async()=>{
@@ -51,11 +53,18 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),pw=require('pla
     const b=(await t.screenshot({type:'jpeg',quality:60})).toString('base64');for(let i=0;i<b.length;i+=16000)console.log('MATH118_IMAGE '+v.width+' '+(i/16000)+' '+b.slice(i,i+16000))
    }
   }
-  assert.deepEqual(all.map(r=>r.fail.length),[0,0,0,0,0]);assert.ok(all.every(r=>Object.keys(r.ids).length===11));
+  assert.deepEqual(all.map(r=>r.fail.length),[0,0,0,0,0]);for(const r of all)assert.deepEqual(Object.keys(r.ids).sort(),legacyIds);
   await t.setViewportSize({width:667,height:375});
   for(const id of ['tambah','bus14','save14','numKenal','change12']){
-   await t.evaluate(id=>{state=defaults();state.lang='ms';const m=catalog16.find(m=>m.id===id);p().age=Math.max(6,m.min);keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id,true)},id);
-   const d=await t.evaluate(()=>ctx9.demo()[0].dataset.v);await t.locator('.math118stage .answer16[data-v="'+d+'"]').tap();assert.equal(await t.evaluate(()=>game.testPass),true)
+   await t.evaluate(({id,moved})=>{state=defaults();state.lang='ms';const m=catalog16.find(m=>m.id===id);p().age=id==='save14'&&moved?7:Math.max(6,m.min);keep20(id,[]);game=null;screen='hub';busy9=false;v9={mod:null,cat:null,old:false};five19=true;begin17(id,true);
+    if(id==='save14'&&moved){const q=pool20(m).find(q=>q.save123?.tag==='g90-h30');if(!q)throw Error('Missing migrated savings challenge');game.bank16[0]=q;game.at16=game.base17;game.part16=null;render()}
+   },{id,moved});
+   const d=await t.evaluate(()=>ctx9.demo()[0].dataset.v);
+   if(id==='save14'&&moved){
+    const nums=await t.evaluate(()=>{const r=game.current17.save123;return [r.goal,r.have,r.amount]});assert.equal(nums[0]-nums[1],nums[2]);assert.equal(+(await t.locator('.save123progress').getAttribute('aria-valuenow')),nums[1]);
+    await t.locator('.save123answer[data-v="'+d+'"]').tap();assert.equal(+(await t.locator('.save123progress').getAttribute('aria-valuenow')),nums[0]);console.log('MATH118 migrated savings goal explicitly verified',nums);
+   }else await t.locator('.math118stage .answer16[data-v="'+d+'"]').tap();
+   assert.equal(await t.evaluate(()=>game.testPass),true)
   }
   assert.deepEqual(errors,[]);console.log('MATH118 REAL TOUCH OFFLINE PASS',engine)
  }finally{await browser.close()}
