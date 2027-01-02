@@ -50,9 +50,9 @@ const SOS9=[["house","fire",1,"Ada rumah terbakar!|A house is on fire!"],["cooki
 const HELP9=[["Polis|Police",61,52],["Bomba|Fire and rescue",62,54],["Ambulans|Ambulance",60,53]];
 const CASH9=[[5,"lima sen|five sen"],[10,"sepuluh sen|ten sen"],[20,"dua puluh sen|twenty sen"],[50,"lima puluh sen|fifty sen"],[100,"satu ringgit|one ringgit"],[500,"lima ringgit|five ringgit"],[1000,"sepuluh ringgit|ten ringgit"]];
 const GOODS9=[["94","telur|an egg"],["45","roti|some bread"],["18","pisang|a banana"],["92","nasi lemak|nasi lemak"],["46","susu|some milk"],["cookie","biskut|a biscuit"],["ice-cream","aiskrim|an ice cream"],["balloon","belon|a balloon"],["108","wau|a kite"],["durian","durian|a durian"]];
-const PRAISE9=["Syabas! Pandainya kamu!|Well done! You are so clever!","Betul! Hebat!|That's right! Great job!","Bagus sekali!|Very good!","Wah, tepat sekali!|Wow, spot on!","Tahniah! Teruskan!|Good work! Keep going!"];
-const RETRY9=["Cuba lagi, ya!|Try again!","Hampir betul! Cuba lagi.|Almost! Try once more.","Tak apa. Kita cuba sekali lagi.|That's okay. Let's try again."];
-const FIN9=["Tahniah! Awak sudah berjaya!|Congratulations! You finished!","Hebatnya! Awak memang juara!|Amazing! You are a champion!"];
+const PRAISE9=["Betul!|Correct!"];
+const RETRY9=["Salah. Cuba lagi.|Wrong. Try again."];
+const FIN9=["Syabas! Semua jawapan kamu betul!|Well done! You got them all right!","Tahniah! Kamu memang hebat!|Congratulations! You are amazing!"],BELUM9="Sudah selesai. Jom cuba lagi supaya semuanya betul.|All done. Let's try again to get them all right.",TAMAT9="Sudah selesai!|All done!";
 const HOSTS9={5:"Belang",48:"Tompok",49:"Kenit",50:"Rimba",51:"Penyu"};
 const S9=(ms,en,bg,...pages)=>({ms,en,bg,pages:pages.map(p=>{let [pics,a,b]=p.split("|");return {pics:pics.split(" ").map(v=>px(/^\d+$/.test(v)?+v:v)),ms:a,en:b}})});
 const STORIES9=[
