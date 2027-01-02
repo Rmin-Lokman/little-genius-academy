@@ -1,13 +1,27 @@
 // Kampung Bijak release 9
 importScripts("./assets9.js");
-const CACHE=OFFLINE_CACHE, ASSETS=OFFLINE_ASSETS;
-self.addEventListener("install",event=>{
-  event.waitUntil((async()=>{const cache=await caches.open(CACHE);
-    for(let i=0;i<ASSETS.length;i+=20)await cache.addAll(ASSETS.slice(i,i+20).map(path=>typeof self.registration==="undefined"?path:new Request(new URL(path,self.registration.scope),{cache:"reload"})));
-    const all=await Promise.all(ASSETS.map(a=>cache.match(a)));if(all.some(x=>!x))throw new Error("Incomplete offline cache");await self.skipWaiting();
-  })());
-});
-self.addEventListener("activate",event=>{event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith("jom-")&&n!==CACHE).map(n=>caches.delete(n)));await self.clients.claim()})())});
+const STOR="jom-fail",kunci=a=>new URL(a+"?h="+OFFLINE_HASH[a],self.registration.scope).href;
+const buang=async()=>{for(const n of await caches.keys())if(n.startsWith("jom-v"))await caches.delete(n)};
+async function ambil(stor,a){
+  const k=kunci(a);if(await stor.match(k))return;
+  for(let n=0;;n++)try{
+    const r=await fetch(k+(n?"&n="+n:""),{cache:"no-store"});if(!r.ok)throw Error(a+" "+r.status);
+    const b=await r.arrayBuffer(),d=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].map(x=>x.toString(16).padStart(2,"0")).join("");
+    if(a!=="./assets9.js"&&!d.startsWith(OFFLINE_HASH[a]))throw Error("kandungan lama "+a);
+    await stor.put(k,new Response(b,{headers:{"Content-Type":r.headers.get("Content-Type")||"application/octet-stream"}}));return
+  }catch(e){if(n>2)throw e;await new Promise(r=>setTimeout(r,800*(n+1)))}
+}
+self.addEventListener("install",event=>{event.waitUntil((async()=>{
+  if(!self.registration.active)await buang();
+  const stor=await caches.open(STOR);
+  for(let i=0;i<OFFLINE_ASSETS.length;i+=8)await Promise.all(OFFLINE_ASSETS.slice(i,i+8).map(a=>ambil(stor,a)));
+  await self.skipWaiting();
+})())});
+self.addEventListener("activate",event=>{event.waitUntil((async()=>{
+  await buang();const stor=await caches.open(STOR),guna=new Set(OFFLINE_ASSETS.map(kunci));
+  for(const q of await stor.keys())if(!guna.has(q.url))await stor.delete(q);
+  await self.clients.claim();
+})())});
 async function rangeResponse(response,range){
   const match=/^bytes=(\d*)-(\d*)$/.exec(range.trim());
   if(!match)return response;
@@ -25,8 +39,8 @@ self.addEventListener("fetch",event=>{
   })());
   if(req.method!=="GET"||url.origin!==self.location.origin)return;
   event.respondWith((async()=>{
-    const cache=await caches.open(CACHE),cached=await cache.match(req,{ignoreSearch:false});
+    const cache=await caches.open(STOR),u=url.href.split(/[?#]/)[0],a="./"+u.slice(self.registration.scope.length),cached=u.startsWith(self.registration.scope)&&OFFLINE_HASH[a]?await cache.match(kunci(a)):null;
     if(cached){const range=req.headers.get("range");return range?rangeResponse(cached,range):cached}
-    try{return await fetch(req)}catch(err){if(req.mode==="navigate")return await cache.match("./index.html")||Response.error();return Response.error()}
+    try{return await fetch(req)}catch(err){if(req.mode==="navigate")return await cache.match(kunci("./index.html"))||Response.error();return Response.error()}
   })());
 });
