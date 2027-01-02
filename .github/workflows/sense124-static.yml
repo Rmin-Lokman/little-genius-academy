@@ -1,0 +1,14 @@
+name: Sense124 static source and semantic bank counts
+on:
+  push:
+    branches: [checkpoint-sense124-code]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check sense124.js
+          node qa/sense124-check.cjs
