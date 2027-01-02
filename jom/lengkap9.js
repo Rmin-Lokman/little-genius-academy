@@ -148,7 +148,7 @@ ENG9.count=function(b,c,g){let L=lv9(),Y=th9(),n,isi,t=0;
 // epal: setiap buah ada nilai untuk murid sekolah
 function buah9(b,c,g,plus){let L=lv9(),Y=th9(),v=pick9([[1],[1,2,3],[5,10,20,50,100],[25,100,250,500],[.1,.5,1000,1500],[.25,.05,1.5,12500],[.125,2.5,125000,250000]][Y]),a,z;if(plus){a=acak9(1,[2,3,5,6,6][L]);z=acak9(1,Math.min([2,3,5,6,6][L],10-a))}else{a=acak9(3,[5,7,10,10,10][L]);z=acak9(1,a-1)}
  let f=pick9([16,17,18,19,px('manggis'),px('rambutan')]),A=bulat9(a*v),Z=bulat9(z*v),res=bulat9(plus?A+Z:A-Z),n=[0,0],need=plus?[a,z]:[z],siap=false,total=plus?10:a,os=opt9s(res,[res-2*v,res-v,res+v,res+2*v,plus?Math.abs(A-Z):A+Z]);
- let bj=`<button class="tile9 fr9" data-v="f">${pic9(f)}${v===1?'':`<b class="nilai9">${fmt9(v)}</b>`}</button>`,ket=(k,i)=>`${fmt9(n[i]*v)} / ${fmt9(k*v)}`;
+ let bj=`<button class="tile9 fr9" data-v="f">${pic9(f)}${v===1?'':`<b class="nilai9" style="${fmt9(v).length>5?"font-size:11px;padding:0 2px;letter-spacing:-.3px":""}">${fmt9(v)}</b>`}</button>`,ket=(k,i)=>`${fmt9(n[i]*v)} / ${fmt9(k*v)}`;
  b.innerHTML=`<div class="sum9 pj9" style="--p:${(fmt9(A)+fmt9(Z)).length+4}"><b>${fmt9(A)}</b><b>${plus?'+':'−'}</b><b>${fmt9(Z)}</b><b>=</b><b id="res9">?</b></div><div class="tray9 heap9">${bj.repeat(total)}</div>${plus?`<div class="plates9">${[0,1].map(i=>`<div class="plate9" data-t="${i}"><span></span><em>${ket(need[i],i)}</em></div>`).join('')}</div>`:`<div class="basket9 wide9b" data-t="0">${pic9(px('basket'))}<b>${ket(z,0)}</b></div>`}<div class="alat9"><button id="set9r">↻ ${T('Mula semula','Reset')}</button></div><div class="opts9 nums9 n4 malap9" id="ans9">${os.map(o=>`<button class="opt9" data-o="${o}"><b class="gl9 pj9" style="--p:${fmt9(o).length}">${fmt9(o)}</b></button>`).join('')}</div>`;
  let put=(el,t)=>{if(el.disabled||busy9)return;let i=t?+t.dataset.t:n[0]<need[0]?0:1;if(n[i]>=need[i]){if(t)return c.bad([],el);return}n[i]++;el.disabled=true;el.classList.add('gone9');ding9(true);let q=b.querySelector(`[data-t="${i}"]`);if(plus){q.querySelector('span').insertAdjacentHTML('beforeend',pic9(f,'in9'));q.querySelector('em').textContent=ket(need[i],i)}else q.querySelector('b').textContent=ket(z,0);siap=need.every((k,i)=>n[i]===k);
   if(siap){$('ans9').classList.remove('malap9');c.voice=[num9(A),plus?U9.plus:U9.minus,num9(Z),plus?U9.howmany:U9.left];$('ask9').textContent=tx9(plus?U9.howmany:U9.left);say9(c.voice)}else say9(num9(bulat9(n[i]*v)));wait9()};
@@ -268,10 +268,19 @@ kasutp:`<path d="M40 180C90 190 130 250 190 290C240 320 330 315 365 330C385 345 
 puteri:`<circle cx="200" cy="130" r="62"/><path d="M138 130C120 60 160 40 200 40C240 40 280 60 262 130C290 190 285 230 265 250C262 200 250 160 255 120C230 110 200 100 185 85C175 105 155 115 145 125C150 165 138 205 135 250C115 230 110 190 138 130z"/><path d="M160 45L155 10L180 28L200 2L220 28L245 10L240 45"/>${mata9(177,135,10)}${mata9(223,135,10)}${senyum9(200,158,14)}<path d="M180 190H220L245 250L330 375H70L155 250z"/><path d="M155 250H245M110 320q20 22 45 0t45 0t45 0t45 0"/><path d="M158 240L110 290L95 275M242 240L290 290L305 275"/>`});
 THEMES9[0][1].push('arnab');THEMES9[1][1].push('tigatanduk','telurdino');THEMES9[2][1].push('tongkat','istana');THEMES9[3][1].push('bas');THEMES9[4][1].push('tembikai','nanas');THEMES9[5][1].push('penyu');THEMES9.splice(4,0,['Puteri|Princess',['puteri','mahkota','gaun','cermin','kasutp']]);
 
-// kali pertama: salin nama, umur dan avatar dari laman utama (baca sahaja)
-const baseInit9=init;init=async function(){try{if(!localStorage.getItem('jom-mula')&&indexedDB.databases&&(await indexedDB.databases()).some(d=>d.name==='little-genius')){
- let lama=await new Promise(ok=>{let q=indexedDB.open('little-genius');q.onerror=q.onblocked=()=>ok(null);q.onupgradeneeded=()=>{q.transaction.abort();ok(null)};q.onsuccess=()=>{let d=q.result;try{let g=d.transaction('settings','readonly').objectStore('settings').getAll();g.onsuccess=()=>{d.close();ok(g.result.find(x=>Array.isArray(x?.profiles))||null)};g.onerror=()=>{d.close();ok(null)}}catch{d.close();ok(null)}}});
- window.awal9=lama}}catch{}
- await baseInit9();
- try{if(window.awal9&&!localStorage.getItem('jom-mula')){awal9.profiles.slice(0,3).forEach((a,i)=>{let q=state.profiles[i];if(typeof a.name==='string'&&a.name.trim())q.name=a.name.trim().slice(0,20);if(Number(a.age)>=2)q.age=Math.min(12,Number(a.age));if(typeof a.avatar==='string'&&a.avatar.length<9)q.avatar=a.avatar});save();render()}localStorage.setItem('jom-mula','1')}catch{}};
-const baseNotis9=notice;notice=function(){let n=document.createElement('div');n.innerHTML=baseNotis9();let d=n.querySelector('.notice');d.style.flexWrap='wrap';d.insertAdjacentHTML('beforeend','<p style="text-align:center;width:100%"><a class="utama9" href="../">🏠 '+T('Laman utama Little Genius','Little Genius main site')+'</a></p>');return n.innerHTML};
+// berjalan di dalam laman utama (satu aplikasi): data anak, bintang, skor dan suara milik laman utama
+const J126=parent!==window&&parent.jambatan126;
+if(J126){
+ STORIES9.splice(0,10); // sepuluh tajuk ini sudah ada dalam rak laman utama
+ save=()=>{};
+ award=n=>{state.profiles[0].stars=J126.bintang(n)};
+ hist9=(t,ok,n)=>J126.skor(t,ok,n,game?.mode==='k9s'?'cerita':game?.id||'warnai');
+ loadYati9=()=>J126.suara();
+ const bahasa126=setLanguage;setLanguage=l=>{bahasa126(l);J126.bahasa(l)};
+ window.diam126=()=>{hush9();busy9=false;clearTimeout(idle9);clearInterval(hl9);document.querySelectorAll('.hand9,.boom9,.modal9').forEach(e=>e.remove());game=null;v9={mod:null,cat:null,old:false};screen='profiles';music9?.pause();render()};
+ const tutup9=()=>J126.tutup();
+ leave9=()=>{if(game?.mode==='k9s'){hush9();openMod9('cerita')}else tutup9()};
+ home=home9=hub=tutup9;
+ window.mula126=o=>{state.lang=o.lang;state.limit=0;active=0;Object.assign(state.profiles[0],{name:o.name,avatar:o.avatar,stars:o.stars,age:o.age,q9:o.q9,minutes:0,hist:[]});
+  v9={mod:null,cat:null,old:false};game=null;unlock9();if(o.id==='cerita')openMod9('cerita');else start9(o.id)};
+}

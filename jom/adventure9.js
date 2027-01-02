@@ -166,7 +166,7 @@ function trail5(){let g=game;return '<section class="trail5"><div class="top5"><
 activityPage=function(){if(game?.mode==='trail'&&!limitHit())return trail5();return oldActivity5()}
 setLanguage=function(l){if(game?.mode==='trail'&&screen==='activity'){state.lang=l;game.tip='';save();render()}else oldLang5(l)}
 let fx5;
-function ding5(big=false){try{if(localStorage.getItem('jom-silent5')==='1')return;let a=fx5||=new (window.AudioContext||window.webkitAudioContext)();if(a.state==='suspended')a.resume();let o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.frequency.setValueAtTime(big?460:330,t);o.frequency.exponentialRampToValueAtTime(big?1250:700,t+.1);v.gain.setValueAtTime(.06,t);v.gain.exponentialRampToValueAtTime(.0001,t+.23);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+.24)}catch{}}
+function ding5(big=false){try{if(localStorage.getItem('silent5')==='1')return;let a=fx5||=new (window.AudioContext||window.webkitAudioContext)();if(a.state==='suspended')a.resume();let o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.frequency.setValueAtTime(big?460:330,t);o.frequency.exponentialRampToValueAtTime(big?1250:700,t+.1);v.gain.setValueAtTime(.06,t);v.gain.exponentialRampToValueAtTime(.0001,t+.23);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+.24)}catch{}}
 checkBoard=function(ok){oldCheck5(ok);if(ok)ding5(game.answered)}
 board=function(k,m){let b=oldBoard5(k,m);if(b.shop&&age()>=8){let n=rand(10)+1;b.goal=n*100+pick([10,20,50,60,70,80,90]);b.sen=true;b.scene='🏪 '+pick(['🍞','🥛','🥭','🍉'])+' RM'+(b.goal/100).toFixed(2);b.pieces=[10,20,50,100,500].map(x=>[x<100?x+' sen':'RM'+x/100,0,x])}
  if(b.grid)b.task=T('Cantumkan gambar mengikut contoh.','Rebuild the picture shown.');return b}
@@ -177,7 +177,7 @@ handsPage=function(){let h=oldHands5(),g=game,b=g.b;if(g.finished)return h;
  return h}
 render=function(){oldRender5();if(!document.body)return;let play=screen==='activity';document.body.classList.toggle('playing5',play);if(!play)return;
  let g=game;if(g?.answered&&g.correct!==false||g?.finished){let el=document.createElement('div');el.className='burst5';el.setAttribute('aria-hidden','true');el.innerHTML=Array.from({length:16},(_,i)=>'<i style="left:'+i*6+'%;animation-delay:'+i%5*.09+'s">'+['⭐','✨','🌸','🎉'][i%4]+'</i>').join('');$('app').appendChild(el);setTimeout(()=>el.remove(),1500)}
- let toolbar=document.querySelector('.toolbar');if(toolbar){let s=document.createElement('button');s.className='small fx5';s.textContent=localStorage.getItem('jom-silent5')==='1'?'🔇':'🔔';s.setAttribute('aria-label',T('Kesan bunyi','Sound effects'));s.onclick=()=>{let off=s.textContent==='🔔';localStorage.setItem('jom-silent5',off?'1':'0');s.textContent=off?'🔇':'🔔';ding5()};toolbar.appendChild(s)}
+ let toolbar=document.querySelector('.toolbar');if(toolbar){let s=document.createElement('button');s.className='small fx5';s.textContent=localStorage.getItem('silent5')==='1'?'🔇':'🔔';s.setAttribute('aria-label',T('Kesan bunyi','Sound effects'));s.onclick=()=>{let off=s.textContent==='🔔';localStorage.setItem('silent5',off?'1':'0');s.textContent=off?'🔇':'🔔';ding5()};toolbar.appendChild(s)}
 }
 if(document.addEventListener){
  let finger=null;
@@ -256,7 +256,7 @@ function next7(key,length){let bag=p().deck7||={},k=key+state.lang,idx=bag[k]||0
 function buddy7(){return p().buddy??active}
 function cheer7(){
  let i=(p().stars+active)%4;
- try{if(localStorage.getItem('jom-silent5')!=='1'&&localStorage.getItem('jom-voice9')!=='0'&&state.lang!=='ms'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
+ try{if(localStorage.getItem('silent5')!=='1'&&localStorage.getItem('voice9')!=='0'&&state.lang!=='ms'){stopAudio();currentAudio=new Audio('./praise'+(i+(state.lang==='ms'?0:4))+'.mp3');currentAudio.play().catch(()=>{})}}catch{}
  if(!document.body||game?.mode==='studio')return;
  clearTimeout(cheerTimer7);document.getElementById('praise7')?.remove();
  let e=document.createElement('aside');e.id='praise7';e.setAttribute('role','status');e.innerHTML=art7(cast7[buddy7()])+'<b>'+ml7(cheers7[i])+'</b>';document.body.append(e);cheerTimer7=setTimeout(()=>e.remove(),1900)

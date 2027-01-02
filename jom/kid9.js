@@ -60,13 +60,13 @@ function hush9(){voiceTok9++;talk9=false;if(audio9){audio9.pause()}if('speechSyn
 const SIL9='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlock9(){if(!audio9){audio9=new Audio();audio9.src=SIL9;audio9.play().catch(()=>{})}}
 // Suara BM: suara Melayu Malaysia pada telefon dahulu, kemudian suara Yati (Malaysia). Tiada suara Indonesia.
-const voiceOn9=()=>localStorage.getItem('jom-voice9')!=='0';
+const voiceOn9=()=>localStorage.getItem('voice9')!=='0';
 let talk9=false,utt9=null,badTts9=0;
 function msVoice9(){if(!('speechSynthesis' in window))return null;
  let vs=speechSynthesis.getVoices().filter(v=>/^(ms|msa|zsm)([-_]|$)/i.test(v.lang)&&!/[-_]ID$/i.test(v.lang));
  let pts=v=>(/premium|enhanced|natural|neural/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/female|amira|yasmin/i.test(v.name)?1:0);
  return vs.sort((a,b)=>pts(b)-pts(a))[0]||null}
-const src9=()=>localStorage.getItem('jom-vsrc9')==='yati'?'yati':'telefon';
+const src9=()=>localStorage.getItem('vsrc9')==='yati'?'yati':'telefon';
 const usePhone9=l=>l==='ms'&&badTts9<2&&src9()==='telefon'&&msVoice9();
 let yati9=null,yatiOk9=0,yatiMem9=new Map();
 function yatiKerja9(){return new Promise((ok,no)=>{let w=new Worker('./yati/kerja.js',{type:'module'}),n=0,m=new Map();
@@ -78,7 +78,7 @@ let yatiGagal9=0;
 function loadYati9(){if(yati9)return yati9;if(Date.now()-yatiGagal9<60000)return Promise.resolve(null);
  yatiOk9=1;let lambat=setTimeout(()=>toast(T('⏬ Suara Melayu sedang disediakan (sekali sahaja, kira-kira 10 MB)…','⏬ Preparing the Malay voice (once only, about 10 MB)…')),1500);
  let siap=()=>{clearTimeout(lambat);let e=document.getElementById('vs9');if(e)e.outerHTML=voicePanel9()};
- return yati9=yatiKerja9().then(m=>{yatiOk9=2;siap();if(localStorage.getItem('jom-yati9')!=='1'){localStorage.setItem('jom-yati9','1');toast(T('✅ Suara Melayu sudah sedia','✅ Malay voice is ready'))}return m}).catch(e=>{console.warn(e);yati9=null;yatiGagal9=Date.now();yatiOk9=3;siap();toast(T('Suara Melayu gagal dimuat turun. Semak internet.','The Malay voice could not be downloaded. Check the internet.'));return null})}
+ return yati9=yatiKerja9().then(m=>{yatiOk9=2;siap();if(localStorage.getItem('yati9')!=='1'){localStorage.setItem('yati9','1');toast(T('✅ Suara Melayu sudah sedia','✅ Malay voice is ready'))}return m}).catch(e=>{console.warn(e);yati9=null;yatiGagal9=Date.now();yatiOk9=3;siap();toast(T('Suara Melayu gagal dimuat turun. Semak internet.','The Malay voice could not be downloaded. Check the internet.'));return null})}
 async function sayYati9(t,opt,tok){t=t.replace('~','');let m=await loadYati9();if(tok!==voiceTok9||!m)return !!m;let c=yatiMem9.get(t);
  if(!c){try{let q=await m.speak(t);c=[URL.createObjectURL(q.blob),q.ms];if(yatiMem9.size>250){let [k,v]=yatiMem9.entries().next().value;URL.revokeObjectURL(v[0]);yatiMem9.delete(k)}yatiMem9.set(t,c)}catch(e){console.warn(e);return false}}
  if(tok!==voiceTok9)return true;await play9(c[0],c[1],opt,tok);return true}
@@ -116,13 +116,13 @@ async function say9(list,opt={}){
  return tok===voiceTok9}
 const vIcon9=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38h18l24-20v64L30 62H12z" fill="currentColor"/>${voiceOn9()?'<path d="M66 36q12 14 0 28M78 24q24 26 0 52" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round"/>':'<path d="M66 38l24 24M90 38L66 62" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>'}</svg>`;
 const vBtn9=(c='rnd9')=>`<button class="${c} vo9 ${voiceOn9()?'':'off9'}" onclick="voice9Toggle()" aria-pressed="${voiceOn9()}" aria-label="${T('Suara','Voice')}">${vIcon9()}</button>`;
-function voice9Toggle(){let on=!voiceOn9();localStorage.setItem('jom-voice9',on?'1':'0');hush9();stopAudio();
+function voice9Toggle(){let on=!voiceOn9();localStorage.setItem('voice9',on?'1':'0');hush9();stopAudio();
  document.querySelectorAll('.vo9').forEach(b=>{b.classList.toggle('off9',!on);b.setAttribute('aria-pressed',on);b.innerHTML=vIcon9()});
  toast(on?T('🔊 Suara dipasang','🔊 Voice on'):T('🔇 Suara dimatikan','🔇 Voice off'));if(on)say9(U9.voiceOn)}
-function vsrc9(k){localStorage.setItem('jom-vsrc9',k);badTts9=0;yatiGagal9=0;localStorage.setItem('jom-voice9','1');render();let l=state.lang;state.lang='ms';say9(U9.voiceTest);state.lang=l}
-let music9=null;const musicOn9=()=>localStorage.getItem('jom-music9')!=='0';
+function vsrc9(k){localStorage.setItem('vsrc9',k);badTts9=0;yatiGagal9=0;localStorage.setItem('voice9','1');render();let l=state.lang;state.lang='ms';say9(U9.voiceTest);state.lang=l}
+let music9=null;const musicOn9=()=>localStorage.getItem('music9')!=='0';
 function tune9(){try{if(musicOn9()&&!document.hidden&&screen!=='profiles'&&screen!=='parents'){music9||=Object.assign(new Audio('./music9.mp3'),{loop:true});music9.volume=.5;music9.play().catch(()=>{})}else music9?.pause()}catch{}}
-function music9Toggle(){localStorage.setItem('jom-music9',musicOn9()?'0':'1');tune9();document.querySelectorAll('.mus9').forEach(b=>b.classList.toggle('off9',!musicOn9()));say9(musicOn9()?U9.musicOn:U9.musicOff)}
+function music9Toggle(){localStorage.setItem('music9',musicOn9()?'0':'1');tune9();document.querySelectorAll('.mus9').forEach(b=>b.classList.toggle('off9',!musicOn9()));say9(musicOn9()?U9.musicOn:U9.musicOff)}
 // ---------- lukisan ----------
 const pic9=(n,c='')=>`<i class="pic9 ${c}" style="background-image:url(./p${n>>4}.webp);background-position:${n%4*100/3}% ${(n%16>>2)*100/3}%"></i>`;
 const svg9=(b,v='0 0 100 100',c='')=>`<svg class="${c}" viewBox="${v}" aria-hidden="true">${b}</svg>`;
@@ -248,7 +248,7 @@ const histTable9=h=>h.length?`<div class="hist9"><table><tr><th>${T('Permainan',
 function voicePanel9(){let v=msVoice9(),k=src9();let o=(id,t,d)=>`<button class="vopt9 ${k===id?'on9':''}" onclick="vsrc9('${id}')"><b>${k===id?'✅':'⚪'} ${t}</b><span>${d}</span></button>`;
  return `<section class="panel" id="vs9"><h2>🔊 ${T('Suara Bahasa Melayu','Malay voice')}</h2>${o('telefon',T('Suara Melayu Malaysia pada telefon','Malaysian Malay phone voice'),v?T('Sedia: ','Ready: ')+esc(v.name):T('Belum ada pada peranti ini, jadi suara Yati digunakan.','Not on this device yet, so the Yati voice is used.'))}${o('yati',T('Suara Yati (Melayu Malaysia)','Yati voice (Malaysian Malay)'),[T('Dimuat turun sekali, kira-kira 20 MB, kemudian boleh digunakan tanpa internet.','Downloads once, about 20 MB, then works offline.'),T('Sedang dimuat turun…','Downloading…'),T('Sedia digunakan.','Ready to use.'),T('Muat turun gagal. Semak internet dan tekan sekali lagi.','Download failed. Check the internet and tap again.')][yatiOk9])}<p class="muted">${T('Tekan pilihan untuk dengar contoh. Untuk memasang suara telefon: iPhone/iPad, Settings › Accessibility › Read & Speak (atau Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Kemudian buka semula aplikasi ini.','Tap an option to hear a sample. To install a phone voice: iPhone/iPad, Settings › Accessibility › Read & Speak (or Spoken Content) › Voices › Malay. Android, Settings › Text-to-speech › Google › Install voice data › Malay (Malaysia). Then reopen this app.')}</p></section>`}
 // foto duit sebenar yang diambil sendiri oleh ibu bapa (disimpan pada peranti sahaja)
-const duit9=()=>{try{return JSON.parse(localStorage.getItem('jom-duit9')||'{}')}catch{return {}}};
+const duit9=()=>{try{return JSON.parse(localStorage.getItem('duit9')||'{}')}catch{return {}}};
 let duitAlt9={};
 function duitPanel9(){let d=duit9();return `<section class="panel" id="dt9"><h2>💵 ${T('Gambar duit sebenar','Real money photos')}</h2><ol class="steps9"><li>${T('Tekan <b>Google</b> pada duit yang anda mahu.','Tap <b>Google</b> on the money you want.')}</li><li>${T('Buka satu gambar yang jelas, tekan lama, kemudian simpan ke telefon.','Open a clear picture, press and hold, then save it to your phone.')}</li><li>${T('Balik ke sini, tekan <b>Pilih gambar</b> dan pilih gambar tadi. Boleh juga ambil gambar duit sendiri.','Come back here, tap <b>Choose photo</b> and pick it. You can also photograph your own money.')}</li></ol><p class="muted">${T('Tepi kosong dipotong sendiri. Gambar disimpan pada peranti ini sahaja dan tidak dimuat naik.','Empty edges are trimmed for you. Photos stay on this device and are not uploaded.')}</p><div class="duit9">${CASH9.map(([v,n])=>`<div><span>${money9(v)}</span><b>${v<100?v+' sen':'RM'+v/100}</b><a class="small" target="_blank" rel="noopener" href="https://www.google.com/search?udm=2&q=${encodeURIComponent(v>=100?'RM'+v/100+' wang kertas Malaysia siri keempat':v+' sen syiling Malaysia siri ketiga')}">🔍 Google</a><label class="small">${T('Pilih gambar','Choose photo')}<input type="file" accept="image/*" onchange="duitFoto9(${v},this)"></label>${duitAlt9[v]?`<button class="small" onclick="duitSisi9(${v})">↔ ${T('Sisi lain','Other side')}</button>`:''}${d[v]?`<button class="small" onclick="duitFoto9(${v})">${T('Buang','Remove')}</button>`:''}</div>`).join('')}</div></section>`}
 // kotak gambar tanpa tepi kosong (putih, telus atau satu warna)
@@ -256,7 +256,7 @@ function tepi9(c){let g=c.getContext('2d'),W=c.width,H=c.height,q=g.getImageData
  if(k.some(z=>df(z,k[0])>45))return [0,0,W,H];let col=new Array(W).fill(0),row=new Array(H).fill(0);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(df(p(x,y),k[0])>48){col[x]++;row[y]++}
  let a=(r,m)=>[r.findIndex(n=>n>m),r.length-1-[...r].reverse().findIndex(n=>n>m)],[x0,x1]=a(col,H*.02),[y0,y1]=a(row,W*.02);return x0<0||y0<0||x1-x0<W*.15||y1-y0<H*.15?[0,0,W,H]:[x0,y0,x1-x0+1,y1-y0+1]}
-function duitSimpan9(v,url){let d=duit9();if(url)d[v]=url;else delete d[v];try{localStorage.setItem('jom-duit9',JSON.stringify(d))}catch{toast(T('Storan peranti penuh.','Device storage is full.'));return}document.getElementById('dt9').outerHTML=duitPanel9()}
+function duitSimpan9(v,url){let d=duit9();if(url)d[v]=url;else delete d[v];try{localStorage.setItem('duit9',JSON.stringify(d))}catch{toast(T('Storan peranti penuh.','Device storage is full.'));return}document.getElementById('dt9').outerHTML=duitPanel9()}
 function duitSisi9(v){let now=duit9()[v],o=duitAlt9[v];duitAlt9[v]=now;duitSimpan9(v,o)}
 async function duitFoto9(v,inp){if(!inp){delete duitAlt9[v];return duitSimpan9(v)}let f=inp.files[0];if(!f)return;let u=URL.createObjectURL(f),i=new Image();i.src=u;try{await i.decode()}catch{return toast(T('Gambar tidak dapat dibuka.','That photo could not be opened.'))}
  let z=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);let g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
