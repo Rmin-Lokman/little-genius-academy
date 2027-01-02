@@ -1,0 +1,36 @@
+name: "Route119: practical route literacy and original 3D scenes"
+on:
+  push:
+    branches: [prototype-route119]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/route119-build.cjs
+          node qa/route119-adapt.cjs
+          node --check route119.js
+          node qa/route119-check.cjs
+          node qa/release-integrity.cjs lga-v11-play119
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/route119-block.py >/tmp/route119-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/route119-offline.cjs ${{ matrix.engine }}
