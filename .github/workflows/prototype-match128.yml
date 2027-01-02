@@ -1,0 +1,40 @@
+name: "Match128: reviewed colour, palette and pattern matching with exact artwork and audio"
+on:
+  push:
+    branches: [prototype-match128]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/match128-build.cjs
+          node qa/match128-adapt.cjs
+          node --check match128.js
+          node --check test22.js
+          node --check qa/match128-layout.cjs
+          node qa/match128-check.cjs
+          node qa/colour61-check.cjs
+          node qa/colour58.cjs
+          node qa/release-integrity.cjs lga-v11-play128
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact artwork, real touch, correct answers, durable history, both languages offline
+        run: |
+          python3 qa/match128-block.py >/tmp/match128-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/match128-offline.cjs ${{ matrix.engine }}
