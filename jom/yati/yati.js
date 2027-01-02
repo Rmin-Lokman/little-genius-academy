@@ -1,19 +1,41 @@
+import {gunzipSync} from './fflate56.mjs';
+import {localOrt56} from './ort-pack56.mjs';
 // Suara Melayu simpanan: Kecil TTS "Yati" (Suarify, CC BY 4.0). Berjalan sepenuhnya pada peranti.
 import * as ort from './ort.wasm.bundle.min.mjs';
 import { normalize } from './ms_norm.js';
 import { createG2P } from './index.js';
-const MODEL='https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/onnx/model_quantized.onnx';
-async function bytes(url){
-  let c=null;try{c=await caches.open('jom-suara');let r=await c.match(url);if(r)return await r.arrayBuffer()}catch{}
-  let r=await fetch(url);if(!r.ok)throw new Error('muat turun '+r.status);let b=await r.arrayBuffer();
-  try{await c?.put(url,new Response(b.slice(0)))}catch{}
-  return b}
+// Suarify Kecil TTS Yati 0.5.0. The publisher's unmodified CC BY 4.0 ONNX
+// model is shipped as local parts so installation needs only this origin.
+async function bytes(file){
+  const url=new URL(file,import.meta.url).href;
+  const hit=await caches.match(url);
+  if(hit&&hit.ok)return hit.arrayBuffer();
+  if(self.name==='cache-only'){const hit=await fetch(url,{headers:{'X-Local-Pack':'1'}});if(!hit.ok)throw Error('Missing '+file);return hit.arrayBuffer()}
+  const response=await fetch(url);
+  if(!response.ok)throw Error('Missing '+file);
+  return response.arrayBuffer()
+}
+async function localVoice(){
+ const raw=new Uint8Array(8465149);
+ for(let n=0;n<22;n+=4){
+  await Promise.all(Array.from({length:Math.min(4,22-n)},async(_,i)=>{
+   const offset=(i+n)*387000;
+   const encoded=await bytes('./model22/'+String(n+i).padStart(2,'0')+'.bin');
+   const part=gunzipSync(new Uint8Array(encoded));
+   if(part.byteLength!==Math.min(387000,raw.length-offset))throw Error('Short model');
+   raw.set(new Uint8Array(part),offset)
+  }))
+ }
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash!=='7725a91cc5ee2c47dfa874ac8a06ad8e9c889f902579b3620a5e4f41310d2482')throw Error('Model mismatch');
+ return raw.buffer
+}
 const H={A:'e',B:'bi',C:'si',D:'di',E:'i',F:'ɛf',G:'ʤi',H:'hɛʧ',I:'aj',J:'ʤe',K:'ke',L:'ɛl',M:'ɛm',N:'ɛn',O:'o',P:'pi',Q:'kju',R:'ar',S:'ɛs',T:'ti',U:'ju',V:'vi',W:'dabəlju',X:'ɛks',Y:'waj',Z:'zɛt'};
 // nama huruf disebut cara Malaysia
 export const fonem=(g,q)=>q.replace(/x-ray/gi,'eksrei').split(/((?<![\p{L}-])[A-Z](?![\p{L}-]))/u).map((p,i)=>i%2?H[p]:p.trim()?(/\p{L}/u.test(p)?g.phonemize(normalize(p.trim())):p.trim()):'').join(' ').replace(/ +([.,!?])/g,'$1').trim();
 let s=null,g=null;
 export async function load(){
-  let [w,m]=await Promise.all([bytes(new URL('./ort-wasm-simd-threaded.wasm',import.meta.url).href),bytes(MODEL)]);
+  let [w,m]=await Promise.all([localOrt56(bytes),localVoice()]);
   ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=w;
   s=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});g=createG2P();
   await speak('Selamat pagi.')}

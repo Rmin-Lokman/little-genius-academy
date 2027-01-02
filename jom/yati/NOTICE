@@ -1,0 +1,31 @@
+@suarify/kecil-tts
+Copyright 2026 Suarify
+
+This package contains JavaScript ported from the Kecil-TTS Hugging Face Space:
+  https://huggingface.co/spaces/Suarify/kecil-tts-web
+(The Space is licensed under Apache-2.0.)
+
+The G2P lexicons are embedded into src/g2p/data.js from that Space.
+
+The ONNX models are downloaded at runtime from Hugging Face and are NOT
+included in this package. Speakers and versions mirror the web Space:
+
+  Yati     v0.1 - v0.4    Apache-2.0
+  Yati     v0.4.1, v0.5   CC BY 4.0
+  Michael  v0.1 - v0.3.0  Apache-2.0
+  Michael  v0.3.1         CC BY 4.0
+  Firdaus  v0.1           CC BY 4.0
+  Nicole   v0.1, v0.2     CC BY 4.0
+
+Model base: sahilmahendrakar/Paradee-8M-v1.3, built on Kokoro-82M and Chatterbox.
+
+Lineage credits: Paradee-8M (Sahil Mahendrakar, Apache-2.0), Kokoro-82M
+(hexgrad, Apache-2.0), Chatterbox Multilingual (Resemble AI, MIT), misaki
+(Apache-2.0), WikiPron (Apache-2.0), g2p-id (MIT), Tatoeba and Malay Wikipedia.
+
+G2P lexicon attribution:
+The embedded Malay G2P lexicon in src/g2p/data.js is derived from Wiktionary
+data and is licensed CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Inference uses @huggingface/transformers (Apache-2.0) and ONNX Runtime.

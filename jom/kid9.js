@@ -76,7 +76,7 @@ function yatiKerja9(){return new Promise((ok,no)=>{let w=new Worker('./yati/kerj
  ask().then(()=>ok({speak:ask}),x=>{w.terminate();no(x)})})}
 let yatiGagal9=0;
 function loadYati9(){if(yati9)return yati9;if(Date.now()-yatiGagal9<60000)return Promise.resolve(null);
- yatiOk9=1;let lambat=setTimeout(()=>toast(T('⏬ Suara Melayu sedang dimuat turun (sekali sahaja, kira-kira 20 MB)…','⏬ Downloading the Malay voice (once only, about 20 MB)…')),1500);
+ yatiOk9=1;let lambat=setTimeout(()=>toast(T('⏬ Suara Melayu sedang disediakan (sekali sahaja, kira-kira 10 MB)…','⏬ Preparing the Malay voice (once only, about 10 MB)…')),1500);
  let siap=()=>{clearTimeout(lambat);let e=document.getElementById('vs9');if(e)e.outerHTML=voicePanel9()};
  return yati9=yatiKerja9().then(m=>{yatiOk9=2;siap();if(localStorage.getItem('jom-yati9')!=='1'){localStorage.setItem('jom-yati9','1');toast(T('✅ Suara Melayu sudah sedia','✅ Malay voice is ready'))}return m}).catch(e=>{console.warn(e);yati9=null;yatiGagal9=Date.now();yatiOk9=3;siap();toast(T('Suara Melayu gagal dimuat turun. Semak internet.','The Malay voice could not be downloaded. Check the internet.'));return null})}
 async function sayYati9(t,opt,tok){t=t.replace('~','');let m=await loadYati9();if(tok!==voiceTok9||!m)return !!m;let c=yatiMem9.get(t);
