@@ -1,0 +1,62 @@
+name: Assemble exact tested v125 candidate
+on:
+  push:
+    branches: [assemble-release125]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the full and focused CI job conclusions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 120); do
+            gh api "repos/${{ github.repository }}/actions/runs/53232841910/jobs?per_page=100" > "$RUNNER_TEMP/final-jobs.json"
+            if python3 -c 'import json,sys; j=json.load(open(sys.argv[1]))["jobs"]; sys.exit(0 if len(j)==4 and all(x["status"]=="completed" for x in j) else 1)' "$RUNNER_TEMP/final-jobs.json"; then break; fi
+            sleep 15
+          done
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          for file,expected in [('final-jobs.json',{'regression (chromium)','regression (webkit)','new_focus (chromium)','new_focus (webkit)'})]:
+              jobs={j['name']:j for j in json.loads((p/file).read_text())['jobs']}
+              for name in expected:
+                  assert jobs[name]['conclusion']=='success',(file,name,jobs[name]['conclusion'])
+              print(file,sorted(expected),'PASS')
+          PY
+          gh api "repos/${{ github.repository }}/actions/runs/53233596376/jobs?per_page=100" > "$RUNNER_TEMP/math-jobs.json"
+          python3 -c 'import json,sys; j=json.load(open(sys.argv[1]))["jobs"]; assert len(j)==2 and all(x["conclusion"]=="success" for x in j)' "$RUNNER_TEMP/math-jobs.json"
+      - uses: actions/download-artifact@v4
+        with:
+          name: v125-exact-webkit
+          path: ${{ runner.temp }}/webkit
+          run-id: 53232841910
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v125-exact-chromium
+          path: ${{ runner.temp }}/chromium
+          run-id: 53232841910
+          github-token: ${{ github.token }}
+      - name: Compare exact tested artifacts and preserve candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          tar -xzf "$RUNNER_TEMP/webkit/v125-exact.tar.gz" -C "$RUNNER_TEMP/w"
+          tar -xzf "$RUNNER_TEMP/chromium/v125-exact.tar.gz" -C "$RUNNER_TEMP/c"
+          diff -qr "$RUNNER_TEMP/w" "$RUNNER_TEMP/c"
+          cp -a "$RUNNER_TEMP/w/." .
+          node qa/worker48.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play125
+          node qa/visual33.cjs
+          git config user.name "Little Genius QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js worker-media124.js qa/sense74-check.cjs qa/sense86-check.cjs qa/body64-check.cjs qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+          git commit -m "Materialize exact v125 passed regression, focused and audio release"
+          git push origin "HEAD:refs/heads/candidate-release125-${GITHUB_SHA:0:12}"
