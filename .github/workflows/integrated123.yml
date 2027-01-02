@@ -1,0 +1,223 @@
+name: "Integrated v123 full regression and local speech"
+on:
+  push:
+    branches: [prototype-integrated123]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize v110–v123 on verified v109
+        run: |
+          node qa/odd110-build.cjs
+          node qa/odd110-adapt.cjs
+          node qa/plant111-build.cjs
+          node qa/plant111-adapt.cjs
+          node qa/touch112-build.cjs
+          node qa/layout113-build.cjs
+          node qa/ride114-build.cjs
+          node qa/ride114-adapt.cjs
+          node qa/share115-build.cjs
+          node qa/spell116-build.cjs
+          node qa/pattern117-build.cjs
+          node qa/pattern117-adapt.cjs
+          node qa/math118-build.cjs
+          node qa/route119-build.cjs
+          node qa/route119-adapt.cjs
+          node qa/draw120-build.cjs
+          node qa/work121-build.cjs
+          node qa/work121-adapt.cjs
+          node qa/kitchen122-build.cjs
+          node qa/kitchen122-adapt.cjs
+          node qa/save123-build.cjs
+          node qa/save123-adapt.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
+          node qa/visual33.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play123
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/score36.mjs
+      - run: node qa/history38.mjs
+      - run: node qa/space39.cjs
+      - run: node qa/weather40.cjs
+      - run: node qa/shape41.cjs
+      - run: node qa/animal42.cjs
+      - run: node qa/plant43.cjs
+      - run: node qa/body44.cjs
+      - run: node qa/pack45.cjs
+      - run: node qa/quiz46.cjs
+      - run: node qa/share47.cjs
+      - run: node qa/worker48.cjs
+      - run: node qa/odd49.cjs
+      - run: node qa/storage50.cjs
+      - run: node qa/mission51.cjs
+      - run: node qa/produce52.cjs
+      - run: node qa/market53.cjs
+      - run: node qa/voice54.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          node qa/voice56-inventory.cjs
+          node qa/lean56-speech.mjs
+      - run: node qa/ride55.cjs
+      - run: node qa/spatial57.cjs
+      - run: node qa/colour58.cjs
+      - run: node qa/rescue58.cjs
+      - run: node qa/pack59.cjs
+      - run: node qa/young60-check.cjs
+      - run: node qa/compact61-migration.cjs
+      - run: node qa/colour61-check.cjs
+      - run: node qa/shape62-check.cjs
+      - run: node qa/body64-check.cjs
+      - run: node qa/science65-check.cjs
+      - run: node qa/draw63-check.cjs
+      - run: node qa/embedded67-check.cjs
+      - run: node qa/jawi67-check.cjs
+      - run: node qa/puzzle68-check.cjs
+      - run: node qa/maze69-check.cjs
+      - run: node qa/memory70-check.cjs
+      - run: node qa/solid71-check.cjs
+      - run: node qa/shape72-check.cjs
+      - run: node qa/blocks73-check.cjs
+      - run: node qa/sense74-check.cjs
+      - run: node qa/body75-check.cjs
+      - run: node qa/jar76-check.cjs
+      - run: node qa/wau77-check.cjs
+      - run: node qa/foot78-check.cjs
+      - run: node qa/paint79-check.cjs
+      - run: node qa/pop80-check.cjs
+      - run: node qa/science83-check.cjs
+      - run: node qa/pack84-check.cjs
+      - run: node qa/shape85-check.cjs
+      - run: node qa/sense86-check.cjs
+      - run: node qa/word87.cjs
+      - run: node qa/float89-check.cjs
+      - run: node qa/clock91-check.cjs
+      - run: node qa/warm92-check.cjs
+      - run: node qa/kerja93-check.cjs
+      - run: node qa/eja94-check.cjs
+      - run: node qa/animal95-check.cjs
+      - run: node qa/weather96-check.cjs
+      - run: node qa/count97-check.cjs
+      - run: node qa/box98-check.cjs
+      - run: node qa/pair99-check.cjs
+      - run: node qa/listen100-check.cjs
+      - run: node qa/pay101-check.cjs
+      - run: node qa/train102-check.cjs
+      - run: node qa/puzzle103-check.cjs
+      - run: node qa/help105-check.cjs
+      - run: node qa/missing107-check.cjs
+      - run: node qa/twin108-check.cjs
+      - run: node qa/shadow109-check.cjs
+      - run: node qa/odd110-check.cjs
+      - run: node qa/plant111-check.cjs
+      - run: node qa/ride114-check.cjs
+      - run: node qa/tumbuh36.cjs
+      - if: matrix.engine == 'chromium'
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node qa/wild88.cjs
+      - run: node qa/release-integrity.cjs lga-v11-play123
+      - if: matrix.engine == 'chromium'
+        run: node qa/audit38.cjs
+      - run: |
+          cp sw.js "$RUNNER_TEMP/pristine-v123-sw.js"
+          node qa/quota37.cjs
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/pages.log 2>&1 &
+          set -o pipefail
+          TEST_HTTP_PID=$! NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/offline.cjs ${{ matrix.engine }} 2>&1 | tee "$RUNNER_TEMP/offline123-full.log" | awk 'length($0)<4000 && $0 !~ /IMAGE_[A-Z0-9_]+ / {print; fflush()}'
+      - name: Print bounded failure diagnostics
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/offline123-full.log" ]; then tail -n 65 "$RUNNER_TEMP/offline123-full.log" | cut -c1-1800; fi
+      - name: Collect exact tested files
+        run: |
+          cp "$RUNNER_TEMP/pristine-v123-sw.js" sw.js
+          node qa/worker48.cjs
+          tar -czf "$RUNNER_TEMP/v123-exact.tar.gz" assets9.js sw.js index.html test22.html test22.js worker-media110.js worker-media111.js worker-media114.js worker-media117.js worker-media119.js worker-media121.js worker-media122.js worker-media123.js qa/answers35.cjs qa/offline.cjs qa/voice56-inventory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v123-exact-${{ matrix.engine }}
+          path: ${{ runner.temp }}/v123-exact.tar.gz
+          retention-days: 7
+  new_focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize v110–v123 on verified v109
+        run: |
+          node qa/odd110-build.cjs
+          node qa/odd110-adapt.cjs
+          node qa/plant111-build.cjs
+          node qa/plant111-adapt.cjs
+          node qa/touch112-build.cjs
+          node qa/layout113-build.cjs
+          node qa/ride114-build.cjs
+          node qa/ride114-adapt.cjs
+          node qa/share115-build.cjs
+          node qa/spell116-build.cjs
+          node qa/pattern117-build.cjs
+          node qa/pattern117-adapt.cjs
+          node qa/math118-build.cjs
+          node qa/route119-build.cjs
+          node qa/route119-adapt.cjs
+          node qa/draw120-build.cjs
+          node qa/work121-build.cjs
+          node qa/work121-adapt.cjs
+          node qa/kitchen122-build.cjs
+          node qa/kitchen122-adapt.cjs
+          node qa/save123-build.cjs
+          node qa/save123-adapt.cjs
+          node qa/kitchen122-check.cjs
+          node qa/save123-check.cjs
+          node qa/pattern117-check.cjs
+          node qa/route119-check.cjs
+          node qa/work121-check.cjs
+          node qa/voice104-check.cjs
+          node qa/visual33.cjs
+          node --check test22.js
+          node --check qa/offline.cjs
+          node qa/worker89-external.cjs
+          node qa/release-integrity.cjs lga-v11-play123
+      - run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm install --ignore-scripts --no-fund --no-audit playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Integrated kitchen and savings exercise offline with exact art
+        run: |
+          for suite in kitchen122 save123; do
+            python3 qa/$suite-block.py >/tmp/$suite-http.log 2>&1 &
+            PID=$!
+            trap 'kill "$PID" 2>/dev/null || true' EXIT
+            TEST_HTTP_PID=$PID NODE_PATH="$RUNNER_TEMP/check/node_modules" node qa/$suite-offline.cjs ${{ matrix.engine }}
+            wait "$PID" || true
+          done
